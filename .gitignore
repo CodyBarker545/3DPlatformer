@@ -1,0 +1,23 @@
+
+# Godot generated files
+.godot/
+
+# C# build output
+**/bin/
+**/obj/
+
+# Blender working files
+*.blend
+*.blend1
+*.blend2
+
+# Large source assets
+/SourceAssets/
+
+# Temporary exports
+/Temp/
+*.tmp
+
+# Python cache
+__pycache__/
+*.pyc
