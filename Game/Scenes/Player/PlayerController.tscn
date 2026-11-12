@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://ndw4lrsxea1g"]
+
+[ext_resource type="Script" uid="uid://cggrxeoqkjiq0" path="res://Scripts/Player/PlayerController.cs" id="1_2be4l"]
+[ext_resource type="Script" uid="uid://22qfr1l1ni57" path="res://Scripts/Player/ThirdPersonCamera.cs" id="2_gxkvy"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/DreamAnt/DreamAnt.glb" id="3_dreamant"]
+
+[ext_resource type="Script" path="res://Scripts/Combat/AntennaAttack.cs" id="4_antenna"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerGroundShadow.cs" id="5_shadow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c17k3"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c17k3"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rbph"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_krbhp"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c17k3"]
+size = Vector3(0.3, 0.2, 0.5)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"Idle"
+use_custom_timeline = true
+timeline_length = 2.5
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_running"]
+animation = &"Running"
+use_custom_timeline = true
+timeline_length = 0.6666667
+loop_mode = 1
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_locomotion"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_idle")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_running")
+blend_point_1/pos = 1.0
+min_space = 0.0
+max_space = 1.0
+value_label = "Horizontal speed / MoveSpeed"
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jump_start"]
+animation = &"Jump_Start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jump_rise"]
+animation = &"Jump_Rise"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_falling"]
+animation = &"Falling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_landing"]
+animation = &"Landing"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_crouch_enter"]
+animation = &"CrouchToStand"
+use_custom_timeline = true
+timeline_length = 0.22
+stretch_time_scale = true
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_crouch_idle"]
+animation = &"CrouchIdle"
+use_custom_timeline = true
+timeline_length = 2.5
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_crouch_exit"]
+animation = &"CrouchToStand"
+use_custom_timeline = true
+timeline_length = 0.22
+stretch_time_scale = true
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_crouch"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_landing"]
+xfade_time = 0.06
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_falling"]
+xfade_time = 0.06
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_jump_rise"]
+xfade_time = 0.06
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_jump_start"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_locomotion"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_player"]
+states/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_locomotion")
+states/Locomotion/position = Vector2(300, 100)
+states/JumpStart/node = SubResource("AnimationNodeAnimation_jump_start")
+states/JumpStart/position = Vector2(540, 100)
+states/JumpRise/node = SubResource("AnimationNodeAnimation_jump_rise")
+states/JumpRise/position = Vector2(780, 100)
+states/Falling/node = SubResource("AnimationNodeAnimation_falling")
+states/Falling/position = Vector2(540, 260)
+states/Landing/node = SubResource("AnimationNodeAnimation_landing")
+states/Landing/position = Vector2(300, 260)
+states/CrouchEnter/node = SubResource("AnimationNodeAnimation_crouch_enter")
+states/CrouchEnter/position = Vector2(60, 100)
+states/CrouchIdle/node = SubResource("AnimationNodeAnimation_crouch_idle")
+states/CrouchIdle/position = Vector2(60, 260)
+states/CrouchExit/node = SubResource("AnimationNodeAnimation_crouch_exit")
+states/CrouchExit/position = Vector2(60, 420)
+transitions = ["Locomotion", "JumpStart", SubResource("Transition_jump_start"), "JumpStart", "Locomotion", SubResource("Transition_locomotion"), "JumpStart", "JumpRise", SubResource("Transition_jump_rise"), "JumpRise", "Locomotion", SubResource("Transition_locomotion"), "Locomotion", "Falling", SubResource("Transition_falling"), "JumpStart", "Falling", SubResource("Transition_falling"), "JumpRise", "Falling", SubResource("Transition_falling"), "Falling", "Locomotion", SubResource("Transition_locomotion"), "Locomotion", "Landing", SubResource("Transition_landing"), "JumpStart", "Landing", SubResource("Transition_landing"), "JumpRise", "Landing", SubResource("Transition_landing"), "Falling", "Landing", SubResource("Transition_landing"), "Landing", "Locomotion", SubResource("Transition_locomotion"), "Landing", "JumpStart", SubResource("Transition_jump_start"), "Landing", "Falling", SubResource("Transition_falling"), "CrouchEnter", "Locomotion", SubResource("Transition_crouch"), "CrouchEnter", "JumpStart", SubResource("Transition_crouch"), "CrouchEnter", "Falling", SubResource("Transition_crouch"), "CrouchEnter", "Landing", SubResource("Transition_crouch"), "CrouchEnter", "CrouchIdle", SubResource("Transition_crouch"), "CrouchEnter", "CrouchExit", SubResource("Transition_crouch"), "CrouchIdle", "Locomotion", SubResource("Transition_crouch"), "CrouchIdle", "JumpStart", SubResource("Transition_crouch"), "CrouchIdle", "Falling", SubResource("Transition_crouch"), "CrouchIdle", "Landing", SubResource("Transition_crouch"), "CrouchIdle", "CrouchEnter", SubResource("Transition_crouch"), "CrouchIdle", "CrouchExit", SubResource("Transition_crouch"), "CrouchExit", "Locomotion", SubResource("Transition_crouch"), "CrouchExit", "JumpStart", SubResource("Transition_crouch"), "CrouchExit", "Falling", SubResource("Transition_crouch"), "CrouchExit", "Landing", SubResource("Transition_crouch"), "CrouchExit", "CrouchEnter", SubResource("Transition_crouch"), "CrouchExit", "CrouchIdle", SubResource("Transition_crouch"), "Locomotion", "CrouchEnter", SubResource("Transition_crouch"), "Landing", "CrouchEnter", SubResource("Transition_crouch")]
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_movement"]
+
+[sub_resource type="AnimationNodeBlendTree" id="BlendTree_player"]
+nodes/Movement/node = SubResource("AnimationNodeStateMachine_player")
+nodes/Movement/position = Vector2(-380, 40)
+nodes/MovementClock/node = SubResource("TimeScale_movement")
+nodes/MovementClock/position = Vector2(-140, 40)
+nodes/output/position = Vector2(100, 40)
+node_connections = [&"output", 0, &"MovementClock", &"MovementClock", 0, &"Movement"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1634488841]
+script = ExtResource("1_2be4l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=676284404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_c17k3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1087404789]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_c17k3")
+surface_material_override/0 = SubResource("StandardMaterial3D_2rbph")
+
+[node name="FacingMarker" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1908305402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.55)
+material_override = SubResource("StandardMaterial3D_krbhp")
+mesh = SubResource("BoxMesh_c17k3")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1892844309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1887334176]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1.5, 0)
+collision_mask = 0
+spring_length = 5.0
+script = ExtResource("2_gxkvy")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1205836233]
+current = true
+fov = 70.0
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=139791750]
+
+[node name="DreamAnt" parent="VisualRoot" instance=ExtResource("3_dreamant")]
+position = Vector3(0, -0.000277, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../VisualRoot/DreamAnt")
+callback_mode_process = 2
+tree_root = SubResource("BlendTree_player")
+anim_player = NodePath("../VisualRoot/DreamAnt/AnimationPlayer")
+active = true
+parameters/Movement/Locomotion/blend_position = 0.0
+parameters/MovementClock/scale = 1.0
+
+[node name="AntennaAttack" type="Node3D" parent="."]
+script=ExtResource("4_antenna")
+
+[node name="GroundShadow" type="Node3D" parent="."]
+script=ExtResource("5_shadow")
