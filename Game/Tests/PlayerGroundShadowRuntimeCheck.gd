@@ -19,7 +19,7 @@ func check(ok: bool,message: String):
   failures+=1
   push_error(message)
 func drive_input():
- for action in ["move_forward","move_backward","move_left","move_right","crouch","attack"]:
+ for action in ["move_forward","move_backward","move_left","move_right","crouch"]:
   if Input.is_action_pressed(action): Input.action_release(action)
  if jump_held and not Input.is_action_pressed("jump"): Input.action_press("jump")
  elif not jump_held and Input.is_action_pressed("jump"): Input.action_release("jump")
@@ -119,14 +119,14 @@ func _physics_process(_delta):
    Input.action_press("jump")
   31:
    check(absf(player.velocity.y-10)<0.01,"normal jump velocity unchanged")
-   jump_held=false
-   Input.action_release("jump")
   44:
    player.get_node("CameraPivot/SpringArm3D").rotation_degrees.x=-35 # Fixture-only view for ground inspection.
   48:
    check(not player.is_on_floor() and shadow.get("HeightAboveGround")>1,"marker remains available while airborne")
    check(absf(projector.global_position.y-0.005)<0.001,"jumping marker stays on floor rather than following character upward")
    check(projector.modulate.a>0.3,"airborne marker stays readable")
+   jump_held=false
+   Input.action_release("jump")
    compare_render()
   80:
    teleport(Vector3(2,3,0))

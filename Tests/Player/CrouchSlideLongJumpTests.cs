@@ -5,7 +5,7 @@ using static PlayerMovement;
 public class CrouchSlideLongJumpTests
 {
     private static readonly Settings Tuning = new(
-        8.5f, 55, 65, 10, 24, 55, 7, 0.1f, 12, 4, 0.75f, 60, 11, 7, 60, 35, 0.8f);
+        8.5f, 55, 65, 10, 24, 55, 12, 4, 0.75f, 60, 17, 5.8f, 60, 35, 0.75f);
     private const float Tick = 1f / 60;
     private static readonly Vector3 Forward = new(0, 0, -1);
 
@@ -118,56 +118,57 @@ public class CrouchSlideLongJumpTests
         Vector3 result = Step(motor, velocity, crouch: true, jump: true, direction: Vector3.Right);
         Assert.Equal(MovementState.LongJump, motor.State);
         Assert.True(motor.JumpAccepted);
-        Assert.Equal(new Vector3(0, 7, -11), result);
+        Assert.Equal(new Vector3(0, Tuning.LongJumpVerticalVelocity, -Tuning.LongJumpHorizontalSpeed), result);
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void WithoutSlide_SpaceUsesExistingNormalJump(bool crouch)
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    public void WithoutDirectionalCrouchOrSlide_SpaceUsesExistingNormalJump(bool crouch, bool moving)
     {
         var motor = new PlayerMovement();
-        Vector3 result = Step(motor, Vector3.Zero, crouch: crouch, jump: true);
+        Vector3 result = Step(motor, Vector3.Zero, crouch: crouch, jump: true,
+            direction: moving ? Forward : Vector3.Zero);
         Assert.Equal(10, result.Y);
         Assert.Equal(MovementState.Normal, motor.State);
         Assert.True(motor.JumpAccepted);
     }
 
     [Fact]
-    public void WalkingOffSlide_DoesNotAllowLongJump()
+    public void CrouchJump_FromRestLaunchesAndFacesTheInputDirection()
     {
-        var (motor, velocity) = Slide();
-        Vector3 result = Step(motor, velocity, grounded: false, crouch: true, jump: true);
-        Assert.Equal(MovementState.Normal, motor.State);
-        Assert.Equal(Tuning.AirJumpVelocity, result.Y);
-        Assert.True(motor.AirJumpUsed);
-        Assert.True(new Vector2(result.X, result.Z).Length() < 1);
+        var motor = new PlayerMovement();
+        Vector3 velocity = Step(motor, Vector3.Zero, crouch: true);
+        Vector3 result = Step(motor, velocity, crouch: true, jump: true, direction: Vector3.Right);
+        Assert.Equal(MovementState.LongJump, motor.State);
+        Assert.True(motor.JumpAccepted);
+        Assert.Equal(new Vector3(Tuning.LongJumpHorizontalSpeed, Tuning.LongJumpVerticalVelocity, 0), result);
+        Assert.Equal(new Vector3(Tuning.LongJumpHorizontalSpeed, 0, 0),
+            FacingDirection(Vector3.Right, result, true, true, false, motor.State));
     }
 
     [Fact]
-    public void LongJump_AllowsOneDoubleJumpThenRejectsFurtherJumps()
+    public void WalkingOffSlide_DoesNotAllowLongJump()
+    {
+        var (motor, velocity) = Slide();
+        for (int i = 0; i < 10; i++)
+            velocity = Step(motor, velocity, grounded: false, crouch: true);
+        Vector3 result = Step(motor, velocity, grounded: false, crouch: true, jump: true);
+        Assert.Equal(MovementState.Normal, motor.State);
+        Assert.False(motor.JumpAccepted);
+        Assert.True(result.Y < velocity.Y);
+    }
+
+    [Fact]
+    public void LongJump_RejectsAnAirborneJumpAndKeepsItsMomentum()
     {
         var (motor, velocity) = LongJump();
-        velocity = Step(motor, velocity, grounded: false, crouch: true, jump: true);
-        Assert.True(motor.JumpAccepted);
-        Assert.True(motor.AirJumpUsed);
-        Assert.Equal(MovementState.Normal, motor.State);
-        Assert.Equal(Tuning.AirJumpVelocity, velocity.Y);
-        Assert.InRange(new Vector2(velocity.X, velocity.Z).Length(), 0, 1.1f);
-        for (int i = 0; i < 10; i++)
-        {
-            float previousY = velocity.Y;
-            velocity = Step(motor, velocity, grounded: false, crouch: true, jump: true);
-            Assert.False(motor.JumpAccepted);
-            Assert.True(velocity.Y < previousY);
-            Assert.Equal(MovementState.Normal, motor.State);
-            Assert.InRange(new Vector2(velocity.X, velocity.Z).Length(), 0, 1.1f);
-        }
-        Step(motor, velocity, grounded: true);
-        Assert.False(motor.AirJumpUsed);
-        velocity = Step(motor, Vector3.Zero, grounded: false, jump: true);
-        Assert.True(motor.JumpAccepted);
-        Assert.Equal(Tuning.AirJumpVelocity, velocity.Y);
+        Vector3 result = Step(motor, velocity, grounded: false, crouch: true, jump: true);
+        Assert.False(motor.JumpAccepted);
+        Assert.Equal(MovementState.LongJump, motor.State);
+        Assert.True(result.Y < velocity.Y);
+        Assert.Equal(velocity.Z, result.Z);
     }
 
     [Fact]
@@ -181,7 +182,7 @@ public class CrouchSlideLongJumpTests
             velocity = Step(motor, velocity, grounded: false, direction: -Forward);
         Vector3 horizontal = new(velocity.X, 0, velocity.Z);
         Assert.InRange(Forward.AngleTo(horizontal.Normalized()), 0, Mathf.DegToRad(35.01f));
-        Assert.Equal(11, horizontal.Length(), 3);
+        Assert.Equal(Tuning.LongJumpHorizontalSpeed, horizontal.Length(), 3);
     }
 
     [Fact]
@@ -201,40 +202,45 @@ public class CrouchSlideLongJumpTests
         velocity.Y = 0;
         Vector3 result = Step(motor, velocity);
         Assert.Equal(MovementState.Normal, motor.State);
-        Assert.InRange(-result.Z, 8.5f, 11);
-        Assert.False(motor.AirJumpUsed);
+        Assert.InRange(-result.Z, Tuning.MoveSpeed, Tuning.LongJumpHorizontalSpeed);
         result = Step(motor, result, jump: true);
         Assert.True(motor.JumpAccepted);
         Assert.Equal(10, result.Y);
     }
 
     [Fact]
-    public void ExistingDoubleJump_StillBrakesAndOnlyWorksOnceUntilLanding()
+    public void NormalJump_RejectsASecondAirborneJump()
     {
         var motor = new PlayerMovement();
-        Vector3 velocity = Step(motor, Forward * 8.5f, jump: true);
-        velocity = Step(motor, velocity, grounded: false, jump: true);
-        Assert.True(motor.JumpAccepted);
-        Assert.Equal(7, velocity.Y);
-        // Existing air acceleration brakes toward the reduced target before
-        // the double-jump impulse removes 90% of the remaining momentum.
-        Assert.InRange(-velocity.Z, 0.7f, 0.85f);
-        velocity = Step(motor, velocity, grounded: false, jump: true);
+        Vector3 velocity = Step(motor, Forward * Tuning.MoveSpeed, jump: true);
+        Vector3 result = Step(motor, velocity, grounded: false, jump: true);
         Assert.False(motor.JumpAccepted);
-        Assert.True(velocity.Y < 7);
-        Step(motor, velocity, grounded: true);
-        Assert.False(motor.AirJumpUsed);
+        Assert.True(result.Y < velocity.Y);
+        Assert.Equal(velocity.Z, result.Z);
     }
 
     [Fact]
-    public void LongJump_HasLowerApexAndLongerIdealRangeThanNormalJump()
+    public void LongJump_HasLowerApexAndLongerRangeThanNormalJump()
     {
-        float gravity = Tuning.Gravity * Tuning.LongJumpGravityScale;
-        float longApex = Tuning.LongJumpVerticalVelocity * Tuning.LongJumpVerticalVelocity / (2 * gravity);
-        float normalApex = Tuning.JumpVelocity * Tuning.JumpVelocity / (2 * Tuning.Gravity);
-        float longRange = Tuning.LongJumpHorizontalSpeed * 2 * Tuning.LongJumpVerticalVelocity / gravity;
-        float normalRange = Tuning.MoveSpeed * 2 * Tuning.JumpVelocity / Tuning.Gravity;
-        Assert.True(longApex < normalApex);
-        Assert.True(longRange > normalRange);
+        var (longMotor, launch) = LongJump();
+        var normalMotor = new PlayerMovement();
+        var normalLaunch = Step(normalMotor, Forward * Tuning.MoveSpeed, jump: true);
+        var (longApex, longRange) = MeasureFlight(longMotor, launch);
+        var (normalApex, normalRange) = MeasureFlight(normalMotor, normalLaunch);
+        Assert.True(longApex < normalApex * 0.55f);
+        Assert.True(longRange > normalRange * 1.2f);
+    }
+
+    private static (float apex, float range) MeasureFlight(PlayerMovement motor, Vector3 velocity)
+    {
+        Vector3 position = velocity * Tick;
+        float apex = position.Y;
+        while (position.Y > 0)
+        {
+            velocity = Step(motor, velocity, grounded: false);
+            position += velocity * Tick;
+            apex = Mathf.Max(apex, position.Y);
+        }
+        return (apex, -position.Z);
     }
 }

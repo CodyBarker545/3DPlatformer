@@ -7,7 +7,7 @@ var player: CharacterBody3D
 var failures: Array[String]=[]
 var checks := 0
 var movement := Vector2.ZERO
-var held := {"jump":false,"crouch":false,"attack":false}
+var held := {"jump":false,"crouch":false}
 var rendered := false
 func drive_input():
  for pair in [["move_right",maxf(movement.x,0)],["move_left",maxf(-movement.x,0)],["move_backward",maxf(movement.y,0)],["move_forward",maxf(-movement.y,0)]]:
@@ -21,7 +21,7 @@ func frames(count: int):
 func clear():
  movement=Vector2.ZERO
  for action in held: held[action]=false
- for action in ["move_right","move_left","move_forward","move_backward","jump","crouch","attack"]: Input.action_release(action)
+ for action in ["move_right","move_left","move_forward","move_backward","jump","crouch"]: Input.action_release(action)
 func check(ok: bool,label: String):
  checks+=1
  print("PLAYGROUND CHECK: ","PASS " if ok else "FAIL ",label," position=",player.position)
@@ -46,21 +46,21 @@ func walk_to(target: Vector3,label: String,limit := 650):
  clear()
  await frames(18)
  check(player.position.distance_to(target)<1.2,label)
-func jump_to(start: Vector3,target: Vector3,label: String):
+func jump_to(start: Vector3,target: Vector3,label: String, hold_frames := 2, brake_distance := 0.7):
  await settle(start)
  var delta=Vector3(target.x-start.x,0,target.z-start.z).normalized()
  player.velocity=delta*8.5
  movement=Vector2(delta.x,delta.z)
  held.jump=true
  Input.action_press("jump")
- await frames(2)
+ await frames(hold_frames)
  held.jump=false
  Input.action_release("jump")
  var left_ground := false
  var landed := false
  for i in 100:
   var distance=Vector2(target.x-player.position.x,target.z-player.position.z).length()
-  if distance<0.7: movement=Vector2.ZERO
+  if distance<brake_distance: movement=Vector2.ZERO
   elif movement!=Vector2.ZERO: steer(target)
   await frames(1)
   left_ground=left_ground or not player.is_on_floor()
@@ -94,32 +94,32 @@ func long_jump(x: float,top: float,label: String):
    break
  clear()
  check(landed,label+" reaches landing deck")
-func double_jump():
+func wall_jump():
  await settle(Vector3(9,4.75,-30))
+ held.jump=true
+ Input.action_press("jump")
+ await frames(16)
  movement=Vector2.RIGHT
- player.velocity=Vector3(8.5,0,0)
- held.jump=true
- Input.action_press("jump")
- await frames(2)
  held.jump=false
  Input.action_release("jump")
- for i in 40:
+ for i in 20:
   await frames(1)
-  if player.velocity.y<1.0: break
+  if player.is_on_wall(): break
+ check(player.is_on_wall(),"upper spur plinth has a wall-jump contact")
  held.jump=true
  Input.action_press("jump")
  await frames(2)
- held.jump=false
- Input.action_release("jump")
+ check(player.velocity.x < -5.5 and player.velocity.y > 8.0,"upper spur wall jump kicks away from the plinth")
  var landed := false
  for i in 100:
   await frames(1)
-  if i>8 and player.is_on_floor():
+  if player.position.x>11.3: movement=Vector2.ZERO
+  if player.is_on_floor():
    landed=player.position.y>7.1 and player.position.x>10.1
    break
  clear()
- check(landed,"optional +2.6 m double-jump plinth is physically reachable")
- if landed: await walk_to(Vector3(12,7.3,-30),"double-jump reward platform has standing room")
+ check(landed,"optional wall-jump plinth is physically reachable")
+ if landed: await walk_to(Vector3(12,7.3,-30),"wall-jump reward platform has standing room")
 func overview():
  if not rendered: return
  var view=Camera3D.new()
@@ -178,14 +178,14 @@ func run_checks():
  await walk_to(Vector3(-14.5,-1.98,8),"courtyard ramp foot")
  await walk_to(Vector3(0,0,8),"recovery route reconnects with hub")
  await jump_to(Vector3(-7.2,3.05,-22),Vector3(-13,3,-22),"ordinary jump: first island")
- await jump_to(Vector3(-14.2,3.05,-22),Vector3(-20,3.6,-22),"ordinary jump: 3 m gap and +0.6 rise")
+ await jump_to(Vector3(-14.2,3.05,-22),Vector3(-20,3.6,-22),"ordinary jump: 3 m gap and +0.6 rise", 4, 1.2)
  await jump_to(Vector3(-4,6.05,1.8),Vector3(-4,6.8,-.5),"precision lookout rise 1")
  await jump_to(Vector3(-4,6.85,-1.2),Vector3(-4,7.6,-3.5),"precision lookout rise 2")
  await jump_to(Vector3(-4,7.65,-4.2),Vector3(-4,8.4,-6.5),"precision lookout rise 3")
- await jump_to(Vector3(5,3.05,-26.7),Vector3(5,4,-30),"upper spur 1.8 m gap and +1 m rise")
+ await jump_to(Vector3(5,3.05,-26.7),Vector3(5,4,-30),"upper spur 1.8 m gap and +1 m rise", 8)
  await jump_to(Vector3(5.7,4.05,-30),Vector3(9,4.7,-30),"upper spur small offset landing")
- await double_jump()
- await jump_to(Vector3(12.5,7.35,-30),Vector3(16,6,-30),"advanced drop to first safe pad")
+ await wall_jump()
+ await jump_to(Vector3(12.5,7.35,-30),Vector3(16,6,-30),"advanced drop to first safe pad", 2, 1.6)
  await jump_to(Vector3(16.5,6.05,-30),Vector3(20,4.5,-27),"advanced diagonal air-control descent")
  await jump_to(Vector3(20.5,4.55,-27),Vector3(24,3,-23),"drop route rejoins middle height")
  await walk_to(Vector3(24,3,-14),"precision spur reconnects to middle terrace")

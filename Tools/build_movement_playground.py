@@ -1,4 +1,4 @@
-"""Extend the existing explorer layout into the active movement/combat test scene."""
+"""Extend the existing explorer layout into the active movement test scene."""
 from pathlib import Path
 import math, json, re
 BASE = Path(__file__).resolve().parents[1]
@@ -36,9 +36,6 @@ def sign(name,text,position,parent):
     node(name,"Label3D",parent,f'position={vec(position)}\nbillboard=1\nfont_size=32\npixel_size=0.006\noutline_size=8\ntext="{text}"')
 def reward(name,position):
     nodes.append(f'[node name="{name}" parent="ExplorationRewards" instance=ExtResource("mote")]\nposition={vec(position)}\n')
-def enemy(name,label,position):
-    nodes.append(f'[node name="{name}" parent="CombatBay" instance=ExtResource("enemy")]\nposition={vec(position)}\nDisplayName="{label}"\n')
-
 group("MomentumLoop")
 # Low branch: slide timing and forgiving six-metre long-jump gap above recovery grass.
 ramp("HubDescent",4,14,"z",4,-.8,0,"Court","MomentumLoop",False,4)
@@ -67,13 +64,13 @@ sign("RecoveryHint","RECOVERY | ramps return to every loop",(-1,-.3,27),"Momentu
 group("PrecisionSpur")
 deck("PrecisionA",5,-30,2.4,2.4,4,"Upper","PrecisionSpur")
 deck("PrecisionB",9,-30,2,2,4.7,"Upper","PrecisionSpur")
-deck("DoubleJumpPlinth",12,-30,3,3,7.3,"White","PrecisionSpur")
+deck("WallJumpPlinth",12,-30,3,3,7.3,"White","PrecisionSpur")
 deck("DescentA",16,-30,4,4,6,"Upper","PrecisionSpur")
 deck("DescentB",20,-27,4,4,4.5,"Upper","PrecisionSpur")
 deck("DescentC",24,-23,4,4,3,"North","PrecisionSpur")
 deck("ReturnToMiddle",24,-18.5,4,5,3,"North","PrecisionSpur")
 sign("PrecisionHint","UPPER SPUR | brake in air to land on small pads",(5,5.5,-29),"PrecisionSpur")
-sign("DoubleJumpHint","DOUBLE JUMP | Space again near apex | +2.6 m",(12,9,-30),"PrecisionSpur")
+sign("WallJumpHint","WALL JUMP | Touch the plinth, press Space, then steer back",(12,9,-30),"PrecisionSpur")
 sign("DescentHint","DROP ROUTE | land > rejoin middle loop",(20,6,-27),"PrecisionSpur")
 
 group("MovingGates")
@@ -81,18 +78,8 @@ box("GateA",(18,4.1,-13.5),(1,2.2,1),"Ferry","MovingGates",moving=((0,0,2.5),2.8
 box("GateB",(23,4.1,-11),(1,2.2,1),"Ferry","MovingGates",moving=((0,0,-2.5),3.5))
 sign("GateHint","MIDDLE LOOP | moving gates | wait or use outer edge",(20,5.7,-15),"MovingGates")
 
-group("CombatBay")
-node("Start","Marker3D","CombatBay",f'position={vec((23,.06,11))}')
-deck("AimPad",23,11,2.3,1,.025,"White","CombatBay",.05)
-enemy("TestEnemyFront","Front",(22.95,.02,9.7))
-enemy("TestEnemyEdge","Cone edge",(22.1,.02,9.1))
-enemy("TestEnemyOutside","Outside cone",(20.7,.02,9.3))
-enemy("TestEnemyCovered","Behind cover",(24.15,.02,8.7))
-box("EnemyTestCover",(23.7,1.05,9.2),(.35,2.1,.3),"Stone","CombatBay")
-sign("CombatHint","BLAST BAY | stand on white pad | face north | tap LMB",(23,3.3,12.8),"CombatBay")
-
 group("ExplorationRewards")
-for name,pos in [("HubMote",(4,1.6,-.5)),("HiddenMote",(-25,-.4,8)),("LookoutMote",(-4,9.3,-9)),("PrecisionMote",(9,5.6,-30)),("DoubleJumpMote",(12,8.2,-30)),("LongJumpMote",(4,.1,30)),("AdvancedMote",(10,.4,30.4)),("FerryMote",(-20,4.5,-22)),("GardenMote",(5,4.6,-25))]: reward(name,pos)
+for name,pos in [("HubMote",(4,1.6,-.5)),("HiddenMote",(-25,-.4,8)),("LookoutMote",(-4,9.3,-9)),("PrecisionMote",(9,5.6,-30)),("WallJumpMote",(12,8.2,-30)),("LongJumpMote",(4,.1,30)),("AdvancedMote",(10,.4,30.4)),("FerryMote",(-20,4.5,-22)),("GardenMote",(5,4.6,-25))]: reward(name,pos)
 node("Rewards","Label","HUD",'offset_left=18\noffset_top=118\ntheme_override_font_sizes/font_size=18\ntext="Dream motes: 0 / 9"\nmouse_filter=2')
 node("Routes","Label3D","GroundAndHub",'position=Vector3(0,2,1)\nbillboard=1\nfont_size=36\npixel_size=0.006\ntext="NORTH: moving middle loop | EAST: sky climb | SOUTH: momentum loop"')
 
@@ -101,18 +88,18 @@ source=source.replace('[gd_scene format=3]','[gd_scene format=3 uid="uid://svqt8
 source=source.replace('[node name="ExplorerPlayground"','[node name="MovementPlayground"',1)
 source=source.replace('size = Vector3(64.000000, 2.000000, 60.000000)','size = Vector3(64.000000, 2.000000, 68.000000)')
 source=source.replace('position = Vector3(0.000000, -3.000000, -5.000000)','position = Vector3(0.000000, -3.000000, -1.000000)')
-source=source.replace('; Player v=9, g=24, speed=7: apex=1.6875, level range=5.25.','; Player v=10, g=24, speed=8.5: apex=2.0833, level range=7.0833. Long jump v=7, g=19.2, speed=11: range=8.0208.')
-# The old east climbing blocks obstruct the new attack bay and return entrance.
+source=source.replace('; Player v=9, g=24, speed=7: apex=1.6875, level range=5.25.','; Player v=10, g=24, speed=8.5: apex=2.0833, level range=7.0833. Long jump v=5.8, g=18, speed=17: range=10.1073.')
+# The old east climbing blocks obstruct the return entrance.
 # The precision spur now supplies the same climbing practice.
 for old_name in ('ClimbBlock1','ClimbBlock2','ClimbBlock3','WallTop'):
     source=re.sub(r'\[node name="'+old_name+r'"[^\n]*\]\n.*?(?=\[node name="(?!Collision|Mesh))','',source,flags=re.S)
 source=source.replace('pixel_size = 0.009','pixel_size = 0.006')
-source=source.replace('EXPLORER PLAYGROUND\\nWASD move | Space jump | Mouse look | Esc release | R checkpoint\\nTeal hub / Green north / Orange climb / Violet sky / Rose ferry','MOVEMENT PLAYGROUND\\nWASD move / air steer | Space jump + double jump | Shift crouch / slide\\nSlide + Space: long jump | LMB antenna blast | R checkpoint | Esc mouse')
+source=source.replace('EXPLORER PLAYGROUND\\nWASD move | Space jump | Mouse look | Esc release | R checkpoint\\nTeal hub / Green north / Orange climb / Violet sky / Rose ferry','MOVEMENT PLAYGROUND\\nWASD move / air steer | Space jump / wall jump | Shift crouch / slide\\nShift + direction + Space: long jump | Left click / E: tongue | R checkpoint | Esc mouse')
 first=source.index('[sub_resource')
-source=source[:first]+'[ext_resource type="PackedScene" path="res://Scenes/Enemies/TestEnemy.tscn" id="enemy"]\n[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]\n\n'+source[first:]
+source=source[:first]+'[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]\n\n'+source[first:]
 root=source.index('[node name="MovementPlayground"')
 source=source[:root]+"\n".join(resources)+"\n"+source[root:]+"\n"+"\n".join(nodes)
 source+='\n[node name="VisualRoot" parent="Player" index="3"]\nrotation=Vector3(0,3.1415927,0)\n[editable path="Player"]\n'
 (BASE/"Game/Scenes/Levels/test_level.tscn").write_text(source)
-(BASE/"Docs/MovementPlaygroundLayout.json").write_text(json.dumps({"footprint":[64,68],"added_solids":solids,"normal_jump":{"speed":8.5,"up":10,"gravity":24,"apex":100/48,"range":8.5*20/24},"long_jump":{"speed":11,"up":7,"gravity":19.2,"apex":49/38.4,"range":11*14/19.2},"double_jump_max_rise":100/48+49/48,"normal_gap":6,"advanced_gap":6.8,"advanced_rise":.3,"double_jump_rise":2.6},indent=2))
+(BASE/"Docs/MovementPlaygroundLayout.json").write_text(json.dumps({"footprint":[64,68],"added_solids":solids,"normal_jump":{"speed":8.5,"up":10,"gravity":24,"apex":100/48,"range":8.5*20/24},"long_jump":{"speed":17,"up":5.8,"gravity":18,"apex":5.8**2/36,"range":17*(5.8/18+5.8/math.sqrt(18*25.2))},"normal_gap":6,"advanced_gap":6.8,"advanced_rise":.3,"wall_jump_plinth_rise":2.6},indent=2))
 print("Built active movement playground from preserved explorer scene; added",len(solids),"solids and nine rewards.")

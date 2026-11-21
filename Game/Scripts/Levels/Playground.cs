@@ -3,7 +3,7 @@ using Godot;
 /// <summary>Scene-local checkpoints and the same fall/R reset as the original course.</summary>
 public partial class Playground : Node3D
 {
-    private CharacterBody3D _player;
+    private PlayerController _player;
     private Vector3 _spawnPosition;
     private Label _status;
     private Label _rewards;
@@ -13,7 +13,7 @@ public partial class Playground : Node3D
 
     public override void _Ready()
     {
-        _player = GetNode<CharacterBody3D>("Player");
+        _player = GetNode<PlayerController>("Player");
         _spawnPosition = _player.GlobalPosition + Vector3.Up * 0.05f;
         _status = GetNode<Label>("HUD/Status");
         _rewards = GetNodeOrNull<Label>("HUD/Rewards");
@@ -69,6 +69,7 @@ public partial class Playground : Node3D
 
     private void ResetPlayer()
     {
+        _player.ResetTongueGrapple();
         _player.GlobalPosition = _spawnPosition;
         _player.Velocity = Vector3.Zero;
     }

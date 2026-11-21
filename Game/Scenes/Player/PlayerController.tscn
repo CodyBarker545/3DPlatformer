@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cggrxeoqkjiq0" path="res://Scripts/Player/PlayerController.cs" id="1_2be4l"]
 [ext_resource type="Script" uid="uid://22qfr1l1ni57" path="res://Scripts/Player/ThirdPersonCamera.cs" id="2_gxkvy"]
-[ext_resource type="PackedScene" path="res://Assets/Characters/DreamAnt/DreamAnt.glb" id="3_dreamant"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/Frog/FrogHero.glb" id="3_frog"]
 
-[ext_resource type="Script" path="res://Scripts/Combat/AntennaAttack.cs" id="4_antenna"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerGroundShadow.cs" id="5_shadow"]
+[ext_resource type="Script" uid="uid://4ayk5abmqs7f" path="res://Scripts/Player/TongueGrapple.cs" id="6_tongue"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c17k3"]
 radius = 0.4
@@ -26,7 +26,7 @@ size = Vector3(0.3, 0.2, 0.5)
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
 animation = &"Idle"
 use_custom_timeline = true
-timeline_length = 2.5
+timeline_length = 5.0
 loop_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_running"]
@@ -35,10 +35,19 @@ use_custom_timeline = true
 timeline_length = 0.6666667
 loop_mode = 1
 
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_running"]
+
+[sub_resource type="AnimationNodeBlendTree" id="BlendTree_running"]
+nodes/Clip/node = SubResource("AnimationNodeAnimation_running")
+nodes/Clip/position = Vector2(-380, 0)
+nodes/Pace/node = SubResource("TimeScale_running")
+nodes/Pace/position = Vector2(-140, 0)
+node_connections = [&"output", 0, &"Pace", &"Pace", 0, &"Clip"]
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_locomotion"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_idle")
 blend_point_0/pos = 0.0
-blend_point_1/node = SubResource("AnimationNodeAnimation_running")
+blend_point_1/node = SubResource("BlendTree_running")
 blend_point_1/pos = 1.0
 min_space = 0.0
 max_space = 1.0
@@ -48,33 +57,76 @@ sync = true
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jump_start"]
 animation = &"Jump_Start"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_long_jump_start"]
+animation = &"Long_Jump_Start"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_jump_start"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_jump_start")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_long_jump_start")
+blend_point_1/pos = 1.0
+min_space = 0.0
+max_space = 1.0
+blend_mode = 1
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jump_rise"]
 animation = &"Jump_Rise"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_long_jump_rise"]
+animation = &"Long_Jump_Rise"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_jump_rise"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_jump_rise")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_long_jump_rise")
+blend_point_1/pos = 1.0
+min_space = 0.0
+max_space = 1.0
+blend_mode = 1
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_falling"]
 animation = &"Falling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_long_falling"]
+animation = &"Long_Falling"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_falling"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_falling")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_long_falling")
+blend_point_1/pos = 1.0
+min_space = 0.0
+max_space = 1.0
+blend_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_landing"]
 animation = &"Landing"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_crouch_enter"]
-animation = &"CrouchToStand"
+animation = &"TakeoffCompression"
 use_custom_timeline = true
-timeline_length = 0.22
+timeline_length = 0.1666667
 stretch_time_scale = true
-play_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_crouch_idle"]
-animation = &"CrouchIdle"
-use_custom_timeline = true
-timeline_length = 2.5
-loop_mode = 1
+animation = &"TakeoffCompression"
+play_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_crouch_hold"]
+
+[sub_resource type="AnimationNodeBlendTree" id="BlendTree_crouch_hold"]
+nodes/Clip/node = SubResource("AnimationNodeAnimation_crouch_idle")
+nodes/Clip/position = Vector2(-380, 0)
+nodes/Hold/node = SubResource("TimeScale_crouch_hold")
+nodes/Hold/position = Vector2(-140, 0)
+node_connections = [&"output", 0, &"Hold", &"Hold", 0, &"Clip"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_crouch_exit"]
-animation = &"CrouchToStand"
+animation = &"TakeoffCompression"
 use_custom_timeline = true
-timeline_length = 0.22
+timeline_length = 0.1666667
 stretch_time_scale = true
+play_mode = 1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="Transition_crouch"]
 xfade_time = 0.08
@@ -96,17 +148,17 @@ xfade_time = 0.08
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_player"]
 states/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_locomotion")
 states/Locomotion/position = Vector2(300, 100)
-states/JumpStart/node = SubResource("AnimationNodeAnimation_jump_start")
+states/JumpStart/node = SubResource("AnimationNodeBlendSpace1D_jump_start")
 states/JumpStart/position = Vector2(540, 100)
-states/JumpRise/node = SubResource("AnimationNodeAnimation_jump_rise")
+states/JumpRise/node = SubResource("AnimationNodeBlendSpace1D_jump_rise")
 states/JumpRise/position = Vector2(780, 100)
-states/Falling/node = SubResource("AnimationNodeAnimation_falling")
+states/Falling/node = SubResource("AnimationNodeBlendSpace1D_falling")
 states/Falling/position = Vector2(540, 260)
 states/Landing/node = SubResource("AnimationNodeAnimation_landing")
 states/Landing/position = Vector2(300, 260)
 states/CrouchEnter/node = SubResource("AnimationNodeAnimation_crouch_enter")
 states/CrouchEnter/position = Vector2(60, 100)
-states/CrouchIdle/node = SubResource("AnimationNodeAnimation_crouch_idle")
+states/CrouchIdle/node = SubResource("BlendTree_crouch_hold")
 states/CrouchIdle/position = Vector2(60, 260)
 states/CrouchExit/node = SubResource("AnimationNodeAnimation_crouch_exit")
 states/CrouchExit/position = Vector2(60, 420)
@@ -155,21 +207,46 @@ fov = 70.0
 
 [node name="VisualRoot" type="Node3D" parent="." unique_id=139791750]
 
-[node name="DreamAnt" parent="VisualRoot" instance=ExtResource("3_dreamant")]
-position = Vector3(0, -0.000277, 0)
-scale = Vector3(1.06, 1.06, 1.06)
+[node name="FrogHero" parent="VisualRoot" instance=ExtResource("3_frog")]
+scale = Vector3(1.25, 1.25, 1.25)
+
+[node name="MouthAttachment" type="BoneAttachment3D" parent="VisualRoot"]
+bone_name = "mixamorig_Head"
+use_external_skeleton = true
+external_skeleton = NodePath("../FrogHero/SmartRigArmature/Skeleton3D")
+
+[node name="TongueOrigin" type="Marker3D" parent="VisualRoot/MouthAttachment"]
+position = Vector3(0.0007, 0.1752, 0.2768)
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-root_node = NodePath("../VisualRoot/DreamAnt")
+root_node = NodePath("../VisualRoot/FrogHero")
 callback_mode_process = 2
 tree_root = SubResource("BlendTree_player")
-anim_player = NodePath("../VisualRoot/DreamAnt/AnimationPlayer")
+anim_player = NodePath("../VisualRoot/FrogHero/AnimationPlayer")
 active = true
 parameters/Movement/Locomotion/blend_position = 0.0
+parameters/Movement/CrouchIdle/Hold/scale = 0.0
 parameters/MovementClock/scale = 1.0
-
-[node name="AntennaAttack" type="Node3D" parent="."]
-script=ExtResource("4_antenna")
 
 [node name="GroundShadow" type="Node3D" parent="."]
 script=ExtResource("5_shadow")
+
+[node name="TongueGrapple" type="Node3D" parent="."]
+script = ExtResource("6_tongue")
+
+[node name="TongueAimHUD" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Center" type="CenterContainer" parent="TongueAimHUD"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Reticle" type="Label" parent="TongueAimHUD/Center"]
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1

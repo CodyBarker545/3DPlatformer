@@ -53,9 +53,11 @@ public partial class ThirdPersonCamera : SpringArm3D
 
 		if (@event is InputEventMouseButton mouseButton
 			&& mouseButton.Pressed
-			&& mouseButton.ButtonIndex == MouseButton.Left)
+			&& mouseButton.ButtonIndex == MouseButton.Left
+			&& Input.MouseMode != Input.MouseModeEnum.Captured)
 		{
 			Input.MouseMode = Input.MouseModeEnum.Captured;
+			GetViewport().SetInputAsHandled();
 		}
 	}
 }

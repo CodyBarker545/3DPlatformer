@@ -385,7 +385,7 @@
       "moving": null
     },
     {
-      "name": "DoubleJumpPlinth",
+      "name": "WallJumpPlinth",
       "parent": "PrecisionSpur",
       "position": [
         12,
@@ -537,46 +537,6 @@
         ],
         3.5
       ]
-    },
-    {
-      "name": "AimPad",
-      "parent": "CombatBay",
-      "position": [
-        23,
-        0.0,
-        11
-      ],
-      "size": [
-        2.3,
-        0.05,
-        1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "moving": null
-    },
-    {
-      "name": "EnemyTestCover",
-      "parent": "CombatBay",
-      "position": [
-        23.7,
-        1.05,
-        9.2
-      ],
-      "size": [
-        0.35,
-        2.1,
-        0.3
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "moving": null
     }
   ],
   "normal_jump": {
@@ -587,15 +547,14 @@
     "range": 7.083333333333333
   },
   "long_jump": {
-    "speed": 11,
-    "up": 7,
-    "gravity": 19.2,
-    "apex": 1.2760416666666667,
-    "range": 8.020833333333334
+    "speed": 17,
+    "up": 5.8,
+    "gravity": 18,
+    "apex": 0.9344444444444444,
+    "range": 10.107344973123984
   },
-  "double_jump_max_rise": 3.104166666666667,
   "normal_gap": 6,
   "advanced_gap": 6.8,
   "advanced_rise": 0.3,
-  "double_jump_rise": 2.6
+  "wall_jump_plinth_rise": 2.6
 }

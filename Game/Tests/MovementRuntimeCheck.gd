@@ -2,17 +2,23 @@ extends Node3D
 class InputDriver extends Node:
  var harness: Node
  func _physics_process(_delta): harness.drive_input()
-var intended := {"crouch":false,"move_forward":false,"move_backward":false,"move_left":false,"move_right":false,"jump":false,"attack":false}
+var intended := {"crouch":false,"move_forward":false,"move_backward":false,"move_left":false,"move_right":false,"jump":false}
 
 ## Opt-in integration check using the real player, input map and physics engine.
 var player: CharacterBody3D
 var tick := 0
-var launch_facing := 0.0
+var pre_press_vertical := 0.0
 var failures := 0
 var running_hips_height := 0.0
+var long_jump_origin := Vector3.ZERO
+var measuring_crouch_jump := false
+var crouch_jump_apex := 0.0
+var crouch_jump_range := 0.0
 
 func hips_height() -> float:
- var skeleton: Skeleton3D = player.get_node("VisualRoot/DreamAnt/SmartRigArmature/Skeleton3D")
+ var tree: AnimationTree = player.get_node("AnimationTree")
+ var model: Node3D = tree.get_node(tree.root_node)
+ var skeleton: Skeleton3D = model.get_node("SmartRigArmature/Skeleton3D")
  return skeleton.get_bone_global_pose(skeleton.find_bone("mixamorig_Hips")).origin.y
 
 func _ready() -> void:
@@ -59,6 +65,12 @@ func check(condition: bool, message: String) -> void:
 
 func _physics_process(_delta: float) -> void:
  tick += 1
+ if measuring_crouch_jump:
+  var offset := player.position - long_jump_origin
+  crouch_jump_apex = maxf(crouch_jump_apex, offset.y)
+  if player.is_on_floor():
+   crouch_jump_range = Vector2(offset.x, offset.z).length()
+   measuring_crouch_jump = false
  match tick:
   20:
    check(player.is_on_floor(), "player settles onto floor")
@@ -69,32 +81,33 @@ func _physics_process(_delta: float) -> void:
    check(speed() < 0.01, "crouch blocks running")
    shift(false)
   60:
-   check(absf(speed() - 8.5) < 0.01, "normal run tuning preserved")
+   check(absf(speed() - float(player.get("MoveSpeed"))) < 0.01, "normal run tuning preserved")
    running_hips_height = hips_height()
    shift(true)
   61:
-   check(absf(speed() - 8.5) < 0.01, "slide preserves entry momentum")
+   check(absf(speed() - float(player.get("MoveSpeed"))) < 0.01, "slide preserves entry momentum")
    var playback: AnimationNodeStateMachinePlayback = player.get_node("AnimationTree").get("parameters/Movement/playback")
    check(playback.get_current_node() == &"CrouchEnter", "running slide starts crouch animation immediately")
   69:
-   check(speed() < 7.1 and speed() > 6.7, "slide brakes at the faster configured rate")
+   var expected_speed := float(player.get("MoveSpeed")) - 8.0 * float(player.get("SlideFriction")) / Engine.physics_ticks_per_second
+   check(absf(speed() - expected_speed) < 0.05, "slide brakes at the configured rate")
    check(hips_height() < running_hips_height - 0.08, "slide visibly crouches before stopping")
-   launch_facing = player.get_node("VisualRoot").rotation.y
    press_action("jump")
   70:
    check(not player.is_on_floor(), "long jump leaves floor")
-   check(absf(player.velocity.y - 7.0) < 0.01, "long jump vertical launch")
-   check(absf(speed() - 11.0) < 0.01, "long jump horizontal launch")
+   check(absf(player.velocity.y - float(player.get("LongJumpVerticalVelocity"))) < 0.01, "long jump vertical launch")
+   check(absf(speed() - float(player.get("LongJumpHorizontalSpeed"))) < 0.01, "long jump horizontal launch")
    release_action("jump")
    release_action("move_forward")
    press_action("move_backward")
   72:
+   pre_press_vertical = player.velocity.y
    press_action("jump")
   73:
-   check(absf(player.velocity.y - 7.0) < 0.01, "long jump allows double jump")
-   check(speed() <= 1.1, "double jump brakes long-jump momentum")
-   check(absf(angle_difference(launch_facing,player.get_node("VisualRoot").rotation.y))>0.1,
-    "air jump turns toward the newly pressed direction")
+   check(player.velocity.y < pre_press_vertical and player.get("GameplayState") == 3,
+    "second jump press preserves the long-jump arc")
+   check(absf(speed() - float(player.get("LongJumpHorizontalSpeed"))) < 0.01,
+    "second jump press preserves long-jump momentum")
    release_action("jump")
    release_action("move_backward")
    shift(false)
@@ -112,43 +125,58 @@ func _physics_process(_delta: float) -> void:
    check(player.get_node("VisualRoot").global_basis.z.dot(left.normalized())>0.5,"airborne character turns toward left input")
    print("AIR CONTROL LEFT: velocity=",player.velocity," facing_dot=",player.get_node("VisualRoot").global_basis.z.dot(left.normalized()))
   130:
+   pre_press_vertical = player.velocity.y
    press_action("jump")
   131:
-   check(absf(player.velocity.y - 7.0) < 0.01, "ordinary double jump preserved")
-   check(speed() <= 0.86, "double jump brakes horizontal motion")
+   check(player.velocity.y < pre_press_vertical, "second jump without contact is rejected")
    release_action("jump")
-  132:
    release_action("move_left")
    press_action("move_right")
-  133:
-   press_action("jump")
-  134:
-   check(player.velocity.y < 7.0, "third jump rejected")
-   release_action("jump")
   142:
    var right: Vector3 = player.get_node("CameraPivot/SpringArm3D/Camera3D").global_basis.x
    right.y=0
    check(not player.is_on_floor() and player.velocity.dot(right)>0,"opposite button reverses airborne travel")
-   check(player.get_node("VisualRoot").global_basis.z.dot(right.normalized())>0.8,"facing follows new direction after air jump")
+   check(player.get_node("VisualRoot").global_basis.z.dot(right.normalized())>0.8,"facing follows new direction while airborne")
    print("AIR CONTROL RIGHT: velocity=",player.velocity," facing_dot=",player.get_node("VisualRoot").global_basis.z.dot(right.normalized()))
    release_action("move_right")
   200:
-   check(player.is_on_floor(), "double jump lands")
+   check(player.is_on_floor(), "normal jump lands")
    press_action("move_forward")
   225:
    shift(true)
   227:
    # Move beyond the floor while sliding, then allow floor contact to clear.
    player.position.x = 60
-  230:
+  238:
    check(not player.is_on_floor(), "slide has left ledge")
+   pre_press_vertical = player.velocity.y
    press_action("jump")
-  231:
-   check(absf(player.velocity.y - 7.0) < 0.01, "ledge jump uses ordinary air jump")
-   check(speed() < 1.0, "ledge departure cannot launch long jump")
+  239:
+   check(player.velocity.y < pre_press_vertical, "ledge jump after coyote time is rejected")
+   check(player.get("GameplayState") != 3, "ledge departure cannot launch long jump")
    release_action("jump")
    release_action("move_forward")
    shift(false)
+   player.ResetTongueGrapple()
+   player.position = Vector3(0, 0.1, 0)
+   player.velocity = Vector3.ZERO
+  260:
+   shift(true)
+  273:
+   check(player.is_on_floor() and speed() < 0.01, "directional crouch jump starts from rest")
+   long_jump_origin = player.position
+   press_action("move_right")
+   press_action("jump")
+  274:
+   check(player.get("GameplayState") == 3 and player.velocity.x > 16.0, "crouch jump launches toward the held direction")
+   measuring_crouch_jump = true
+   release_action("jump")
+   release_action("move_right")
+   shift(false)
+  330:
+   print("CROUCH JUMP: distance=", crouch_jump_range, " apex=", crouch_jump_apex)
+   check(not measuring_crouch_jump and crouch_jump_range > 9.0, "tapped crouch jump clears more than nine metres")
+   check(crouch_jump_apex > 0.75 and crouch_jump_apex < 1.1, "tapped crouch jump holds its low arc")
    if failures == 0:
     print("MOVEMENT RUNTIME CHECK PASSED")
    else:

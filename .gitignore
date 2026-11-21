@@ -13,6 +13,9 @@
 
 # Large source assets
 /SourceAssets/
+/Assests/
+/addons/
+/demo/
 
 # Temporary exports
 /Temp/

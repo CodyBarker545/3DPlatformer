@@ -7,9 +7,9 @@ var tick := 0
 var failures := 0
 var standing_hips := Vector3.ZERO
 var prior_hips := Vector3.ZERO
-var idle_time := 0.0
+var held_hips := Vector3.ZERO
+var character_model: Node3D
 var original_model_transform: Transform3D
-var final_bone_positions: Dictionary = {}
 
 func check(condition: bool, message: String) -> void:
 	print("CROUCH CHECK: ", "PASS " if condition else "FAIL ", message)
@@ -21,16 +21,7 @@ func hips() -> Vector3:
 	return skeleton.get_bone_global_pose(skeleton.find_bone("mixamorig_Hips")).origin
 
 func bone_position(bone_name: String) -> Vector3:
-	return final_bone_positions.get(bone_name,
-		skeleton.get_bone_global_pose(skeleton.find_bone(bone_name)).origin)
-
-func capture_final_bone_positions() -> void:
-	# Aim correction runs in SkeletonModifier3D after AnimationTree playback.
-	# Check the final rendered posture, rather than the pre-modifier animation pose.
-	for side in ["Left", "Right"]:
-		for part in ["Arm", "ForeArm", "Hand"]:
-			var bone_name: String = "mixamorig_"+side+part
-			final_bone_positions[bone_name] = skeleton.get_bone_global_pose(skeleton.find_bone(bone_name)).origin
+	return skeleton.get_bone_global_pose(skeleton.find_bone(bone_name)).origin
 
 func _ready() -> void:
 	process_physics_priority = 100
@@ -67,11 +58,12 @@ func _ready() -> void:
 	player.position = Vector3(0, 0.01, 0)
 	add_child(player)
 	playback = player.get_node("AnimationTree").get("parameters/Movement/playback")
-	skeleton = player.get_node("VisualRoot/DreamAnt/SmartRigArmature/Skeleton3D")
-	skeleton.skeleton_updated.connect(capture_final_bone_positions)
+	var tree: AnimationTree = player.get_node("AnimationTree")
+	character_model = tree.get_node(tree.root_node)
+	skeleton = character_model.get_node("SmartRigArmature/Skeleton3D")
 	# Godot's glTF importer replaces colons in the original Mixamo bone names.
 	check(skeleton.find_bone("mixamorig_Hips") >= 0, "target skeleton hips found")
-	original_model_transform = player.get_node("VisualRoot/DreamAnt").transform
+	original_model_transform = character_model.transform
 	var camera := Camera3D.new()
 	add_child(camera)
 	camera.position = Vector3(1.6, 1.0, 2.2)
@@ -79,19 +71,21 @@ func _ready() -> void:
 	camera.current = true
 
 func capture(label: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("D:/SoftwareEng/Platformer/Temp/DreamAnt_" + label + ".png")
+	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("user://FrogHero_" + label + ".png"))
 
 func _physics_process(_delta: float) -> void:
 	tick += 1
 	match tick:
-		20:
+		30:
 			standing_hips = hips()
 			capture("Standing")
 			Input.action_press("crouch")
-		21:
-			check(playback.get_current_node() == &"CrouchEnter", "crouch plays reversed standing transition")
-		27:
+		31:
+			check(playback.get_current_node() == &"CrouchEnter", "crouch plays takeoff compression")
+		37:
 			capture("CrouchEnter")
 		65:
 			print("CROUCH TIMELINE: state=", playback.get_current_node(), " position=", playback.get_current_play_position(), " length=", playback.get_current_length())
@@ -102,16 +96,16 @@ func _physics_process(_delta: float) -> void:
 				var elbow := bone_position("mixamorig_" + side + "ForeArm")
 				var wrist := bone_position("mixamorig_" + side + "Hand")
 				print("CROUCH ARM ", side, " shoulder=", shoulder, " elbow=", elbow, " wrist=", wrist)
-				check(elbow.y < shoulder.y - 0.04 and wrist.y < shoulder.y - 0.05,
+				check(wrist.y < shoulder.y - 0.06 and wrist.y < elbow.y - 0.06,
 					"crouch " + side + " arm bends down instead of sticking sideways")
-			idle_time = playback.get_current_play_position()
+			held_hips = hips()
 			capture("CrouchIdle")
 		85:
-			check(playback.get_current_play_position() > idle_time + 0.2, "crouch idle continues without restarting")
+			check(hips().distance_to(held_hips) < 0.01, "crouch idle holds the compressed pose")
 		90:
 			Input.action_release("crouch")
 		91:
-			check(playback.get_current_node() == &"CrouchExit", "release plays standing transition forward")
+			check(playback.get_current_node() == &"CrouchExit", "release reverses takeoff compression")
 		97:
 			capture("CrouchExit")
 		135:
@@ -137,7 +131,7 @@ func _physics_process(_delta: float) -> void:
 		206:
 			check(playback.get_current_node() == &"JumpStart", "jump interrupts crouch immediately")
 			check(absf(player.velocity.y - 10) < 0.01, "normal jump physics preserved")
-			check(player.get_node("VisualRoot/DreamAnt").transform == original_model_transform, "no model root motion")
+			check(character_model.transform == original_model_transform, "no model root motion")
 			Input.action_release("jump")
 			Input.action_release("crouch")
 			print("CROUCH ANIMATION RUNTIME CHECK ", "PASSED" if failures == 0 else "FAILED (%d)" % failures)

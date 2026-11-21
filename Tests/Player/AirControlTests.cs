@@ -3,7 +3,7 @@ using static PlayerMovement;
 
 public class AirControlTests
 {
-    static readonly Settings Tuning = new(8.5f,55,65,10,24,55,7,.1f,12,4,.75f,60,11,7,60,35,.8f);
+    static readonly Settings Tuning = new(8.5f,55,65,10,24,55,12,4,.75f,60,11,7,60,35,.8f);
     [Fact] public void AirborneFacingUsesInputDespiteOppositeMomentum()
     {
         Assert.Equal(Vector3.Left,FacingDirection(Vector3.Left,Vector3.Right*8.5f,false,false,false,MovementState.Normal));
@@ -44,9 +44,18 @@ public class AirControlTests
     [Theory] [InlineData(5)] [InlineData(-5)]
     public void OppositeInputReversesAirTravelDuringRiseOrFall(float vertical)
     {
-        var motor=new PlayerMovement();var result=new Vector3(8.5f,vertical,0);
-        for(int i=0;i<20;i++) result=motor.Step(result,Vector3.Left,false,false,false,1f/60,Tuning);
-        Assert.Equal(-8.5f,result.X,3);Assert.Equal(vertical-8,result.Y,3);
+        var motor = new PlayerMovement();
+        var unsteeredMotor = new PlayerMovement();
+        var result = new Vector3(8.5f, vertical, 0);
+        var unsteered = new Vector3(0, vertical, 0);
+        const float tick = 1f / 60;
+        for (int i = 0; i < 20; i++)
+        {
+            result = motor.Step(result, Vector3.Left, false, false, false, tick, Tuning);
+            unsteered = unsteeredMotor.Step(unsteered, Vector3.Zero, false, false, false, tick, Tuning);
+        }
+        Assert.Equal(-Tuning.MoveSpeed, result.X, 3);
+        Assert.Equal(unsteered.Y, result.Y, 3);
     }
     [Fact] public void CameraRelativeButtonsSupplyTheSameFacingInAir()
     {
