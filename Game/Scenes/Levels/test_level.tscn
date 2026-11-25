@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://svqt8mbklnom"]
 
 [ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_orange.tres" id="4_k8g1k"]
+[ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="6_k8g1k"]
 [ext_resource type="Script" uid="uid://s28lswed8ann" path="res://Scripts/Levels/Playground.cs" id="level"]
 [ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
 [ext_resource type="PackedScene" uid="uid://ndw4lrsxea1g" path="res://Scenes/Player/PlayerController.tscn" id="player"]
 [ext_resource type="Script" uid="uid://0rfi3rqw7l0e" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/GrappleWorks.tscn" id="grapple_works"]
 
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
@@ -706,6 +708,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 7)
 [node name="VisualRoot" parent="Player" index="3" unique_id=139791750]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
+[node name="FrogHero" parent="Player/VisualRoot" index="0"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+
+[node name="MouthAttachment" parent="Player/VisualRoot" index="1"]
+transform = Transform3D(1.2499044, 0.0101373615, -0.011676126, -0.011676127, 1.2375739, -0.17542717, 0.010137361, 0.1755228, 1.2375735, 0.00060562266, 1.0104287, -0.043281555)
+bone_idx = 22
+
+[node name="TongueOrigin" parent="Player/VisualRoot/MouthAttachment" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007, 0.1752, 0.2768)
+
+[node name="AnimationTree" parent="Player" index="4"]
+parameters/Movement/Falling/blend_position = 0.0
+parameters/Movement/JumpRise/blend_position = 0.0
+parameters/Movement/JumpStart/blend_position = 0.0
+parameters/Movement/Locomotion/1/Pace/scale = 1.0
+
+[node name="Center" parent="Player/TongueAimHUD" index="0"]
+anchors_preset = -1
+grow_horizontal = 2
+
+[node name="Reticle" parent="Player/TongueAimHUD/Center" index="0"]
+layout_mode = 2
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1356438981]
 environment = SubResource("Environment")
 
@@ -846,7 +871,7 @@ mesh = SubResource("Mesh13")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1)
 pixel_size = 0.006
 billboard = 1
-text = "NORTH: moving middle loop | EAST: sky climb | SOUTH: momentum loop"
+text = "NORTH: middle terrace + Grapple Works | EAST: sky climb | SOUTH: momentum loop"
 font_size = 36
 
 [node name="LowerCourtyard" type="Node3D" parent="." unique_id=1151268671]
@@ -1455,7 +1480,7 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 18
 text = "MOVEMENT PLAYGROUND
 WASD move / air steer | Space jump / wall jump | Shift crouch / slide
-Shift + direction + Space: long jump | Left click / E: tongue | R checkpoint | Esc mouse"
+Shift + direction + Space: long jump | Tab: air dash | Click / E: tongue | R: checkpoint | Esc: mouse"
 
 [node name="Status" type="Label" parent="HUD" unique_id=569241367]
 offset_left = 18.0
@@ -1467,7 +1492,7 @@ text = "Checkpoint: Hub | R / falls return here"
 offset_left = 18.0
 offset_top = 118.0
 theme_override_font_sizes/font_size = 18
-text = "Dream motes: 0 / 9"
+text = "Dream motes: 0 / 12"
 
 [node name="MomentumLoop" type="Node3D" parent="." unique_id=2121499473]
 
@@ -1830,5 +1855,94 @@ use_collision = true
 [node name="Room_02" type="CSGCombiner3D" parent="." unique_id=894447529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.378799, 8.436399, -36.0805)
 use_collision = true
+
+[node name="Box" type="CSGBox3D" parent="." unique_id=415974343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.316437, 8.031437, 1.6851442)
+use_collision = true
+size = Vector3(3.5, 4.1505127, 0.01)
+material = ExtResource("4_k8g1k")
+
+[node name="Box2" type="CSGBox3D" parent="." unique_id=2090222978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.434502, 8.031437, 8.287193)
+use_collision = true
+size = Vector3(3.5, 4.1505127, 0.01)
+material = ExtResource("4_k8g1k")
+
+[node name="Box3" type="CSGBox3D" parent="." unique_id=1368521092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.666622, 8.031437, 2.8893628)
+use_collision = true
+size = Vector3(3.8671875, 4.1505127, 0.01)
+material = ExtResource("4_k8g1k")
+
+[node name="Box4" type="CSGBox3D" parent="." unique_id=168394225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.0399, 2.5, 3.5695915)
+use_collision = true
+size = Vector3(12.079803, 7, 16.860817)
+material = ExtResource("4_k8g1k")
+
+[node name="Room_03" type="CSGCombiner3D" parent="." unique_id=774635162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 7.499999, 3.5)
+use_collision = true
+
+[node name="Shell" type="CSGBox3D" parent="Room_03" unique_id=430569534]
+size = Vector3(10, 3, 15)
+material = ExtResource("4_k8g1k")
+
+[node name="Hollow" type="CSGBox3D" parent="Room_03" unique_id=1183427198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+operation = 2
+size = Vector3(9.5, 2.76, 14.5)
+material = ExtResource("4_k8g1k")
+
+[node name="Cut" type="CSGBox3D" parent="Room_03" unique_id=44763857]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 4.875, 0.50000095, 0)
+operation = 2
+size = Vector3(3, 0.2700011, 2)
+material = ExtResource("4_k8g1k")
+
+[node name="Cut_02" type="CSGBox3D" parent="Room_03" unique_id=739651882]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 4.875, -0.99999905, 0)
+operation = 2
+size = Vector3(3, 0.2700011, 1)
+material = ExtResource("4_k8g1k")
+
+[node name="Room_04" type="CSGCombiner3D" parent="." unique_id=2079286089]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 54.270027, 8, 3.5)
+use_collision = true
+
+[node name="Shell" type="CSGBox3D" parent="Room_04" unique_id=962025557]
+size = Vector3(3, 3, 3.9999998)
+material = ExtResource("4_k8g1k")
+
+[node name="Hollow" type="CSGBox3D" parent="Room_04" unique_id=1556723200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+operation = 2
+size = Vector3(2.5, 2.76, 3.4999998)
+material = ExtResource("4_k8g1k")
+
+[node name="Cut" type="CSGBox3D" parent="Room_04" unique_id=1019953668]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -1.375, -650.23, 309.5)
+operation = 2
+size = Vector3(1299, 0.26999992, 623)
+material = ExtResource("4_k8g1k")
+
+[node name="Cut_02" type="CSGBox3D" parent="Room_04" unique_id=1039803528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.375, 0)
+operation = 2
+size = Vector3(3, 0.2700011, 4)
+material = ExtResource("4_k8g1k")
+
+[node name="Stairs" type="CSGPolygon3D" parent="." unique_id=433846438]
+transform = Transform3D(0.8821141, 0, 0, 0, 1.1773876, 0, 0, 0, 1.0508113, 55.650227, 6.3689866, 5.4567714)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 0.49166197, 1.7500248, 0.49166197, 1.7500248, 0.98332393, 3.5000496, 0.98332393, 3.5000496, 1.474986, 5.2500744, 1.474986, 5.2500744, 1.9666479, 7.000099, 1.9666479, 7.000099, 2.45831, 8.750124, 2.45831, 8.750124, 2.949972, 10.500149, 2.949972, 10.500149, 3.4416337, 12.250174, 3.4416337, 12.250174, 3.9332957, 14.000198, 3.9332957, 14.000198, 0)
+depth = 2.4742138
+material = ExtResource("4_k8g1k")
+script = ExtResource("6_k8g1k")
+total_height = 3.9332957564630004
+total_depth = 14.000198318596155
+width = 2.474213950921877
+
+[node name="GrappleWorks" parent="." instance=ExtResource("grapple_works")]
 
 [editable path="Player"]

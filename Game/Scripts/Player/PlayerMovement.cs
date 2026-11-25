@@ -3,7 +3,11 @@ using Godot;
 /// <summary>Gameplay movement, independent of scene nodes and animation playback.</summary>
 public sealed class PlayerMovement
 {
-    public enum MovementState { Normal, Crouching, Sliding, LongJump, LedgeCatch, LedgeHang, LedgeClimb }
+    public enum MovementState
+    {
+        Normal, Crouching, Sliding, LongJump, LedgeCatch, LedgeHang, LedgeClimb,
+        TurnaroundSkid, SideSomersault, AirDash
+    }
 
     public readonly record struct Settings(
         float MoveSpeed, float Acceleration, float Deceleration, float JumpVelocity,
@@ -13,14 +17,29 @@ public sealed class PlayerMovement
         float LongJumpSteeringDegrees, float LongJumpMaximumSteeringAngle,
         float LongJumpGravityScale,
         float CoyoteTime = 0.12f, float FallGravityMultiplier = 1.4f,
-        float AirDeceleration = 10f);
+        float AirDeceleration = 10f,
+        float SkidMinimumSpeed = 4.5f, float SkidReversalDot = -0.65f,
+        float SkidDeceleration = 18f, float SkidMinimumDuration = 0.12f,
+        float SkidMaximumDuration = 0.35f, float SomersaultVerticalVelocity = 13.5f,
+        float SomersaultHorizontalSpeed = 5.5f, float SomersaultAirAcceleration = 8f,
+        float AirDashSpeed = 17f, float AirDashDuration = 0.26f, float AirDashDownwardSpeed = 2.5f)
+    {
+        public float SomersaultSpeedLimit => Mathf.Clamp(SomersaultHorizontalSpeed, 0f, Mathf.Max(0f, MoveSpeed));
+    }
 
     public MovementState State { get; private set; }
     public bool JumpAccepted { get; private set; }
     public float CoyoteRemaining => _coyoteRemaining;
+    public bool FacingTurnaround { get; private set; }
+    public float SkidDirectionDot { get; private set; }
+    public bool SkidEligible { get; private set; }
+    public float SkidElapsed { get; private set; }
 
     private float _coyoteRemaining;
     private Vector3 _longJumpDirection;
+    private Vector3 _skidTravelDirection;
+    private bool _airDashUsed;
+    private float _airDashRemaining;
 
     public void SetLedgeState(MovementState state)
     {
@@ -33,15 +52,47 @@ public sealed class PlayerMovement
         State = MovementState.Normal;
         JumpAccepted = false;
         _coyoteRemaining = 0f;
+        FacingTurnaround = SkidEligible = false;
+        SkidElapsed = 0f;
+        _airDashRemaining = 0f;
+    }
+
+    public void UpdateFloorContact(bool grounded)
+    {
+        if (grounded)
+            RechargeAirDash();
+        if ((State == MovementState.TurnaroundSkid && !grounded)
+            || (State == MovementState.SideSomersault && grounded))
+        {
+            State = MovementState.Normal;
+            FacingTurnaround = SkidEligible = false;
+        }
+    }
+
+    public void CancelAirDash()
+    {
+        if (State == MovementState.AirDash)
+            State = MovementState.Normal;
+        _airDashRemaining = 0f;
+    }
+
+    public void RechargeAirDash()
+    {
+        CancelAirDash();
+        _airDashUsed = false;
     }
 
     public Vector3 Step(Vector3 velocity, Vector3 wishDirection, bool grounded,
-        bool crouchHeld, bool jumpPressed, float delta, Settings settings, float airControl = 1f)
+        bool crouchHeld, bool jumpPressed, float delta, Settings settings, float airControl = 1f,
+        Vector3 dashDirection = default)
     {
         JumpAccepted = false;
         delta = Mathf.Max(0f, delta);
         Vector3 horizontal = new(velocity.X, 0f, velocity.Z);
         bool enteredSlide = false;
+        UpdateFloorContact(grounded);
+        SkidEligible = false;
+        SkidDirectionDot = horizontal.Normalized().Dot(wishDirection);
 
         if (grounded)
         {
@@ -49,6 +100,12 @@ public sealed class PlayerMovement
             if (State == MovementState.LongJump)
                 State = MovementState.Normal;
 
+            if (!crouchHeld && State is (MovementState.Normal or MovementState.TurnaroundSkid)
+                && TryTurnaroundSkid(ref velocity, horizontal, wishDirection, jumpPressed, delta, settings))
+                return velocity;
+
+            if (crouchHeld)
+                FacingTurnaround = false;
             if (State == MovementState.Sliding)
             {
                 if (!crouchHeld || horizontal.Length() <= settings.SlideMinimumExitSpeed)
@@ -72,12 +129,33 @@ public sealed class PlayerMovement
         }
         else
         {
+            FacingTurnaround = false;
             _coyoteRemaining = Mathf.Max(0f, _coyoteRemaining - delta);
+            if (!_airDashUsed && dashDirection != Vector3.Zero && settings.AirDashDuration > 0f
+                && settings.AirDashSpeed > 0f && !(jumpPressed && _coyoteRemaining > 0f))
+            {
+                _airDashUsed = true;
+                _airDashRemaining = settings.AirDashDuration - delta;
+                _coyoteRemaining = 0f;
+                State = MovementState.AirDash;
+                return dashDirection.Normalized() * settings.AirDashSpeed
+                    + Vector3.Up * Mathf.Min(velocity.Y, -Mathf.Max(0f, settings.AirDashDownwardSpeed));
+            }
+
             float gravityScale = State == MovementState.LongJump
                 ? settings.LongJumpGravityScale : 1f;
             float fallScale = velocity.Y < 0f ? settings.FallGravityMultiplier : 1f;
             velocity.Y -= settings.Gravity * Mathf.Max(0f, gravityScale)
                 * Mathf.Max(0f, fallScale) * delta;
+            if (State == MovementState.AirDash)
+            {
+                if (_airDashRemaining > 0.0001f)
+                {
+                    _airDashRemaining -= delta;
+                    return velocity;
+                }
+                CancelAirDash();
+            }
             if (State is MovementState.Sliding or MovementState.Crouching)
                 State = MovementState.Normal;
         }
@@ -97,7 +175,7 @@ public sealed class PlayerMovement
             return velocity;
         }
 
-        if (jumpPressed && (grounded || _coyoteRemaining > 0f))
+        if (jumpPressed && State != MovementState.SideSomersault && (grounded || _coyoteRemaining > 0f))
         {
             velocity.Y = settings.JumpVelocity;
             State = MovementState.Normal;
@@ -110,6 +188,16 @@ public sealed class PlayerMovement
             Vector3 target = ClampDirection(wishDirection, _longJumpDirection,
                 settings.LongJumpMaximumSteeringAngle);
             horizontal = Steer(horizontal, target, settings.LongJumpSteeringDegrees * delta);
+        }
+        else if (State == MovementState.SideSomersault)
+        {
+            float speedLimit = settings.SomersaultSpeedLimit;
+            if (wishDirection.LengthSquared() > 0.0001f)
+            {
+                horizontal = horizontal.MoveToward(wishDirection * speedLimit,
+                    Mathf.Max(0f, settings.SomersaultAirAcceleration) * delta);
+            }
+            horizontal = horizontal.LimitLength(speedLimit);
         }
         else if (State == MovementState.Sliding)
         {
@@ -142,6 +230,55 @@ public sealed class PlayerMovement
         return velocity;
     }
 
+    private bool TryTurnaroundSkid(ref Vector3 velocity, Vector3 horizontal, Vector3 wishDirection,
+        bool jumpPressed, float delta, Settings settings)
+    {
+        float speed = horizontal.Length();
+        bool reversing = SkidDirectionDot < settings.SkidReversalDot;
+        if (State == MovementState.TurnaroundSkid)
+        {
+            bool stillTurning = _skidTravelDirection.Dot(wishDirection) < settings.SkidReversalDot;
+            float minimumDuration = Mathf.Min(settings.SkidMinimumDuration, settings.SkidMaximumDuration);
+            SkidEligible = stillTurning && SkidElapsed < settings.SkidMaximumDuration
+                && (SkidElapsed < minimumDuration || speed >= settings.SkidMinimumSpeed);
+            if (!SkidEligible)
+            {
+                State = MovementState.Normal;
+                // Keep facing into the turn while normal acceleration finishes the reversal.
+                FacingTurnaround = stillTurning && horizontal.Dot(wishDirection) < 0f;
+                return false;
+            }
+        }
+        else
+        {
+            FacingTurnaround &= reversing;
+            SkidEligible = reversing && !FacingTurnaround && speed >= settings.SkidMinimumSpeed
+                && settings.SkidMaximumDuration > 0f;
+            if (!SkidEligible)
+                return false;
+            _skidTravelDirection = horizontal.Normalized();
+            SkidElapsed = 0f;
+        }
+
+        if (jumpPressed)
+        {
+            State = MovementState.SideSomersault;
+            velocity = wishDirection * settings.SomersaultSpeedLimit + Vector3.Up * settings.SomersaultVerticalVelocity;
+            JumpAccepted = true;
+            FacingTurnaround = false;
+            _coyoteRemaining = 0f;
+        }
+        else
+        {
+            State = MovementState.TurnaroundSkid;
+            FacingTurnaround = true;
+            SkidElapsed += delta;
+            Vector3 braked = horizontal.MoveToward(Vector3.Zero, Mathf.Max(0f, settings.SkidDeceleration) * delta);
+            velocity = new Vector3(braked.X, velocity.Y, braked.Z);
+        }
+        return true;
+    }
+
     /// <summary>Normal airborne movement faces input. Long jumps face their constrained travel.</summary>
     public static Vector3 FacingDirection(Vector3 input, Vector3 velocity, bool grounded,
         bool jumpAccepted, bool wasSliding, MovementState state)
@@ -150,6 +287,10 @@ public sealed class PlayerMovement
         if (state == MovementState.Normal && !wasSliding)
             direction = grounded && !jumpAccepted ? velocity : input;
         else if (state == MovementState.LongJump && (jumpAccepted || (!grounded && input.LengthSquared() > .0001f)))
+            direction = velocity;
+        else if (state == MovementState.TurnaroundSkid || (state == MovementState.SideSomersault && jumpAccepted))
+            direction = input;
+        else if (state is MovementState.SideSomersault or MovementState.AirDash)
             direction = velocity;
         direction.Y = 0;
         return direction;

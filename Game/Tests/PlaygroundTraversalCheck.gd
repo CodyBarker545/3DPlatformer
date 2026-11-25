@@ -120,6 +120,171 @@ func wall_jump():
  clear()
  check(landed,"optional wall-jump plinth is physically reachable")
  if landed: await walk_to(Vector3(12,7.3,-30),"wall-jump reward platform has standing room")
+
+func wait_for_wall(normal: Vector3, limit: int) -> bool:
+ for frame in limit:
+  if player.is_on_wall() and player.get_wall_normal().dot(normal) > 0.8 and player.IsWallSliding:
+   return true
+  await frames(1)
+ return false
+
+func press_wall_kick() -> void:
+ var space := InputEventKey.new()
+ space.physical_keycode = KEY_SPACE
+ space.pressed = true
+ held.jump = true
+ Input.parse_input_event(space)
+ Input.flush_buffered_events()
+ await frames(2)
+ held.jump = false
+ space = InputEventKey.new()
+ space.physical_keycode = KEY_SPACE
+ Input.parse_input_event(space)
+ Input.flush_buffered_events()
+
+func fire_grapple(target: Vector3, label: String) -> void:
+ var camera: Camera3D = player.get_node("CameraPivot/SpringArm3D/Camera3D")
+ var reticle: Control = player.get_node("TongueAimHUD/Center/Reticle")
+ var tongue := player.get_node("TongueGrapple")
+ var rest := camera.transform
+ var behind := player.global_position - target
+ behind.y = 0.0
+ camera.global_position = player.global_position + behind.normalized() * 4.0 + Vector3.UP * 2.1
+ camera.look_at(target)
+ var screen_point := reticle.get_global_transform_with_canvas() * (reticle.size * 0.5)
+ var ray := camera.project_local_ray_normal(screen_point)
+ camera.rotate_object_local(Vector3.RIGHT, -atan2(ray.y, -ray.z))
+ var aim: Vector3 = tongue.GetAimPoint(camera)
+ check(aim.distance_to(target) < 0.3, label + " has a clear shot through the reticle")
+ tongue.FireAtReticle(aim, camera)
+ camera.transform = rest
+
+func climb_grapple_lip(target: Vector3, deck_height: float, label: String) -> bool:
+ clear()
+ fire_grapple(target, label)
+ for frame in 85:
+  if player.get("GameplayState") == 5:
+   break
+  await frames(1)
+ var caught: bool = player.get("GameplayState") == 5
+ check(caught, label + " pulls the frog into a ledge hang")
+ if not caught:
+  return false
+ var climb := InputEventAction.new()
+ climb.action = &"move_forward"
+ climb.pressed = true
+ Input.parse_input_event(climb)
+ Input.flush_buffered_events()
+ await frames(32)
+ check(player.is_on_floor() and absf(player.position.y - deck_height) < 0.1,
+  label + " climbs onto the next deck")
+ return player.is_on_floor()
+
+func grapple_works() -> void:
+ var works := level.get_node("GrappleWorks")
+ player.set_process(false)
+ player.get_node("TongueAimHUD").show()
+ await settle(Vector3(26,3.05,-13))
+ await walk_to(Vector3(36.4,3.025,-12),"Grapple Works connects to the existing middle terrace")
+ check(level.get("ActiveCheckpoint") == "SluiceCrossing", "the Sluice checkpoint registers on approach")
+ await walk_to(Vector3(38.2,3,-12),"the Sluice has room to aim at its lip")
+ movement = Vector2.RIGHT
+ for frame in 90:
+  if player.position.x < 37:
+   break
+  await frames(1)
+ clear()
+ await frames(15)
+ check(player.is_on_floor() and player.position.distance_to(Vector3(36.4,3.025,-12)) < 0.5,
+  "missing the first gap resets at the Sluice checkpoint")
+ await walk_to(Vector3(38.2,3,-12),"the gap is easy to retry from its checkpoint")
+ if not await climb_grapple_lip(Vector3(48.03,4.24,-12),4.6,"Sluice Crossing"):
+  return
+ await walk_to(Vector3(52.7,4.625,-12),"the Sluice lands beside the next checkpoint")
+ check(level.get("ActiveCheckpoint") == "KickChimney", "the chimney checkpoint registers")
+ await walk_to(Vector3(52.65,4.6,-20.6),"the chimney floor is reachable from the Sluice")
+
+ held.jump = true
+ Input.action_press("jump")
+ await frames(7)
+ movement = Vector2.RIGHT
+ await frames(10)
+ held.jump = false
+ Input.action_release("jump")
+ var first_wall := await wait_for_wall(Vector3.LEFT, 24)
+ check(first_wall, "the right chimney wall catches a running jump")
+ if not first_wall:
+  return
+ await press_wall_kick()
+ check(player.velocity.x < -8 and player.velocity.y > 11, "the first chimney kick starts up and across")
+ movement = Vector2.LEFT
+ var second_wall := await wait_for_wall(Vector3.RIGHT, 40)
+ check(second_wall, "the first wall kick reaches the opposite wall while still high")
+ if not second_wall:
+  return
+ await press_wall_kick()
+ movement = Vector2.RIGHT
+ for frame in 75:
+  if player.position.x > 57.5:
+   movement = Vector2.ZERO
+  if player.is_on_floor():
+   break
+  await frames(1)
+ check(player.is_on_floor() and absf(player.position.y - 11.05) < 0.06 and player.position.x > 55,
+  "the second wall kick clears the top and lands on the upper deck")
+ await walk_to(Vector3(57.5,11.05,-20.6),"the chimney reward is reachable from the landing")
+ check(works.get_node("Rewards/ChimneyMote").IsCollected, "the chimney mote is collectible")
+ await walk_to(Vector3(59.1,11.075,-20.6),"the upper deck connects to the shuttle checkpoint")
+ check(level.get("ActiveCheckpoint") == "ShuttleRelay", "the shuttle checkpoint registers")
+
+ await walk_to(Vector3(61,11.05,-21),"the shuttle has a clear aiming platform")
+ var shuttle: AnimatableBody3D = works.get_node("MovingRelay/TongueShuttle")
+ var tongue := player.get_node("TongueGrapple")
+ var old_z := shuttle.global_position.z
+ await frames(70)
+ check(absf(old_z - shuttle.global_position.z) > 0.15, "the relay grapple target moves laterally")
+ for frame in 260:
+  if shuttle.global_position.z < -20.9:
+   break
+  await frames(1)
+ var target := shuttle.to_global(Vector3(-0.43,-0.87,-0.45))
+ fire_grapple(target, "Shuttle Relay")
+ var relay_wall := await wait_for_wall(Vector3.LEFT, 75)
+ check(relay_wall and tongue.IsAttached, "the tongue pulls into kick contact on the shuttle")
+ if not relay_wall:
+  return
+ movement = Vector2.UP
+ await press_wall_kick()
+ check(not tongue.IsAttached and player.velocity.y > 11, "the shuttle wall kick releases the tongue")
+ for frame in 85:
+  if player.position.z < -25.2:
+   movement = Vector2.ZERO
+  if player.is_on_floor():
+   break
+  await frames(1)
+ check(player.is_on_floor() and absf(player.position.y - 13.85) < 0.07,
+  "steering left from the shuttle kick lands on the relay perch")
+ clear()
+ await frames(12)
+ await walk_to(Vector3(66.65,13.85,-25.9),"the relay reward is reachable on the perch")
+ check(works.get_node("Rewards/RelayMote").IsCollected, "the relay mote is collectible")
+ await walk_to(Vector3(66.5,13.85,-27.1),"the relay perch gives a stable aim at the Overlook")
+ if not await climb_grapple_lip(Vector3(66.5,15.09,-36.47),15.45,"Overlook"):
+  return
+ await walk_to(Vector3(67.4,15.475,-39.2),"the last grapple reaches the Overlook checkpoint")
+ check(level.get("ActiveCheckpoint") == "Overlook", "the Overlook checkpoint registers")
+ var collected: int = level.get("CollectedMarkers")
+ await walk_to(Vector3(65.2,15.45,-39.4),"the Overlook reward is reachable")
+ check(level.get("CollectedMarkers") > collected, "the Overlook reward updates the shared counter")
+ await walk_to(Vector3(61.7,15.45,-41),"the Overlook joins the downhill ramp")
+ await walk_to(Vector3(27.5,6.1,-41),"the ramp descends to the return turn")
+ await walk_to(Vector3(27.5,6.1,-16.9),"the return walkway reconnects above the middle terrace")
+ movement = Vector2.DOWN
+ await frames(18)
+ clear()
+ await frames(35)
+ check(player.is_on_floor() and absf(player.position.y - 3) < 0.06,
+  "dropping from the return walkway rejoins the original terrace")
 func overview():
  if not rendered: return
  var view=Camera3D.new()
@@ -135,6 +300,13 @@ func overview():
  view.look_at(Vector3(0,0,-1),Vector3.FORWARD)
  await RenderingServer.frame_post_draw
  get_viewport().get_texture().get_image().save_png("D:/SoftwareEng/Platformer/Temp/MovementPlayground_Map.png")
+ view.position=Vector3(88, 53, 5)
+ view.look_at(Vector3(49, 5, -25), Vector3.UP)
+ view.size=61
+ level.get_node("HUD").hide()
+ await RenderingServer.frame_post_draw
+ get_viewport().get_texture().get_image().save_png("D:/SoftwareEng/Platformer/Temp/GrappleWorks_Overview.png")
+ level.get_node("HUD").show()
  player.get_node("CameraPivot/SpringArm3D/Camera3D").current=true
  view.queue_free()
 func _ready():
@@ -155,7 +327,7 @@ func _ready():
  await overview()
  await run_checks()
 func run_checks():
- check(level.get("TotalMarkers")==9,"nine optional exploration markers registered")
+ check(level.get("TotalMarkers")==12,"twelve optional exploration markers registered")
  await settle(Vector3(0,.05,7))
  if rendered:
   await RenderingServer.frame_post_draw
@@ -230,6 +402,7 @@ func run_checks():
  level._unhandled_input(reset)
  await frames(4)
  check(player.position.distance_to(Vector3(3,3,-20))<.25,"R checkpoint reset preserved")
+ await grapple_works()
  print("MOVEMENT PLAYGROUND VALIDATION ","PASSED" if failures.is_empty() else "FAILED", " checks=",checks)
  var file=FileAccess.open("D:/SoftwareEng/Platformer/Temp/playground_"+("render" if rendered else "headless")+"_report.json",FileAccess.WRITE)
  file.store_string(JSON.stringify({"checks":checks,"failures":failures,"markers":level.get("TotalMarkers"),"collected":level.get("CollectedMarkers")},"  "))

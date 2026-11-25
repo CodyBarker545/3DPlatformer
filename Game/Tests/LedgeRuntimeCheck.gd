@@ -36,6 +36,9 @@ func check(condition: bool, message: String) -> void:
 func state() -> int:
  return player.get("GameplayState")
 
+func ledge_kick_velocity() -> Vector3:
+ return Vector3(0, float(player.get("WallJumpVerticalVelocity")), float(player.get("WallJumpHorizontalVelocity")))
+
 func key(code: int, pressed: bool, echo := false) -> void:
  var event := InputEventKey.new()
  event.physical_keycode = code
@@ -91,17 +94,17 @@ func wait_for_state(expected: int, limit := 40) -> bool:
   await frames()
  return state() == expected
 
-func check_wrists() -> void:
+func palms_on_lip() -> bool:
  var skeleton: Skeleton3D = player.get_node("VisualRoot/FrogHero/SmartRigArmature/Skeleton3D")
  for side in ["Left", "Right"]:
   var hand := skeleton.find_bone("mixamorig_%sHand" % side)
-  check(hand >= 0, "%s hand bone exists" % side)
   if hand < 0:
-   continue
+   return false
   var pose := skeleton.get_bone_global_pose(hand)
   var palm := skeleton.to_global(pose.origin + pose.basis.y.normalized() * 0.075)
-  check(absf(palm.y - 4.2) < 0.10 and absf(palm.z + 2.0) < 0.085,
-   "%s palm reaches the lip (palm=%s)" % [side, palm])
+  if absf(palm.y - 4.2) >= 0.045 or absf(palm.z + 2.0) >= 0.045 or absf(palm.x) >= 2.5:
+   return false
+ return true
 
 func held_and_fresh_press() -> void:
  setup_ledge()
@@ -112,7 +115,7 @@ func held_and_fresh_press() -> void:
  await frames(30)
  check(state() == HANG and player.position.is_equal_approx(hang_position),
   "held W and key repeats keep the player hanging without drift")
- check_wrists()
+ check(palms_on_lip(), "both palms rest on the lip")
  key(KEY_W, false)
  key(KEY_W, true)
  await frames()
@@ -121,6 +124,41 @@ func held_and_fresh_press() -> void:
  await frames(26)
  check(state() == NORMAL and player.is_on_floor() and absf(player.position.y - 4.2) < 0.04,
   "climb hands back to grounded movement on top")
+
+func thin_ledge_long_hold() -> void:
+ setup(Vector3(0, 2.8, -1.15))
+ box(Vector3(0, 4.08, -3), Vector3(5, 0.24, 2))
+ key(KEY_W, true)
+ player.velocity = Vector3(0, -0.05, -3)
+ if not await wait_for_state(CATCH):
+  check(false, "catches a thin deck at hand height")
+  return
+ check(4.2 - player.position.y > 1.25, "catches while the body is still below the deck")
+ if not await wait_for_state(HANG):
+  check(false, "settles into a hang from a thin deck")
+  return
+ var skeleton: Skeleton3D = player.get_node("VisualRoot/FrogHero/SmartRigArmature/Skeleton3D")
+ var foot := skeleton.find_bone("mixamorig_LeftFoot")
+ var start_foot := skeleton.get_bone_global_pose(foot).origin
+ var hanging_position := player.position
+ var foot_motion := 0.0
+ var stable := true
+ for frame in 480:
+  await frames()
+  stable = stable and state() == HANG and player.position.is_equal_approx(hanging_position)
+  foot_motion = maxf(foot_motion, skeleton.get_bone_global_pose(foot).origin.distance_to(start_foot))
+  for bone in skeleton.get_bone_count():
+   var pose := skeleton.get_bone_global_pose(bone)
+   stable = stable and pose.is_finite() and pose.origin.length() < 2.0
+   stable = stable and pose.basis.get_scale().is_equal_approx(Vector3.ONE)
+  stable = stable and palms_on_lip()
+ check(stable, "holds the deck for eight seconds without drifting or stretching the rig")
+ check(foot_motion > 0.02, "the feet dangle while both hands stay planted")
+ Input.action_press("jump")
+ await frames()
+ check(state() == NORMAL and player.velocity.is_equal_approx(ledge_kick_velocity()),
+  "jump still pushes off after the eight-second ledge hang")
+ Input.action_release("jump")
 
 func catch_interrupts() -> void:
  setup_ledge()
@@ -153,8 +191,8 @@ func catch_interrupts() -> void:
  key(KEY_S, true)
  Input.action_press("jump")
  await frames()
- check(state() == NORMAL and player.velocity.is_equal_approx(Vector3(0, 9, 6)),
-  "Space beats drop during catch and uses the existing wall-jump impulse")
+ check(state() == NORMAL and player.velocity.is_equal_approx(ledge_kick_velocity()),
+  "Space beats drop during catch and uses the configured wall-jump impulse")
  Input.action_release("jump")
  await frames(10)
  check(state() == NORMAL, "wall jump separates without immediately catching")
@@ -165,12 +203,12 @@ func catch_interrupts() -> void:
   return
  Input.action_press("jump")
  await frames()
- check(player.velocity.is_equal_approx(Vector3(0, 9, 6)), "Space also wall jumps from a settled hang")
+ check(player.velocity.is_equal_approx(ledge_kick_velocity()), "Space also wall jumps from a settled hang")
  Input.action_release("jump")
  await frames(5)
  Input.action_press("jump")
  await frames()
- check(player.velocity.y < 9, "a second airborne press away from the wall cannot double jump")
+ check(player.velocity.y < ledge_kick_velocity().y, "a second airborne press away from the wall cannot double jump")
 
  setup_ledge()
  for frame in 12:
@@ -182,9 +220,30 @@ func catch_interrupts() -> void:
  check(state() == NORMAL, "a buffered Space press takes priority over the automatic catch")
  var launched := false
  for frame in 7:
-  launched = launched or player.velocity.is_equal_approx(Vector3(0, 9, 6))
+  launched = launched or player.velocity.is_equal_approx(ledge_kick_velocity())
   await frames()
  check(launched, "Space buffered just before the lip launches on wall contact")
+
+func camera_under_platform() -> void:
+ setup_ledge()
+ if not await wait_for_state(HANG):
+  check(false, "camera test reaches ledge hang")
+  return
+ var arm: SpringArm3D = player.get_node("CameraPivot/SpringArm3D")
+ var camera: Camera3D = arm.get_node("Camera3D")
+ arm.rotation_degrees = Vector3(-32, 0, 0)
+ var roof := box(Vector3(0, 4.43, 0.64), Vector3(5, 0.24, 2.4))
+ await frames(12)
+ check(state() == HANG and arm.global_position.y < 4.05,
+  "camera focuses on the hanging frog from below the lip")
+ check(arm.get_hit_length() < arm.spring_length - 0.5 and camera.global_position.y < 4.31,
+  "camera retracts below an overhang before it can pass through")
+ roof.queue_free()
+ await frames(12)
+ check(is_equal_approx(arm.get_hit_length(), arm.spring_length),
+  "camera recovers its normal distance when the view clears")
+ check(is_equal_approx(arm.rotation_degrees.x, -32.0),
+  "ledge focus preserves the player's orbit angle")
 
 func grapple_ledge() -> void:
  setup(Vector3(0, 3.1, 0))
@@ -263,6 +322,7 @@ func geometry_checks() -> void:
  key(KEY_W, true)
  player.velocity = Vector3(0, -0.05, -10)
  check(await wait_for_state(HANG), "approach near a platform corner can catch")
+ check(palms_on_lip(), "the grip shifts inward so both palms have support near the corner")
 
  setup(Vector3(0, 3.56, 0))
  var slope := deg_to_rad(48)
@@ -273,7 +333,7 @@ func geometry_checks() -> void:
  check(state() == NORMAL, "steep top is rejected")
 
 func step_checks() -> void:
- for height in [0.14, 0.36]:
+ for height in [0.14, 0.25, 0.36]:
   setup(Vector3(0, 0.1, 0))
   box(Vector3(0, -0.5, 0), Vector3(12, 1, 12))
   box(Vector3(0, height * 0.5, -3), Vector3(5, height, 4))
@@ -281,9 +341,9 @@ func step_checks() -> void:
   key(KEY_W, true)
   await frames(26)
   check(player.is_on_floor(), "step assist keeps a grounded player on a floor")
-  if height < 0.2:
+  if height <= 0.25:
    check(absf(player.position.y - height) < 0.03 and player.position.z < -1.5,
-    "walking motion steps over a 14 cm lip")
+    "walking motion steps over a %d cm riser" % roundi(height * 100))
   else:
    check(player.position.y < 0.03 and player.position.z > -1,
     "a 36 cm lip exceeds the step threshold")
@@ -297,6 +357,37 @@ func step_checks() -> void:
  await frames(26)
  check(player.position.y < 0.03 and player.position.z > -1, "step assist respects a low ceiling")
 
+func courtyard_stairs() -> void:
+ setup(Vector3(-6, -1.95, 16.7), true)
+ await frames(12)
+ check(player.is_on_floor() and absf(player.position.y + 2.0) < 0.04, "frog starts on the bottom courtyard tread")
+ key(KEY_W, true)
+ var stayed_grounded := true
+ for tick in 46:
+  await frames()
+  stayed_grounded = stayed_grounded and player.is_on_floor()
+ check(player.is_on_floor() and absf(player.position.y) < 0.04 and player.position.z < 11.8,
+  "holding forward walks up the courtyard stairs onto the hub plaza")
+ check(stayed_grounded, "ascending the courtyard stairs stays grounded")
+
+func blockout_stairs() -> void:
+ setup(Vector3(-1, 0.1, -1))
+ box(Vector3(0, -0.5, 0), Vector3(12, 1, 12))
+ var stairs := CSGPolygon3D.new()
+ stairs.polygon = PackedVector2Array([
+  Vector2(0, 0), Vector2(0, 0.25), Vector2(0.3, 0.25), Vector2(0.3, 0.5),
+  Vector2(0.6, 0.5), Vector2(0.6, 0.75), Vector2(2.2, 0.75), Vector2(2.2, 0)
+ ])
+ stairs.depth = 2
+ stairs.use_collision = true
+ world.add_child(stairs)
+ player.set("MoveSpeed", 3.0)
+ await frames(12)
+ key(KEY_D, true)
+ await frames(51)
+ check(player.is_on_floor() and absf(player.position.y - 0.75) < 0.04 and player.position.x > 1.1,
+  "the frog walks up narrow blockout stairs at low speed")
+
 func prototype_ledge() -> void:
  setup(Vector3(4, 3.1, 2.3), true)
  key(KEY_W, true)
@@ -308,16 +399,26 @@ func prototype_ledge() -> void:
  check(player.is_on_floor() and absf(player.position.y - 3.3) < 0.05,
   "the existing prototype hub pillar supports a climb")
 
+ setup(Vector3(6, 4.58, 7.02), true)
+ key(KEY_W, true)
+ player.velocity = Vector3(0, -0.05, -3)
+ check(await wait_for_state(HANG), "the playground sky bridge catches from below its deck")
+ check(absf(player.position.z - 6.625) < 0.04, "the frog settles outside the sky bridge face")
+
 func run() -> void:
  observer = PhysicsObserver.new()
  observer.process_physics_priority = 100
  root.add_child(observer)
  await held_and_fresh_press()
+ await thin_ledge_long_hold()
  await catch_interrupts()
+ await camera_under_platform()
  await grapple_ledge()
  await rising_approach()
  await geometry_checks()
  await step_checks()
+ await courtyard_stairs()
+ await blockout_stairs()
  await prototype_ledge()
  print("LEDGE RUNTIME CHECK: %d checks, %d failure(s)" % [checks, failures])
  quit(0 if failures == 0 else 1)

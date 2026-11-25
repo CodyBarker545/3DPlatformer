@@ -1,0 +1,384 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.33, 0.37, 0.43, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.24, 0.42, 0.46, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Kick"]
+albedo_color = Color(0.66, 0.39, 0.19, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+roughness = 0.82
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Water"]
+albedo_color = Color(0.1, 0.2, 0.27, 1)
+roughness = 0.82
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="BoxShape3D" id="ShuttleShape"]
+size = Vector3(0.9, 2.7, 2.6)
+
+[sub_resource type="BoxMesh" id="ShuttleMesh"]
+material = SubResource("Tongue")
+size = Vector3(0.9, 2.7, 2.6)
+
+[sub_resource type="BoxMesh" id="ShuttleStripeMesh"]
+material = SubResource("Gold")
+size = Vector3(0.025, 0.24, 2.6)
+
+[node name="GrappleWorks" type="Node3D"]
+
+[node name="Approach" type="Node3D" parent="."]
+
+[node name="TongueSluice" type="Node3D" parent="."]
+
+[node name="KickChimney" type="Node3D" parent="."]
+
+[node name="MovingRelay" type="Node3D" parent="."]
+
+[node name="OverlookReturn" type="Node3D" parent="."]
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Rewards" type="Node3D" parent="."]
+
+[node name="DrainageBasin" type="CSGBox3D" parent="."]
+position = Vector3(54, -6.56, -26)
+size = Vector3(44, 0.12, 38)
+material = SubResource("Water")
+
+[node name="MiddleTerraceConnector" type="CSGBox3D" parent="Approach"]
+position = Vector3(31.5, 2.725, -13)
+use_collision = true
+size = Vector3(7.02, 0.55, 5.2)
+material = SubResource("Concrete")
+
+[node name="LaunchDeck" type="CSGBox3D" parent="Approach"]
+position = Vector3(37, 2.725, -12)
+use_collision = true
+size = Vector3(4, 0.55, 8)
+material = SubResource("Deck")
+
+[node name="LaunchStripe" type="CSGBox3D" parent="Approach"]
+position = Vector3(38.825, 2.9995, -12)
+use_collision = true
+size = Vector3(0.35, 0.025, 7.8)
+material = SubResource("Gold")
+
+[node name="Wayfinding" type="Label3D" parent="Approach"]
+position = Vector3(29.9, 4.7, -15.05)
+billboard = 1
+pixel_size = 0.0055
+text = "GRAPPLE WORKS
+TONGUE • WALL KICK"
+font_size = 53
+outline_size = 12
+
+[node name="SluiceInstructions" type="Label3D" parent="Approach"]
+position = Vector3(36.7, 4.7, -15.5)
+billboard = 1
+pixel_size = 0.0055
+text = "SLUICE CROSSING
+Aim at the pink lip. Click or E, then press toward it to climb."
+font_size = 45
+outline_size = 12
+
+[node name="LandingDeck" type="CSGBox3D" parent="TongueSluice"]
+position = Vector3(52.245, 4.325, -12.5)
+use_collision = true
+size = Vector3(7.51, 0.55, 9)
+material = SubResource("Deck")
+
+[node name="GrappleLip" type="CSGBox3D" parent="TongueSluice"]
+position = Vector3(48.25, 3.875, -12.1)
+use_collision = true
+size = Vector3(0.5, 1.45, 6.2)
+material = SubResource("Tongue")
+
+[node name="AimBand" type="CSGBox3D" parent="TongueSluice"]
+position = Vector3(47.99, 4.27, -12.1)
+size = Vector3(0.02, 0.18, 6.2)
+material = SubResource("Gold")
+
+[node name="LandingFoundation" type="CSGBox3D" parent="TongueSluice"]
+position = Vector3(53.5, 0.05, -11.4)
+use_collision = true
+size = Vector3(4, 8, 2.8)
+material = SubResource("Concrete")
+
+[node name="ChimneyApproach" type="Label3D" parent="TongueSluice"]
+position = Vector3(54, 6.25, -15.9)
+billboard = 1
+pixel_size = 0.0055
+text = "KICK CHIMNEY
+Jump into the right wall; use Space on each contact."
+font_size = 46
+outline_size = 12
+
+[node name="ShaftFloor" type="CSGBox3D" parent="KickChimney"]
+position = Vector3(52.7, 4.325, -20.995)
+use_collision = true
+size = Vector3(7, 0.55, 8.01)
+material = SubResource("Concrete")
+
+[node name="FirstWall" type="CSGBox3D" parent="KickChimney"]
+position = Vector3(55.4, 7.8, -20.85)
+use_collision = true
+size = Vector3(1.2, 6.5, 7.9)
+material = SubResource("Kick")
+
+[node name="SecondWall" type="CSGBox3D" parent="KickChimney"]
+position = Vector3(49.6, 8.5, -20.95)
+use_collision = true
+size = Vector3(1.6, 7.9, 7.7)
+material = SubResource("Kick")
+
+[node name="UpperLanding" type="CSGBox3D" parent="KickChimney"]
+position = Vector3(58.995, 10.775, -20.85)
+use_collision = true
+size = Vector3(6.01, 0.55, 7.9)
+material = SubResource("Deck")
+
+[node name="DeckSupport" type="CSGBox3D" parent="KickChimney"]
+position = Vector3(60, 4, -20.85)
+use_collision = true
+size = Vector3(2, 13, 3.7)
+material = SubResource("Concrete")
+
+[node name="FirstKick" type="Label3D" parent="KickChimney"]
+position = Vector3(54.35, 7.3, -20.8)
+billboard = 1
+pixel_size = 0.0055
+text = "1"
+font_size = 68
+outline_size = 12
+
+[node name="SecondKick" type="Label3D" parent="KickChimney"]
+position = Vector3(50.8, 9.4, -20.8)
+billboard = 1
+pixel_size = 0.0055
+text = "2"
+font_size = 68
+outline_size = 12
+
+[node name="RelayInstructions" type="Label3D" parent="MovingRelay"]
+position = Vector3(60.2, 12.8, -17.35)
+billboard = 1
+pixel_size = 0.0055
+text = "SHUTTLE RELAY
+Tongue the moving block, kick off with Space,
+then steer left onto the teal perch."
+font_size = 45
+outline_size = 12
+
+[node name="RelayTakeoffStripe" type="CSGBox3D" parent="MovingRelay"]
+position = Vector3(61.825, 11.0495, -20.9)
+use_collision = true
+size = Vector3(0.35, 0.025, 7.6)
+material = SubResource("Gold")
+
+[node name="TongueShuttle" type="AnimatableBody3D" parent="MovingRelay"]
+position = Vector3(70.7, 13.95, -21.2)
+sync_to_physics = false
+script = ExtResource("shuttle")
+Travel = Vector3(0, 0, 2.8)
+OneWaySeconds = 2.6
+DockPauseSeconds = 1.4
+
+[node name="Collision" type="CollisionShape3D" parent="MovingRelay/TongueShuttle"]
+shape = SubResource("ShuttleShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="MovingRelay/TongueShuttle"]
+mesh = SubResource("ShuttleMesh")
+
+[node name="AimStripe" type="MeshInstance3D" parent="MovingRelay/TongueShuttle"]
+position = Vector3(-0.456, -0.87, 0)
+mesh = SubResource("ShuttleStripeMesh")
+
+[node name="RelayPerch" type="CSGBox3D" parent="MovingRelay"]
+position = Vector3(66.65, 13.575, -26.425)
+use_collision = true
+size = Vector3(5.3, 0.55, 5.65)
+material = SubResource("Deck")
+
+[node name="PerchStripe" type="CSGBox3D" parent="MovingRelay"]
+position = Vector3(66.65, 13.8495, -23.775)
+use_collision = true
+size = Vector3(5, 0.025, 0.35)
+material = SubResource("Gold")
+
+[node name="PerchSupport" type="CSGBox3D" parent="MovingRelay"]
+position = Vector3(67.4, 7.3, -26.45)
+use_collision = true
+size = Vector3(2.2, 12, 1.9)
+material = SubResource("Concrete")
+
+[node name="OverlookInstructions" type="Label3D" parent="MovingRelay"]
+position = Vector3(68.8, 15.2, -27)
+billboard = 1
+pixel_size = 0.0055
+text = "OVERLOOK
+Tongue the pink lip across the final gap."
+font_size = 45
+outline_size = 12
+
+[node name="OverlookLip" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(66.15, 14.725, -36.725)
+use_collision = true
+size = Vector3(6.1, 1.45, 0.55)
+material = SubResource("Tongue")
+
+[node name="OverlookAimBand" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(66.15, 15.09, -36.44)
+size = Vector3(6.1, 0.18, 0.02)
+material = SubResource("Gold")
+
+[node name="OverlookDeck" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(66.045, 15.175, -39.995)
+use_collision = true
+size = Vector3(10.11, 0.55, 6.01)
+material = SubResource("Deck")
+
+[node name="OverlookFoundation" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(65.5, 7.4, -40.5)
+use_collision = true
+size = Vector3(3, 15, 3)
+material = SubResource("Concrete")
+
+[node name="OverlookExit" type="Label3D" parent="OverlookReturn"]
+position = Vector3(62.25, 17.05, -41.3)
+billboard = 1
+pixel_size = 0.0055
+text = "OVERLOOK
+Follow the ramp back to the Middle Terrace."
+font_size = 48
+outline_size = 12
+
+[node name="ReturnRamp" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(44.481324, 10.486233, -41)
+rotation = Vector3(0, 0, 0.274516)
+use_collision = true
+size = Vector3(34.531484, 0.6, 3.8)
+material = SubResource("Concrete")
+
+[node name="LowerTurn" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(27.25, 5.825, -40.9)
+use_collision = true
+size = Vector3(2.5, 0.55, 4)
+material = SubResource("Deck")
+
+[node name="ReturnWalk" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(27.9, 5.825, -27.325)
+use_collision = true
+size = Vector3(3.8, 0.55, 23.35)
+material = SubResource("Concrete")
+
+[node name="DropStripe" type="CSGBox3D" parent="OverlookReturn"]
+position = Vector3(27.9, 6.0995, -15.85)
+use_collision = true
+size = Vector3(3.6, 0.025, 0.4)
+material = SubResource("Gold")
+
+[node name="ReturnDrop" type="Label3D" parent="OverlookReturn"]
+position = Vector3(27.4, 7.7, -16.7)
+billboard = 1
+pixel_size = 0.0055
+text = "MIDDLE TERRACE
+Drop down to rejoin the loop."
+font_size = 45
+outline_size = 12
+
+[node name="SluiceCrossing" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(36.4, 3, -12)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/SluiceCrossing"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/SluiceCrossing"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/SluiceCrossing"]
+position = Vector3(0, 0.01, 0)
+use_collision = true
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="KickChimney" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(52.7, 4.6, -12)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/KickChimney"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/KickChimney"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/KickChimney"]
+position = Vector3(0, 0.01, 0)
+use_collision = true
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="ShuttleRelay" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(59.1, 11.05, -20.6)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/ShuttleRelay"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/ShuttleRelay"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/ShuttleRelay"]
+position = Vector3(0, 0.01, 0)
+use_collision = true
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Overlook" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(67.4, 15.45, -39.2)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Overlook"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Overlook"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Overlook"]
+position = Vector3(0, 0.01, 0)
+use_collision = true
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="ChimneyMote" parent="Rewards" instance=ExtResource("mote")]
+position = Vector3(57.5, 11.82, -20.6)
+
+[node name="RelayMote" parent="Rewards" instance=ExtResource("mote")]
+position = Vector3(66.65, 14.62, -25.9)
+
+[node name="OverlookMote" parent="Rewards" instance=ExtResource("mote")]
+position = Vector3(65.2, 16.22, -39.4)

@@ -22,12 +22,32 @@ public partial class PlayerController : CharacterBody3D
     [Export(PropertyHint.Range, "0.1,1,0.05")] public float JumpCutMultiplier = 0.5f;
     [Export] public float MaximumFallSpeed = 35f;
     [ExportGroup("Wall Jump")]
-    [Export(PropertyHint.Range, "0.1,30,0.1")] public float WallJumpVerticalVelocity = 9f;
-    [Export(PropertyHint.Range, "0.1,30,0.1")] public float WallJumpHorizontalVelocity = 6f;
+    [Export(PropertyHint.Range, "0.1,30,0.1")] public float WallJumpVerticalVelocity = 12.5f;
+    [Export(PropertyHint.Range, "0.1,30,0.1")] public float WallJumpHorizontalVelocity = 9f;
     [Export(PropertyHint.Range, "0,0.5,0.01")] public float WallJumpControlLock = 0.15f;
     [Export(PropertyHint.Range, "0,0.5,0.01")] public float WallRecontactCooldown = 0.12f;
     [Export(PropertyHint.Range, "0,0.7,0.01")] public float MaximumWallNormalY = 0.3f;
-    [Export(PropertyHint.Range, "0,0.3,0.01")] public float WallJumpBufferTime = 0.12f;
+    [Export(PropertyHint.Range, "0,0.3,0.01")] public float WallJumpBufferTime = 0.08f;
+    [Export(PropertyHint.Range, "0.05,0.5,0.01")] public float WallSlideDuration = 0.24f;
+    [Export(PropertyHint.Range, "0.5,10,0.1")] public float WallSlideFallSpeed = 3.5f;
+    [ExportGroup("Turnaround Skid")]
+    [Export(PropertyHint.Range, "0.1,20,0.1")] public float SkidMinimumSpeed = 4.5f;
+    [Export(PropertyHint.Range, "-1,-0.01,0.01")] public float SkidReversalDot = -0.65f;
+    [Export(PropertyHint.Range, "0,80,0.1")] public float SkidDeceleration = 18f;
+    [Export(PropertyHint.Range, "0,0.5,0.01")] public float SkidMinimumDuration = 0.12f;
+    [Export(PropertyHint.Range, "0,0.75,0.01")] public float SkidMaximumDuration = 0.35f;
+    [ExportGroup("Side Somersault")]
+    [Export(PropertyHint.Range, "0.1,30,0.1")] public float SomersaultVerticalVelocity = 13.5f;
+    [Export(PropertyHint.Range, "0,20,0.1")] public float SomersaultHorizontalSpeed = 5.5f;
+    [Export(PropertyHint.Range, "0,60,0.1")] public float SomersaultAirAcceleration = 8f;
+    [Export] private AnimationLibrary _turnaroundAnimations;
+    [ExportGroup("Air Dash")]
+    [Export(PropertyHint.Range, "0,30,0.1")] public float AirDashSpeed = 17f;
+    [Export(PropertyHint.Range, "0,0.6,0.01")] public float AirDashDuration = 0.26f;
+    [Export(PropertyHint.Range, "0,10,0.1")] public float AirDashDownwardSpeed = 2.5f;
+    [Export] private AnimationLibrary _airDashAnimations;
+    [ExportGroup("Movement Debug")]
+    [Export] public bool DebugTurnaroundMovement;
 
     private readonly record struct WallContact(Rid Collider, Vector3 Direction)
     {
@@ -42,20 +62,35 @@ public partial class PlayerController : CharacterBody3D
     private float _wallRecontactRemaining;
     private WallContact? _wallContact;
     private WallContact? _lastJumpWall;
+    private WallContact? _wallSlideFace;
+    private float _wallSlideRemaining;
+    private float _wallSlidePoseWeight;
+    private Vector3 _wallSlideOutward;
+    private readonly KinematicCollision3D _wallSlideProbe = new();
     private bool _separatedFromJumpWall;
     private bool _jumpCutConsumed;
     private readonly PlayerMovement _movement = new();
     public PlayerMovement.MovementState GameplayState => _movement.State;
+    public bool IsWallSliding => _wallSlideRemaining > 0f && _wallSlideFace.HasValue;
     public PlayerMovement.Settings MovementSettings => new(
         MoveSpeed, Acceleration, Deceleration, JumpVelocity, Gravity,
         AirAcceleration,
         SlideFriction, SlideMinimumEntrySpeed, SlideMinimumExitSpeed,
         SlideSteeringDegrees, LongJumpHorizontalSpeed, LongJumpVerticalVelocity,
-        LongJumpSteeringDegrees, LongJumpMaximumSteeringAngle, LongJumpGravityScale);
+        LongJumpSteeringDegrees, LongJumpMaximumSteeringAngle, LongJumpGravityScale,
+        SkidMinimumSpeed: SkidMinimumSpeed, SkidReversalDot: SkidReversalDot,
+        SkidDeceleration: SkidDeceleration, SkidMinimumDuration: SkidMinimumDuration,
+        SkidMaximumDuration: SkidMaximumDuration, SomersaultVerticalVelocity: SomersaultVerticalVelocity,
+        SomersaultHorizontalSpeed: SomersaultHorizontalSpeed, SomersaultAirAcceleration: SomersaultAirAcceleration,
+        AirDashSpeed: AirDashSpeed, AirDashDuration: AirDashDuration, AirDashDownwardSpeed: AirDashDownwardSpeed);
     private Node3D _mesh;
+    private float _visualYaw;
     private Camera3D _camera;
+    private ThirdPersonCamera _cameraArm;
     private TongueGrapple _tongue;
     private CanvasLayer _aimHud;
+    private float _lastHorizontalKeyDirection;
+    private float _lastVerticalKeyDirection;
     private bool _tongueRequested;
     private AnimationTree _animationTree;
     private AnimationNodeStateMachinePlayback _animationPlayback;
@@ -63,6 +98,8 @@ public partial class PlayerController : CharacterBody3D
     private double _jumpStartDuration;
     private double _landingDuration;
     private double _crouchTransitionDuration;
+    private double _somersaultDuration;
+    private float _skidLean;
     private float _locomotionBlend;
     private const float AnimationStationarySpeed = 0.1f;
     private const float AnimationBlendRate = 8.0f;
@@ -78,21 +115,27 @@ public partial class PlayerController : CharacterBody3D
         Landing,
         CrouchEnter,
         CrouchIdle,
-        CrouchExit
+        CrouchExit,
+        TurnaroundSkid,
+        SideSomersault,
+        AirDash
     }
     public override void _Ready()
     {
-        _camera = GetNode<Camera3D>(
-            "CameraPivot/SpringArm3D/Camera3D"
-        );
+        _cameraArm = GetNode<ThirdPersonCamera>("CameraPivot/SpringArm3D");
+        _camera = _cameraArm.GetNode<Camera3D>("Camera3D");
         _mesh = GetNode<Node3D>("VisualRoot");
+        _visualYaw = _mesh.Rotation.Y;
         _tongue = GetNode<TongueGrapple>("TongueGrapple");
         ReadyLedgeMovement();
         _aimHud = GetNode<CanvasLayer>("TongueAimHUD");
         _animationTree = GetNode<AnimationTree>("AnimationTree");
         AnimationPlayer animationPlayer = _animationTree.GetNode<AnimationPlayer>(_animationTree.AnimPlayer);
+        animationPlayer.AddAnimationLibrary("turnaround", _turnaroundAnimations);
+        animationPlayer.AddAnimationLibrary("air_dash", _airDashAnimations);
         _jumpStartDuration = animationPlayer.GetAnimation("Jump_Start").Length;
         _landingDuration = animationPlayer.GetAnimation("Landing").Length;
+        _somersaultDuration = animationPlayer.GetAnimation("turnaround/Side_Somersault").Length;
         _crouchTransitionDuration = ((AnimationNodeAnimation)
             ((AnimationNodeStateMachine)((AnimationNodeBlendTree)_animationTree.TreeRoot)
                 .GetNode("Movement")).GetNode("CrouchEnter")).TimelineLength;
@@ -102,6 +145,22 @@ public partial class PlayerController : CharacterBody3D
         _animationTree.Set(LocomotionBlendParameter, 0.0f);
         _animationTree.Advance(0.0);
     }
+    public override void _Input(InputEvent @event)
+    {
+        if (@event is not InputEventKey)
+            return;
+
+        if (@event.IsActionPressed("move_left"))
+            _lastHorizontalKeyDirection = -1f;
+        else if (@event.IsActionPressed("move_right"))
+            _lastHorizontalKeyDirection = 1f;
+
+        if (@event.IsActionPressed("move_forward"))
+            _lastVerticalKeyDirection = -1f;
+        else if (@event.IsActionPressed("move_backward"))
+            _lastVerticalKeyDirection = 1f;
+    }
+
     public override void _UnhandledInput(InputEvent @event)
     {
         if (IsHoldingLedge)
@@ -128,6 +187,7 @@ public partial class PlayerController : CharacterBody3D
         _jumpBufferRemaining = jumpPressed ? JumpBufferTime : Mathf.Max(0f, _jumpBufferRemaining - step);
         _wallJumpBufferRemaining = jumpPressed ? WallJumpBufferTime : Mathf.Max(0f, _wallJumpBufferRemaining - step);
         _wallRecontactRemaining = Mathf.Max(0f, _wallRecontactRemaining - step);
+        _wallSlideRemaining = Mathf.Max(0f, _wallSlideRemaining - step);
         UpdateLedgeRegrab(step);
 
         if (_ledge.HasValue && GlobalPosition.DistanceSquaredTo(_lastLedgePosition) > 0.001f)
@@ -140,8 +200,9 @@ public partial class PlayerController : CharacterBody3D
             return;
         }
 
-        if (!wasGrounded && (jumpPressed || _wallJumpBufferRemaining > 0f)
-            && _wallContact is WallContact wall && CanJumpFrom(wall))
+        if (!wasGrounded && IsWallSliding && (jumpPressed || _wallJumpBufferRemaining > 0f)
+            && _wallSlideFace is WallContact wall && _wallContact is WallContact contact
+            && contact.Matches(wall))
         {
             JumpFromWall(wall, step);
             return;
@@ -153,7 +214,7 @@ public partial class PlayerController : CharacterBody3D
             Vector3 aimPoint = _tongue.GetAimPoint(_camera);
             if (!IsHoldingLedge)
                 FaceDirection(aimPoint - GlobalPosition, 1f);
-            _tongue.Fire(aimPoint, -_camera.GlobalBasis.Z);
+            _tongue.FireAtReticle(aimPoint, _camera);
         }
         _tongueRequested = false;
 
@@ -173,12 +234,17 @@ public partial class PlayerController : CharacterBody3D
         if (wasAttached)
             Velocity = Vector3.Zero;
 
-        Vector2 input = Input.GetVector(
-            "move_left", "move_right", "move_forward", "move_backward"
-        );
+        Vector2 input = ReadMovementInput();
         Vector3 wishDirection = CalculateCameraRelativeMovement(
             input, _camera.GlobalBasis.X, -_camera.GlobalBasis.Z, 1.0f
         );
+        Vector3 dashDirection = Vector3.Zero;
+        if (!wasGrounded && Input.IsActionJustPressed("air_dash")
+            && _animationState != PlayerAnimationState.SideSomersault)
+        {
+            dashDirection = wishDirection == Vector3.Zero
+                ? new Vector3(Mathf.Sin(_visualYaw), 0f, Mathf.Cos(_visualYaw)) : wishDirection;
+        }
         bool wasSliding = GameplayState == PlayerMovement.MovementState.Sliding;
         float airControl = 1f;
         if (!wasGrounded && _wallJumpControlRemaining > 0f && WallJumpControlLock > 0f)
@@ -187,25 +253,42 @@ public partial class PlayerController : CharacterBody3D
             airControl = Mathf.Clamp(1f - _wallJumpControlRemaining / WallJumpControlLock, 0f, 1f);
             _wallJumpControlRemaining = Mathf.Max(0f, _wallJumpControlRemaining - step);
         }
+        PlayerMovement.MovementState previousState = GameplayState;
         Vector3 velocity = _movement.Step(
             Velocity, wishDirection, wasGrounded, Input.IsActionPressed("crouch"),
-            jumpPressed || _jumpBufferRemaining > 0f, step, MovementSettings, airControl
+            jumpPressed || _jumpBufferRemaining > 0f, step, MovementSettings, airControl, dashDirection
         );
+        bool isDashing = GameplayState == PlayerMovement.MovementState.AirDash;
+        if (isDashing)
+            _wallJumpControlRemaining = 0f;
         bool jumpAccepted = _movement.JumpAccepted;
+        bool somersaultLaunched = jumpAccepted && GameplayState == PlayerMovement.MovementState.SideSomersault;
         if (jumpAccepted)
         {
             ConsumeJump();
         }
-        // Long jumps use a consistent low arc, even when Space is tapped.
+        // Special jumps keep their authored arcs even when Space is tapped.
         if (Input.IsActionJustReleased("jump") && velocity.Y > 0f
             && !wasGrounded && !_jumpCutConsumed
-            && GameplayState != PlayerMovement.MovementState.LongJump)
+            && GameplayState is not (PlayerMovement.MovementState.LongJump or PlayerMovement.MovementState.SideSomersault))
         {
             velocity.Y *= JumpCutMultiplier;
             _jumpCutConsumed = true;
         }
         // Preserve PlayerMovement's special gravity behavior.
         velocity.Y = Mathf.Max(velocity.Y, -Mathf.Max(0.1f, MaximumFallSpeed));
+        if (!isDashing && IsWallSliding && _wallSlideFace is WallContact slide)
+        {
+            if (wishDirection.Dot(slide.Direction) > 0.1f)
+                _wallSlideRemaining = 0f;
+            else
+            {
+                velocity.Y = Mathf.Max(velocity.Y, -WallSlideFallSpeed);
+                // Keep contact during the brief brace, even if the player releases the stick.
+                float normalSpeed = velocity.Dot(slide.Direction);
+                velocity -= slide.Direction * Mathf.Max(normalSpeed + 0.5f, 0f);
+            }
+        }
         if (wasGrounded && !jumpAccepted)
             _jumpCutConsumed = false;
         // 6. Rotate character toward movement direction.
@@ -218,19 +301,45 @@ public partial class PlayerController : CharacterBody3D
             horizontalDirection, wasGrounded, jumpAccepted, wasSliding, GameplayState);
         if (airControl < 1f)
             facingDirection = horizontalDirection;
-        FaceDirection(facingDirection, Mathf.Clamp(TurnSpeed * step, 0f, 1f));
+        if (_movement.FacingTurnaround)
+            facingDirection = wishDirection;
+        if (isDashing || !IsWallSliding)
+            FaceDirection(facingDirection, Mathf.Clamp(TurnSpeed * step * (isDashing ? 2f : 1f), 0f, 1f));
         Velocity = velocity;
         if (!wasGrounded || jumpAccepted || wishDirection == Vector3.Zero
             || GameplayState != PlayerMovement.MovementState.Normal || !TrySmallStep(step))
             MoveAndCheckWall();
+        if (DebugTurnaroundMovement && (previousState != GameplayState
+            || GameplayState == PlayerMovement.MovementState.TurnaroundSkid
+            || (wasGrounded && _movement.SkidDirectionDot < SkidReversalDot)))
+        {
+            float speed = new Vector2(Velocity.X, Velocity.Z).Length();
+            string launch = somersaultLaunched ? $" somersault launch={velocity}" : "";
+            GD.Print($"Movement {previousState} -> {GameplayState}, speed={speed:F2}, "
+                + $"direction dot={_movement.SkidDirectionDot:F2}, skid eligible={_movement.SkidEligible}, "
+                + $"skid time={_movement.SkidElapsed:F3}s{launch}");
+        }
         if (!wasGrounded && !jumpAccepted && !jumpPressed && TryCatchLedge(step, velocity))
             return;
+        UpdateWallSlide();
         UpdateAnimation(step, jumpAccepted, wasGrounded);
         _tongue.UpdateVisual();
     }
 
+    private Vector2 ReadMovementInput()
+    {
+        Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
+        // A quick keyboard reversal can arrive before the original key is released.
+        if (Input.IsActionPressed("move_left") && Input.IsActionPressed("move_right"))
+            input.X = _lastHorizontalKeyDirection;
+        if (Input.IsActionPressed("move_forward") && Input.IsActionPressed("move_backward"))
+            input.Y = _lastVerticalKeyDirection;
+        return input.LimitLength();
+    }
+
     private void PullWithTongue(float delta, Vector3 velocity, bool wasGrounded)
     {
+        ResetTurnaroundVisual();
         _jumpBufferRemaining = 0f;
         _jumpCutConsumed = true;
         FaceDirection(_tongue.Tip - GlobalPosition, Mathf.Clamp(TurnSpeed * delta, 0f, 1f));
@@ -244,6 +353,7 @@ public partial class PlayerController : CharacterBody3D
         if (_tongue.FinishPullStep(delta, velocity * delta, GlobalPosition - start))
             Velocity = Vector3.Zero;
 
+        UpdateWallSlide();
         UpdateAnimation(delta, false, wasGrounded, pulledByTongue: true);
         _tongue.UpdateVisual();
     }
@@ -260,10 +370,13 @@ public partial class PlayerController : CharacterBody3D
 
     private void JumpFromWall(WallContact wall, float delta)
     {
+        ResetTurnaroundVisual();
         _tongueRequested = false;
         _tongue.ReleaseAttachment();
         _movement.ResetAirborneMovement();
+        ClearWallSlide();
         ConsumeJump();
+        _jumpCutConsumed = true; // A tapped wall kick keeps its full launch arc.
         _lastJumpWall = wall;
         _separatedFromJumpWall = false;
         _wallRecontactRemaining = WallRecontactCooldown;
@@ -280,6 +393,7 @@ public partial class PlayerController : CharacterBody3D
     {
         Vector3 approach = new Vector3(Velocity.X, 0f, Velocity.Z).Normalized();
         MoveAndSlide();
+        _movement.UpdateFloorContact(IsOnFloor());
         _wallContact = null;
         if (IsOnFloor())
         {
@@ -306,7 +420,7 @@ public partial class PlayerController : CharacterBody3D
                     touchingJumpWall |= _lastJumpWall is WallContact previous && wall.Matches(previous);
                     float opposition = -direction.Dot(approach);
                     // At a corner use the wall most directly opposing travel, at a fixed launch speed.
-                    if (opposition > bestOpposition && CanJumpFrom(wall))
+                    if (opposition > bestOpposition)
                     {
                         bestOpposition = opposition;
                         _wallContact = wall;
@@ -316,6 +430,41 @@ public partial class PlayerController : CharacterBody3D
         }
 
         _separatedFromJumpWall |= !touchingJumpWall;
+        if (IsOnWall())
+            _movement.CancelAirDash();
+    }
+
+    private void UpdateWallSlide()
+    {
+        if (IsOnFloor())
+        {
+            ClearWallSlide();
+            return;
+        }
+
+        if (_wallContact is WallContact contact)
+        {
+            if (_wallSlideFace is WallContact previous && contact.Matches(previous))
+                return;
+            _wallSlideFace = contact;
+            _wallSlideRemaining = CanJumpFrom(contact) ? WallSlideDuration : 0f;
+            _wallSlideOutward = contact.Direction;
+            return;
+        }
+
+        _wallSlideRemaining = 0f;
+        // Holding against an expired wall, or skipping a collision for a single tick,
+        // should never reopen the window. Require separation from the face.
+        if (_wallSlideFace is WallContact face
+            && (!TestMove(GlobalTransform, -face.Direction * 0.1f, _wallSlideProbe, safeMargin: SafeMargin)
+                || _wallSlideProbe.GetColliderRid() != face.Collider))
+            _wallSlideFace = null;
+    }
+
+    private void ClearWallSlide()
+    {
+        _wallSlideFace = null;
+        _wallSlideRemaining = 0f;
     }
 
     private void FaceDirection(Vector3 direction, float weight)
@@ -324,7 +473,8 @@ public partial class PlayerController : CharacterBody3D
         if (direction.LengthSquared() > 0.01f)
         {
             float yaw = Mathf.Atan2(direction.X, direction.Z);
-            _mesh.Rotation = new Vector3(0f, Mathf.LerpAngle(_mesh.Rotation.Y, yaw, weight), 0f);
+            _visualYaw = Mathf.LerpAngle(_visualYaw, yaw, weight);
+            _mesh.Rotation = new Vector3(0f, _visualYaw, 0f);
         }
     }
 
@@ -336,8 +486,13 @@ public partial class PlayerController : CharacterBody3D
         _ledgeRegrabRemaining = 0f;
         _tongueRequested = false;
         _tongue.Reset();
+        if (GameplayState is PlayerMovement.MovementState.TurnaroundSkid or PlayerMovement.MovementState.SideSomersault)
+            _movement.ResetAirborneMovement();
+        _movement.RechargeAirDash();
+        ResetTurnaroundVisual();
         ConsumeJump();
         _lastJumpWall = _wallContact = null;
+        ClearWallSlide();
         _wallJumpControlRemaining = _wallRecontactRemaining = 0f;
     }
     public static bool HasJustLanded(bool wasGrounded, bool isGrounded)
@@ -371,7 +526,8 @@ public partial class PlayerController : CharacterBody3D
             return PlayerAnimationState.JumpStart;
         if (current == PlayerAnimationState.Landing
             || current == PlayerAnimationState.CrouchEnter || current == PlayerAnimationState.CrouchIdle
-            || current == PlayerAnimationState.CrouchExit)
+            || current == PlayerAnimationState.CrouchExit || current == PlayerAnimationState.TurnaroundSkid
+            || current == PlayerAnimationState.SideSomersault || current == PlayerAnimationState.AirDash)
             return PlayerAnimationState.Falling;
         if (verticalVelocity < FallingVelocityThreshold)
             return PlayerAnimationState.Falling;
@@ -382,7 +538,16 @@ public partial class PlayerController : CharacterBody3D
     }
     private void UpdateAnimation(float delta, bool jumpAccepted, bool wasGrounded, bool pulledByTongue = false)
     {
-        _ledgePose.Restore();
+        _mesh.Position = _visualRestPosition;
+        _mesh.Rotation = new Vector3(0f, _visualYaw, 0f);
+        _cameraArm.SetLedgeFocus(Vector3.Zero, 0f);
+        _animationTree.Set("parameters/LedgePose/blend_amount", 0f);
+        float slidePoseTarget = Mathf.Clamp(_wallSlideRemaining * 20f, 0f, 1f);
+        _wallSlidePoseWeight = Mathf.MoveToward(_wallSlidePoseWeight, slidePoseTarget, delta * 20f);
+        _animationTree.Set("parameters/WallSlidePose/blend_amount", _wallSlidePoseWeight);
+        if (IsWallSliding)
+            FaceDirection(-_wallSlideOutward, Mathf.Min(TurnSpeed * 2f * delta, 1f));
+        _mesh.GlobalPosition -= _wallSlideOutward * (0.08f * _wallSlidePoseWeight);
         bool isGrounded = IsOnFloor();
         bool jumpStartComplete = _animationState == PlayerAnimationState.JumpStart
             && _animationPlayback.GetCurrentNode() == "JumpStart"
@@ -399,6 +564,18 @@ public partial class PlayerController : CharacterBody3D
         );
         if (pulledByTongue && !isGrounded)
             nextState = PlayerAnimationState.Falling;
+        if (isGrounded && GameplayState == PlayerMovement.MovementState.TurnaroundSkid)
+            nextState = PlayerAnimationState.TurnaroundSkid;
+        if (!isGrounded && GameplayState == PlayerMovement.MovementState.AirDash)
+            nextState = PlayerAnimationState.AirDash;
+        if (!isGrounded && !IsWallSliding && GameplayState == PlayerMovement.MovementState.SideSomersault)
+        {
+            if (jumpAccepted || (_animationState == PlayerAnimationState.SideSomersault
+                && _animationPlayback.GetCurrentPlayPosition() < _somersaultDuration - 0.0001))
+                nextState = PlayerAnimationState.SideSomersault;
+            else if (_animationState == PlayerAnimationState.SideSomersault && Velocity.Y > 0f)
+                nextState = PlayerAnimationState.JumpRise;
+        }
         float longJumpBlend = GameplayState == PlayerMovement.MovementState.LongJump ? 1.0f : 0.0f;
         if (jumpAccepted)
         {
@@ -424,12 +601,17 @@ public partial class PlayerController : CharacterBody3D
             }
             else if (nextState == PlayerAnimationState.JumpStart)
                 _animationPlayback.Start("JumpStart", true);
+            else if (nextState == PlayerAnimationState.SideSomersault)
+                _animationPlayback.Start("Side_Somersault", true);
+            else if (nextState == PlayerAnimationState.AirDash)
+                _animationPlayback.Start("AirDash", true);
             else if (nextState == PlayerAnimationState.JumpRise)
                 _animationPlayback.Travel("JumpRise");
             else
             {
 // Do not queue contact or loss of contact behind an active crossfade.
-                string stateName = nextState.ToString();
+                string stateName = nextState == PlayerAnimationState.TurnaroundSkid
+                    ? "Turnaround_Skid" : nextState.ToString();
                 if (_animationPlayback.GetFadingFromNode() != new StringName())
                     _animationPlayback.Start(stateName, true);
                 else
@@ -441,12 +623,43 @@ public partial class PlayerController : CharacterBody3D
             UpdateLocomotionBlend(delta);
 // Preserve the existing locomotion hold near the jump apex.
         bool holdLocomotion = !isGrounded && _animationState != PlayerAnimationState.Falling
+            && _animationState != PlayerAnimationState.SideSomersault
+            && _animationState != PlayerAnimationState.AirDash
             && (_animationState == PlayerAnimationState.Locomotion || Velocity.Y <= 0.0f);
         _animationTree.Set("parameters/MovementClock/scale", holdLocomotion ? 0.0f : 1.0f);
 // Non-looping clips clamp at their final pose without restarting.
 // Near the apex, hold until descent crosses the Falling threshold.
 // No root motion is extracted or applied to the CharacterBody3D.
         _animationTree.Advance(delta);
+        UpdateTurnaroundVisual(delta);
+    }
+
+    private void UpdateTurnaroundVisual(float delta)
+    {
+        float leanTarget = _animationState == PlayerAnimationState.TurnaroundSkid ? 1f : 0f;
+        _skidLean = Mathf.MoveToward(_skidLean, leanTarget, delta * 14f);
+        Basis yaw = new(Vector3.Up, _visualYaw);
+        if (_animationState == PlayerAnimationState.SideSomersault)
+        {
+            float progress = Mathf.Clamp((float)(_animationPlayback.GetCurrentPlayPosition() / _somersaultDuration), 0f, 1f);
+            float angle = Mathf.Tau * Mathf.SmoothStep(0f, 1f, progress);
+            Basis flip = new(new Vector3(0.82f, 0f, -0.57f).Normalized(), angle);
+            // Rotate around the torso so the frog does not orbit its feet midair.
+            Vector3 torso = Vector3.Up * 0.64f;
+            _mesh.Basis = yaw * flip;
+            _mesh.Position += yaw * (torso - flip * torso);
+        }
+        else
+        {
+            _mesh.Basis = yaw * Basis.FromEuler(new Vector3(0.14f, 0f, -0.09f) * _skidLean);
+        }
+    }
+
+    private void ResetTurnaroundVisual()
+    {
+        _skidLean = 0f;
+        _mesh.Rotation = new Vector3(0f, _visualYaw, 0f);
+        _mesh.Position = _visualRestPosition;
     }
     private void UpdateLocomotionBlend(float delta)
     {

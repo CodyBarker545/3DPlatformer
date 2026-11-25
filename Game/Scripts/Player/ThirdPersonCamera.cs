@@ -13,13 +13,29 @@ public partial class ThirdPersonCamera : SpringArm3D
 	public float MaxPitch { get; set; } = 30f;
 
 	private float _pitch = -15f;
+	private Vector3 _standingOffset;
+	private Vector3 _ledgeOffset;
 
 	public override void _Ready()
 	{
-		GD.Print("ThirdPersonCamera initialized!");
 		Input.MouseMode = Input.MouseModeEnum.Captured;
 
 		_pitch = RotationDegrees.X;
+		_standingOffset = Position;
+		if (GetParent().GetParent() is CollisionObject3D player)
+			AddExcludedObject(player.GetRid());
+	}
+
+	public void SetLedgeFocus(Vector3 outward, float weight)
+	{
+		Vector3 worldOffset = (outward * 0.16f + Vector3.Down * 0.28f) * weight;
+		_ledgeOffset = ((Node3D)GetParent()).GlobalBasis.Inverse() * worldOffset;
+	}
+
+	public override void _PhysicsProcess(double delta)
+	{
+		float blend = 1f - Mathf.Exp(-14f * (float)delta);
+		Position = Position.Lerp(_standingOffset + _ledgeOffset, blend);
 	}
 
 	public override void _UnhandledInput(InputEvent @event)

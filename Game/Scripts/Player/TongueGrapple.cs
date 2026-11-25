@@ -19,6 +19,7 @@ public partial class TongueGrapple : Node3D
     private CollisionShape3D _bodyShape;
     private BoneAttachment3D _mouthAttachment;
     private Node3D _mouth;
+    private Control _reticle;
     private MeshInstance3D _tongue;
     private PhysicsRayQueryParameters3D _shotQuery;
     private Phase _phase;
@@ -41,6 +42,7 @@ public partial class TongueGrapple : Node3D
         _bodyShape = _player.GetNode<CollisionShape3D>("CollisionShape3D");
         _mouthAttachment = _player.GetNode<BoneAttachment3D>("VisualRoot/MouthAttachment");
         _mouth = _mouthAttachment.GetNode<Node3D>("TongueOrigin");
+        _reticle = _player.GetNode<Control>("TongueAimHUD/Center/Reticle");
         _shotQuery = new PhysicsRayQueryParameters3D { Exclude = [_player.GetRid()] };
 
         _tongue = new MeshInstance3D
@@ -57,14 +59,19 @@ public partial class TongueGrapple : Node3D
 
     public Vector3 GetAimPoint(Camera3D camera)
     {
-        Vector2 center = camera.GetViewport().GetVisibleRect().GetCenter();
-        _shotQuery.From = camera.ProjectRayOrigin(center);
+        Vector2 screenPoint = ReticleScreenPoint;
+        _shotQuery.From = camera.ProjectRayOrigin(screenPoint);
         float aimDistance = Range + _shotQuery.From.DistanceTo(_mouth.GlobalPosition);
-        _shotQuery.To = _shotQuery.From + camera.ProjectRayNormal(center) * aimDistance;
+        _shotQuery.To = _shotQuery.From + camera.ProjectRayNormal(screenPoint) * aimDistance;
         _shotQuery.CollisionMask = SurfaceMask;
         var hit = _player.GetWorld3D().DirectSpaceState.IntersectRay(_shotQuery);
         return hit.Count > 0 ? hit["position"].AsVector3() : _shotQuery.To;
     }
+
+    private Vector2 ReticleScreenPoint => _reticle.GetGlobalTransformWithCanvas() * (_reticle.Size * 0.5f);
+
+    public void FireAtReticle(Vector3 aimPoint, Camera3D camera) =>
+        Fire(aimPoint, camera.ProjectRayNormal(ReticleScreenPoint));
 
     public void Fire(Vector3 aimPoint, Vector3 cameraForward)
     {

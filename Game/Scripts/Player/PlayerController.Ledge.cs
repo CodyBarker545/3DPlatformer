@@ -4,19 +4,23 @@ using static PlayerMovement.MovementState;
 public partial class PlayerController
 {
     [ExportGroup("Ledge Movement")]
-    [Export(PropertyHint.Range, "0,1,0.01")] public float LedgeReach = 0.45f;
-    [Export(PropertyHint.Range, "0.1,2,0.01")] public float LedgeMaximumHeight = 1.1f;
+    [Export(PropertyHint.Range, "0,1,0.01")] public float LedgeReach = 0.60f;
+    [Export(PropertyHint.Range, "0.1,2,0.01")] public float LedgeMaximumHeight = 1.60f;
     [Export(PropertyHint.Range, "0.05,1,0.01")] public float LedgeMinimumHeight = 0.3f;
     [Export(PropertyHint.Range, "0.05,1,0.01")] public float LedgeCatchDuration = 0.2f;
     [Export(PropertyHint.Range, "0.05,1,0.01")] public float LedgeClimbDuration = 0.4f;
     [Export(PropertyHint.Range, "0,1,0.01")] public float LedgeRegrabCooldown = 0.2f;
     [Export(PropertyHint.Range, "0.02,0.5,0.01")] public float LedgeLandingClearance = 0.1f;
     [ExportGroup("Step Assistance")]
-    [Export(PropertyHint.Range, "0,0.3,0.01")] public float MaximumStepHeight = 0.2f;
+    [Export(PropertyHint.Range, "0,0.3,0.01")] public float MaximumStepHeight = 0.3f;
 
     private const float LedgeEdgeInset = 0.08f;
     private const float LedgeWallGap = 0.025f;
-    private const float HangHandHeight = 0.94f;
+    // Contact point in the Ledge_Hang clip at the frog's scene scale.
+    private const float HangHandHeight = 1.37f;
+    private const float HangVisualAdvance = 0.08f;
+    private const float HangGripHalfWidth = 0.26f;
+    private const float LedgeFaceProbeSpacing = 0.14f;
     private const float RegrabSeparation = 0.24f;
     private const float ContactTolerance = 0.045f;
     private const float ImminentWallContactTime = 0.09f;
@@ -29,7 +33,7 @@ public partial class PlayerController
     private PhysicsRayQueryParameters3D _ledgeRay;
     private KinematicCollision3D _stepCollision;
     private KinematicCollision3D _approachCollision;
-    private FrogLedgePose _ledgePose;
+    private Vector3 _visualRestPosition;
     private Ledge? _ledge;
     private Ledge? _releasedLedge;
     private Vector3 _releasedLedgePosition;
@@ -55,8 +59,7 @@ public partial class PlayerController
         _ledgeRay = new PhysicsRayQueryParameters3D { Exclude = [GetRid()] };
         _stepCollision = new KinematicCollision3D();
         _approachCollision = new KinematicCollision3D();
-        _ledgePose = new FrogLedgePose(_mesh,
-            _mesh.GetNode<Skeleton3D>("FrogHero/SmartRigArmature/Skeleton3D"));
+        _visualRestPosition = _mesh.Position;
     }
 
     private Godot.Collections.Dictionary LedgeRay(Vector3 from, Vector3 to)
@@ -119,10 +122,25 @@ public partial class PlayerController
 
     private bool TryFindLedge(Vector3 feet, Vector3 approach, float lowestCatchHeight, out Ledge ledge)
     {
+        // Bridge decks can sit entirely above a low wall ray, even within hand reach.
+        float lowestProbe = Mathf.Max(0.05f, lowestCatchHeight - ContactTolerance);
+        float reach = CapsuleRadius + LedgeReach;
+        if (TryFindLedgeAtHeight(feet, approach, lowestCatchHeight, lowestProbe, reach, out ledge))
+            return true;
+        for (float height = LedgeMaximumHeight; height > lowestProbe; height -= LedgeFaceProbeSpacing)
+        {
+            if (TryFindLedgeAtHeight(feet, approach, lowestCatchHeight, height, reach, out ledge))
+                return true;
+        }
+        return false;
+    }
+
+    private bool TryFindLedgeAtHeight(Vector3 feet, Vector3 approach, float lowestCatchHeight,
+        float probeHeight, float reach, out Ledge ledge)
+    {
         ledge = default;
-        float radius = CapsuleRadius;
-        Vector3 low = feet + Vector3.Up * Mathf.Max(0.05f, LedgeMinimumHeight - ContactTolerance);
-        var face = LedgeRay(low, low + approach * (radius + LedgeReach));
+        Vector3 probe = feet + Vector3.Up * probeHeight;
+        var face = LedgeRay(probe, probe + approach * reach);
         if (face.Count == 0)
             return false;
 
@@ -138,10 +156,9 @@ public partial class PlayerController
         Vector3 facePoint = face["position"].AsVector3();
         facePoint.Y = feet.Y;
         Vector3 nearTop = facePoint - outward * LedgeEdgeInset;
-        Vector3 landingProbe = facePoint - outward * (radius + LedgeEdgeInset);
+        float radius = CapsuleRadius;
         float top = feet.Y + LedgeMaximumHeight + ContactTolerance;
-        if (!TryLedgeTop(wall, nearTop, top, feet.Y, out Vector3 edgeSurface)
-            || !TryLedgeTop(wall, landingProbe, top, feet.Y, out Vector3 landingSurface))
+        if (!TryLedgeTop(wall, nearTop, top, feet.Y, out Vector3 edgeSurface))
             return false;
 
         float height = edgeSurface.Y - feet.Y;
@@ -149,6 +166,10 @@ public partial class PlayerController
             return false;
 
         Vector3 edge = facePoint with { Y = edgeSurface.Y };
+        if (!TryCenterLedgeGrip(wall, ref edge)
+            || !TryLedgeTop(wall, edge - outward * (radius + LedgeEdgeInset),
+                top, feet.Y, out Vector3 landingSurface))
+            return false;
         if (_releasedLedge is Ledge released && wall.Matches(released.Wall)
             && edge.DistanceSquaredTo(released.Edge) < RegrabSeparation * RegrabSeparation)
             return false;
@@ -175,18 +196,41 @@ public partial class PlayerController
         return true;
     }
 
-    private bool LedgeStillExists(Ledge ledge)
+    private bool TryCenterLedgeGrip(WallContact wall, ref Vector3 edge)
     {
-        Vector3 wallOffset = ledge.Wall.Direction * LedgeEdgeInset;
-        Vector3 justBelowEdge = ledge.Edge - Vector3.Up * ContactTolerance * 2f;
+        Vector3 handSpacing = Vector3.Up.Cross(wall.Direction) * HangGripHalfWidth;
+        bool firstHand = HasGripSurface(wall, edge + handSpacing);
+        bool secondHand = HasGripSurface(wall, edge - handSpacing);
+        if (firstHand && secondHand)
+            return true;
+        if (firstHand == secondHand)
+            return false;
+
+        // Shift toward the supported hand when approaching the end of a ledge.
+        Vector3 inward = firstHand ? handSpacing : -handSpacing;
+        if (!HasGripSurface(wall, edge + inward * 2f))
+            return false;
+        edge += inward;
+        return true;
+    }
+
+    private bool HasGripSurface(WallContact wall, Vector3 edge)
+    {
+        Vector3 wallOffset = wall.Direction * LedgeEdgeInset;
+        Vector3 justBelowEdge = edge - Vector3.Up * ContactTolerance;
         var face = LedgeRay(justBelowEdge + wallOffset, justBelowEdge - wallOffset);
-        if (face.Count == 0 || face["rid"].AsRid() != ledge.Wall.Collider
-            || face["normal"].AsVector3().Dot(ledge.Wall.Direction) < 0.9f
+        if (face.Count == 0 || face["rid"].AsRid() != wall.Collider
+            || face["normal"].AsVector3().Dot(wall.Direction) < 0.9f
             || face["position"].AsVector3().DistanceTo(justBelowEdge) > ContactTolerance)
             return false;
 
-        return TryLedgeTop(ledge.Wall, ledge.Edge - wallOffset,
-            ledge.Edge.Y + ContactTolerance, ledge.Edge.Y - ContactTolerance, out _)
+        return TryLedgeTop(wall, edge - wallOffset,
+            edge.Y + ContactTolerance, edge.Y - ContactTolerance, out _);
+    }
+
+    private bool LedgeStillExists(Ledge ledge)
+    {
+        return HasGripSurface(ledge.Wall, ledge.Edge)
             && TryLedgeTop(ledge.Wall, ledge.AboveLanding, ledge.LandingY + FeetOffset + ContactTolerance,
                 ledge.LandingY + FeetOffset - ContactTolerance, out _);
     }
@@ -200,6 +244,7 @@ public partial class PlayerController
         _ledgeMotionStart = GlobalPosition;
         _ledgeElapsed = _ledgePoseWeight = 0f;
         _movement.SetLedgeState(LedgeCatch);
+        ClearWallSlide();
         _wallContact = null;
         _wallJumpControlRemaining = 0f;
         Velocity = Vector3.Zero;
@@ -292,8 +337,8 @@ public partial class PlayerController
             }
         }
 
-        _ledgePoseWeight = Mathf.Lerp(_climbInitialPoseWeight, 1f, Mathf.Min(progress * 6f, 1f))
-            * (1f - EaseLedgeMotion(Mathf.Clamp((progress - 0.32f) / 0.60f, 0f, 1f)));
+        _ledgePoseWeight = _climbInitialPoseWeight
+            * (1f - EaseLedgeMotion(Mathf.Clamp(progress / 0.58f, 0f, 1f)));
         UpdateLedgePose(ledge, delta);
         return true;
     }
@@ -335,8 +380,8 @@ public partial class PlayerController
     private void UpdateLedgePose(Ledge ledge, float delta)
     {
         _lastLedgePosition = GlobalPosition;
-        FaceDirection(-ledge.Wall.Direction, Mathf.Min(TurnSpeed * delta, 1f));
-        _ledgePose.Restore();
+        ResetTurnaroundVisual();
+        FaceDirection(-ledge.Wall.Direction, GameplayState == LedgeHang ? 1f : Mathf.Min(TurnSpeed * delta, 1f));
         if (_animationState != PlayerAnimationState.Falling)
         {
             _animationTree.Set("parameters/Movement/Falling/blend_position", 0f);
@@ -344,8 +389,12 @@ public partial class PlayerController
             _animationPlayback.Travel("Falling");
             _animationState = PlayerAnimationState.Falling;
         }
-        _animationTree.Advance(GameplayState == LedgeHang ? 0.0 : delta);
-        _ledgePose.Apply(ledge.Edge, ledge.Wall.Direction, _ledgePoseWeight);
+        _mesh.GlobalPosition -= ledge.Wall.Direction * (HangVisualAdvance * _ledgePoseWeight);
+        _cameraArm.SetLedgeFocus(ledge.Wall.Direction, _ledgePoseWeight);
+        _animationTree.Set("parameters/LedgePose/blend_amount", _ledgePoseWeight);
+        _wallSlidePoseWeight = Mathf.MoveToward(_wallSlidePoseWeight, 0f, delta * 20f);
+        _animationTree.Set("parameters/WallSlidePose/blend_amount", _wallSlidePoseWeight);
+        _animationTree.Advance(delta);
         _tongue.UpdateVisual();
     }
 
@@ -356,23 +405,25 @@ public partial class PlayerController
             return false;
 
         Transform3D start = GlobalTransform;
-        if (!TestMove(start, horizontal, _stepCollision, safeMargin: SafeMargin)
-            || Walkable(_stepCollision.GetNormal()))
+        if (!TestMove(start, horizontal, _stepCollision, safeMargin: SafeMargin, maxCollisions: 4)
+            || !HasBlockingStepContact(horizontal))
             return false;
 
         float margin = SafeMargin * 2f;
         Vector3 rise = Vector3.Up * (MaximumStepHeight + margin);
         Vector3 raised = start.Origin + rise;
-        Vector3 over = raised + horizontal;
         Vector3 down = -rise - Vector3.Up * margin;
-        if (!PathIsClear(start.Origin, raised) || !PathIsClear(raised, over)
-            || !TestMove(start with { Origin = over }, down, _stepCollision, safeMargin: SafeMargin)
-            || !Walkable(_stepCollision.GetNormal()))
+        if (!PathIsClear(start.Origin, raised))
             return false;
 
-        float gainedHeight = rise.Y + _stepCollision.GetTravel().Y;
-        if (gainedHeight <= margin || gainedHeight > MaximumStepHeight + SafeMargin)
-            return false;
+        if (!HasStepLanding(raised, horizontal, down, margin))
+        {
+            // When the rounded capsule contacts a riser, its center can still be
+            // too far back for the downward sweep to register the tread as floor.
+            horizontal += horizontal.Normalized() * (CapsuleRadius * 0.35f);
+            if (!HasStepLanding(raised, horizontal, down, margin))
+                return false;
+        }
 
         Vector3 velocity = Velocity;
         MoveAndCollide(rise, safeMargin: SafeMargin);
@@ -381,5 +432,31 @@ public partial class PlayerController
         MoveAndCheckWall();
         Velocity = velocity with { Y = 0f };
         return true;
+    }
+
+    private bool HasBlockingStepContact(Vector3 horizontal)
+    {
+        // A single sweep can touch the current tread and the next riser.
+        for (int index = 0; index < _stepCollision.GetCollisionCount(); index++)
+        {
+            Vector3 normal = _stepCollision.GetNormal(index);
+            if (!Walkable(normal) && normal.Dot(horizontal) < 0f)
+                return true;
+        }
+        return false;
+    }
+
+    private bool HasStepLanding(Vector3 raised, Vector3 horizontal, Vector3 down, float margin)
+    {
+        Vector3 over = raised + horizontal;
+        if (!PathIsClear(raised, over)
+            || !TestMove(GlobalTransform with { Origin = over }, down, _stepCollision, safeMargin: SafeMargin)
+            || !Walkable(_stepCollision.GetNormal()))
+            return false;
+
+        float gainedHeight = raised.Y - GlobalPosition.Y + _stepCollision.GetTravel().Y;
+        float surfaceHeight = _stepCollision.GetPosition().Y - (GlobalPosition.Y + FeetOffset);
+        float heightLimit = MaximumStepHeight + SafeMargin;
+        return gainedHeight > margin && gainedHeight <= heightLimit && surfaceHeight <= heightLimit;
     }
 }

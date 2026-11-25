@@ -60,7 +60,8 @@ func wait_for_wall(direction: Vector3, limit: int = 90) -> bool:
 
 func launch_points_away(direction: Vector3) -> bool:
  var horizontal := Vector3(player.velocity.x, 0, player.velocity.z)
- return horizontal.is_equal_approx(direction * 6.0) and is_equal_approx(player.velocity.y, 9.0)
+ return (horizontal.is_equal_approx(direction * float(player.get("WallJumpHorizontalVelocity")))
+  and is_equal_approx(player.velocity.y, float(player.get("WallJumpVerticalVelocity"))))
 
 func grounded_wall() -> void:
  setup(Vector3(0, 0.1, 0))
@@ -90,7 +91,8 @@ func wall_chain() -> void:
  var playback: AnimationNodeStateMachinePlayback = player.get_node("AnimationTree").get("parameters/Movement/playback")
  check(playback.get_current_node() == &"JumpStart", "wall jump plays existing JumpStart")
  await frames(6)
- check(is_equal_approx(player.velocity.x, -6.0), "opposing input cannot cancel launch during lock")
+ check(is_equal_approx(player.velocity.x, -float(player.get("WallJumpHorizontalVelocity"))),
+  "opposing input cannot cancel launch during lock")
  Input.action_release("move_right")
  Input.action_press("move_left")
  Input.action_release("jump")
@@ -125,6 +127,27 @@ func buffered_wall() -> void:
   await frames()
  check(launch_points_away(Vector3.BACK), "buffered Space launches from forward wall while falling")
 
+func wall_kick_arc() -> void:
+ setup(Vector3(0, 7, 0))
+ box(Vector3(1.5, 8, 0), Vector3(1, 22, 12))
+ player.velocity = Vector3(8, 0, 0)
+ Input.action_press("move_right")
+ check(await wait_for_wall(Vector3.LEFT), "wall-kick range setup reaches the wall")
+ var origin := player.position
+ Input.action_press("jump")
+ await frames()
+ check(launch_points_away(Vector3.LEFT), "tap launches the frog up and away")
+ Input.action_release("jump")
+ var apex := player.position.y - origin.y
+ var separation := origin.x - player.position.x
+ for frame in 45:
+  await frames()
+  apex = maxf(apex, player.position.y - origin.y)
+  separation = maxf(separation, origin.x - player.position.x)
+ print("WALL KICK (tap, holding into wall): rise=%.3f m separation=%.3f m" % [apex, separation])
+ check(apex > 3.0, "a tapped wall kick rises over three meters")
+ check(separation > 2.35, "a wall kick carries away even with opposing input")
+
 func same_wall_recontact() -> void:
  setup(Vector3(0, 4, 0))
  box(Vector3(1.5, 8, 0), Vector3(1, 80, 12))
@@ -141,7 +164,7 @@ func same_wall_recontact() -> void:
  check(await wait_for_wall(Vector3.LEFT, 30), "steering regains control and reaches the same wall")
  Input.action_press("jump")
  await frames()
- check(player.velocity.y < 8, "recontact inside the cooldown cannot jump")
+ check(player.velocity.y < float(player.get("WallJumpVerticalVelocity")), "recontact inside the cooldown cannot jump")
  await frames(46)
  check(player.velocity.y < 0, "holding jump even after cooldown cannot retrigger")
  check(player.is_on_wall(), "still in contact after cooldown")
@@ -149,7 +172,35 @@ func same_wall_recontact() -> void:
  await frames()
  Input.action_press("jump")
  await frames()
- check(launch_points_away(Vector3.LEFT), "fresh press can launch after separation and cooldown")
+ check(not launch_points_away(Vector3.LEFT), "cooldown expiry cannot open a window during continued contact")
+ Input.action_release("jump")
+ Input.action_release("move_right")
+ Input.action_press("move_left")
+ await frames(8)
+ Input.action_release("move_left")
+ Input.action_press("move_right")
+ check(await wait_for_wall(Vector3.LEFT), "a new approach reaches the wall after cooldown")
+ Input.action_press("jump")
+ await frames()
+ check(launch_points_away(Vector3.LEFT), "fresh contact opens a new jump window")
+
+func timed_wall_slide() -> void:
+ setup(Vector3(0, 13, 0))
+ box(Vector3(1.5, 9, 0), Vector3(1, 40, 12))
+ player.velocity = Vector3(7, -6, 0)
+ Input.action_press("move_right")
+ check(await wait_for_wall(Vector3.LEFT), "falling approach reaches the slide wall")
+ check(player.IsWallSliding, "contact immediately opens the slide window")
+ await frames(5)
+ var tree: AnimationTree = player.get_node("AnimationTree")
+ check(tree.get("parameters/WallSlidePose/blend_amount") > 0.9, "wall pose is visible during the window")
+ check(player.velocity.y >= -3.6, "wall slide briefly brakes the fall")
+ await frames(14)
+ check(not player.IsWallSliding and player.is_on_wall(), "window expires during continued contact")
+ check(tree.get("parameters/WallSlidePose/blend_amount") < 0.01, "frog releases the wall pose")
+ Input.action_press("jump")
+ await frames()
+ check(player.velocity.y < -3.6, "a late jump press keeps falling")
 
 func inside_corner() -> void:
  setup(Vector3.ZERO)
@@ -161,7 +212,8 @@ func inside_corner() -> void:
  Input.action_press("jump")
  await frames()
  var horizontal := Vector3(player.velocity.x, 0, player.velocity.z)
- check(is_equal_approx(horizontal.length(), 6.0) and horizontal.dot(Vector3(-1, 0, 1)) >= 6.0,
+ var kick_speed := float(player.get("WallJumpHorizontalVelocity"))
+ check(is_equal_approx(horizontal.length(), kick_speed) and horizontal.dot(Vector3(-1, 0, 1)) >= kick_speed,
   "corner chooses an outward direction at the configured speed")
 
 func rejected_surfaces() -> void:
@@ -196,24 +248,36 @@ func grapple_wall() -> void:
  var arm: SpringArm3D = player.get_node("CameraPivot/SpringArm3D")
  var camera: Camera3D = arm.get_node("Camera3D")
  var tongue := player.get_node("TongueGrapple")
+ var hud: CanvasLayer = player.get_node("TongueAimHUD")
+ var reticle: Control = hud.get_node("Center/Reticle")
  var click := InputEventMouseButton.new()
  click.button_index = MOUSE_BUTTON_LEFT
  click.pressed = true
  check(click.is_action_pressed("tongue_grapple"), "left click maps to tongue grapple")
- if DisplayServer.get_name() == "headless":
-  # The dummy display cannot capture a mouse. Exercise the same camera aim and fire calls.
-  arm.rotation_degrees = Vector3.ZERO
-  await frames(3)
-  tongue.Fire(tongue.GetAimPoint(camera), -camera.global_basis.z)
+ var headless := DisplayServer.get_name() == "headless"
+ if headless:
+  # The dummy display cannot capture the mouse, so show the HUD directly.
+  player.set_process(false)
+  hud.show()
  else:
   var motion := InputEventMouseMotion.new()
   motion.relative = Vector2(160, -100)
   arm._UnhandledInput(motion)
   check(absf(arm.rotation_degrees.y) > 10 and absf(arm.rotation_degrees.x) < 1,
    "captured mouse motion still changes camera yaw and pitch")
-  arm.rotation_degrees = Vector3.ZERO
-  await frames(3)
-  check(player.get_node("TongueAimHUD").visible, "captured camera displays aim reticle")
+ arm.rotation_degrees = Vector3.ZERO
+ await frames(3)
+ var viewport := camera.get_viewport().get_visible_rect()
+ var reticle_center := reticle.get_global_transform_with_canvas() * (reticle.size * 0.5)
+ check(reticle_center.distance_to(viewport.position + viewport.size * Vector2(0.5, 0.4)) <= 1.0,
+  "the reticle is horizontally centered and clear of the character")
+ var aim: Vector3 = tongue.GetAimPoint(camera)
+ check(camera.unproject_position(aim).distance_to(reticle_center) <= 1.0,
+  "the camera aim ray passes through the displayed reticle")
+ if headless:
+  tongue.FireAtReticle(aim, camera)
+ else:
+  check(hud.visible, "captured camera displays aim reticle")
   Input.parse_input_event(click)
   Input.flush_buffered_events()
  check(await wait_for_wall(Vector3.BACK, 40), "left click aims, attaches, and pulls into wall contact")
@@ -223,7 +287,8 @@ func grapple_wall() -> void:
  check(launch_points_away(Vector3.BACK), "Space launches away after tongue pull")
  check(not tongue.IsAttached, "wall jump releases active attachment")
  await frames(4)
- check(player.velocity.z > 5.9, "released grapple does not pull back into wall")
+ check(player.velocity.z > float(player.get("WallJumpHorizontalVelocity")) - 0.1,
+  "released grapple does not pull back into wall")
 
 func run() -> void:
  root.add_child(IgnorePhysicalMouseMotion.new())
@@ -233,6 +298,8 @@ func run() -> void:
  await grounded_wall()
  await wall_chain()
  await buffered_wall()
+ await wall_kick_arc()
+ await timed_wall_slide()
  await same_wall_recontact()
  await inside_corner()
  await rejected_surfaces()
