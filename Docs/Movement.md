@@ -32,7 +32,19 @@ All settings are exposed on PlayerController.
 
 The long jump has an ideal apex of **0.93 m**, same-height airtime of **0.59 s**, and range of **10.1 m**, including faster gravity on descent. Tapping Space gives the full low arc. An undirected jump from a stationary crouch uses the normal jump.
 
-Current normal tuning is preserved: MoveSpeed 8.5, Acceleration 55, Deceleration 65, JumpVelocity 10, Gravity 24, TurnSpeed 16, AirAcceleration 55. Wall jumps start at 9 m/s upward and 6 m/s outward. Their control lock, recontact cooldown, wall-angle limit and input buffer are adjustable under **Wall Jump** on PlayerController.
+Current normal tuning is preserved: MoveSpeed 10, Acceleration 55, Deceleration 65, JumpVelocity 10, Gravity 24, TurnSpeed 16, AirAcceleration 55. Wall jumps start at 9 m/s upward and 6 m/s outward. Their control lock, recontact cooldown, wall-angle limit and input buffer are adjustable under **Wall Jump** on PlayerController.
+
+## Tuning menu
+
+Press **F1** in any level to change movement while playing. Debug builds only.
+
+- It lists every exported number on the player, tongue and camera, so a new export appears by itself. Animation-only groups can be hidden with `HiddenGroups`.
+- The top shows how far each move goes with the current values. `MovementReach.cs` runs the real movement rules, and matched the measured player to within 5 cm.
+- Click the game to play with the menu open, and press Esc to get the mouse back.
+- **Save** keeps one set of changes on this computer and **Load saved** brings it back. Changes also survive a level reload, but not closing the game.
+- **Copy changes** lists old and new values. The menu never edits the project: make a value permanent in the script or scene, then rerun the checks.
+
+Code: `Game/Scripts/Debug/`. Checks: `MovementMenuRuntimeCheck.gd` and `MovementReachTests.cs`.
 
 ## Integration and scope
 
@@ -40,7 +52,7 @@ PlayerMovement owns gameplay state and velocity calculations independently of sc
 
 The capsule and character appearance are unchanged. Because standing and crouching use the same capsule, no separate stand-up clearance query is required. Crouching does not let the character fit through lower gaps in this version.
 
-The existing Locomotion, JumpStart, JumpRise, Falling and Landing states remain intact. Crouching and sliding both play CrouchEnter (CrouchToStand backward), looping CrouchIdle, and CrouchExit (CrouchToStand forward). Entry starts immediately when a running slide begins, with a 0.22-second transition. Quick toggles reverse from the current transition pose. Jumping interrupts crouch immediately; landing finishes before entering crouch. LongJump uses the existing jump/falling/landing sequence, starting JumpStart once on launch. Dedicated slide/long-jump clips remain future work. See `CrouchAnimations.md` for the imported crouch clips and validation.
+CrouchEnter takes one sixth of a second. CrouchIdle holds its final pose and CrouchExit reverses it. Quick toggles reverse from the current transition pose. The slide plays over this sequence and blends back to the same held crouch as the frog brakes from 4 to 0.75 m/s at default settings. Jumping interrupts the pose immediately. See [FrogHero](FrogHero.md) for the clips and rebuild steps.
 
 ## Files
 

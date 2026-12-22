@@ -1,0 +1,53 @@
+# Project instructions
+
+3D platformer in Godot 4.7.2 .NET with C#. The hero is a frog; his tongue is both movement and weapon. One part-time developer, free tools. The current goal is all core mechanics in greybox.
+
+These rules apply to every AI tool working here. Keep this file under 100 lines: it loads into every session. Detail belongs in the linked docs.
+
+**Tone:** the dark, inked, stormy look is a visual style only. The game is a fun, energetic platformer, not a scary or creepy one. Do not add horror, scares or dread to gameplay, story, enemies or sound.
+
+## Read only what the task needs
+
+| Task | Read |
+| --- | --- |
+| Rules, mechanics, enemies, collectibles | `Docs/GameDesign.md` |
+| Code | `Docs/Technology.md`, then the mechanic's own doc such as `Docs/Movement.md` |
+| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/Playground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md` |
+| Planning, handing out work, switching tools | `Docs/Studio/orchestrator.md`, `Docs/Handoff.md` |
+| Models, textures, light, zones | `Docs/ArtDirection.md`, then the one page in `Docs/Art/` it points to |
+| Character models | `Docs/Studio/modeler.md`, `Docs/FrogHero.md` |
+| Character animation | `Docs/Studio/animator.md`, `Docs/FrogHero.md` |
+| Particles, shake, impact feedback | `Docs/Effects.md` |
+| Audio | `Docs/SoundDirection.md` |
+| What to do next | `Docs/Roadmap.md` |
+
+Each role has a playbook in `Docs/Studio/`. When working in a role, read its playbook first. The main session is the orchestrator; read its playbook for anything bigger than a small fix.
+
+`Docs/Archive/` holds documents from the earlier ant and Dream Bank game. Do not read or build from it unless asked. `Docs/GameDesign.md` lists the few requirements that still apply.
+
+## Commands
+
+- All checks: `python Tools/run_checks.py`
+- Unit tests plus matching engine checks: `python Tools/run_checks.py Ledge WallJump`
+- Build only: `dotnet build Game/PlayerScene.csproj`
+
+Logs go to `Temp/checks/`. Known failures are listed in `Docs/Roadmap.md`; do not add to them, and do not loosen a check to make it pass.
+
+## Rules
+
+- Settle nothing marked **Open** in `Docs/GameDesign.md` on your own. Ask the developer, then record the answer in `Docs/Decisions.md`.
+- Put tuning values in `[Export]` properties. Changing a movement value can break levels built around it, so rerun the traversal checks.
+- `Tools/build_*.py` scripts overwrite the scenes they build. `build_movement_playground.py` rebuilds `test_level.tscn` from an older copy and drops later edits. Read a builder and check `git diff` before running it.
+- The Godot editor may be open. Tell the developer which scenes you changed on disk so they reload them instead of saving over them.
+- Commit `.uid` and `.import` files with the files they belong to. Never edit `Game/.godot/`.
+- Do not edit `Game/addons/`; it is third-party code.
+- Every asset that enters `Game/` gets a row in `Docs/AssetCredits.md`. Nothing from `SourceAssets/Music` may be used.
+- Do not commit, push, or delete assets without the developer's yes. Offer to commit once a job is checked.
+- Keep drive C clear; it is nearly full. Files the game needs go in this project on D. Everything else large, such as test copies, renders, captures and downloads, goes in `F:\PlatformerScratch`; delete your own when done. F is a portable drive: if it is missing, use the project's `Temp/`.
+
+## Finish a task
+
+1. Run the relevant checks and report real results, including failures.
+2. Add what needs a human playtest to `Docs/Playtests.md`. Say "built" or "checked"; only the developer approves.
+3. Update the doc that describes what you changed.
+4. If you learned something that would have changed how you worked, add one line under **Lessons** in the role's playbook.

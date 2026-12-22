@@ -1,0 +1,43 @@
+# Animator
+
+**Owns:** the frog's clips and later enemy clips, `Game/Assets/Characters/Frog/*Animations.tres`, the AnimationTree in `Game/Scenes/Player/PlayerController.tscn`, and the animation mapping in `Docs/FrogHero.md`.
+
+## How to work
+
+1. Read `Docs/FrogHero.md` for what each state plays today.
+2. See the clips first: `python Tools/build_animation_viewer.py` writes `Temp/FrogAnimations/viewer.html`, with every clip playing at real speed. Add new libraries and in-game clips to the lists in that script and in `Tools/render_animations.gd`.
+3. Put a new or changed clip in its own `.tres` library, as `IdleAnimations.tres` and `AirDashAnimations.tres` do. This leaves `FrogHero.glb` alone and works on any model with the same 32 bones.
+4. Author character motion in Blender through the Blender MCP tools, and judge it there with `look` in `frames` mode, from behind. Scripts are for wiring and small procedural clips such as `Tools/build_idle_animation.gd`.
+   - Work in `SourceAssets/Characters/Frog/Model/FrogHeroAnimations.blend`, or another copy. Never save over `FrogHero.blend`, a `Punk*` file or any other original.
+   - Before opening it, check `bpy.data.filepath` and `bpy.data.is_dirty`. If the developer has unsaved changes, do not open yours.
+   - Make new actions with a fake user and leave existing ones alone. Confirm `bpy.data.filepath` is your copy before every save. Reopen the developer's file when done.
+   - The text block `pose_tools.py` in that file has the helpers used so far: turn, point, two-bone IK and keying.
+   - Convert with `python Tools/convert_blender_actions.py`. Add new actions to `CLIPS` there.
+5. Library clips are added in `PlayerController._Ready`. State choice stays in tested C#, not in the scene.
+
+## What good looks like
+
+- Input wins. No clip delays a jump, dash, crouch or tongue shot.
+- Key poses read as a silhouette from behind, at gameplay camera distance.
+- Planted feet stay planted, loops close, and clips stay in place. The controller moves the body.
+- Overlap sells it: hands and head arrive a little after the body.
+- He is confident and playful.
+
+## Done when
+
+- `python Tools/run_checks.py Idle Crouch Movement` passes, plus the check for the state you changed.
+- You have watched it from the gameplay camera, including the blends in and out.
+- The mapping in `Docs/FrogHero.md` is current.
+
+## Lessons
+
+Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+
+- 2026-12-22: Check toe height halfway through a slide blend. Matching ankle positions can hide opposite leg twists. Seed the slide IK from the held crouch rotations.
+
+- 2026-12-21: The model's `Idle` clip is the Jig, cleaned up to loop in place. The raw `Jig` clip drifts and does not close.
+- 2026-12-21: Shots start from the mouth, so any pose that moves the head moves the shot. Layer reactions after `TongueGrapple.CaptureShotOrigin`, and compare trajectories with the pose on and off.
+- 2026-12-21: The tongue is out for about 10 ticks and seen from behind the hat. Judge its shapes on a contact sheet from the gameplay camera first; the side view flatters it.
+- 2026-12-22: The Newfie frog's mouth curves up at rest, so a mild frown still reads as a grin. Probe extreme face poses on one sheet first, then judge each face on a body clip, because a tipped head changes how the mouth reads.
+- 2026-12-22: Launch speed applies on the jump's first tick, so a takeoff clip gets about 0.06 s of squat before it must stretch. A longer squat plays while he is already rising and looks weak.
+- 2026-12-22: The sweater's `Hang` and `Slide` shapes are each fitted to one pose. After changing the hang or the slide, rebuild them with `export_game.py`, or the wool crumples.

@@ -10,7 +10,7 @@ The 64 x 68 metre playground uses a central teal hub with visible north, east an
 | --- | --- |
 | Hub and green north garden | Running, braking, ordinary jumps, accessible ramp traversal and route choice. |
 | Violet upper loop | East switchbacks, narrow bridge, three 0.8 m lookout steps, precision landings and deliberate drops. |
-| Northern advanced spur | 1.8 m gaps with 0.7–1 m rises, a +2.6 m wall-jump plinth, then descending pads back to the middle route. |
+| Northern advanced spur | 1.8 m gaps with 0.7â€“1 m rises, a +2.6 m wall-jump plinth, then descending pads back to the middle route. |
 | Orange lower momentum loop | Run-up, slide timing arch, 6 m long-jump gap and optional 6.8 m gap to a +0.3 m landing. A southern return and eastern ramp reconnect to the hub. |
 | Middle terrace | Two moving gates with a safe edge bypass, plus the existing slow ferry connecting the western islands and dock. |
 | Western courtyard and meadow | Hidden exploration pocket, stairs, landing recovery and ramps back to upper routes. |
@@ -21,8 +21,8 @@ Nine gold dream motes mark optional exploration locations. They use a small sess
 
 These are the current controller values, not new tuning. No player, camera script, rig or animation was changed for this level.
 
-- Run speed 8.5 m/s; acceleration 55, braking 65 and air acceleration 55 m/s².
-- Ordinary jump: initial vertical speed 10 m/s, gravity 24 m/s². Ideal rise 2.08 m; same-height flight 0.833 s and full-speed travel 7.08 m.
+- Run speed 10 m/s; acceleration 55, braking 65 and air acceleration 55 m/sÂ².
+- Ordinary jump: initial vertical speed 10 m/s, gravity 24 m/sÂ². Ideal rise 2.08 m; same-height flight 0.833 s and full-speed travel 7.08 m.
 - Wall jump: 9 m/s upward and 6 m/s horizontally away from the contacted wall. For the advanced plinth, jump into its side, press Space on contact, then steer back to land on top.
 - Long jump: 17 m/s horizontally and 5.8 m/s upward. Ideal rise is 0.93 m and level travel is 10.1 m. The raised advanced landing allows about 9.3 m of travel before descending through its top.
 - Slide entry requires 4 m/s, friction is 12 and steering is 60 degrees/second. Long-jump steering is 60 degrees/second within 35 degrees of launch.
