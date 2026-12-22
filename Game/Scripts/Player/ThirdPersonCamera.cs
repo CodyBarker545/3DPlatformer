@@ -52,7 +52,7 @@ public partial class ThirdPersonCamera : SpringArm3D
 			_pitch = Mathf.Clamp(
 				_pitch,
 				MinPitch,
-				MaxPitch
+				Mathf.Max(MinPitch, MaxPitch)
 			);
 
 			RotationDegrees = new Vector3(

@@ -244,6 +244,7 @@ public partial class PlayerController
         _ledgeMotionStart = GlobalPosition;
         _ledgeElapsed = _ledgePoseWeight = 0f;
         _movement.SetLedgeState(LedgeCatch);
+        _animationTree.Set("parameters/LedgeHangStart/seek_request", 0.0);
         ClearWallSlide();
         _wallContact = null;
         _wallJumpControlRemaining = 0f;
@@ -327,7 +328,7 @@ public partial class PlayerController
                 _ledge = null;
                 _movement.ResetAirborneMovement();
                 UpdateAnimation(delta, false, false);
-                _tongue.UpdateVisual();
+                DrawTongue();
                 return true;
             }
             if (progress >= 1f)
@@ -394,8 +395,8 @@ public partial class PlayerController
         _animationTree.Set("parameters/LedgePose/blend_amount", _ledgePoseWeight);
         _wallSlidePoseWeight = Mathf.MoveToward(_wallSlidePoseWeight, 0f, delta * 20f);
         _animationTree.Set("parameters/WallSlidePose/blend_amount", _wallSlidePoseWeight);
-        _animationTree.Advance(delta);
-        _tongue.UpdateVisual();
+        AdvancePose(delta, Mathf.Max(_ledgePoseWeight, _wallSlidePoseWeight));
+        DrawTongue();
     }
 
     private bool TrySmallStep(float delta)

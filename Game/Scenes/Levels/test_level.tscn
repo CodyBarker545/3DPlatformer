@@ -2,11 +2,12 @@
 
 [ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_orange.tres" id="4_k8g1k"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="6_k8g1k"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/GrappleWorks.tscn" id="grapple_works"]
 [ext_resource type="Script" uid="uid://s28lswed8ann" path="res://Scripts/Levels/Playground.cs" id="level"]
 [ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
 [ext_resource type="PackedScene" uid="uid://ndw4lrsxea1g" path="res://Scenes/Player/PlayerController.tscn" id="player"]
 [ext_resource type="Script" uid="uid://0rfi3rqw7l0e" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
-[ext_resource type="PackedScene" path="res://Scenes/Levels/GrappleWorks.tscn" id="grapple_works"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/TongueGauntlet.tscn" id="tongue_gauntlet"]
 
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
@@ -723,6 +724,8 @@ parameters/Movement/Falling/blend_position = 0.0
 parameters/Movement/JumpRise/blend_position = 0.0
 parameters/Movement/JumpStart/blend_position = 0.0
 parameters/Movement/Locomotion/1/Pace/scale = 1.0
+parameters/LedgeHangStart/seek_request = -1.0
+parameters/WallSlideStart/seek_request = -1.0
 
 [node name="Center" parent="Player/TongueAimHUD" index="0"]
 anchors_preset = -1
@@ -1939,10 +1942,33 @@ polygon = PackedVector2Array(0, 0, 0, 0.49166197, 1.7500248, 0.49166197, 1.75002
 depth = 2.4742138
 material = ExtResource("4_k8g1k")
 script = ExtResource("6_k8g1k")
-total_height = 3.9332957564630004
-total_depth = 14.000198318596155
+total_height = 3.933295756463
+total_depth = 14.000198318596157
 width = 2.474213950921877
 
-[node name="GrappleWorks" parent="." instance=ExtResource("grapple_works")]
+[node name="GrappleWorks" parent="." unique_id=1758238802 instance=ExtResource("grapple_works")]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=345606911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 38.449314)
+
+[node name="Box" type="CSGBox3D" parent="Node3D" unique_id=2108362540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, -2.5093012, -0.011642456)
+use_collision = true
+size = Vector3(8.5, 1, 10.853401)
+material = ExtResource("4_k8g1k")
+
+[node name="Box_02" type="CSGBox3D" parent="Node3D" unique_id=1863427888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7452393, 1.9953494, 5.8051453)
+use_collision = true
+size = Vector3(8.5095215, 10.009301, 1)
+material = ExtResource("4_k8g1k")
+
+[node name="Box_03" type="CSGBox3D" parent="Node3D" unique_id=1947969721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7663915, 6.486989, 9.947453)
+use_collision = true
+size = Vector3(8.4672165, 1.026861, 7.206463)
+material = ExtResource("4_k8g1k")
+
+[node name="TongueGauntlet" parent="." unique_id=421861373 instance=ExtResource("tongue_gauntlet")]
 
 [editable path="Player"]

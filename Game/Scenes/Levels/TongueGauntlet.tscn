@@ -1,0 +1,487 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.33, 0.37, 0.43, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.24, 0.42, 0.46, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+roughness = 0.82
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Void"]
+albedo_color = Color(0.07, 0.09, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="BoxShape3D" id="PadShape"]
+size = Vector3(2.6, 0.6, 2.6)
+
+[sub_resource type="BoxMesh" id="PadMesh"]
+material = SubResource("Tongue")
+size = Vector3(2.6, 0.6, 2.6)
+
+[node name="TongueGauntlet" type="Node3D"]
+
+[node name="Trailhead" type="Node3D" parent="."]
+
+
+[node name="LilyHops" type="Node3D" parent="."]
+
+
+[node name="Slalom" type="Node3D" parent="."]
+
+
+[node name="OverTheTop" type="Node3D" parent="."]
+
+
+[node name="Ricochet" type="Node3D" parent="."]
+
+
+[node name="LongWayHome" type="Node3D" parent="."]
+
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+
+[node name="Rewards" type="Node3D" parent="."]
+
+
+[node name="Abyss" type="CSGBox3D" parent="."]
+position = Vector3(-100, -7.5, 4)
+size = Vector3(150, 0.1, 44)
+material = SubResource("Void")
+
+[node name="TrailheadDeck" type="CSGBox3D" parent="Trailhead"]
+position = Vector3(-36, -2.3, 0)
+use_collision = true
+size = Vector3(8, 0.6, 8)
+material = SubResource("Deck")
+
+[node name="Title" type="Label3D" parent="Trailhead"]
+position = Vector3(-33.5, 1.6, -3.6)
+billboard = 1
+pixel_size = 0.0055
+text = "TONGUE GAUNTLET\nPink = shoot it. Click / E."
+font_size = 53
+outline_size = 12
+
+[node name="LilyInstructions" type="Label3D" parent="Trailhead"]
+position = Vector3(-39.2, 1.2, 3.4)
+billboard = 1
+pixel_size = 0.0055
+text = "1  LILY HOPS\nThe pads are too far to jump.\nShoot the pad tops, chain them fast. Pad 3 drifts."
+font_size = 45
+outline_size = 12
+
+[node name="Pad1" type="CSGBox3D" parent="LilyHops"]
+position = Vector3(-48, -1.3, 0)
+use_collision = true
+size = Vector3(2.6, 0.6, 2.6)
+material = SubResource("Tongue")
+
+[node name="Pad1Number" type="Label3D" parent="LilyHops"]
+position = Vector3(-48, 0.6, 0)
+billboard = 1
+pixel_size = 0.0055
+text = "1"
+font_size = 68
+outline_size = 12
+
+[node name="Pad2" type="CSGBox3D" parent="LilyHops"]
+position = Vector3(-57.5, -0.3, 3)
+use_collision = true
+size = Vector3(2.6, 0.6, 2.6)
+material = SubResource("Tongue")
+
+[node name="Pad2Number" type="Label3D" parent="LilyHops"]
+position = Vector3(-57.5, 1.6, 3)
+billboard = 1
+pixel_size = 0.0055
+text = "2"
+font_size = 68
+outline_size = 12
+
+[node name="Pad4" type="CSGBox3D" parent="LilyHops"]
+position = Vector3(-76.5, 1.7, 0)
+use_collision = true
+size = Vector3(2.6, 0.6, 2.6)
+material = SubResource("Tongue")
+
+[node name="Pad4Number" type="Label3D" parent="LilyHops"]
+position = Vector3(-76.5, 3.6, 0)
+billboard = 1
+pixel_size = 0.0055
+text = "4"
+font_size = 68
+outline_size = 12
+
+[node name="Pad3" type="AnimatableBody3D" parent="LilyHops"]
+position = Vector3(-67, 0.7, -3)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 0, 6)
+OneWaySeconds = 1.6
+DockPauseSeconds = 0.45
+
+[node name="Collision" type="CollisionShape3D" parent="LilyHops/Pad3"]
+shape = SubResource("PadShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="LilyHops/Pad3"]
+mesh = SubResource("PadMesh")
+
+[node name="Number" type="Label3D" parent="LilyHops/Pad3"]
+position = Vector3(0, 1.9, 0)
+billboard = 1
+pixel_size = 0.0055
+text = "3"
+font_size = 68
+outline_size = 12
+
+[node name="LilyLanding" type="CSGBox3D" parent="LilyHops"]
+position = Vector3(-89, 2.3, 0)
+use_collision = true
+size = Vector3(8, 0.6, 8)
+material = SubResource("Deck")
+
+[node name="LilyLandingSupport" type="CSGBox3D" parent="LilyHops"]
+position = Vector3(-89, -2.5, 0)
+use_collision = true
+size = Vector3(1.8, 9, 1.8)
+material = SubResource("Concrete")
+
+[node name="SlalomInstructions" type="Label3D" parent="LilyHops"]
+position = Vector3(-91.5, 6, -3.4)
+billboard = 1
+pixel_size = 0.0055
+text = "2  SLALOM\nZip a wall, KICK (Space), whip the camera,\nshoot the next wall at the top of the kick.\nThe rows are too far apart to zip straight across."
+font_size = 45
+outline_size = 12
+
+[node name="Wall1" type="CSGBox3D" parent="Slalom"]
+position = Vector3(-99, 4.5, 6.3)
+use_collision = true
+size = Vector3(4, 7, 0.6)
+material = SubResource("Tongue")
+
+[node name="Wall1Number" type="Label3D" parent="Slalom"]
+position = Vector3(-99, 8.9, 5.67)
+billboard = 1
+pixel_size = 0.0055
+text = "1"
+font_size = 68
+outline_size = 12
+
+[node name="Wall2" type="CSGBox3D" parent="Slalom"]
+position = Vector3(-106, 5.5, -6.3)
+use_collision = true
+size = Vector3(4, 7, 0.6)
+material = SubResource("Tongue")
+
+[node name="Wall2Number" type="Label3D" parent="Slalom"]
+position = Vector3(-106, 9.9, -5.67)
+billboard = 1
+pixel_size = 0.0055
+text = "2"
+font_size = 68
+outline_size = 12
+
+[node name="Wall3" type="CSGBox3D" parent="Slalom"]
+position = Vector3(-113, 6.5, 6.3)
+use_collision = true
+size = Vector3(4, 7, 0.6)
+material = SubResource("Tongue")
+
+[node name="Wall3Number" type="Label3D" parent="Slalom"]
+position = Vector3(-113, 10.9, 5.67)
+billboard = 1
+pixel_size = 0.0055
+text = "3"
+font_size = 68
+outline_size = 12
+
+[node name="Wall4" type="CSGBox3D" parent="Slalom"]
+position = Vector3(-120, 7.5, -6.3)
+use_collision = true
+size = Vector3(4, 7, 0.6)
+material = SubResource("Tongue")
+
+[node name="Wall4Number" type="Label3D" parent="Slalom"]
+position = Vector3(-120, 11.9, -5.67)
+billboard = 1
+pixel_size = 0.0055
+text = "4"
+font_size = 68
+outline_size = 12
+
+[node name="Wall5" type="CSGBox3D" parent="Slalom"]
+position = Vector3(-127, 8.5, 6.3)
+use_collision = true
+size = Vector3(4, 7, 0.6)
+material = SubResource("Tongue")
+
+[node name="Wall5Number" type="Label3D" parent="Slalom"]
+position = Vector3(-127, 12.9, 5.67)
+billboard = 1
+pixel_size = 0.0055
+text = "5"
+font_size = 68
+outline_size = 12
+
+[node name="SlalomLanding" type="CSGBox3D" parent="Slalom"]
+position = Vector3(-137, 8.7, 0)
+use_collision = true
+size = Vector3(8, 0.6, 8)
+material = SubResource("Deck")
+
+[node name="SlalomLandingSupport" type="CSGBox3D" parent="Slalom"]
+position = Vector3(-137, 0.7, 0)
+use_collision = true
+size = Vector3(1.8, 15.4, 1.8)
+material = SubResource("Concrete")
+
+[node name="OverInstructions" type="Label3D" parent="Slalom"]
+position = Vector3(-139.5, 12.4, -3.4)
+billboard = 1
+pixel_size = 0.0055
+text = "3  OVER THE TOP\nThe ledge is hidden behind the wall.\nZip high on the wall, kick back,\nshoot over it at the peak."
+font_size = 45
+outline_size = 12
+
+[node name="BlindWall" type="CSGBox3D" parent="OverTheTop"]
+position = Vector3(-147.3, 12.25, 0)
+use_collision = true
+size = Vector3(1.2, 6.5, 6)
+material = SubResource("Tongue")
+
+[node name="BlindWallNumber" type="Label3D" parent="OverTheTop"]
+position = Vector3(-146.2, 16.6, -3.6)
+billboard = 1
+pixel_size = 0.0055
+text = "1"
+font_size = 68
+outline_size = 12
+
+[node name="OverLanding" type="CSGBox3D" parent="OverTheTop"]
+position = Vector3(-156, 20.2, 0)
+use_collision = true
+size = Vector3(8, 0.6, 8)
+material = SubResource("Deck")
+
+[node name="OverLandingSupport" type="CSGBox3D" parent="OverTheTop"]
+position = Vector3(-156, 6.45, 0)
+use_collision = true
+size = Vector3(1.8, 26.9, 1.8)
+material = SubResource("Concrete")
+
+[node name="HiddenLip" type="CSGBox3D" parent="OverTheTop"]
+position = Vector3(-151.75, 19.5, 0)
+use_collision = true
+size = Vector3(0.5, 2, 6)
+material = SubResource("Tongue")
+
+[node name="HiddenLipBand" type="CSGBox3D" parent="OverTheTop"]
+position = Vector3(-151.49, 20.2, 0)
+size = Vector3(0.02, 0.18, 6)
+material = SubResource("Gold")
+
+[node name="HiddenLipNumber" type="Label3D" parent="OverTheTop"]
+position = Vector3(-151, 21.8, -3.6)
+billboard = 1
+pixel_size = 0.0055
+text = "2"
+font_size = 68
+outline_size = 12
+
+[node name="RicochetInstructions" type="Label3D" parent="OverTheTop"]
+position = Vector3(-158, 24, -3.4)
+billboard = 1
+pixel_size = 0.0055
+text = "4  RICOCHET SHAFT\nSouth, north, south, summit.\nEvery kick needs a 180 camera turn. No kick = out of range."
+font_size = 45
+outline_size = 12
+
+[node name="Panel1" type="CSGBox3D" parent="Ricochet"]
+position = Vector3(-170, 22, -6.3)
+use_collision = true
+size = Vector3(4, 1.6, 0.6)
+material = SubResource("Tongue")
+
+[node name="Panel1Number" type="Label3D" parent="Ricochet"]
+position = Vector3(-167.2, 22.3, -5.355)
+billboard = 1
+pixel_size = 0.0055
+text = "1"
+font_size = 68
+outline_size = 12
+
+[node name="Panel2" type="CSGBox3D" parent="Ricochet"]
+position = Vector3(-170, 30, 6.3)
+use_collision = true
+size = Vector3(4, 1.6, 0.6)
+material = SubResource("Tongue")
+
+[node name="Panel2Number" type="Label3D" parent="Ricochet"]
+position = Vector3(-167.2, 30.3, 5.355)
+billboard = 1
+pixel_size = 0.0055
+text = "2"
+font_size = 68
+outline_size = 12
+
+[node name="Panel3" type="CSGBox3D" parent="Ricochet"]
+position = Vector3(-170, 38, -6.3)
+use_collision = true
+size = Vector3(4, 1.6, 0.6)
+material = SubResource("Tongue")
+
+[node name="Panel3Number" type="Label3D" parent="Ricochet"]
+position = Vector3(-167.2, 38.3, -5.355)
+billboard = 1
+pixel_size = 0.0055
+text = "3"
+font_size = 68
+outline_size = 12
+
+[node name="Summit" type="CSGBox3D" parent="Ricochet"]
+position = Vector3(-170, 44.7, 10)
+use_collision = true
+size = Vector3(8, 0.6, 8)
+material = SubResource("Deck")
+
+[node name="SummitLip" type="CSGBox3D" parent="Ricochet"]
+position = Vector3(-170, 44, 5.75)
+use_collision = true
+size = Vector3(6, 2, 0.5)
+material = SubResource("Tongue")
+
+[node name="SummitLipBand" type="CSGBox3D" parent="Ricochet"]
+position = Vector3(-170, 44.7, 5.49)
+size = Vector3(6, 0.18, 0.02)
+material = SubResource("Gold")
+
+[node name="SummitNumber" type="Label3D" parent="Ricochet"]
+position = Vector3(-166.4, 46, 5.5)
+billboard = 1
+pixel_size = 0.0055
+text = "4"
+font_size = 68
+outline_size = 12
+
+[node name="SummitSign" type="Label3D" parent="Ricochet"]
+position = Vector3(-172.5, 47.6, 12.5)
+billboard = 1
+pixel_size = 0.0055
+text = "SUMMIT\nRide the long ramp east to get home."
+font_size = 53
+outline_size = 12
+
+[node name="Ramp" type="CSGBox3D" parent="LongWayHome"]
+position = Vector3(-99.0993, 21.2169, 10)
+rotation = Vector3(0, 0, -0.337339)
+use_collision = true
+size = Vector3(142.404, 0.6, 4)
+material = SubResource("Concrete")
+
+[node name="GauntletStart" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-37.5, -2, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/GauntletStart"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/GauntletStart"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/GauntletStart"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="LilyHops" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-87.5, 2.6, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/LilyHops"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/LilyHops"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/LilyHops"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Slalom" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-135.5, 9, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Slalom"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Slalom"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Slalom"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="OverTheTop" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-153.6, 20.5, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/OverTheTop"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/OverTheTop"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/OverTheTop"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Summit" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-170, 45, 7)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Summit"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Summit"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Summit"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="SlalomMote" parent="Rewards" instance=ExtResource("mote")]
+position = Vector3(-113.5, 10.2, 0)
+
+[node name="BlindWallMote" parent="Rewards" instance=ExtResource("mote")]
+position = Vector3(-147.3, 16.3, 0)
+
+[node name="SummitMote" parent="Rewards" instance=ExtResource("mote")]
+position = Vector3(-167.5, 45.8, 12.5)

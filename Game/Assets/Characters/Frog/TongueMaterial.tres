@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2ydpjfsu6msw"]
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.17, 0.02, 0.07, 1)
+grow = true
+grow_amount = 0.012
+
+[resource]
+resource_name = "Wet tongue with an ink edge"
+next_pass = SubResource("Ink")
+vertex_color_use_as_albedo = true
+metallic_specular = 0.7
+roughness = 0.22
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.4

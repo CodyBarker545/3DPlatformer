@@ -8,6 +8,10 @@ var failures := 0
 var standing_hips := Vector3.ZERO
 var prior_hips := Vector3.ZERO
 var held_hips := Vector3.ZERO
+var held_pose := {}
+var previous_weight := 0.0
+var saw_slide := false
+var saw_settle := false
 var character_model: Node3D
 var original_model_transform: Transform3D
 
@@ -78,13 +82,30 @@ func capture(label: String) -> void:
 
 func _physics_process(_delta: float) -> void:
 	tick += 1
+	if tick > 300:
+		var weight: float = player.get_node("AnimationTree").get("parameters/SlidePose/blend_amount")
+		if weight > 0.99:
+			saw_slide = true
+		if saw_slide and weight < 0.9 and weight > 0.1 and player.get("GameplayState") == 2:
+			saw_settle = true
+			for side in ["Left", "Right"]:
+				var toe: String = "mixamorig_" + side + "ToeBase"
+				check(absf(bone_position(toe).y - held_pose[toe].y) < 0.025,
+					side + " toes stay level during the slide blend")
+		if saw_slide and player.get("GameplayState") == 1:
+			check(saw_settle, "slide eases out while still moving")
+			check(previous_weight < 0.05 and weight < 0.001, "slide ends at full crouch weight")
+			for bone in held_pose:
+				check(bone_position(bone).distance_to(held_pose[bone]) < 0.005, bone + " matches the held crouch")
+			saw_slide = false
+		previous_weight = weight
 	match tick:
 		30:
 			standing_hips = hips()
 			capture("Standing")
 			Input.action_press("crouch")
 		31:
-			check(playback.get_current_node() == &"CrouchEnter", "crouch plays takeoff compression")
+			check(playback.get_current_node() == &"CrouchEnter", "crouch starts its compression")
 		37:
 			capture("CrouchEnter")
 		65:
@@ -99,13 +120,16 @@ func _physics_process(_delta: float) -> void:
 				check(wrist.y < shoulder.y - 0.06 and wrist.y < elbow.y - 0.06,
 					"crouch " + side + " arm bends down instead of sticking sideways")
 			held_hips = hips()
+			for part in ["Hips", "LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase", "LeftHand", "RightHand", "Head"]:
+				var bone: String = "mixamorig_" + part
+				held_pose[bone] = bone_position(bone)
 			capture("CrouchIdle")
 		85:
 			check(hips().distance_to(held_hips) < 0.01, "crouch idle holds the compressed pose")
 		90:
 			Input.action_release("crouch")
 		91:
-			check(playback.get_current_node() == &"CrouchExit", "release reverses takeoff compression")
+			check(playback.get_current_node() == &"CrouchExit", "release reverses crouch compression")
 		97:
 			capture("CrouchExit")
 		135:
@@ -133,6 +157,16 @@ func _physics_process(_delta: float) -> void:
 			check(absf(player.velocity.y - 10) < 0.01, "normal jump physics preserved")
 			check(character_model.transform == original_model_transform, "no model root motion")
 			Input.action_release("jump")
+			Input.action_release("crouch")
+		270:
+			Input.action_press("move_forward")
+		300:
+			Input.action_press("crouch")
+		302:
+			Input.action_release("move_forward")
+		365:
+			check(saw_settle and not saw_slide and playback.get_current_node() == &"CrouchIdle",
+				"holding crouch through a full slide settles in crouch idle")
 			Input.action_release("crouch")
 			print("CROUCH ANIMATION RUNTIME CHECK ", "PASSED" if failures == 0 else "FAILED (%d)" % failures)
 			get_tree().quit(0 if failures == 0 else 1)

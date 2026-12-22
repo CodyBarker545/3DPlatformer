@@ -19,8 +19,10 @@ public partial class TongueGrapple : Node3D
     private CollisionShape3D _bodyShape;
     private BoneAttachment3D _mouthAttachment;
     private Node3D _mouth;
+    private Node3D _visualRoot;
+    private Vector3 _shotOrigin;
     private Control _reticle;
-    private MeshInstance3D _tongue;
+    private TongueView _view;
     private PhysicsRayQueryParameters3D _shotQuery;
     private Phase _phase;
     private Vector3 _shotDirection;
@@ -29,12 +31,25 @@ public partial class TongueGrapple : Node3D
     private Node3D _surface;
     private Vector3 _contactPoint;
     private Vector3 _contactNormal;
+    private Vector3 _surfaceNormal = Vector3.Up;
     private float _pullTime;
     private float _stallTime;
 
     public bool CanFire => _phase == Phase.Ready;
+    public bool IsExtending => _phase == Phase.Extending;
     public bool IsAttached => _phase == Phase.Attached;
     public Vector3 Tip => _tip;
+    /// <summary>Counts shots, so the body pose can react to each one.</summary>
+    public int ShotCount { get; private set; }
+    public Vector3 ShotDirection => _shotDirection;
+    /// <summary>From the body to where the current pull ends.</summary>
+    public Vector3 PullOffset { get; private set; }
+    /// <summary>Metres left once this tick's pull has moved the body.</summary>
+    public float PullRemaining { get; private set; }
+
+    // The shot reaction and pull pose move the drawn mouth. Shots start from, and return to,
+    // the mouth of the movement pose underneath, so those poses never change a result.
+    private Vector3 ShotOrigin => _visualRoot.GlobalTransform * _shotOrigin;
 
     public override void _Ready()
     {
@@ -42,26 +57,25 @@ public partial class TongueGrapple : Node3D
         _bodyShape = _player.GetNode<CollisionShape3D>("CollisionShape3D");
         _mouthAttachment = _player.GetNode<BoneAttachment3D>("VisualRoot/MouthAttachment");
         _mouth = _mouthAttachment.GetNode<Node3D>("TongueOrigin");
+        _visualRoot = _mouthAttachment.GetParent<Node3D>();
         _reticle = _player.GetNode<Control>("TongueAimHUD/Center/Reticle");
         _shotQuery = new PhysicsRayQueryParameters3D { Exclude = [_player.GetRid()] };
 
-        _tongue = new MeshInstance3D
-        {
-            Name = "TongueMesh",
-            TopLevel = true,
-            Visible = false,
-            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-            Mesh = new CylinderMesh { TopRadius = 0.035f, BottomRadius = 0.065f, Height = 1f, RadialSegments = 10 },
-            MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.22f, 0.41f), Roughness = 0.5f }
-        };
-        AddChild(_tongue);
+        _view = GetNode<TongueView>("TongueView");
+    }
+
+    /// <summary>Call after the movement animation advances and before the tongue poses are added.</summary>
+    public void CaptureShotOrigin()
+    {
+        _mouthAttachment.OnSkeletonUpdate();
+        _shotOrigin = _visualRoot.GlobalTransform.AffineInverse() * _mouth.GlobalPosition;
     }
 
     public Vector3 GetAimPoint(Camera3D camera)
     {
         Vector2 screenPoint = ReticleScreenPoint;
         _shotQuery.From = camera.ProjectRayOrigin(screenPoint);
-        float aimDistance = Range + _shotQuery.From.DistanceTo(_mouth.GlobalPosition);
+        float aimDistance = Range + _shotQuery.From.DistanceTo(ShotOrigin);
         _shotQuery.To = _shotQuery.From + camera.ProjectRayNormal(screenPoint) * aimDistance;
         _shotQuery.CollisionMask = SurfaceMask;
         var hit = _player.GetWorld3D().DirectSpaceState.IntersectRay(_shotQuery);
@@ -75,12 +89,24 @@ public partial class TongueGrapple : Node3D
 
     public void Fire(Vector3 aimPoint, Vector3 cameraForward)
     {
-        _mouthAttachment.OnSkeletonUpdate();
-        _tip = _mouth.GlobalPosition;
+        _tip = ShotOrigin;
+        // Pressed against a wall, the mouth sits just inside it and a ray from there would pass
+        // through. Start from the body so a hugged wall still blocks the shot.
+        Vector3 center = _bodyShape.GlobalPosition;
+        _shotQuery.From = center;
+        _shotQuery.To = _tip;
+        _shotQuery.CollisionMask = SurfaceMask;
+        var blocked = _player.GetWorld3D().DirectSpaceState.IntersectRay(_shotQuery);
+        if (blocked.Count > 0)
+        {
+            Vector3 face = blocked["position"].AsVector3();
+            _tip = face + (center - face).LimitLength(0.05f);
+        }
         Vector3 direction = aimPoint - _tip;
         _shotDirection = direction.Dot(cameraForward) > 0f ? direction.Normalized() : cameraForward.Normalized();
         _remainingRange = Range;
         _phase = Phase.Extending;
+        ShotCount++;
     }
 
     public void Advance(float delta)
@@ -89,10 +115,10 @@ public partial class TongueGrapple : Node3D
             Extend(delta);
         else if (_phase == Phase.Retracting)
         {
-            Vector3 mouth = _mouth.GlobalPosition;
+            Vector3 mouth = ShotOrigin;
             _tip = _tip.MoveToward(mouth, RetractionSpeed * delta);
             if (_tip == mouth)
-                Reset();
+                _phase = Phase.Ready;
         }
     }
 
@@ -142,6 +168,7 @@ public partial class TongueGrapple : Node3D
         _tip = _surface == null ? _contactPoint : _surface.ToGlobal(_contactPoint);
         Vector3 normal = _surface == null ? _contactNormal
             : (_surface.GlobalBasis.Inverse().Transposed() * _contactNormal).Normalized();
+        _surfaceNormal = normal;
 
         // Keep the tongue on the contact. Move the capsule to the near side of its plane.
         var capsule = (CapsuleShape3D)_bodyShape.Shape;
@@ -152,6 +179,8 @@ public partial class TongueGrapple : Node3D
         // Let the capsule make contact on walls. MoveAndSlide and the stall timer end the pull.
         Vector3 destination = _tip + normal * (clearance + (pullToWall ? -SurfaceClearance : SurfaceClearance));
         Vector3 offset = destination - _bodyShape.GlobalPosition;
+        PullOffset = offset;
+        PullRemaining = Mathf.Max(0f, offset.Length() - PullSpeed * delta);
         if ((!pullToWall && offset.LengthSquared() <= ArrivalDistance * ArrivalDistance) || _pullTime >= PullTimeout)
         {
             Retract();
@@ -190,26 +219,21 @@ public partial class TongueGrapple : Node3D
     {
         _surface = null;
         _phase = Phase.Ready;
-        _tongue.Hide();
+        _view.Clear();
     }
 
+    /// <summary>Call once a tick, after the pose is final. Also finishes the swallow once the tongue is ready again.</summary>
     public void UpdateVisual()
     {
-        if (CanFire)
-            return;
-
         // The controller advances the animation manually before drawing the tongue.
         _mouthAttachment.OnSkeletonUpdate();
-        Vector3 mouth = _mouth.GlobalPosition;
-        Vector3 span = _tip - mouth;
-        float length = span.Length();
-        _tongue.Visible = length > 0.001f;
-        if (!_tongue.Visible)
-            return;
-
-        Vector3 axis = span / length;
-        Vector3 side = (Mathf.Abs(axis.Y) > 0.99f ? Vector3.Forward : Vector3.Up).Cross(axis).Normalized();
-        _tongue.GlobalTransform = new Transform3D(
-            new Basis(side, axis * length, side.Cross(axis)), mouth + span * 0.5f);
+        TongueShape.Phase phase = _phase switch
+        {
+            Phase.Extending => TongueShape.Phase.Extending,
+            Phase.Attached => TongueShape.Phase.Attached,
+            Phase.Retracting => TongueShape.Phase.Retracting,
+            _ => TongueShape.Phase.Idle
+        };
+        _view.Draw(phase, _tip, ShotOrigin, _surfaceNormal, Range, (float)GetPhysicsProcessDeltaTime());
     }
 }

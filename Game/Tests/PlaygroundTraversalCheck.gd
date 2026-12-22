@@ -241,9 +241,16 @@ func grapple_works() -> void:
  var shuttle: AnimatableBody3D = works.get_node("MovingRelay/TongueShuttle")
  var tongue := player.get_node("TongueGrapple")
  var old_z := shuttle.global_position.z
- await frames(70)
- check(absf(old_z - shuttle.global_position.z) > 0.15, "the relay grapple target moves laterally")
- for frame in 260:
+ # The shuttle pauses at each end, so watch a whole cycle instead of sampling one moment.
+ var cycle := int(ceil(2.0 * (shuttle.get("OneWaySeconds") + shuttle.get("DockPauseSeconds")) * 60.0))
+ var moved := false
+ for frame in cycle:
+  if absf(old_z - shuttle.global_position.z) > 0.15:
+   moved = true
+   break
+  await frames(1)
+ check(moved, "the relay grapple target moves laterally")
+ for frame in cycle:
   if shuttle.global_position.z < -20.9:
    break
   await frames(1)
@@ -327,7 +334,7 @@ func _ready():
  await overview()
  await run_checks()
 func run_checks():
- check(level.get("TotalMarkers")==12,"twelve optional exploration markers registered")
+ check(level.get("TotalMarkers")==15,"fifteen optional exploration markers registered (3 in the Tongue Gauntlet)")
  await settle(Vector3(0,.05,7))
  if rendered:
   await RenderingServer.frame_post_draw
