@@ -49,9 +49,11 @@ Change renderer only if the style test shows it is needed.
 - **Tune with `[Export]`.** Group settings and give them ranges, as `PlayerController` does.
 - **No global managers until two scenes need the same thing.** The save and star service is the likely first one.
 
-### Tongue targets (proposed for milestone 1)
+### Tongue targets
 
-`TongueGrapple` attaches to anything it hits. Swing hooks, slick walls and enemies all need a different answer, so ask the target:
+**Built:** `TongueGrapple` attaches to anything it hits, unless the collider has `ITongueTarget`. Then it calls `TakeTongueHit(direction)` and comes back. Enemies use this. They sit on physics layer 2, so the frog never stands on, grabs or kicks off them; the enemy decides what a touch means and calls `BounceUp` or `KnockBack` on the player.
+
+**Proposed for milestone 1:** swing hooks and slick walls need other answers, so grow it into this:
 
 ```csharp
 public enum TongueResponse { Pull, Bounce, Swing, Strike }

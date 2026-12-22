@@ -1,5 +1,7 @@
 # Level design guide
 
+**How players move through these levels,** with measured distances, patterns and a proposed wharf route: [LevelResearch](LevelResearch.md).
+
 How to turn our mechanics into 3D levels. **Studied** sections come from the levels and articles listed at the end. **Ours** sections are proposals to test in greybox.
 
 ## What good levels share (studied)
@@ -10,7 +12,7 @@ Levels viewed in noclip on 21 December 2026, from their opening views and from a
 | --- | --- | --- |
 | **Bob-omb Battlefield** (Mario 64 DS) | Roughly square. You start in one corner and the mountain fills the opposite one. A path winds between them, past a gully, bridges and side fields. From the start you can see the mountain, the next bridge and a floating island. | Put the start and the main goal at opposite ends. Show places the player can't reach yet. |
 | **Whomp's Fortress** (Mario 64 DS) | A tower on a small floating base. Ramps and ledges wrap around it to the top, so the level is tall rather than wide. | A small footprint is enough when the climb wraps around. This suits the tongue best. |
-| **Bianco Hills** (Sunshine) | A walled village, then a white path and bridge to a windmill on its own hill. Water and hills form the edges, and posts give small high places to stand. | One landmark, one clear path to it, natural borders, and high points above the path. |
+| **Bianco Hills** (Sunshine) | A walled village, then a white path and bridge to a windmill on its own hill. Water and hills form the edges, and posts give small high places to stand. | One landmark, natural borders, and high points above the path. On the first mission the village gate is shut, so the path forks over or around the wall. |
 | **Tick Tock Clock** (Mario 64 DS) | One tall narrow shaft. Small floors, grids and gears are stacked up the walls, with long coloured poles running beside them. | A shaft reads well when each floor has its own shape. Good for wall chains. |
 | **Tall, Tall Mountain** (Mario 64 DS) | A cone-shaped mountain with ledges and bridges wound around it and a waterfall down one face. The peak shows from the bottom. | Wrap the path around the landmark. One vertical stripe helps players keep their bearings. |
 | **Pinna Park** (Sunshine, Runaway Ferris Wheel) | A compact island park. A coaster track loops over everything, with paved ground, a central pool and separate attractions below. | One tall, thin structure can tie a fairground together and be seen from anywhere. |
@@ -53,9 +55,9 @@ From articles about the newer six:
 
 ## Designing for the tongue (ours)
 
-The tongue reaches 12 m in any direction, which changes the usual rules.
+The tongue reaches 7 m in any direction (decided 22 December 2026), which changes the usual rules.
 
-- **It can skip things.** Any attachable wall within 12 m is a path. Check every spot a player can stand or kick from. Where a shortcut would ruin a challenge, use distance, a blocker or a slick wall.
+- **It can skip things.** Any attachable wall within 7 m is a path. Check every spot a player can stand or kick from. Where a shortcut would ruin a challenge, use distance, a blocker or a slick wall.
 - **One shot per time in the air makes walls valuable.** Place them in pairs: one to kick from, the next to shoot at.
 - **The next target must be findable during the kick.** The kick rises for about half a second. Put the next target near the direction the player is already facing for beginners. Ask for bigger turns later, up to a full turn.
 - **Frame targets.** Put a small target against a plain, contrasting background. Never put two similar targets side by side unless both are correct.
@@ -72,8 +74,8 @@ Measured by driving the real player in Godot on 21 December 2026. Press F1 in th
 | Running jump, same height | 7.9 m; 10 m with an air dash | 5 m |
 | Long jump, same height | 10.4 m; a dash adds nothing | 8 m |
 | Wall kick | 3.4 m up; 9.6 m far, or 12 m with an air dash | 8 m |
-| Tongue shot | 12 m | 8–10 m |
-| Next wall in a chain | 17 m wall to wall, firing 0.5 s after the kick | 13–14 m |
+| Tongue shot | 7 m | 5–6 m |
+| Next wall in a chain | About 12 m wall to wall, firing 0.5 s after the kick (worked out from the 8 m figure, not measured) | 8–9 m |
 | Time to kick after a pull | 0.24 s | Test a longer time with new players |
 | Jump from a rising lift | 3.68 m up at 3 m/s; 5.57 m at 6 m/s (2.17 m standing) | About 3 m at 3 m/s |
 
@@ -87,11 +89,11 @@ The tongue is added to a jump or kick, so judge the whole move. A gap only needs
 | --- | --- | --- | --- |
 | 8 m | 13.1 m | 1 m | 13.4 m |
 | 10 m | 15.1 m | 3 m | 15.4 m |
-| 12 m (now) | 17.1 m | 5 m | 17.4 m |
+| 12 m (old) | 17.1 m | 5 m | 17.4 m |
 
 These are level shots. A target higher or lower than the mouth is a little closer. At 10 m the Tongue Gauntlet needs changes at slalom wall 2, the hidden lip and shaft panel 1. At 8 m most of it does.
 
-**Status:** 12 m stays until the developer has compared it with 10 m in play. 10 m is the proposed value.
+**Decided:** 7 m. At that length the tongue barely out-reaches a kick plus dash on the level, so use it for height, for turning corners, for moving targets and for enemies, not to make wide gaps possible.
 
 ### Teaching the chain across a level
 
@@ -160,14 +162,14 @@ Ideas taken from the levels above, resized for the tongue. All sizes are unteste
 
 | Pattern (from) | What it is | How the tongue changes it | Rough sizes |
 | --- | --- | --- | --- |
-| **Shaft with rest floors** (Tick Tock Clock) | Climb up facing walls, with a safe floor every few links | Kick, turn around, shoot across. A miss costs only the links since the last floor | Walls 13–14 m apart, because a kick alone crosses 9.6 m; 3–4 m gained per link; a floor every 3 links |
-| **Wrapped climb** (Tall, Tall Mountain) | A path spirals up the landmark | The tongue can jump a turn of the spiral. Offer that as a marked skip; elsewhere use a slick overhang | 4–5 m wide path; where no skip is wanted, use a slick overhang or keep turns about 16 m apart in height (jump 2 m + mouth height 1.3 m + 12 m of tongue) |
-| **Drop, then die** (Tall, Tall Mountain) | A new jump is first met over ground, then again over a drop | The first one also teaches the save shot: put a wall under it | Long jump 8 m both times; save wall within 8 m |
+| **Shaft with rest floors** (Tick Tock Clock) | Climb up facing walls, with a safe floor every few links | Kick, turn around, shoot across. A miss costs only the links since the last floor | Walls 10–11 m apart: a kick alone crosses 9.6 m, and kick plus shot about 12 m. An air dash also crosses, so test this; 3–4 m gained per link; a floor every 3 links |
+| **Wrapped climb** (Tall, Tall Mountain) | A path spirals up the landmark | The tongue can jump a turn of the spiral. Offer that as a marked skip; elsewhere use a slick overhang | 4–5 m wide path; where no skip is wanted, use a slick overhang or keep turns at least 12 m apart in height (jump 2.1 m + mouth height 1.3 m + 7 m of tongue = 10.4 m) |
+| **Drop, then die** (Tall, Tall Mountain) | A new jump is first met over ground, then again over a drop | The first one also teaches the save shot: put a wall under it | Long jump 8 m both times; save wall within 5–6 m |
 | **One new shape per island** (Hillside Cave) | A straight course over a void, one idea per section | A long jump plus a shot covers a lot of ground, so check every island for skips | Islands 6 × 6 m; gaps 8–10 m to targets; checkpoint every 2 sections |
 | **Speed you choose** (Tick Tock Clock) | A lever at the entrance sets how fast the moving parts run | Slow is safe aiming practice, fast is a skill star, stopped opens a secret | Moving targets at least 2 × 2 m; try 0, 2 and 4 m/s |
-| **Climb the ride** (Pinna Park) | A big turning machine is the challenge for one star | Shoot a car, ride it, kick to the next. The tongue already remembers its hit point on a moving surface; the kick from one needs testing | Wheel 14–16 m across; cars 8–10 m from the next perch |
+| **Climb the ride** (Pinna Park) | A big turning machine is the challenge for one star | Shoot a car, ride it, kick to the next. The tongue already remembers its hit point on a moving surface; the kick from one needs testing | Wheel 14–16 m across; cars 5–6 m from the next perch, or up to 10 m after a jump |
 | **Center blocks the shot** (Click Clock Wood) | Areas ring a thick trunk or tent | No shortcut across, and each area can be its own lesson. The high path can pierce it as a reward | Center at least 14 m across; ring path 5 m wide |
-| **Visible next island** (Good Egg Galaxy) | Small separate spaces, linked by a launcher | A big pink anchor is the launcher. A normal shot only reaches 12 m, so longer hops need a new mechanic or a moving carrier | Spaces 15–20 m across; 12 m or less between until a launcher exists |
+| **Visible next island** (Good Egg Galaxy) | Small separate spaces, linked by a launcher | A big pink anchor is the launcher. A jump and shot reaches about 12 m, so longer hops need a new mechanic or a moving carrier | Spaces 15–20 m across; 10 m or less between until a launcher exists |
 | **Same ground, one change** (Click Clock Wood, Tick Tock Clock) | A later star changes one thing and reuses the route | New slick walls, targets that move, or raised water make an old chain fresh | No new space needed |
 
 Greybox first: **Shaft with rest floors** (tests the signature chain and the camera), **Drop, then die** (cheap, tests the tongue as a safety net) and **Center blocks the shot** (tests the shortcut rule for a whole level).
@@ -291,6 +293,6 @@ All three options fit the shared entrance rule in [GameDesign](GameDesign.md#ove
 
 To jump straight to a level, add its ID to the address, such as `#sm64ds/27` or `#sms/pinnaParco2`.
 
-Good next levels to study: Rainbow Ride (moving carriers, for rides), Banjo-Tooie's Witchyworld (a fairground with distinct zones, for The Pit Show) and Galaxy 2's Clockwork Ruins (timing).
+Good next levels to study: Rainbow Ride (moving carriers, for rides; only its overhead view has been seen), Noki Bay, Banjo-Tooie's Witchyworld (a fairground with distinct zones, for The Pit Show) and Galaxy 2's Clockwork Ruins (timing).
 
 Study layouts for ideas only. Don't copy a level's layout, and never extract or trace its models, textures or music.

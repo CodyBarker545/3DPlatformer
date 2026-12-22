@@ -3,6 +3,9 @@ using Godot;
 /// <summary>Scene-local checkpoints and the same fall/R reset as the original course.</summary>
 public partial class Playground : Node3D
 {
+    /// <summary>Below this height he goes back to the checkpoint. Water levels set it just under the surface.</summary>
+    [Export] public float FallHeight { get; set; } = -6f;
+
     private PlayerController _player;
     private Vector3 _spawnPosition;
     private Label _status;
@@ -44,7 +47,7 @@ public partial class Playground : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_player.GlobalPosition.Y < -6f)
+        if (_player.GlobalPosition.Y < FallHeight)
             ResetPlayer();
     }
 

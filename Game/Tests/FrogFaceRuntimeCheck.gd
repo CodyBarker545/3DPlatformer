@@ -67,6 +67,7 @@ func hop_and_shoot(strength: float) -> Array:
 	await steps(12)
 	Input.action_press("jump")
 	await steps(12)
+	player.get_node("TongueGrapple").Range = 12.0 # These shots are laid out for 12 m. The length in play is shorter.
 	player.get_node("TongueGrapple").Fire(Vector3(0, 6, -11), Vector3(0, 0.3, -1).normalized())
 	Input.action_release("move_forward")
 	Input.action_release("jump")
@@ -108,6 +109,7 @@ func run() -> void:
 
 	setup(Vector3(0, 0.05, 2))
 	await steps(10)
+	player.get_node("TongueGrapple").Range = 12.0 # These shots are laid out for 12 m. The length in play is shorter.
 	player.get_node("TongueGrapple").Fire(Vector3(0, 8, -11), Vector3(0, 0.5, -1).normalized())
 	await steps(5)
 	check(turned("Jaw") > 18.0, "a shot opens the jaw over any face (%.0f degrees)" % turned("Jaw"))

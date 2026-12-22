@@ -263,6 +263,7 @@ func run() -> void:
  root.add_child(level)
  player = level.get_node("Player")
  tongue = player.get_node("TongueGrapple")
+ tongue.Range = TONGUE_RANGE # What the course was built for. The normal length is shorter.
  camera = player.get_node("CameraPivot/SpringArm3D/Camera3D")
  reticle = player.get_node("TongueAimHUD/Center/Reticle")
  mouth = player.get_node("VisualRoot/MouthAttachment/TongueOrigin")

@@ -20,19 +20,38 @@ The grounded mesh is 1.20 m tall in its rest pose and 1.50 m tall at the player 
 
 In the game since 22 December 2026, as `Game/Assets/Characters/Frog/FrogNewfie.glb`. `PlayerController.tscn` instances it under the old node name, `FrogHero`, because levels, tests and animation paths use that name. The old `FrogHero.glb` is kept but the player no longer uses it. The new file leaves out the covered skin piece.
 
-`SourceAssets/Characters/Frog/Model/MeshyNewfie/NewfieFrog.blend`, 22 December 2026. Body and sweater from Meshy, hat rebuilt from the original mesh. It uses the same 32 bones and rest poses, plus a `Jaw` bone under the head.
+`SourceAssets/Characters/Frog/Model/MeshyNewfie/NewfieFrog.blend`, 22 December 2026. Body and sweater from Meshy, hat rebuilt from the original mesh. It uses the same 32 bones and rest poses, plus a `Jaw` bone under the head. `NewfieFrog_Jump.blend` and the game file also have finger bones.
 
 | Piece | Triangles | Notes |
 | --- | --- | --- |
 | `NewfieBody` | 4,711 | Includes the inside of the mouth, as its own material |
 | `NewfieUnderSweater` | 833 | Skin the sweater covers. Hide it while the sweater is on, or it pokes through |
-| `NewfieSweater` | 2,331 | Separate. Snug collar, extra loops in the sleeves so they bend without folding flat |
+| `NewfieSweater` | 7,804 | One joined mesh with folds modelled in. The whole frog is about 14,200, over the 8,000 target |
 | `NewfieHat` | 760 | Separate, follows the head. The back brim has its own bone |
 | `NewfieEyes` | 920 | Eyeballs and eyelids, own 1024 x 512 texture |
 
 Face bones, all under the head: `Jaw`, `EyeL/R`, `LidTopL/R`, `LidLowL/R`, `BrowL/R`, `MouthL/R`. `HatBack` lifts the back brim off the sweater and is already keyed in the clips that need it. A full blink turns the top lid 84 degrees and the lower lid -32.
 
+Finger bones, six per hand: `HandIndex` (long finger), `HandPinky` (outer) and `HandThumb`, each 1 and 2, named like `mixamorig:LeftHandIndex1`. A positive turn about a bone's own X closes it. Only `Ugly_Stick` uses them; other clips leave the hands open. `fist()` in `build_run_idle.py` works out the curl for a rod of any thickness, so reuse it for the next thing he holds.
+
 Colour, normal and roughness are baked from the detailed sculpts in `NewfieFrog_Posed.blend`: 2048 px for body and sweater, 1024 px for the hat. Rotate `Jaw` about -28° on X to open the mouth. The scripts are in `MeshyNewfie/scripts/`; their paths point at `F:/PlatformerScratch`.
+
+### Wet skin
+
+`FrogSkinMaterial.tres` with `FrogSkin.gdshader` replaces the body's imported material. The link is in `FrogNewfie.glb.import` (`use_external`), so it survives a new export.
+
+| Technique | What it does here |
+| --- | --- |
+| Normal map | Bumps, warts and joint wrinkles without extra triangles. Sculpted ridges made 1.45 times deeper |
+| Ambient occlusion and cavity | Creases go darker and cooler, crests lighter. This is what gives depth |
+| Roughness map | Crests shine, creases stay duller, wetness varies in patches |
+| Clearcoat | A smooth film of water over the bumps, with its own sharp highlight |
+| Mirrored sky | Two bright streaks and a faint sky, painted by the shader. Our levels have no reflections, and gloss needs something to mirror |
+| Backlight | A cheap stand-in for light passing through thin skin. Real subsurface scattering needs the Forward+ renderer; we use Mobile |
+
+- **Tune it** in the material: `film`, `film_roughness`, `sky_strength`, `bump_depth`. The mirrored sky does not dim in the dark, so lower `sky_strength` in a dark zone.
+- **Rebuild:** `scripts/skin_detail.py` bakes the detail, then `scripts/skin_maps.py` mixes it with the painted colour. Add `fast` for a quick half-size try.
+- Keep the bumps soft and the face calm. Thin lines between bumps look like dry mud or lizard scales.
 
 ### Face library
 
@@ -82,15 +101,18 @@ Colour, normal and roughness are baked from the detailed sculpts in `NewfieFrog_
 
 ## Animation mapping
 
+The idle, step dance and run are in `RunIdleAnimations.tres`, built by `scripts/build_run_idle.py` and `save_run_idle.gd` beside the frog's Blender files. `IdleAnimations.tres` (the old sway) is no longer used.
+
 | Player state | Frog source and treatment |
 | --- | --- |
-| Idle | `idle/Sway` from `IdleAnimations.tres`: arms swing loosely forward and back, feet planted. Built by `Tools/build_idle_animation.gd` from the last pose of `Landing`; tune its constants and rerun. |
-| Flourish | The model's `Idle` clip, which is `Jig` with a loop closure and in-place hips. Plays once after `FlourishDelay` (8 s) of standing still, and any action cancels it. |
-| Running | `Running`, with alternating foot contacts, a closed loop, and playback speed driven by the locomotion blend. The arms swing wide on the back stroke so his hands clear the sweater. |
+| Idle | `idle/Idle`: his left foot slaps a beat at 120 a minute while knees, shoulders and head bounce. The right foot stays planted, which leaves room for a prop on that side. 8 s loop. |
+| Flourish | `idle/Ugly_Stick` (8 s), then `idle/Step_Dance` (6 s), taking turns. One plays after `FlourishDelay` (8 s) of standing still, and any action cancels it. |
+| Ugly stick | `IdleProps` under `FrogHero` holds the stick and its beater. The clip moves them, so hands and props can't drift apart, and `PlayerController` hides them in every other state. The rhythm is `BARS` in `build_run_idle.py`. |
+| Running | `idle/Running`: a bounding hop-run, two bounds in 0.8 s, about 0.22 s of air each. The feet match the floor at 10 m/s with pace 1.15; if `MoveSpeed` or the pace changes, edit `GROUND_SPEED` in `build_run_idle.py` and rebuild. |
 | Jump Start | `action/Frog_Jump_Start`: deep squat, then a snap to a full stretch with the legs trailing. |
 | Jump Rise | `action/Frog_Jump_Rise`: the stretch folds into a knees-out frog tuck at the top. |
 | Falling | `action/Frog_Falling`: from the tuck, feet reach down and forward and the arms spread. |
-| Landing | `action/Frog_Landing`: feet touch, he sinks deep with his hands low, then rises into the first idle pose. |
+| Landing | `action/Frog_Landing`: feet touch, he sinks deep with his hands low, then rises into the first idle pose. On the move only the first knee bend shows, then it blends into the run over `RunningLandingBlend` (0.18 s). |
 | Tongue shot | `action/Tongue_Shot`: a lunge toward the target, then recoil. Upper body only, over whatever he is doing, and turned toward the aim. On a wall or ledge only the head reacts. |
 | Tongue pull | `action/Tongue_Pull` over `Falling`: head up, arms and legs trailing. The game tips and stretches the model along the tongue, and fades the pose over the last 1.2 m so the wall, ledge or fall pose takes over. |
 | Wall slide | `action/Wall_Slide`: feet and hands on the wall, one hand slipping and grabbing again. Restarts on contact because the slide lasts only 0.24 s. |
@@ -131,9 +153,9 @@ The ground actions live in `MeshyNewfie/NewfieFrog_Ground.blend`. Convert its sa
 
 ### Sweater
 
-The sleeves are separate ribbed tubes with rolled cuffs, set into closed sides, so raising an arm bends a round sleeve and leaves the body alone. The collar is a rolled, ribbed band outside his neck that follows the neck bone. Both reuse a clean patch of the sweater's own knit texture, and `sweater_sleeves.py` builds both. It also draws in the skin hidden under the collar and sleeves, so bends cannot push it through the wool. `NewfieSweater` also has two blend shapes that `PlayerController` fades in: `Hang` (slimmer and longer, with the ledge pose) and `Slide` (clear of his skin on all fours).
+The sweater is one welded mesh, built by `sweater_knit.py` as a grid whose ribs run from collar to hem and cuff. A slim raglan seam runs from collar to armpit. The folds are real geometry: creases from each armpit, rings at the elbow, and a gather above the hem. Three shape keys fit it to poses that skinning alone gets wrong: `Hang` (ledge), `Slide`, and `Wall` (wall slide). The game fades each one in.
 
-To rebuild, in `MeshyNewfie/scripts/`, each step working on the file the last one wrote: `sweater_sleeves.py` on `NewfieFrog.blend`, then `jump_clips.py`, then `run_arms.py`, which swings the arms of `Running` clear of the wool (run it once per rebuild), saved as `NewfieFrog_Jump.blend`, then `export_game.py`, which builds the blend shapes and exports `FrogNewfie.glb`. `NewfieFrog.blend` itself still has the old sweater; run the sleeves only on that file, because they replace the original ones. The `Slide` shape is fitted to `Frog_Glide` in `NewfieFrog_Ground.blend`, so run `export_game.py` again whenever that pose changes.
+To rebuild, in `MeshyNewfie/scripts/`, each step working on the file the last one wrote: `sweater_sleeves.py` on `NewfieFrog.blend`, then `sweater_knit.py`, then `jump_clips.py`, then `run_arms.py`, which swings the arms of `Running` clear of the wool (run it once per rebuild), then `finger_bones.py`, saved as `NewfieFrog_Jump.blend`, then `export_game.py`, which builds the blend shapes and exports `FrogNewfie.glb`. `NewfieFrog.blend` itself still has the old sweater; run the sleeves only on that file, because they replace the original ones. The `Slide` shape is fitted to `Frog_Glide` in `NewfieFrog_Ground.blend`, so run `export_game.py` again whenever that pose changes.
 
 ## Changed Godot files
 

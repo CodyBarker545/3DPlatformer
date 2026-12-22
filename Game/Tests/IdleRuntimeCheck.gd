@@ -1,7 +1,7 @@
 extends SceneTree
 
 # Godot .NET --headless --path Game --script res://Tests/IdleRuntimeCheck.gd
-# The resting frog sways, keeps his feet still, plays the Jig after a wait and drops it on any input.
+# The resting frog taps to a tune with his left foot, keeps the right one still, plays the ugly stick and step dances in turn, and drops either on any input.
 const PLAYER = preload("res://Scenes/Player/PlayerController.tscn")
 
 class PhysicsObserver extends Node:
@@ -62,27 +62,61 @@ func run() -> void:
  var feet := {"Left": joint("LeftFoot"), "Right": joint("RightFoot")}
  var opposite := 0
  var slide := 0.0
- for frame in 144: # One full swing at 60 steps a second.
+ var toes := Vector2(INF, -INF)
+ for frame in 144: # More than two swings at 60 steps a second.
   await frames()
   for side in hands:
    var forward := joint(side + "Hand").z
    hands[side] = Vector2(minf(hands[side].x, forward), maxf(hands[side].y, forward))
-   slide = maxf(slide, feet[side].distance_to(joint(side + "Foot")))
+  slide = maxf(slide, feet.Right.distance_to(joint("RightFoot")))
+  toes = Vector2(minf(toes.x, joint("LeftToeBase").y), maxf(toes.y, joint("LeftToeBase").y))
  for side in hands:
   check(hands[side].y - hands[side].x > 0.08, "%s arm swings back and forth (%.3f m)" % [side, hands[side].y - hands[side].x])
- check(slide < 0.01, "feet stay planted (%.4f m)" % slide)
+ check(slide < 0.01, "the right foot stays planted (%.4f m)" % slide)
 
- check(await wait_for(&"Flourish", 400) > 0, "the Jig starts after standing still")
- await frames(150)
+ check(toes.y - toes.x > 0.04, "the left foot taps (%.3f m)" % (toes.y - toes.x))
+
+ # The ugly stick comes first, then the Jig, in turn.
+ var props: Node3D = tree.get_node(tree.root_node).get_node("IdleProps")
+ var stick: Node3D = props.get_node("UglyStick")
+ var beater: Node3D = props.get_node("Beater")
+ check(not props.visible, "the ugly stick is out of sight while he idles")
+ check(await wait_for(&"Flourish", 400) > 0, "the ugly stick comes out after standing still")
+ await frames(130) # He is playing by now.
+ check(props.visible and stick.scale.x > 0.99 and beater.scale.x > 0.99, "the stick and beater are out, full size")
+ var foot := Vector2(INF, -INF)
+ var hold := 0.0
+ for frame in 240:
+  await frames()
+  foot = Vector2(minf(foot.x, stick.global_position.y), maxf(foot.y, stick.global_position.y))
+  # From the middle joint of each long finger to the rod it is wrapped around.
+  hold = maxf(hold, to_line(skeleton.to_global(joint("LeftHandIndex2")), stick.global_position, stick.global_basis.y))
+  hold = maxf(hold, to_line(skeleton.to_global(joint("RightHandIndex2")), beater.global_position, beater.global_basis.x))
+ check(absf(foot.x) < 0.02 and foot.y - foot.x > 0.05, "the boot thumps the floor (%.3f to %.3f m)" % [foot.x, foot.y])
+ check(hold < 0.09, "both hands stay on what they hold (%.3f m)" % hold)
+ var remaining := await wait_for(&"Locomotion", 200) # The tune lasts 8 s.
+ check(remaining > 50, "the tune plays through and returns to the idle")
+ check(not props.visible, "the ugly stick is put away afterward")
+
+ check(await wait_for(&"Flourish", 400) > 0, "the Jig comes after another wait")
+ await frames(40)
+ check(not props.visible, "he dances without the stick")
+ await frames(110)
  check(playback.get_current_node() == &"Flourish", "the Jig keeps playing")
- var remaining := await wait_for(&"Locomotion", 200)
+ remaining = await wait_for(&"Locomotion", 260) # The dance lasts 6 s.
  check(remaining > 100, "the Jig plays through and returns to the idle")
 
- check(await wait_for(&"Flourish", 400) > 0, "the Jig returns after another wait")
- await frames(40)
+ # A step first: he dozes off after two acts and stops until he is moved.
+ Input.action_press("move_right")
+ await frames(5)
+ Input.action_release("move_right")
+ check(await wait_for(&"Flourish", 500) > 0, "the ugly stick has its turn again")
+ await frames(90)
+ check(props.visible, "the stick is out before he moves")
  Input.action_press("move_right")
  await frames(3)
- check(playback.get_current_node() == &"Locomotion" and player.velocity.length() > 1.0, "moving drops the Jig at once")
+ check(playback.get_current_node() == &"Locomotion" and player.velocity.length() > 1.0, "moving drops the tune at once")
+ check(not props.visible, "moving puts the stick away at once")
  Input.action_release("move_right")
 
  check(await wait_for(&"Flourish", 500) > 0, "the Jig returns after moving")
@@ -100,3 +134,7 @@ func run() -> void:
  Input.action_release("crouch")
  print("IDLE RUNTIME CHECK ", "PASSED" if failures == 0 else "FAILED")
  quit(0 if failures == 0 else 1)
+
+func to_line(point: Vector3, at: Vector3, along: Vector3) -> float:
+ var dir := along.normalized()
+ return (point - at - dir * (point - at).dot(dir)).length()

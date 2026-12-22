@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://cggrxeoqkjiq0" path="res://Scripts/Player/PlayerController.cs" id="1_2be4l"]
 [ext_resource type="Script" uid="uid://22qfr1l1ni57" path="res://Scripts/Player/ThirdPersonCamera.cs" id="2_gxkvy"]
 [ext_resource type="PackedScene" path="res://Assets/Characters/Frog/FrogNewfie.glb" id="3_frog"]
+[ext_resource type="PackedScene" path="res://Assets/Props/UglyStick/UglyStick.glb" id="17_ugly_stick"]
 
 [ext_resource type="Script" path="res://Scripts/Player/PlayerGroundShadow.cs" id="5_shadow"]
 [ext_resource type="Script" uid="uid://4ayk5abmqs7f" path="res://Scripts/Player/TongueGrapple.cs" id="6_tongue"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/TurnaroundAnimations.tres" id="7_turnaround"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/AirDashAnimations.tres" id="8_air_dash"]
-[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/IdleAnimations.tres" id="9_idle"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/RunIdleAnimations.tres" id="9_idle"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/ActionAnimations.tres" id="10_action"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/GroundAnimations.tres" id="ground"]
 [ext_resource type="Script" path="res://Scripts/Player/TongueBodyPose.cs" id="11_tongue_pose"]
@@ -38,19 +39,13 @@ albedo_color = Color(1, 1, 0, 1)
 size = Vector3(0.3, 0.2, 0.5)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
-animation = &"idle/Sway"
+animation = &"idle/Idle"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_flourish"]
-animation = &"Idle"
-use_custom_timeline = true
-timeline_length = 5.0
-loop_mode = 1
+animation = &"idle/Step_Dance"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_running"]
-animation = &"Running"
-use_custom_timeline = true
-timeline_length = 0.6666667
-loop_mode = 1
+animation = &"idle/Running"
 
 [sub_resource type="AnimationNodeTimeScale" id="TimeScale_running"]
 
@@ -171,6 +166,9 @@ xfade_time = 0.06
 [sub_resource type="AnimationNodeStateMachineTransition" id="Transition_locomotion"]
 xfade_time = 0.08
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_landing_exit"]
+xfade_time = 0.08
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="Transition_flourish"]
 xfade_time = 0.3
 
@@ -202,7 +200,7 @@ states/AirDash/node = SubResource("AnimationNodeAnimation_air_dash")
 states/AirDash/position = Vector2(780, 260)
 states/Flourish/node = SubResource("AnimationNodeAnimation_flourish")
 states/Flourish/position = Vector2(300, -60)
-transitions = ["Locomotion", "JumpStart", SubResource("Transition_jump_start"), "JumpStart", "Locomotion", SubResource("Transition_locomotion"), "JumpStart", "JumpRise", SubResource("Transition_jump_rise"), "JumpRise", "Locomotion", SubResource("Transition_locomotion"), "Locomotion", "Falling", SubResource("Transition_falling"), "JumpStart", "Falling", SubResource("Transition_falling"), "JumpRise", "Falling", SubResource("Transition_falling"), "Falling", "Locomotion", SubResource("Transition_locomotion"), "Locomotion", "Landing", SubResource("Transition_landing"), "JumpStart", "Landing", SubResource("Transition_landing"), "JumpRise", "Landing", SubResource("Transition_landing"), "Falling", "Landing", SubResource("Transition_landing"), "Landing", "Locomotion", SubResource("Transition_locomotion"), "Landing", "JumpStart", SubResource("Transition_jump_start"), "Landing", "Falling", SubResource("Transition_falling"), "CrouchEnter", "Locomotion", SubResource("Transition_crouch"), "CrouchEnter", "JumpStart", SubResource("Transition_crouch"), "CrouchEnter", "Falling", SubResource("Transition_crouch"), "CrouchEnter", "Landing", SubResource("Transition_crouch"), "CrouchEnter", "CrouchIdle", SubResource("Transition_crouch"), "CrouchEnter", "CrouchExit", SubResource("Transition_crouch"), "CrouchIdle", "Locomotion", SubResource("Transition_crouch"), "CrouchIdle", "JumpStart", SubResource("Transition_crouch"), "CrouchIdle", "Falling", SubResource("Transition_crouch"), "CrouchIdle", "Landing", SubResource("Transition_crouch"), "CrouchIdle", "CrouchEnter", SubResource("Transition_crouch"), "CrouchIdle", "CrouchExit", SubResource("Transition_crouch"), "CrouchExit", "Locomotion", SubResource("Transition_crouch"), "CrouchExit", "JumpStart", SubResource("Transition_crouch"), "CrouchExit", "Falling", SubResource("Transition_crouch"), "CrouchExit", "Landing", SubResource("Transition_crouch"), "CrouchExit", "CrouchEnter", SubResource("Transition_crouch"), "CrouchExit", "CrouchIdle", SubResource("Transition_crouch"), "Locomotion", "CrouchEnter", SubResource("Transition_crouch"), "Landing", "CrouchEnter", SubResource("Transition_crouch"), "Locomotion", "Turnaround_Skid", SubResource("Transition_locomotion"), "Landing", "Turnaround_Skid", SubResource("Transition_locomotion"), "CrouchExit", "Turnaround_Skid", SubResource("Transition_locomotion"), "Locomotion", "Side_Somersault", SubResource("Transition_jump_start"), "Landing", "Side_Somersault", SubResource("Transition_jump_start"), "Turnaround_Skid", "Side_Somersault", SubResource("Transition_jump_start"), "Turnaround_Skid", "Locomotion", SubResource("Transition_locomotion"), "Turnaround_Skid", "Falling", SubResource("Transition_falling"), "Turnaround_Skid", "CrouchEnter", SubResource("Transition_crouch"), "Side_Somersault", "JumpRise", SubResource("Transition_jump_rise"), "Side_Somersault", "Falling", SubResource("Transition_falling"), "Side_Somersault", "Landing", SubResource("Transition_landing"), "JumpStart", "AirDash", SubResource("Transition_jump_start"), "JumpRise", "AirDash", SubResource("Transition_jump_start"), "Falling", "AirDash", SubResource("Transition_jump_start"), "AirDash", "Falling", SubResource("Transition_falling"), "AirDash", "Landing", SubResource("Transition_landing"), "Locomotion", "Flourish", SubResource("Transition_flourish"), "Flourish", "Locomotion", SubResource("Transition_flourish_end"), "Flourish", "JumpStart", SubResource("Transition_jump_start"), "Flourish", "Falling", SubResource("Transition_falling"), "Flourish", "Landing", SubResource("Transition_landing"), "Flourish", "CrouchEnter", SubResource("Transition_crouch"), "Flourish", "Side_Somersault", SubResource("Transition_jump_start")]
+transitions = ["Locomotion", "JumpStart", SubResource("Transition_jump_start"), "JumpStart", "Locomotion", SubResource("Transition_locomotion"), "JumpStart", "JumpRise", SubResource("Transition_jump_rise"), "JumpRise", "Locomotion", SubResource("Transition_locomotion"), "Locomotion", "Falling", SubResource("Transition_falling"), "JumpStart", "Falling", SubResource("Transition_falling"), "JumpRise", "Falling", SubResource("Transition_falling"), "Falling", "Locomotion", SubResource("Transition_locomotion"), "Locomotion", "Landing", SubResource("Transition_landing"), "JumpStart", "Landing", SubResource("Transition_landing"), "JumpRise", "Landing", SubResource("Transition_landing"), "Falling", "Landing", SubResource("Transition_landing"), "Landing", "Locomotion", SubResource("Transition_landing_exit"), "Landing", "JumpStart", SubResource("Transition_jump_start"), "Landing", "Falling", SubResource("Transition_falling"), "CrouchEnter", "Locomotion", SubResource("Transition_crouch"), "CrouchEnter", "JumpStart", SubResource("Transition_crouch"), "CrouchEnter", "Falling", SubResource("Transition_crouch"), "CrouchEnter", "Landing", SubResource("Transition_crouch"), "CrouchEnter", "CrouchIdle", SubResource("Transition_crouch"), "CrouchEnter", "CrouchExit", SubResource("Transition_crouch"), "CrouchIdle", "Locomotion", SubResource("Transition_crouch"), "CrouchIdle", "JumpStart", SubResource("Transition_crouch"), "CrouchIdle", "Falling", SubResource("Transition_crouch"), "CrouchIdle", "Landing", SubResource("Transition_crouch"), "CrouchIdle", "CrouchEnter", SubResource("Transition_crouch"), "CrouchIdle", "CrouchExit", SubResource("Transition_crouch"), "CrouchExit", "Locomotion", SubResource("Transition_crouch"), "CrouchExit", "JumpStart", SubResource("Transition_crouch"), "CrouchExit", "Falling", SubResource("Transition_crouch"), "CrouchExit", "Landing", SubResource("Transition_crouch"), "CrouchExit", "CrouchEnter", SubResource("Transition_crouch"), "CrouchExit", "CrouchIdle", SubResource("Transition_crouch"), "Locomotion", "CrouchEnter", SubResource("Transition_crouch"), "Landing", "CrouchEnter", SubResource("Transition_crouch"), "Locomotion", "Turnaround_Skid", SubResource("Transition_locomotion"), "Landing", "Turnaround_Skid", SubResource("Transition_locomotion"), "CrouchExit", "Turnaround_Skid", SubResource("Transition_locomotion"), "Locomotion", "Side_Somersault", SubResource("Transition_jump_start"), "Landing", "Side_Somersault", SubResource("Transition_jump_start"), "Turnaround_Skid", "Side_Somersault", SubResource("Transition_jump_start"), "Turnaround_Skid", "Locomotion", SubResource("Transition_locomotion"), "Turnaround_Skid", "Falling", SubResource("Transition_falling"), "Turnaround_Skid", "CrouchEnter", SubResource("Transition_crouch"), "Side_Somersault", "JumpRise", SubResource("Transition_jump_rise"), "Side_Somersault", "Falling", SubResource("Transition_falling"), "Side_Somersault", "Landing", SubResource("Transition_landing"), "JumpStart", "AirDash", SubResource("Transition_jump_start"), "JumpRise", "AirDash", SubResource("Transition_jump_start"), "Falling", "AirDash", SubResource("Transition_jump_start"), "AirDash", "Falling", SubResource("Transition_falling"), "AirDash", "Landing", SubResource("Transition_landing"), "Locomotion", "Flourish", SubResource("Transition_flourish"), "Flourish", "Locomotion", SubResource("Transition_flourish_end"), "Flourish", "JumpStart", SubResource("Transition_jump_start"), "Flourish", "Falling", SubResource("Transition_falling"), "Flourish", "Landing", SubResource("Transition_landing"), "Flourish", "CrouchEnter", SubResource("Transition_crouch"), "Flourish", "Side_Somersault", SubResource("Transition_jump_start")]
 
 [sub_resource type="AnimationNodeTimeScale" id="TimeScale_movement"]
 
@@ -294,6 +292,9 @@ fov = 70.0
 
 [node name="FrogHero" parent="VisualRoot" instance=ExtResource("3_frog")]
 scale = Vector3(1.25, 1.25, 1.25)
+
+[node name="IdleProps" parent="VisualRoot/FrogHero" instance=ExtResource("17_ugly_stick")]
+visible = false
 
 [node name="MouthAttachment" type="BoneAttachment3D" parent="VisualRoot"]
 bone_name = "mixamorig_Head"

@@ -20,6 +20,7 @@ Timing values are starting points to tune by feel. Add matching sounds from [Sou
 | Tongue attaches | Small splat at the contact point, tongue snaps taut | — | 1 |
 | Tongue bounces off slick wall | Sparks or droplets, tongue wobbles back | — | 1 |
 | Tongue hits enemy | Enemy flash and squash, ink burst | Pause of 0.04–0.06 s | 1 |
+| Robot blows up | Better than today's grey puffs and plain cubes: springs, cogs and punch cards, with its own sound. Asked for on 22 December, for later | Small shake, close up only | 2 |
 | Enemy stunned | Loop above its head, clear pose change | — | 1 |
 | Jump and landing | Dust, slight stretch and squash; stronger with fall speed | Small dip on heavy landings | 1 |
 | Wall kick | Dust from the wall in the kick direction | — | 2 |

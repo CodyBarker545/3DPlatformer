@@ -22,7 +22,8 @@ public sealed class PlayerMovement
         float SkidDeceleration = 18f, float SkidMinimumDuration = 0.12f,
         float SkidMaximumDuration = 0.35f, float SomersaultVerticalVelocity = 13.5f,
         float SomersaultHorizontalSpeed = 5.5f, float SomersaultAirAcceleration = 8f,
-        float AirDashSpeed = 17f, float AirDashDuration = 0.26f, float AirDashDownwardSpeed = 2.5f)
+        float AirDashSpeed = 17f, float AirDashDuration = 0.26f, float AirDashDownwardSpeed = 2.5f,
+        float WallKickBraking = 55f, float WallReturnAcceleration = 8f, float LongJumpSlopeLift = 1f, float LongJumpSlopeLiftLimit = 8f)
     {
         public float SomersaultSpeedLimit => Mathf.Clamp(SomersaultHorizontalSpeed, 0f, Mathf.Max(0f, MoveSpeed));
     }
@@ -40,6 +41,14 @@ public sealed class PlayerMovement
     private Vector3 _skidTravelDirection;
     private bool _airDashUsed;
     private float _airDashRemaining;
+    private Vector3 _kickedWall;
+
+    /// <summary>True from a wall kick until landing, a ledge, a tongue pull or another wall.</summary>
+    public bool IsLeavingWall => _kickedWall != Vector3.Zero;
+
+    /// <summary>Call after a kick, with the wall's horizontal direction pointing out into the open.</summary>
+    public void BeginWallKick(Vector3 outward) => _kickedWall = outward;
+    public void EndWallKick() => _kickedWall = Vector3.Zero;
 
     public void SetLedgeState(MovementState state)
     {
@@ -55,12 +64,16 @@ public sealed class PlayerMovement
         FacingTurnaround = SkidEligible = false;
         SkidElapsed = 0f;
         _airDashRemaining = 0f;
+        EndWallKick();
     }
 
     public void UpdateFloorContact(bool grounded)
     {
         if (grounded)
+        {
             RechargeAirDash();
+            EndWallKick();
+        }
         if ((State == MovementState.TurnaroundSkid && !grounded)
             || (State == MovementState.SideSomersault && grounded))
         {
@@ -84,7 +97,7 @@ public sealed class PlayerMovement
 
     public Vector3 Step(Vector3 velocity, Vector3 wishDirection, bool grounded,
         bool crouchHeld, bool jumpPressed, float delta, Settings settings, float airControl = 1f,
-        Vector3 dashDirection = default)
+        Vector3 dashDirection = default, Vector3 floorNormal = default)
     {
         JumpAccepted = false;
         delta = Mathf.Max(0f, delta);
@@ -96,6 +109,9 @@ public sealed class PlayerMovement
 
         if (grounded)
         {
+            // Landing on a slope while still rising leaves upward speed behind. Godot neither clears it nor
+            // snaps to the floor while it lasts, so braking uphill would lift him off every few ticks.
+            velocity.Y = Mathf.Min(velocity.Y, 0f);
             _coyoteRemaining = Mathf.Max(0f, settings.CoyoteTime);
             if (State == MovementState.LongJump)
                 State = MovementState.Normal;
@@ -167,9 +183,8 @@ public sealed class PlayerMovement
             Vector3 launchDirection = State == MovementState.Sliding ? horizontal : wishDirection;
             _longJumpDirection = launchDirection.Normalized();
             State = MovementState.LongJump;
-            horizontal = _longJumpDirection * settings.LongJumpHorizontalSpeed;
-            velocity = horizontal;
-            velocity.Y = settings.LongJumpVerticalVelocity;
+            velocity = SlopeLaunch(_longJumpDirection, floorNormal, settings)
+                + Vector3.Up * settings.LongJumpVerticalVelocity;
             JumpAccepted = true;
             _coyoteRemaining = 0f;
             return velocity;
@@ -223,11 +238,36 @@ public sealed class PlayerMovement
             // Preserve the original per-axis horizontal acceleration behavior.
             horizontal.X = Mathf.MoveToward(horizontal.X, target.X, Mathf.Max(0f, rate) * delta);
             horizontal.Z = Mathf.MoveToward(horizontal.Z, target.Z, Mathf.Max(0f, rate) * delta);
+            if (!grounded && IsLeavingWall)
+            {
+                // Steering along or away from the wall is untouched. Slowing down has its own limit,
+                // and once stopped he only drifts back.
+                float outward = velocity.X * _kickedWall.X + velocity.Z * _kickedWall.Z;
+                float slowest = outward > 0f
+                    ? Mathf.Max(0f, outward - Mathf.Max(0f, settings.WallKickBraking) * delta)
+                    : outward - Mathf.Max(0f, settings.WallReturnAcceleration) * delta;
+                horizontal += _kickedWall * Mathf.Max(0f, slowest - horizontal.Dot(_kickedWall));
+            }
         }
 
         velocity.X = horizontal.X;
         velocity.Z = horizontal.Z;
         return velocity;
+    }
+
+    /// <summary>
+    /// The long jump's run-up speed, aimed up the slope he is on so the slope cannot catch him. Steep slopes cost
+    /// speed instead of adding height past the limit. Flat and downhill launches stay level.
+    /// </summary>
+    private static Vector3 SlopeLaunch(Vector3 direction, Vector3 floorNormal, Settings settings)
+    {
+        float speed = settings.LongJumpHorizontalSpeed;
+        float rise = floorNormal.Y > 0.01f ? -floorNormal.Dot(direction) / floorNormal.Y : 0f;
+        rise *= Mathf.Max(0f, settings.LongJumpSlopeLift);
+        if (rise <= 0.001f)
+            return direction * speed;
+        Vector3 launch = (direction + Vector3.Up * rise).Normalized() * speed;
+        return launch * Mathf.Min(1f, Mathf.Max(0f, settings.LongJumpSlopeLiftLimit) / launch.Y);
     }
 
     private bool TryTurnaroundSkid(ref Vector3 velocity, Vector3 horizontal, Vector3 wishDirection,

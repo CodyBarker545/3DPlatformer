@@ -153,6 +153,8 @@ func same_wall_recontact() -> void:
  box(Vector3(1.5, 8, 0), Vector3(1, 80, 12))
  player.set("WallJumpControlLock", 0.05)
  player.set("WallRecontactCooldown", 0.75)
+ # This part covers the cooldown and the contact window, so let him steer straight back.
+ player.set("WallReturnAcceleration", 55.0)
  Input.action_press("move_right")
  check(await wait_for_wall(Vector3.LEFT), "single wall contact")
  Input.action_press("jump")
@@ -183,6 +185,95 @@ func same_wall_recontact() -> void:
  Input.action_press("jump")
  await frames()
  check(launch_points_away(Vector3.LEFT), "fresh contact opens a new jump window")
+
+func brace(limit: int) -> bool:
+ for frame in limit:
+  if player.IsWallSliding:
+   return true
+  await frames()
+ return false
+
+# One flat wall, steering straight back into it every time. `dash_after` adds an air dash back.
+func one_wall_cannot_be_climbed(dash_after: int, panels: bool) -> void:
+ setup(Vector3(0, 5, 0))
+ if panels: # The same flat wall made of two colliders.
+  box(Vector3(1.5, -44.3, 0), Vector3(1, 100, 12))
+  box(Vector3(1.5, 55.7, 0), Vector3(1, 100, 12))
+ else:
+  box(Vector3(1.5, 0, 0), Vector3(1, 200, 12))
+ player.velocity = Vector3(8, 2, 0)
+ Input.action_press("move_right")
+ var heights: Array[float] = []
+ for kick in 3:
+  if not await brace(300): break
+  heights.append(player.position.y)
+  Input.action_press("jump")
+  for frame in 3: await frames()
+  Input.action_release("jump")
+  if dash_after > 0 and kick == 0:
+   await frames(dash_after)
+   Input.action_press("air_dash")
+   await frames()
+   Input.action_release("air_dash")
+ print("ONE WALL dash=%d panels=%s kick heights: %s" % [dash_after, panels, heights])
+ check(heights.size() > 0, "single wall is reached")
+ for index in range(1, heights.size()):
+  check(heights[index] < heights[index - 1], "a kick from the same wall is never higher than the last (%s)" % [heights])
+
+func facing_walls_still_climb() -> void:
+ setup(Vector3(0, 5, 0))
+ box(Vector3(1.5, 0, 0), Vector3(1, 200, 12))
+ box(Vector3(-4, 0, 0), Vector3(1, 200, 12))
+ player.velocity = Vector3(8, 2, 0)
+ var toward := "move_right"
+ Input.action_press(toward)
+ var first := 0.0
+ var last := 0.0
+ for kick in 5:
+  check(await brace(60), "facing walls: reaches wall %d" % (kick + 1))
+  last = player.position.y
+  if kick == 0: first = last
+  Input.action_press("jump")
+  await frames(3)
+  Input.action_release("jump")
+  Input.action_release(toward)
+  toward = "move_left" if toward == "move_right" else "move_right"
+  Input.action_press(toward)
+ print("FACING WALLS: four crossings gained %.2f m" % (last - first))
+ check(last - first > 8.0, "facing walls still climb")
+
+func kick_steering() -> void:
+ # Holding back stops him, then he only drifts home.
+ setup(Vector3(0, 5, 0))
+ box(Vector3(1.5, 0, 0), Vector3(1, 200, 60))
+ player.velocity = Vector3(8, 2, 0)
+ Input.action_press("move_right")
+ check(await brace(30), "steering setup reaches the wall")
+ Input.action_press("jump")
+ await frames(2)
+ Input.action_release("jump")
+ await frames(40)
+ check(player.velocity.x < 3.0, "holding back never rebuilds speed toward the wall quickly (%.1f)" % player.velocity.x)
+ # Sideways is ordinary air steering.
+ Input.action_release("move_right")
+ Input.action_press("move_forward")
+ await frames(12)
+ check(player.velocity.z < -9.5, "steering along the wall is as strong as ever (%.1f)" % player.velocity.z)
+
+func kick_keeps_speed_along_wall() -> void:
+ for speed in [5.0, 14.0]:
+  setup(Vector3(0, 5, 0))
+  box(Vector3(1.5, 0, 0), Vector3(1, 200, 60))
+  player.velocity = Vector3(8, 2, -speed)
+  Input.action_press("move_right")
+  Input.action_press("move_forward")
+  check(await brace(30), "angled approach reaches the wall")
+  var along: float = player.velocity.z
+  Input.action_press("jump")
+  await frames()
+  var limit: float = player.get("WallJumpKeptSpeed")
+  check(is_equal_approx(player.velocity.z, clampf(along, -limit, limit)), "the kick keeps speed along the wall (%.1f of %.1f)" % [player.velocity.z, along])
+  check(is_equal_approx(player.velocity.x, -9.0), "the kick outward is unchanged")
 
 func timed_wall_slide() -> void:
  setup(Vector3(0, 13, 0))
@@ -301,6 +392,13 @@ func run() -> void:
  await wall_kick_arc()
  await timed_wall_slide()
  await same_wall_recontact()
+ await one_wall_cannot_be_climbed(0, false)
+ await one_wall_cannot_be_climbed(13, false)
+ await one_wall_cannot_be_climbed(28, false)
+ await one_wall_cannot_be_climbed(28, true)
+ await facing_walls_still_climb()
+ await kick_steering()
+ await kick_keeps_speed_along_wall()
  await inside_corner()
  await rejected_surfaces()
  await grapple_wall()

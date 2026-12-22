@@ -23,7 +23,7 @@ These are the current controller values, not new tuning. No player, camera scrip
 
 - Run speed 10 m/s; acceleration 55, braking 65 and air acceleration 55 m/s².
 - Ordinary jump: initial vertical speed 10 m/s, gravity 24 m/s². Ideal rise 2.08 m; same-height flight 0.833 s and full-speed travel 7.08 m.
-- Wall jump: 9 m/s upward and 6 m/s horizontally away from the contacted wall. For the advanced plinth, jump into its side, press Space on contact, then steer back to land on top.
+- Wall jump: 9 m/s upward and 6 m/s horizontally away from the contacted wall. Steering back to the same wall is weak since 22 December, so the advanced plinth now needs a jump and ledge grab; its sign still says to steer back.
 - Long jump: 17 m/s horizontally and 5.8 m/s upward. Ideal rise is 0.93 m and level travel is 10.1 m. The raised advanced landing allows about 9.3 m of travel before descending through its top.
 - Slide entry requires 4 m/s, friction is 12 and steering is 60 degrees/second. Long-jump steering is 60 degrees/second within 35 degrees of launch.
 - Crouch and slide retain the 1.8 m capsule. The slide arch deliberately has 2.25 m clearance; it exercises timing/momentum without pretending that crouching enables low tunnels.

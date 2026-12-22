@@ -24,6 +24,14 @@ public class LandingAnimationStateTests
                 jumpStartComplete: false, justLanded: true));
     }
 
+    [Theory]
+    [InlineData(10f, true, true, true)]
+    [InlineData(10f, true, false, false)]   // Still fading in: leaving now would cut.
+    [InlineData(10f, false, true, false)]   // Letting go of the stick plays the whole landing.
+    [InlineData(1f, true, true, false)]
+    public void MovingLanding_RunsOut(float speed, bool moving, bool shown, bool expected)
+        => Assert.Equal(expected, LandingRunsOut(speed, moving, 10f, shown));
+
     [Fact]
     public void ContinuedGroundContact_DoesNotRetriggerLanding()
     {

@@ -212,5 +212,5 @@ Then: dash, ledge and the other movement sounds; one 16 to 32 bar loop; stems; s
 4. Original tunes only, or traditional ones too once checked?
 5. Does the frog have a voice (grunts, ribbits), and will it be yours?
 6. Do you play anything, or know someone who does?
-7. Should the premise (a corporation taking the edge off music) show in the sound? The premise is **Open** in [GameDesign](GameDesign.md); this plan does not settle it.
+7. Settled 22 December 2026: the music premise is dropped. The Newfoundland soundtrack stays, but the story and enemies are not about music.
 8. Is the repository, or will it be, public? That affects which sound libraries can be committed.

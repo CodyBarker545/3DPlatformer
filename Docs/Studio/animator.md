@@ -41,3 +41,6 @@ Add one dated line when something would have changed how you worked. Keep the 15
 - 2026-12-22: The Newfie frog's mouth curves up at rest, so a mild frown still reads as a grin. Probe extreme face poses on one sheet first, then judge each face on a body clip, because a tipped head changes how the mouth reads.
 - 2026-12-22: Launch speed applies on the jump's first tick, so a takeoff clip gets about 0.06 s of squat before it must stretch. A longer squat plays while he is already rising and looks weak.
 - 2026-12-22: The sweater's `Hang` and `Slide` shapes are each fitted to one pose. After changing the hang or the slide, rebuild them with `export_game.py`, or the wool crumples.
+- 2026-12-22: For a run, work out the foot's floor speed first (game speed / model scale / playback pace) and plant the ball of the foot at exactly that speed. Contact lasts about 4 ticks, so drawing it by eye always skates.
+- 2026-12-22: A one-shot clip that ignores speed looks like sliding. Let it hand over to the run early, but only after its own fade-in ends, or the next blend becomes a cut.
+- 2026-12-22: For held props, animate the prop first and solve the hands from it. Pick a spot the arm can reach (0.25 m) through the whole bounce, and print the shortfall. `NewfieUnderSweater` shows as green patches in Blender renders; it isn't in the game.

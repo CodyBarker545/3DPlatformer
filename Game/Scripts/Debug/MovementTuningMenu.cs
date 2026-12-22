@@ -10,6 +10,8 @@ using Godot;
 public partial class MovementTuningMenu : CanvasLayer
 {
     private const float AimTime = 0.5f;
+    private const float BodyLength = 1.5f;
+    private static readonly float[] TongueLengths = [0.5f, 1f, 2f, 3f, 5f];
     private static readonly HashSet<string> HiddenGroups = ["Idle"];
     // Keeps changes when a level reloads. Cleared when the game closes.
     private static readonly Dictionary<string, double> SessionChanges = [];
@@ -94,6 +96,9 @@ public partial class MovementTuningMenu : CanvasLayer
         AddButton(buttons, "Save", Save);
         AddButton(buttons, "Load saved", Load);
         AddButton(buttons, "Copy changes", CopyChanges);
+        column.AddChild(new Label { Text = $"Tongue length, in frogs ({BodyLength:0.0} m each)" });
+        var lengths = new HBoxContainer { Name = "TongueLengths" };
+        column.AddChild(lengths);
         _status = new Label { Name = "Status" };
         column.AddChild(_status);
 
@@ -106,8 +111,18 @@ public partial class MovementTuningMenu : CanvasLayer
         var list = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         scroll.AddChild(list);
         AddRows(list, _tongue, "Tongue", "Tongue");
+        Row range = _rows.Find(row => row.Key == "Tongue/Range");
+        foreach (float length in TongueLengths)
+            AddButton(lengths, $"{length:0.#}x", () => SetTongueLength(range, length * BodyLength));
+        AddButton(lengths, $"Now {range.Default:0.#} m", () => SetTongueLength(range, range.Default));
         AddRows(list, _player, "Player", "Running, Jumping and Sliding");
         AddRows(list, _player.GetNode("CameraPivot/SpringArm3D"), "Camera", "Camera");
+    }
+
+    private void SetTongueLength(Row range, double metres)
+    {
+        Set(range, metres);
+        _status.Text = $"Tongue is now {metres:0.##} m";
     }
 
     private static void AddButton(Container parent, string text, System.Action action)

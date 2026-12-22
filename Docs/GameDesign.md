@@ -24,6 +24,7 @@ Use these to settle arguments and cut ideas.
 | Tongue on walls and objects | It attaches, and the frog flies to them. |
 | Tongue on enemies | It hits them, giving combat a close-range shooter feel: hit, stun, then act. Small enemies take damage and knockback. Bigger ones are stunned, so the frog can zip in or finish them. |
 | Walls that refuse the tongue | Some walls cannot be attached to. |
+| Tongue length | 7 m, about 4.7 times his body length. |
 | Swing hooks | Rope play in the spirit of Donkey Kong. |
 | Progress | Stars, as in Super Mario 64. Several per level; more stars open more places. |
 | Health | Three hits. There are ways to get health back. |
@@ -66,6 +67,9 @@ Proposed starting rules for the first test:
 - Small enemy: one or two hits.
 - Large enemy: a hit stuns it for about two seconds. During the stun, shooting it again zips the frog in, and landing on it does damage.
 - Enemies clearly signal an attack before it lands.
+- Stomping hurts weak enemies and bounces the frog up (decided).
+
+The lineup of robots and animals is in [Enemies](Enemies.md).
 
 ### Health and defeat
 
@@ -120,10 +124,11 @@ Decided: every star is the reward for beating a challenge, and harder sections s
 
 | Question | Needed by |
 | --- | --- |
-| Premise and story. Leading idea from the developer: an evil corporation is trying to take the edge away from music. Not settled: why the frog cares, and how it shows up in play | Before the first polished level |
+| Premise and story. Decided: an evil company is secretly turning animal people into robots, and the player finds out gradually (see [Enemies](Enemies.md)). The earlier music idea is dropped. They can never be saved. Not settled: why the frog cares | Before the first polished level |
 | The villain who runs the corporation. Style: a huge, vain, funny 1990s cartoon boss. Reference for type only: Lawrence Limburger from *Biker Mice from Mars*; ours must be an original design | Before the first boss |
 | Final name | Before any public page |
 | How big everyday objects are next to the frog. 10 to 1 is proposed; compare it with 6 to 1 in greybox | Before building a zone from objects |
+| How jumping, holding jump and aiming share a gamepad | With the gamepad bindings |
 | Which Newfoundland places become the first zones. A wharf is the leading idea. Ideas are in [Zones](Art/Zones.md) | Before the style test |
 | What the level entrances are | Before the style test; a greybox entrance is enough until then |
 | Stars per level, and whether the player leaves after each | Star loop milestone |

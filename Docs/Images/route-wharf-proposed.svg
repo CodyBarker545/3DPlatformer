@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" role="img" aria-label="Proposed wharf route: boxes, pots, plank, boat, tub shaft, buoys and hoist to a loft door, then a fish flume back to the start">
+<rect width="1000" height="900" fill="#1b4a52"/>
+<text x="30" y="36" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">Proposed wharf route</text>
+<text x="30" y="58" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#cfe3e6">Top-down, north up, 84 x 80 m. Heights are above the wharf deck; the water is 4 m below it. Nothing is built.</text>
+<rect x="70" y="558" width="756" height="252" rx="6" fill="#7a6248" stroke="#0b1d20" stroke-width="3"/>
+<rect x="70" y="90" width="756" height="126" rx="6" fill="#7a6248" stroke="#0b1d20" stroke-width="3"/>
+<rect x="70" y="216" width="225" height="144" rx="6" fill="#7a6248" stroke="#0b1d20" stroke-width="3"/>
+<rect x="322" y="270" width="450" height="126" rx="50" fill="#9a4a3c" stroke="#0b1d20" stroke-width="3"/>
+<text x="610" y="320" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">Small boat, rocking gently</text>
+<rect x="520" y="90" width="270" height="72" rx="6" fill="#a5322c" stroke="#0b1d20" stroke-width="3"/>
+<text x="673" y="135" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">Red shed, cod on the roof</text>
+<rect x="182" y="666" width="31.5" height="31.5" rx="6" fill="#333" stroke="#0b1d20" stroke-width="3"/>
+<text x="199" y="720" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Boot</text>
+<circle cx="236" cy="630" r="18" fill="#c9b27c" stroke="#0b1d20" stroke-width="3"/>
+<rect x="268" y="594" width="72" height="40.5" rx="6" fill="#c98d4b" stroke="#0b1d20" stroke-width="3"/>
+<rect x="367" y="585" width="72" height="40.5" rx="6" fill="#c98d4b" stroke="#0b1d20" stroke-width="3"/>
+<rect x="475" y="603" width="72" height="40.5" rx="6" fill="#c98d4b" stroke="#0b1d20" stroke-width="3"/>
+<rect x="588" y="576" width="81" height="45" rx="6" fill="#4f7a52" stroke="#0b1d20" stroke-width="3"/>
+<polyline points="628,580 592,378" fill="none" stroke="#d8b98a" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="232" y="259" width="54" height="19.8" rx="6" fill="#5a7f96" stroke="#0b1d20" stroke-width="3"/>
+<rect x="232" y="315" width="54" height="19.8" rx="6" fill="#5a7f96" stroke="#0b1d20" stroke-width="3"/>
+<circle cx="326" cy="261" r="14" fill="#d4502f" stroke="#0b1d20" stroke-width="3"/>
+<circle cx="385" cy="220" r="14" fill="#d4502f" stroke="#0b1d20" stroke-width="3"/>
+<circle cx="448" cy="194" r="14" fill="#d4502f" stroke="#0b1d20" stroke-width="3"/>
+<rect x="484" y="171" width="72" height="40.5" rx="6" fill="#c98d4b" stroke="#0b1d20" stroke-width="3"/>
+<polyline points="142,720 236,630 304,612 403,603 511,621 628,598 592,387 466,342 313,306 264,297 326,261 385,220 448,194 520,189 556,144" fill="none" stroke="#f1ead6" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="556,144 340,135 142,162 124,360 124,612" fill="none" stroke="#7fd4ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 11"/>
+<polyline points="178,612 196,468 241,351" fill="none" stroke="#ff8f5a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14 9"/>
+<circle cx="142" cy="720" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="142" y="726" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">1</text>
+<circle cx="236" cy="630" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="236" y="636" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">2</text>
+<circle cx="403" cy="603" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="403" y="609" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">3</text>
+<circle cx="628" cy="598" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="628" y="604" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">4</text>
+<circle cx="610" cy="486" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="610" y="492" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">5</text>
+<circle cx="466" cy="342" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="466" y="348" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">6</text>
+<circle cx="264" cy="297" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="264" y="303" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">7</text>
+<circle cx="385" cy="220" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="385" y="226" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">8</text>
+<circle cx="520" cy="189" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="520" y="195" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">9</text>
+<circle cx="565" cy="135" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="565" y="141" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">10</text>
+<circle cx="133" cy="252" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="133" y="258" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">11</text>
+<text x="718" y="477" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#bfe3ea">Water</text>
+<text x="214" y="432" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Missing boards, 22 m</text>
+<text x="678" y="603" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Pots, 8 m</text>
+<text x="403" y="666" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Fish boxes, 3 m</text>
+<text x="160" y="315" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Tub shaft,</text>
+<text x="160" y="333" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">5 to 17 m</text>
+<text x="349" y="189" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Buoys, 17 to 19 m</text>
+<text x="574" y="202" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Hoist, 19 to 27 m</text>
+<text x="286" y="117" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Fish flume, 27 down to 15 m</text>
+<text x="84" y="648" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Drop to the start</text>
+<polyline points="30,862 74,862" fill="none" stroke="#f1ead6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="84" y="867" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#fff">Main route</text>
+<polyline points="196.0,862 240.0,862" fill="none" stroke="#7fd4ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 11"/>
+<text x="250.0" y="867" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#fff">Way back</text>
+<polyline points="347.2,862 391.2,862" fill="none" stroke="#ff8f5a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14 9"/>
+<text x="401.2" y="867" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#fff">Repeat shortcut: plank falls after star 1</text>
+</svg>

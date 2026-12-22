@@ -65,6 +65,7 @@ func setup(start: Vector3, wall_top: float, strength: float) -> void:
 	player.position = start
 	world.add_child(player)
 	tongue = player.get_node("TongueGrapple")
+	tongue.Range = 12.0 # These shots are laid out for 12 m. The length in play is shorter.
 	pose = player.get_node("TongueBodyPose")
 	pose.Strength = strength
 	model = player.get_node("VisualRoot/FrogHero")

@@ -101,6 +101,19 @@ func run() -> void:
  typed.value = 8.0
  check(is_equal_approx(player.get_node("TongueGrapple").Range, 8.0), "a typed number changes the tongue")
 
+ var lengths := {"0.5x": 0.75, "1x": 1.5, "2x": 3.0, "3x": 4.5, "5x": 7.5, "Now 7 m": 7.0}
+ var pressed := 0
+ for button in menu.find_child("TongueLengths", true, false).get_children():
+  if lengths.has(button.text):
+   button.pressed.emit()
+   await process_frame
+   await process_frame
+   pressed += 1
+   check(is_equal_approx(player.get_node("TongueGrapple").Range, lengths[button.text]), "the %s button sets the tongue" % button.text)
+   print("TONGUE ", button.text, "\n", menu.find_child("Reach", true, false).text)
+ check(pressed == lengths.size(), "every tongue length has a button")
+ typed.value = 8.0
+
  var from := player.global_position
  Input.action_press("move_forward")
  await frames(30)

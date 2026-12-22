@@ -14,7 +14,7 @@ What the next session needs to know. Replace the whole note each time; history l
 
 **Careful with**
 
-- `NewfieFrog.blend` was open in Blender with unsaved changes. Never write over it. It still has the old sweater; the newest frog is `NewfieFrog_Jump.blend`.
+- `NewfieFrog.blend` still has the old sweater. The newest frog is `NewfieFrog_Jump.blend`; close and reopen it if it was open before 22 December, 4 pm. The run, idle and dance are in `NewfieFrog_RunIdle.blend`, which still wears the old sweater. The old sweater files are in `Temp/OldSweaterBackup/`.
 - `test_level.tscn`, `main_level.tscn` and `project.godot` have the developer's own edits.
 - Rebuild order for the frog is in [FrogHero](FrogHero.md).
 

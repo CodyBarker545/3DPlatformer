@@ -1,0 +1,897 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="Script" path="res://Scripts/Levels/ShakenLoose.cs" id="loose"]
+[ext_resource type="Environment" path="res://Scenes/Levels/WharfStorm.tres" id="storm"]
+[ext_resource type="Material" path="res://Assets/Materials/HarbourWater.tres" id="water"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
+
+[sub_resource type="StandardMaterial3D" id="Planks"]
+albedo_color = Color(0.36, 0.33, 0.32, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.52, 0.4, 0.29, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Pot"]
+albedo_color = Color(0.32, 0.43, 0.37, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Rope"]
+albedo_color = Color(0.62, 0.52, 0.37, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Rubber"]
+albedo_color = Color(0.09, 0.11, 0.13, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.15, 0.15, 0.19, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Hull"]
+albedo_color = Color(0.13, 0.4, 0.41, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Rail"]
+albedo_color = Color(0.6, 0.47, 0.33, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+albedo_color = Color(0.6, 0.57, 0.48, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Tin"]
+albedo_color = Color(0.4, 0.46, 0.5, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Slick"]
+albedo_color = Color(0.62, 0.74, 0.8, 1)
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="Buoy"]
+albedo_color = Color(0.62, 0.17, 0.13, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Shed"]
+albedo_color = Color(0.44, 0.13, 0.12, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Cod"]
+albedo_color = Color(0.24, 0.55, 0.55, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Moving"]
+albedo_color = Color(0.5, 0.78, 0.2, 1)
+roughness = 0.85
+
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
+
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.85
+
+
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+material = ExtResource("water")
+size = Vector2(400, 400)
+subdivide_width = 160
+subdivide_depth = 160
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.3, 0.33, 0.33, 1)
+roughness = 0.85
+
+
+[sub_resource type="SphereMesh" id="HillMesh"]
+material = SubResource("Rock")
+radius = 1.0
+height = 2.0
+radial_segments = 14
+rings = 7
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="BoxShape3D" id="ShakeTrigger"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="BoxShape3D" id="HoistWoodShape"]
+size = Vector3(8, 0.6, 4.5)
+
+[sub_resource type="BoxMesh" id="HoistWoodMesh"]
+material = SubResource("Moving")
+size = Vector3(8, 0.6, 4.5)
+
+[node name="WharfLevel" type="Node3D"]
+script = ExtResource("level")
+FallHeight = -4.4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("storm")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.4712, -1.0821, 0)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Shore" type="Node3D" parent="."]
+
+
+[node name="Wharf" type="Node3D" parent="."]
+
+
+[node name="Climb" type="Node3D" parent="."]
+
+
+[node name="Boat" type="Node3D" parent="."]
+
+
+[node name="Tubs" type="Node3D" parent="."]
+
+
+[node name="Buoys" type="Node3D" parent="."]
+
+
+[node name="Shed" type="Node3D" parent="."]
+
+
+[node name="Flume" type="Node3D" parent="."]
+
+
+[node name="Shortcut" type="Node3D" parent="."]
+
+
+[node name="Signs" type="Node3D" parent="."]
+
+
+[node name="Robots" type="Node3D" parent="."]
+
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+
+[node name="Motes" type="Node3D" parent="."]
+
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(42, -4, 40)
+mesh = SubResource("WaterMesh")
+
+[node name="Hill1" type="MeshInstance3D" parent="Shore"]
+transform = Transform3D(91.0, 0, 0, 0, 52, 0, 0, 0, 70, -95, -10.0, -40)
+mesh = SubResource("HillMesh")
+
+[node name="Hill2" type="MeshInstance3D" parent="Shore"]
+transform = Transform3D(75.0, 0, 0, 0, 62, 0, 0, 0, 75, -20, -10.0, -120)
+mesh = SubResource("HillMesh")
+
+[node name="Hill3" type="MeshInstance3D" parent="Shore"]
+transform = Transform3D(84.0, 0, 0, 0, 44, 0, 0, 0, 60, 75, -10.0, -135)
+mesh = SubResource("HillMesh")
+
+[node name="Hill4" type="MeshInstance3D" parent="Shore"]
+transform = Transform3D(70.0, 0, 0, 0, 58, 0, 0, 0, 70, 165, -10.0, -75)
+mesh = SubResource("HillMesh")
+
+[node name="Hill5" type="MeshInstance3D" parent="Shore"]
+transform = Transform3D(72.0, 0, 0, 0, 38, 0, 0, 0, 60, 195, -10.0, 20)
+mesh = SubResource("HillMesh")
+
+[node name="Hill6" type="MeshInstance3D" parent="Shore"]
+transform = Transform3D(71.5, 0, 0, 0, 34, 0, 0, 0, 55, -125, -10.0, 60)
+mesh = SubResource("HillMesh")
+
+[node name="FarShed1" type="CSGBox3D" parent="Shore"]
+position = Vector3(-34, 4.5, -46)
+size = Vector3(15, 11, 12)
+material = SubResource("Paint")
+
+[node name="FarRoof1" type="CSGBox3D" parent="Shore"]
+position = Vector3(-34, 10.6, -46)
+size = Vector3(17, 1.2, 14)
+material = SubResource("Dark")
+
+[node name="FarStilt1_1" type="CSGBox3D" parent="Shore"]
+position = Vector3(-41.5, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt1_2" type="CSGBox3D" parent="Shore"]
+position = Vector3(-36.5, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt1_3" type="CSGBox3D" parent="Shore"]
+position = Vector3(-31.5, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt1_4" type="CSGBox3D" parent="Shore"]
+position = Vector3(-26.5, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarShed2" type="CSGBox3D" parent="Shore"]
+position = Vector3(-14, 6.5, -52)
+size = Vector3(11, 15, 12)
+material = SubResource("Shed")
+
+[node name="FarRoof2" type="CSGBox3D" parent="Shore"]
+position = Vector3(-14, 14.6, -52)
+size = Vector3(13, 1.2, 14)
+material = SubResource("Dark")
+
+[node name="FarStilt2_1" type="CSGBox3D" parent="Shore"]
+position = Vector3(-19.5, -3.5, -47)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt2_2" type="CSGBox3D" parent="Shore"]
+position = Vector3(-15.8333, -3.5, -47)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt2_3" type="CSGBox3D" parent="Shore"]
+position = Vector3(-12.1667, -3.5, -47)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt2_4" type="CSGBox3D" parent="Shore"]
+position = Vector3(-8.5, -3.5, -47)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarShed3" type="CSGBox3D" parent="Shore"]
+position = Vector3(6, 4, -55)
+size = Vector3(17, 10, 12)
+material = SubResource("Hull")
+
+[node name="FarRoof3" type="CSGBox3D" parent="Shore"]
+position = Vector3(6, 9.6, -55)
+size = Vector3(19, 1.2, 14)
+material = SubResource("Dark")
+
+[node name="FarStilt3_1" type="CSGBox3D" parent="Shore"]
+position = Vector3(-2.5, -3.5, -50)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt3_2" type="CSGBox3D" parent="Shore"]
+position = Vector3(3.1667, -3.5, -50)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt3_3" type="CSGBox3D" parent="Shore"]
+position = Vector3(8.8333, -3.5, -50)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt3_4" type="CSGBox3D" parent="Shore"]
+position = Vector3(14.5, -3.5, -50)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarShed4" type="CSGBox3D" parent="Shore"]
+position = Vector3(100, 6, -58)
+size = Vector3(14, 14, 12)
+material = SubResource("Shed")
+
+[node name="FarRoof4" type="CSGBox3D" parent="Shore"]
+position = Vector3(100, 13.6, -58)
+size = Vector3(16, 1.2, 14)
+material = SubResource("Dark")
+
+[node name="FarStilt4_1" type="CSGBox3D" parent="Shore"]
+position = Vector3(93, -3.5, -53)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt4_2" type="CSGBox3D" parent="Shore"]
+position = Vector3(97.6667, -3.5, -53)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt4_3" type="CSGBox3D" parent="Shore"]
+position = Vector3(102.333, -3.5, -53)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt4_4" type="CSGBox3D" parent="Shore"]
+position = Vector3(107, -3.5, -53)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarShed5" type="CSGBox3D" parent="Shore"]
+position = Vector3(120, 4, -46)
+size = Vector3(18, 10, 12)
+material = SubResource("Paint")
+
+[node name="FarRoof5" type="CSGBox3D" parent="Shore"]
+position = Vector3(120, 9.6, -46)
+size = Vector3(20, 1.2, 14)
+material = SubResource("Dark")
+
+[node name="FarStilt5_1" type="CSGBox3D" parent="Shore"]
+position = Vector3(111, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt5_2" type="CSGBox3D" parent="Shore"]
+position = Vector3(117, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt5_3" type="CSGBox3D" parent="Shore"]
+position = Vector3(123, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt5_4" type="CSGBox3D" parent="Shore"]
+position = Vector3(129, -3.5, -41)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarShed6" type="CSGBox3D" parent="Shore"]
+position = Vector3(-52, 5.5, -26)
+size = Vector3(12, 13, 12)
+material = SubResource("Hull")
+
+[node name="FarRoof6" type="CSGBox3D" parent="Shore"]
+position = Vector3(-52, 12.6, -26)
+size = Vector3(14, 1.2, 14)
+material = SubResource("Dark")
+
+[node name="FarStilt6_1" type="CSGBox3D" parent="Shore"]
+position = Vector3(-58, -3.5, -21)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt6_2" type="CSGBox3D" parent="Shore"]
+position = Vector3(-54, -3.5, -21)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt6_3" type="CSGBox3D" parent="Shore"]
+position = Vector3(-50, -3.5, -21)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="FarStilt6_4" type="CSGBox3D" parent="Shore"]
+position = Vector3(-46, -3.5, -21)
+size = Vector3(0.8, 5, 0.8)
+material = SubResource("Dark")
+
+[node name="SouthDeck" type="CSGBox3D" parent="Wharf"]
+position = Vector3(42, -0.4, 66)
+use_collision = true
+size = Vector3(84, 0.8, 28)
+material = SubResource("Planks")
+
+[node name="NorthDeck" type="CSGBox3D" parent="Wharf"]
+position = Vector3(42, -0.4, 7)
+use_collision = true
+size = Vector3(84, 0.8, 14)
+material = SubResource("Planks")
+
+[node name="WestDeck" type="CSGBox3D" parent="Wharf"]
+position = Vector3(12.5, -0.4, 22)
+use_collision = true
+size = Vector3(25, 0.8, 16)
+material = SubResource("Planks")
+
+[node name="Piling1" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(2, -4.9, 53)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling2" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(22, -4.9, 53)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling3" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(42, -4.9, 53)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling4" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(62, -4.9, 53)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling5" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(82, -4.9, 53)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling6" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(2, -4.9, 79)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling7" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(22, -4.9, 79)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling8" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(42, -4.9, 79)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling9" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(62, -4.9, 79)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling10" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(82, -4.9, 79)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling11" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(32, -4.9, 13)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling12" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(52, -4.9, 13)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling13" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(72, -4.9, 13)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling14" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(82, -4.9, 13)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling15" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(2, -4.9, 29)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling16" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(13, -4.9, 29)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="Piling17" type="CSGCylinder3D" parent="Wharf"]
+position = Vector3(24, -4.9, 29)
+radius = 0.8
+height = 8.2
+sides = 24
+material = SubResource("Dark")
+
+[node name="BootFoot" type="CSGBox3D" parent="Climb"]
+position = Vector3(16.5, 0.75, 68)
+use_collision = true
+size = Vector3(5, 1.5, 2.8)
+material = SubResource("Rubber")
+
+[node name="BootLeg" type="CSGBox3D" parent="Climb"]
+position = Vector3(15.4, 2.55, 68)
+use_collision = true
+size = Vector3(2.8, 2.1, 2.8)
+material = SubResource("Rubber")
+
+[node name="RopeCoil1" type="CSGCylinder3D" parent="Climb"]
+position = Vector3(18.4, 0.5, 60)
+use_collision = true
+radius = 2.6
+height = 1.0
+sides = 24
+material = SubResource("Rope")
+
+[node name="RopeCoil2" type="CSGCylinder3D" parent="Climb"]
+position = Vector3(18.8, 1.5, 59.8)
+use_collision = true
+radius = 1.7
+height = 1.0
+sides = 24
+material = SubResource("Rope")
+
+[node name="FishBox1" type="CSGBox3D" parent="Climb"]
+position = Vector3(26.25, 1.5, 58.25)
+use_collision = true
+size = Vector3(7.5, 3, 4.5)
+material = SubResource("Wood")
+
+[node name="FishBox2" type="CSGBox3D" parent="Climb"]
+position = Vector3(37, 1.5, 57.25)
+use_collision = true
+size = Vector3(8, 3, 4.5)
+material = SubResource("Wood")
+
+[node name="FishBox3" type="CSGBox3D" parent="Climb"]
+position = Vector3(49, 1.5, 59.25)
+use_collision = true
+size = Vector3(8, 3, 4.5)
+material = SubResource("Wood")
+
+[node name="LobsterPot1" type="CSGBox3D" parent="Climb"]
+position = Vector3(59.5, 2, 56.5)
+use_collision = true
+size = Vector3(4, 4, 5)
+material = SubResource("Pot")
+
+[node name="LobsterPot2" type="CSGBox3D" parent="Climb"]
+position = Vector3(65.25, 4, 56)
+use_collision = true
+size = Vector3(7.5, 8, 6)
+material = SubResource("Pot")
+
+[node name="PotTag" type="CSGBox3D" parent="Climb"]
+position = Vector3(61.76, 7.6575, 56.5)
+use_collision = true
+size = Vector3(0.6, 0.715, 3)
+material = SubResource("Tongue")
+
+[node name="Plank" type="CSGBox3D" parent="Boat"]
+position = Vector3(65, 6.2625, 42.9853)
+rotation = Vector3(-0.1416, 0, 0)
+use_collision = true
+size = Vector3(2.2, 0.5, 21.1114)
+material = SubResource("Wood")
+
+[node name="Hull" type="CSGBox3D" parent="Boat"]
+position = Vector3(53, -0.65, 27)
+use_collision = true
+size = Vector3(50, 10.7, 14)
+material = SubResource("Hull")
+
+[node name="BoatDeck" type="CSGBox3D" parent="Boat"]
+position = Vector3(53, 4.85, 27)
+use_collision = true
+size = Vector3(50, 0.3, 14)
+material = SubResource("Wood")
+
+[node name="RailNorth" type="CSGBox3D" parent="Boat"]
+position = Vector3(53, 5.6, 20.3)
+use_collision = true
+size = Vector3(50, 1.2, 0.6)
+material = SubResource("Rail")
+
+[node name="RailSouth1" type="CSGBox3D" parent="Boat"]
+position = Vector3(45.25, 5.6, 33.7)
+use_collision = true
+size = Vector3(34.5, 1.2, 0.6)
+material = SubResource("Rail")
+
+[node name="RailSouth2" type="CSGBox3D" parent="Boat"]
+position = Vector3(72.75, 5.6, 33.7)
+use_collision = true
+size = Vector3(10.5, 1.2, 0.6)
+material = SubResource("Rail")
+
+[node name="RailEast" type="CSGBox3D" parent="Boat"]
+position = Vector3(77.7, 5.6, 27)
+use_collision = true
+size = Vector3(0.6, 1.2, 12.8)
+material = SubResource("Rail")
+
+[node name="Wheelhouse" type="CSGBox3D" parent="Boat" groups=["tongue_slick"]]
+position = Vector3(73, 8, 27)
+use_collision = true
+size = Vector3(6, 6, 8)
+material = SubResource("Paint")
+
+[node name="Bench1" type="CSGBox3D" parent="Boat"]
+position = Vector3(52.8, 5.6, 24.3)
+use_collision = true
+size = Vector3(1.6, 1.2, 7.4)
+material = SubResource("Wood")
+
+[node name="Bench2" type="CSGBox3D" parent="Boat"]
+position = Vector3(42.8, 5.6, 29.7)
+use_collision = true
+size = Vector3(1.6, 1.2, 7.4)
+material = SubResource("Wood")
+
+[node name="Bucket1" type="CSGCylinder3D" parent="Boat"]
+position = Vector3(58, 6.1, 23)
+use_collision = true
+radius = 1.3
+height = 2.2
+sides = 24
+material = SubResource("Tin")
+
+[node name="Bucket2" type="CSGCylinder3D" parent="Boat"]
+position = Vector3(47.5, 6.1, 31)
+use_collision = true
+radius = 1.3
+height = 2.2
+sides = 24
+material = SubResource("Tin")
+
+[node name="Catch" type="CSGBox3D" parent="Boat"]
+position = Vector3(36, 5.8, 22.85)
+use_collision = true
+size = Vector3(4, 1.6, 3.3)
+material = SubResource("Wood")
+
+[node name="BoatClocker1" parent="Robots" instance=ExtResource("clocker")]
+position = Vector3(56, 5.05, 29)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="BoatClocker2" parent="Robots" instance=ExtResource("clocker")]
+position = Vector3(49, 5.05, 24)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="BoatStamper" parent="Robots" instance=ExtResource("stamper")]
+position = Vector3(38, 5.05, 28.5)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="WharfClocker" parent="Robots" instance=ExtResource("clocker")]
+position = Vector3(38, 0.05, 66)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="TubNorth" type="CSGBox3D" parent="Tubs" groups=["tongue_slick"]]
+position = Vector3(21, 8.5, 19.9)
+use_collision = true
+size = Vector3(6, 17, 2.2)
+material = SubResource("Slick")
+
+[node name="TubSouth" type="CSGBox3D" parent="Tubs" groups=["tongue_slick"]]
+position = Vector3(21, 8.5, 26.1)
+use_collision = true
+size = Vector3(6, 17, 2.2)
+material = SubResource("Slick")
+
+[node name="ShaftFloor" type="CSGBox3D" parent="Tubs"]
+position = Vector3(21, 2.5, 23)
+use_collision = true
+size = Vector3(8, 5, 4)
+material = SubResource("Wood")
+
+[node name="Shelf" type="CSGBox3D" parent="Tubs"]
+position = Vector3(18.9, 10.75, 23)
+use_collision = true
+size = Vector3(1.8, 0.5, 4)
+material = SubResource("Wood")
+
+[node name="ShelfEdge" type="CSGBox3D" parent="Tubs"]
+position = Vector3(19.735, 10.905, 23)
+size = Vector3(0.17, 0.21, 4)
+material = SubResource("Gold")
+
+[node name="BackStep2" type="CSGBox3D" parent="Tubs"]
+position = Vector3(15.25, 1.65, 23)
+use_collision = true
+size = Vector3(3.5, 3.3, 4)
+material = SubResource("Wood")
+
+[node name="BackStep1" type="CSGBox3D" parent="Tubs"]
+position = Vector3(11.75, 0.8, 23)
+use_collision = true
+size = Vector3(3.5, 1.6, 4)
+material = SubResource("Wood")
+
+[node name="Buoy1" type="CSGCylinder3D" parent="Buoys"]
+position = Vector3(28.4, 16.55, 19)
+use_collision = true
+radius = 1.5
+height = 0.9
+sides = 24
+material = SubResource("Buoy")
+
+[node name="BuoyRope1" type="CSGCylinder3D" parent="Buoys"]
+position = Vector3(28.4, 28.5, 19)
+radius = 0.12
+height = 23.0
+sides = 24
+material = SubResource("Rope")
+
+[node name="Buoy2" type="CSGCylinder3D" parent="Buoys"]
+position = Vector3(35, 17.55, 14.4)
+use_collision = true
+radius = 1.5
+height = 0.9
+sides = 24
+material = SubResource("Buoy")
+
+[node name="BuoyRope2" type="CSGCylinder3D" parent="Buoys"]
+position = Vector3(35, 29, 14.4)
+radius = 0.12
+height = 22.0
+sides = 24
+material = SubResource("Rope")
+
+[node name="Buoy3" type="CSGCylinder3D" parent="Buoys"]
+position = Vector3(42, 18.55, 11.6)
+use_collision = true
+radius = 1.5
+height = 0.9
+sides = 24
+material = SubResource("Buoy")
+
+[node name="BuoyRope3" type="CSGCylinder3D" parent="Buoys"]
+position = Vector3(42, 29.5, 11.6)
+radius = 0.12
+height = 21.0
+sides = 24
+material = SubResource("Rope")
+
+[node name="Walls" type="CSGBox3D" parent="Shed" groups=["tongue_slick"]]
+position = Vector3(65, 13.5, 4)
+use_collision = true
+size = Vector3(30, 27, 8)
+material = SubResource("Shed")
+
+[node name="LoftBack" type="CSGBox3D" parent="Shed" groups=["tongue_slick"]]
+position = Vector3(65, 31, 0.3)
+use_collision = true
+size = Vector3(30, 8, 0.6)
+material = SubResource("Shed")
+
+[node name="LoftEast" type="CSGBox3D" parent="Shed" groups=["tongue_slick"]]
+position = Vector3(71, 31, 4.3)
+use_collision = true
+size = Vector3(18, 8, 7.4)
+material = SubResource("Shed")
+
+[node name="LoftRoof" type="CSGBox3D" parent="Shed" groups=["tongue_slick"]]
+position = Vector3(65, 35.5, 4.2)
+use_collision = true
+size = Vector3(32, 1, 9.6)
+material = SubResource("Dark")
+
+[node name="Cod" type="CSGBox3D" parent="Shed"]
+position = Vector3(65.5, 41, 4)
+size = Vector3(21, 6, 2)
+material = SubResource("Cod")
+
+[node name="CodTail" type="CSGBox3D" parent="Shed"]
+position = Vector3(52.75, 41, 4)
+size = Vector3(4.5, 8, 1)
+material = SubResource("Cod")
+
+[node name="CodPosts" type="CSGBox3D" parent="Shed"]
+position = Vector3(65.5, 37, 4)
+size = Vector3(11, 2, 0.6)
+material = SubResource("Dark")
+
+[node name="Hoist" type="AnimatableBody3D" parent="Shed"]
+position = Vector3(50, 18.7, 11.25)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 8, 0)
+OneWaySeconds = 3.4
+DockPauseSeconds = 2.0
+
+[node name="WoodCollision" type="CollisionShape3D" parent="Shed/Hoist"]
+position = Vector3(0, 0, 0)
+shape = SubResource("HoistWoodShape")
+
+[node name="WoodMesh" type="MeshInstance3D" parent="Shed/Hoist"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("HoistWoodMesh")
+
+[node name="LoftEdge" type="CSGBox3D" parent="Shed"]
+position = Vector3(56, 26.905, 7.935)
+size = Vector3(12, 0.21, 0.17)
+material = SubResource("Gold")
+
+[node name="LoftLamp" type="OmniLight3D" parent="Shed"]
+position = Vector3(57, 32, 4)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 6.0
+omni_range = 16.0
+
+[node name="Star" parent="Motes" instance=ExtResource("mote")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 58, 28.6, 3.6)
+
+[node name="NorthFloor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(30.0322, 24.1521, 5.5)
+rotation = Vector3(0, 0, 0.1293)
+use_collision = true
+size = Vector3(40.3366, 0.5, 3.4)
+material = SubResource("Slick")
+
+[node name="NorthSideA" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(29.9678, 24.6479, 3.8)
+rotation = Vector3(0, 0, 0.1293)
+use_collision = true
+size = Vector3(40.3366, 1.3, 0.4)
+material = SubResource("Slick")
+
+[node name="NorthSideB" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(29.9678, 24.6479, 7.2)
+rotation = Vector3(0, 0, 0.1293)
+use_collision = true
+size = Vector3(40.3366, 1.3, 0.4)
+material = SubResource("Slick")
+
+[node name="WestFloor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(6.5, 18.1526, 32.4642)
+rotation = Vector3(0.1437, 0, 0)
+use_collision = true
+size = Vector3(3.4, 0.5, 47.4894)
+material = SubResource("Slick")
+
+[node name="WestSideA" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(4.8, 18.6474, 32.5358)
+rotation = Vector3(0.1437, 0, 0)
+use_collision = true
+size = Vector3(0.4, 1.3, 47.4894)
+material = SubResource("Slick")
+
+[node name="WestSideB" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(8.2, 18.6474, 32.5358)
+rotation = Vector3(0.1437, 0, 0)
+use_collision = true
+size = Vector3(0.4, 1.3, 47.4894)
+material = SubResource("Slick")
+
+[node name="TurnFloor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(7.2, 21.55, 6.3)
+use_collision = true
+size = Vector3(5.6, 0.5, 5.4)
+material = SubResource("Slick")
+
+[node name="TurnNorth" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = Vector3(7.2, 22.4, 3.6)
+use_collision = true
+size = Vector3(5.6, 1.2, 0.4)
+material = SubResource("Slick")
+
+[node name="TurnWest" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
+position = V

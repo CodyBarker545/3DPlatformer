@@ -261,6 +261,9 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.26, 0)
 [node name="VisualRoot" parent="Player" index="3"]
 rotation = Vector3(0, -1.570796, 0)
 
+[node name="TongueGrapple" parent="Player"]
+Range = 12.0
+
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="Help" type="Label" parent="HUD"]

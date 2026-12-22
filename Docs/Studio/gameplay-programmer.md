@@ -26,4 +26,7 @@
 
 Add one dated line when something would have changed how you worked. Keep the 15 most useful.
 
+- 2026-12-22: If a scripted player misses a target in the air, print its path before moving the level. The driver needs to brake early, as a player does.
 - 2026-12-15: Against a wall, the frog's mouth sits inside it. Start rays from the body center first.
+- 2026-12-22: Before weakening air steering, separate braking from reversing. Landings after a wall kick depend on braking.
+- 2026-12-22: `new()` on a record struct gives zeros, not its default parameters. Leave defaults off settings structs so a test cannot use them by accident.

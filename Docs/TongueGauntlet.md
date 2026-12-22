@@ -31,7 +31,7 @@ Checkpoints: GauntletStart, LilyHops, Slalom, OverTheTop, Summit. Dream motes: o
 
 These are the current controller values; the course was laid out against them.
 
-- Tongue: 12 m range from the mouth, 70 m/s out, 20 m/s pull. Arrival zeroes momentum. Each pull refreshes the air dash.
+- Tongue: 12 m range from the mouth, set only in this level since the normal length became 7 m, 70 m/s out, 20 m/s pull. Arrival zeroes momentum. Each pull refreshes the air dash.
 - Wall kick: 12.5 m/s up and 9 m/s out, for about 3.3 m of rise and 4.7 m of push-out at the apex (about 0.5 s). The wall-slide window to press Space after a tongue lands you on a wall is 0.24 s.
 - Ledge grab from a tongue pull: lips are 0.5 m deep and butted against the deck front, with the top flush. It catches when the tongue tip is about 0.3 m under the top. A tongue tip 0.8 m or more lower slides off, and so does a lip deeper than about 1 m.
 

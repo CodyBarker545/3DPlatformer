@@ -1,5 +1,5 @@
 extends "res://Tests/TutorialLevelCheck.gd"
 
-# The same run with the proposed 10 m tongue. The scene on disk is not changed.
+# The same run with half a metre less tongue, so no shot in the level sits at the limit. The scene on disk is not changed.
 func tongue_range() -> float:
- return 10.0
+ return 6.5

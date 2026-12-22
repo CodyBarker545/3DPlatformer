@@ -4,15 +4,16 @@
 
 These rules apply to every AI tool working here. Keep this file under 100 lines: it loads into every session. Detail belongs in the linked docs.
 
-**Tone:** the dark, inked, stormy look is a visual style only. The game is a fun, energetic platformer, not a scary or creepy one. Do not add horror, scares or dread to gameplay, story, enemies or sound.
+**Tone:** the dark, inked, stormy look is a visual style only. The game is a fun, energetic platformer, not a scary or creepy one. Do not add horror, scares or dread to gameplay, story, enemies or sound. One decided exception: eerie-looking robots and the story twist in `Docs/Enemies.md`.
 
 ## Read only what the task needs
 
 | Task | Read |
 | --- | --- |
-| Rules, mechanics, enemies, collectibles | `Docs/GameDesign.md` |
+| Rules, mechanics, collectibles | `Docs/GameDesign.md` |
+| Enemies | `Docs/Enemies.md`, then "Combat" in `Docs/GameDesign.md` |
 | Code | `Docs/Technology.md`, then the mechanic's own doc such as `Docs/Movement.md` |
-| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/Playground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md` |
+| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelResearch.md` (how players move), `Docs/Playground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md` |
 | Planning, handing out work, switching tools | `Docs/Studio/orchestrator.md`, `Docs/Handoff.md` |
 | Models, textures, light, zones | `Docs/ArtDirection.md`, then the one page in `Docs/Art/` it points to |
 | Character models | `Docs/Studio/modeler.md`, `Docs/FrogHero.md` |

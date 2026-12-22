@@ -8,10 +8,11 @@ the real frog along it. +x is east, +z is south, y is up. The course runs north 
 east, south, west, then turns in to the goal tower.
 
 Rules the layout follows:
-  - Easy gaps stay under about 85% of a move's limit and work with a 10 m or a 12 m tongue.
+  - Easy gaps stay under about 85% of a move's limit and work with the 7 m tongue.
   - From beat 6 on, one deck to the next is at least 22 m (or far enough up) so one leap plus one
-    tongue pull can't skip a beat: a long jump is 10.4 m and the tongue adds 12 m from the mouth.
-  - Decks over the void have no solid supports: any wall can be climbed with repeated kicks.
+    tongue pull can't skip a beat: a long jump is 10.4 m and the tongue adds 7 m from the mouth.
+  - The tongue is for height: a jump plus a ledge grab reaches 3.7 m up, so shelves sit above that.
+  - Decks over the void have no solid supports: a pull to one leads somewhere unplanned.
 """
 from pathlib import Path
 import math
@@ -49,6 +50,12 @@ def pad(name, parent, x, z, top, size, material="Deck"):
 def stripe(name, parent, x, z, top):
     """Gold edge on a ledge. Visual only, so it never gets in the way of a grab."""
     box(name, parent, x, (top - 0.2, top + 0.01), z, "Gold", collide=False)
+
+
+def lip(name, parent, x, z, top):
+    """Pink strip along a ledge. A pull that lands more than 0.5 m below a top does not grab it, so
+    keep the pink thin. It is one solid piece 0.6 m deep, because a grab needs its face and top to match."""
+    box(name, parent, x, (top - 0.7, top + 0.015), z, "Tongue")
 
 
 def ramp(name, parent, x, z_low, z_high, y_low, y_high):
@@ -110,10 +117,11 @@ box("Ground", B, (-60, -30), (-0.6, 0), (-13.3, 52), "Concrete")
 for i, (z0, z1, top) in enumerate([(34, 38, 1.0), (30, 34, 2.5), (24, 30, 4.2)]):
     box(f"Step{i + 1}", B, (-43, -37), (0, top), (z0, z1))
     stripe(f"Step{i + 1}Edge", B, (-43, -37), (z1 - 0.15, z1 + 0.02), top)
-for i, (z0, z1) in enumerate([(15, 21), (5, 11), (-6, 0)]):  # Gaps of 3, 4 and 5 m.
-    box(f"Deck{i + 1}", B, (-43, -37), (0, 4.2), (z0, z1))
+LOW = 2.2  # The last deck is lower, so the cliff after it is too high to jump and grab.
+for i, (z0, z1, top) in enumerate([(15, 21, 4.2), (5, 11, 4.2), (-9.5, 0, LOW)]):  # Gaps of 3, 4 and 5 m.
+    box(f"Deck{i + 1}", B, (-43, -37), (0, top), (z0, z1))
 ramp("RampToDeck1", B, (-37, -34.6), 28, 17, 0, 4.2)
-ramp("RampToDeck3", B, (-37, -34.6), 10, -1, 0, 4.2)
+ramp("RampToDeck3", B, (-37, -34.6), 10, -1, 0, LOW)
 slab("LongJumpDeck", B, (-56.5, -51.5), (5.5, 10.5), 4.2)
 sign("Sign", B, (-44.5, 3.2, 39), "1  JUMP\\nSpace. Hold it to go higher.\\nGold edge = grab it, then W to climb")
 sign("HardSign", B, (-54, 7.2, 5.5), "LONG JUMP\\nrun, then Shift + Space", 48)
@@ -125,14 +133,14 @@ B = "B2_TonguePull"
 CLIFF = 6.6
 box("Cliff", B, (-60, -30), (-0.6, CLIFF), (-21, -13.3))
 stripe("CliffEdge", B, (-60, -30), (-13.32, -13.15), CLIFF)
-box("Panel", B, (-41.5, -38.5), (CLIFF, CLIFF + 3), (-14.8, -14.5), "Tongue")
-# High side target: about 14 m from the takeoff deck, but under 10 m from the top of a running jump.
-slab("HighPerch", B, (-56, -53.5), (-4.25, -1.75), 10.4, thick=0.4)
-box("HighPanel", B, (-56, -55.7), (10.4, 12.4), (-4, -2), "Tongue")
-sign("Sign", B, (-45, 8.6, -12.5), "2  TONGUE\\nPink = shoot it. Click or E", 80)
-sign("HardSign", B, (-52.5, 13.4, -3), "Shoot at the top of a jump", 48)
-checkpoint("TonguePull", (-40, 4.2, -2.6))
-mote("HighPerchMote", (-54.6, 11.4, -3))
+lip("Panel", B, (-41.5, -38.5), (-13.88, -13.28), CLIFF)  # 4.4 m above the deck.
+# High side target: 9 m from the takeoff deck, but about 5 m from the top of a running jump.
+slab("HighPerch", B, (-54.1, -52.1), (-3.5, -1), 9.4)
+lip("HighPanel", B, (-52.1, -51.5), (-3.5, -1), 9.4)
+sign("Sign", B, (-45, 7.4, -12.5), "2  TONGUE\\nPink = shoot it. Click or E", 80)
+sign("HardSign", B, (-52.5, 12.2, -2.2), "Shoot at the top of a jump", 48)
+checkpoint("TonguePull", (-40, LOW, -4))
+mote("HighPerchMote", (-52.9, 10.4, -2.2))
 
 # ---------------------------------------------------------------- 3. SHAFT
 B = "B3_Shaft"
@@ -183,7 +191,7 @@ for i, (x, z, top) in enumerate([(7.75, -31, 14.3), (12.75, -30, 14.9), (18, -31
                                  (23, -30.5, 15.9), (28, -31.5, 16.3)]):
     pad(f"Pad{i + 1}", B, x, z, top, 1.5)
 for i, x in enumerate([13, 24]):
-    box(f"SavePost{i + 1}", B, (x - 0.75, x + 0.75), (9, 23), (-36.9, -35.4), "Tongue")
+    box(f"SavePost{i + 1}", B, (x - 0.75, x + 0.75), (9, 23), (-34.9, -33.4), "Tongue")  # Near enough for a miss on the far side.
 for i, (x, z, top) in enumerate([(9.5, -25, 14.3), (15.5, -24, 14.8), (21.5, -24, 15.4), (27.5, -25, 16.0)]):
     pad(f"HardPad{i + 1}", B, x, z, top, 1.0)
 sign("Sign", B, (6, 17.4, -34.5), "6  TINY PADS\\nMissed? Shoot the pink post, then kick back")
@@ -194,18 +202,20 @@ mote("HardPadsMote", (21.5, 16.4, -24))
 # ---------------------------------------------------------------- 7. MOVING TARGET
 B = "B7_MovingTarget"
 TOP6 = 16.5
-slab("Pier", B, (32, 37), (-36, -26), TOP6)
+slab("Pier", B, (32, 37), (-36, -22.5), TOP6)  # Runs on under the sail, so a bad pull drops him somewhere safe.
 # The shelf is too high to jump to, and only the pink sail on it is easy to hit.
-ride("Sail", B, (33.25, 36.75), (-19.2, -18.0), TOP6 + 3.3, (9, 0, 7.5), 5.5, 1.5, thick=0.5, parts=[
-    ("Panel", (33.25, 36.75), (TOP6 + 3.3, TOP6 + 6.3), (-18.0, -17.7), "Tongue")])
+SHELF = TOP6 + 3.9
+ride("Sail", B, (33.25, 36.75), (-23.8, -22.6), SHELF, (9, 0, 12.1), 5.8, 1.5, thick=0.5, parts=[
+    ("Panel", (33.25, 36.75), (SHELF, SHELF + 3), (-22.6, -22.3), "Tongue")])
 box("KickWall", B, (32, 37), (TOP6, TOP6 + 12), (-36.6, -36), "Concrete")
-slab("HighPerch", B, (33.75, 36.25), (-26, -23.5), TOP6 + 15.7)
-box("HighLip", B, (33.75, 36.25), (TOP6 + 13.7, TOP6 + 15.7), (-26.5, -26), "Tongue")
-stripe("HighLipEdge", B, (33.75, 36.25), (-26.52, -26.35), TOP6 + 15.7)
-sign("Sign", B, (31.4, TOP6 + 3.4, -26.5), "7  MOVING TARGET\\nPull to the pink sail, ride it, hop off")
-sign("HardSign", B, (35, TOP6 + 4, -35.5), "Two kicks up, then shoot the lip above", 48)
+# One kick puts the mouth about 6.4 m up. The lip's underside is out of reach of a jump below it.
+HIGH7 = TOP6 + 11.6
+slab("HighPerch", B, (33.75, 36.25), (-26.9, -24.5), HIGH7)
+lip("HighLip", B, (33.75, 36.25), (-27.5, -26.9), HIGH7)
+sign("Sign", B, (31.4, TOP6 + 3.4, -26.5), "7  MOVING TARGET\\nJump, then shoot the pink sail.\\nRide it, hop off")
+sign("HardSign", B, (35, TOP6 + 4, -35.5), "Kick off the wall, then shoot the lip above", 48)
 checkpoint("MovingTarget", (35, TOP6, -29))
-mote("HighPerchMote7", (35, TOP6 + 16.7, -24.6))
+mote("HighPerchMote7", (35, HIGH7 + 1, -25.4))
 
 # ---------------------------------------------------------------- 8. KICK TO THE PASSING RIDE
 B = "B8_KickToRide"
@@ -216,11 +226,13 @@ box("SideWall", B, (57, 57.6), (TOP7 - 0.6, TOP7 + 11), (-7.8, 8), "Concrete")
 slab("CatchTray", B, (46, 54.5), (0, 7), TOP7 - 1.5, "Concrete", thick=0.4)
 # 3.9 m up: just over jump (2.1) plus ledge grab (1.6). A kick clears it by a metre.
 ride("PassingRide", B, (48, 52), (2, 6), TOP7 + 3.9, (0, 6, 17), 6.5, 1.5)
-ride("HighRide", B, (48.5, 51.5), (-7.5, -4.5), TOP7 + 6.5, (0, 0, 6), 2.5, 0.0)
+# 6.5 m up: over a kick's best. The sail shows above the deck only once he has kicked.
+ride("HighRide", B, (47.5, 50.5), (-7.5, -4.5), TOP7 + 6.5, (0, 0, 6), 3.0, 0.0, parts=[
+    ("Panel", (48.8, 49.1), (TOP7 + 6.5, TOP7 + 9.5), (-7.5, -4.5), "Tongue")])
 sign("Sign", B, (47.5, TOP7 + 1.6, 9), "8  KICK TO THE RIDE\\nJump at the wall.\\nRide beside you? Kick (Space)")
-sign("HardSign", B, (56, TOP7 + 7.6, -7.4), "Two kicks, smaller ride", 48)
+sign("HardSign", B, (56, TOP7 + 7.6, -7.4), "Kick, then shoot the small ride", 48)
 checkpoint("KickToRide", (53, TOP7, -3.5))
-mote("HighRideMote", (50, TOP7 + 7.7, -3))
+mote("HighRideMote", (49.8, TOP7 + 7.7, -3))
 
 # ---------------------------------------------------------------- 9. WALL GATES
 B = "B9_WallGates"
@@ -233,9 +245,11 @@ box("HighGate", B, (30, 30.4), (TOP8 + 0.15, TOP8 + 4), (26.8, 34.3), "Concrete"
 box("SideWall", B, (27.5, 36.5), (TOP8 - 0.6, TOP8 + 11), (34.3, 34.9), "Concrete")
 slab("EndDeck", B, (11, 19), (28, 36), TOP8)
 sign("Sign", B, (44.5, TOP8 + 3.2, 35.5), "9  WALL GATES\\nJump the low gate.\\nKick off the side wall over the high one")
-sign("HardSign", B, (33.3, TOP8 + 8.4, 33.6), "Kick twice", 48)
+# Out of a jump's tongue reach from the ride; easy from the top of a kick. The pull goes through the mote.
+box("Hanger", B, (31.8, 34.8), (TOP8 + 10.8, TOP8 + 11.6), (29, 32.4), "Tongue")
+sign("HardSign", B, (33.3, TOP8 + 12.6, 31), "Kick, then shoot up", 48)
 checkpoint("WallGates", (48.5, TOP8, 32))
-mote("GateMote", (33.3, TOP8 + 7, 32.2))
+mote("GateMote", (33.3, TOP8 + 9, 30.8))
 
 # ---------------------------------------------------------------- 10. FINALE
 B = "B10_Finale"
@@ -255,16 +269,17 @@ slab("LastCheckpoint", B, (-10, -5), (0.7, 5.7), FERRY)
 for i, (x, z, rise) in enumerate([(0.4, 3.2, 0.3), (6.5, 1.5, 0.8), (12.6, 0, 1.2)]):
     pad(f"Pad{i + 1}", B, x, z, FERRY + rise, 1.5)
 box("SavePost", B, (5.75, 7.25), (FERRY - 5, FERRY + 8), (-4.7, -3.2), "Tongue")
-pad("SmallTarget1", B, 3, 10, FERRY - 0.3, 1.2, "Tongue")
-pad("SmallTarget2", B, 11.5, 10.5, FERRY + 0.5, 1.2, "Tongue")
+# Each top is 4.2 m above the last, over a jump and grab, so only the tongue climbs them.
+for i, (x, z, rise) in enumerate([(-0.5, 8, 4.2), (4.5, 9.5, 8.4)]):
+    box(f"SmallTarget{i + 1}", B, (x - 0.7, x + 0.7), (FERRY + rise - 0.7, FERRY + rise), (z - 0.7, z + 0.7), "Tongue")
 sign("Sign", B, (11.6, TOP8 + 2.6, 28.4), "10  FINALE\\nShaft, ride, ferry, pads")
 sign("FerrySign", B, (-3, REST + 2.4, 27), "Kick north onto the ride", 48)
 sign("PadsSign", B, (-3, FERRY + 2.6, -2.5), "Pads to the tower. Post saves you", 48)
-sign("HardSign", B, (3, FERRY + 1.6, 10.5), "Tongue only", 48)
+sign("HardSign", B, (-0.5, FERRY + 6.3, 8), "Tongue ladder, then a long jump down", 48)
 checkpoint("Finale", (14.5, TOP8, 32))
 checkpoint("RestDeck", (3.4, REST, 31.6))
 checkpoint("LastPads", (-7.5, FERRY, 3.0))
-mote("SmallTargetMote", (11.5, FERRY + 1.5, 10.5))
+mote("SmallTargetMote", (4.5, FERRY + 9.4, 9.5))
 
 # ---------------------------------------------------------------- GOAL
 GOAL = FERRY + 1.6

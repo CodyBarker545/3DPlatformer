@@ -2,7 +2,7 @@ using Godot;
 
 public partial class TongueGrapple : Node3D
 {
-    [Export(PropertyHint.Range, "1,30,0.5")] public float Range { get; set; } = 12f;
+    [Export(PropertyHint.Range, "0.5,30,0.25")] public float Range { get; set; } = 7f;
     [Export(PropertyHint.Range, "1,120,1")] public float ExtensionSpeed { get; set; } = 70f;
     [Export(PropertyHint.Range, "1,120,1")] public float RetractionSpeed { get; set; } = 85f;
     [Export(PropertyHint.Range, "1,40,1")] public float PullSpeed { get; set; } = 20f;
@@ -14,6 +14,10 @@ public partial class TongueGrapple : Node3D
     private const float SurfaceClearance = 0.02f;
     private const float ArrivalDistance = 0.035f;
     private const float StallTimeout = 0.10f;
+    /// <summary>Anything in this group is too wet or smooth to hold: the tongue slips off.</summary>
+    public static readonly StringName SlickGroup = "tongue_slick";
+
+    private const float CatchDepth = 0.3f; // How far below the perch the tongue holds an enemy.
 
     private CharacterBody3D _player;
     private CollisionShape3D _bodyShape;
@@ -38,6 +42,8 @@ public partial class TongueGrapple : Node3D
     public bool CanFire => _phase == Phase.Ready;
     public bool IsExtending => _phase == Phase.Extending;
     public bool IsAttached => _phase == Phase.Attached;
+    /// <summary>The enemy he is zipping to, or null.</summary>
+    public ITongueTarget Catch { get; private set; }
     public Vector3 Tip => _tip;
     /// <summary>Counts shots, so the body pose can react to each one.</summary>
     public int ShotCount { get; private set; }
@@ -56,6 +62,8 @@ public partial class TongueGrapple : Node3D
         _player = GetParent<CharacterBody3D>();
         _bodyShape = _player.GetNode<CollisionShape3D>("CollisionShape3D");
         _mouthAttachment = _player.GetNode<BoneAttachment3D>("VisualRoot/MouthAttachment");
+        // Levels save the bone's number, which changes whenever the skeleton gains bones.
+        _mouthAttachment.BoneName = "mixamorig_Head";
         _mouth = _mouthAttachment.GetNode<Node3D>("TongueOrigin");
         _visualRoot = _mouthAttachment.GetParent<Node3D>();
         _reticle = _player.GetNode<Control>("TongueAimHUD/Center/Reticle");
@@ -139,6 +147,25 @@ public partial class TongueGrapple : Node3D
         }
 
         _tip = hit["position"].AsVector3();
+        if (hit["collider"].AsGodotObject() is ITongueTarget target)
+        {
+            if (!target.TakeTongueHit(_shotDirection))
+            {
+                Retract();
+                return;
+            }
+            Catch = target;
+            _pullTime = _stallTime = 0f;
+            _phase = Phase.Attached;
+            return;
+        }
+
+        if (hit["collider"].AsGodotObject() is Node wall && wall.IsInGroup(SlickGroup))
+        {
+            Retract();
+            return;
+        }
+
         _contactPoint = _tip;
         _contactNormal = hit["normal"].AsVector3();
         _surface = hit["collider"].AsGodotObject() as Node3D;
@@ -158,6 +185,9 @@ public partial class TongueGrapple : Node3D
         velocity = Vector3.Zero;
         if (_phase != Phase.Attached)
             return false;
+
+        if (Catch != null)
+            return TryGetZipVelocity(delta, out velocity);
 
         if (_surface != null && (!IsInstanceValid(_surface) || !_surface.IsInsideTree()))
         {
@@ -191,6 +221,24 @@ public partial class TongueGrapple : Node3D
         return true;
     }
 
+    // He stops on the perch and waits there for the enemy to throw him off.
+    private bool TryGetZipVelocity(float delta, out Vector3 velocity)
+    {
+        velocity = Vector3.Zero;
+        if (!IsInstanceValid((GodotObject)Catch) || _pullTime >= PullTimeout)
+        {
+            Retract();
+            return false;
+        }
+
+        _tip = Catch.TonguePerch + Vector3.Down * CatchDepth;
+        _surfaceNormal = -_shotDirection;
+        PullOffset = Catch.TonguePerch - _player.GlobalPosition;
+        PullRemaining = Mathf.Max(0f, PullOffset.Length() - PullSpeed * delta);
+        velocity = PullOffset.LimitLength(PullSpeed * delta) / delta;
+        return true;
+    }
+
     public bool FinishPullStep(float delta, Vector3 requestedMove, Vector3 actualMove)
     {
         _pullTime += delta;
@@ -206,6 +254,7 @@ public partial class TongueGrapple : Node3D
     private void Retract()
     {
         _surface = null;
+        Catch = null;
         _phase = Phase.Retracting;
     }
 
@@ -218,6 +267,7 @@ public partial class TongueGrapple : Node3D
     public void Reset()
     {
         _surface = null;
+        Catch = null;
         _phase = Phase.Ready;
         _view.Clear();
     }

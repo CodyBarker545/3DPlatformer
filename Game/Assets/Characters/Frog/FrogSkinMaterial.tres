@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Characters/Frog/FrogSkin.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Characters/Frog/FrogSkin_Color.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Characters/Frog/FrogSkin_Normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Characters/Frog/FrogSkin_ORM.png" id="4"]
+
+[resource]
+resource_name = "Wet frog skin"
+shader = ExtResource("1")
+shader_parameter/color_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/surface_map = ExtResource("4")

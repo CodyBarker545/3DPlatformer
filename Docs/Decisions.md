@@ -2,6 +2,26 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## 22 December 2026: After the first playtest
+
+Decided by the developer:
+
+- **Wall kicks commit him away from the wall,** like the long jump. Left and right are easy; going back is hard. One wall can't be climbed by kicking.
+- **The run becomes a bounding hop-run:** springy strides with air between steps, upright but clearly a frog.
+- **The main idle is tapping along to a tune.** Extras: a step dance, playing the spoons, and playing an ugly stick.
+- **The sweater becomes one joined garment** with a few big sculpted folds.
+- **The company turns animal people into robots,** and the player finds out gradually: stronger robots show more of the animal. Beaten robots blow up, and the ending asks how many the player destroyed. They can never be saved. This replaces the idea of a company taking the edge off music. The frog keeps his Newfoundland music and dances.
+- **The "never creepy" rule now allows an eerie robot look and this dark turn in the story.** Acting and moment-to-moment play stay funny and energetic.
+- **Minions are robots and animals, and the animals boss the robots.** Weak ones come in groups with trickier ones mixed in, and return later in harder versions. Stomping hurts weak ones. See [Enemies](Enemies.md).
+- **The tongue reaches 7 m,** about 4.7 body lengths, settled in the Enemy Yard. It was 12 m.
+- **Meshy makes the Clocker,** from the middle design on the second concept sheet. Plain shapes are only for testing.
+- **Robots are the company's pointless little office objects, played as corporate slaves:** overworked, loyal and badly treated. The developer comes up with the gameplay for the new ones.
+- **The Stamper is the right design on his sheet.** He smacks the ground so hard that his legs whip up flat and his feet dangle, then he drops back down. The smack sends out a shock wave to jump over.
+- **The frog's hands get finger bones** so he can grip things.
+- **The Lookout is the left design on his sheet:** the droopy hat-brim lamp with one sleepy eye, one bent propeller and a dangling plug. Meshy makes him in 3D.
+
+Still open: how jumping and aiming share a gamepad.
+
 ## 22 December 2026: Art direction and how the studio runs
 
 Decided by the developer:

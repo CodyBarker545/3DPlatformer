@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 690" role="img" aria-label="Route sketch of Delfino Plaza: a statue at the center with every level entrance a short run away">
+<rect width="960" height="690" fill="#2f8d9a"/>
+<text x="30" y="36" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">Delfino Plaza, a hub</text>
+<text x="30" y="58" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#e2f6f8">Our simplified drawing, not to scale. Every entrance leaves from the middle and returns there.</text>
+<rect x="260" y="130" width="430" height="450" rx="6" fill="#d9ceb5" stroke="#0b1d20" stroke-width="3"/>
+<rect x="300" y="270" width="190" height="50" rx="6" fill="#2f78a8" stroke="#0b1d20" stroke-width="3"/>
+<rect x="445" y="170" width="60" height="150" rx="6" fill="#2f78a8" stroke="#0b1d20" stroke-width="3"/>
+<text x="385" y="302" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#fff">Canal</text>
+<rect x="690" y="130" width="90" height="400" rx="6" fill="#e6d49a" stroke="#0b1d20" stroke-width="3"/>
+<text x="735" y="520" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#1a1a1a">Beach</text>
+<rect x="270" y="335" width="70" height="190" rx="6" fill="#b0785a" stroke="#0b1d20" stroke-width="3"/>
+<rect x="560" y="190" width="70" height="330" rx="6" fill="#b0785a" stroke="#0b1d20" stroke-width="3"/>
+<text x="595" y="360" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">Houses,</text>
+<text x="595" y="378" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">walkable</text>
+<text x="595" y="396" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#fff">roofs</text>
+<circle cx="450" cy="460" r="30" fill="#8f8f96" stroke="#0b1d20" stroke-width="3"/>
+<polyline points="450,460 180,430" fill="none" stroke="#f1ead6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="450,460 790,170" fill="none" stroke="#f1ead6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="450,460 475,140" fill="none" stroke="#f1ead6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="450,460 230,250" fill="none" stroke="#f1ead6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="450,460 600,230" fill="none" stroke="#f1ead6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="180" cy="430" r="22" fill="#7c5a3a" stroke="#0b1d20" stroke-width="3"/>
+<circle cx="790" cy="170" r="22" fill="#f3f3f3" stroke="#0b1d20" stroke-width="3"/>
+<rect x="445" y="110" width="60" height="40" rx="6" fill="#e0b040" stroke="#0b1d20" stroke-width="3"/>
+<circle cx="450" cy="460" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="450" y="466" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">1</text>
+<circle cx="180" cy="430" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="180" y="436" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">2</text>
+<circle cx="790" cy="170" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="790" y="176" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">3</text>
+<circle cx="475" cy="140" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="475" y="146" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">4</text>
+<circle cx="230" cy="250" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="230" y="256" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">5</text>
+<circle cx="600" cy="230" r="15" fill="#ffd23f" stroke="#0b1d20" stroke-width="3"/>
+<text x="600" y="236" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">6</text>
+<text x="450" y="515" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#1a1a1a">Statue, with the first portal</text>
+<text x="150" y="472" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#fff">Boathouse</text>
+<text x="790" y="135" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#fff">Lighthouse</text>
+<text x="475" y="98" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#fff">Shine Gate</text>
+<text x="200" y="218" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#fff">Cannon</text>
+<text x="600" y="180" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#1a1a1a">Roof pipe</text>
+<text x="480" y="620" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#fff">Statue to gate: about 78 heroes. To the lighthouse: about 97. Spots 2, 5 and 6 are placed from descriptions.</text>
+<polyline points="30,658 74,658" fill="none" stroke="#f1ead6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="84" y="663" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#fff">Straight lines, not exact paths</text>
+</svg>

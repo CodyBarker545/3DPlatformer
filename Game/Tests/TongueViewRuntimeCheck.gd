@@ -57,6 +57,7 @@ func setup(start: Vector3) -> void:
 	player.position = start
 	world.add_child(player)
 	tongue = player.get_node("TongueGrapple")
+	tongue.Range = 12.0 # These shots are laid out for 12 m. The length in play is shorter.
 	view = tongue.get_node("TongueView")
 	for frame in 3:
 		await observer.stepped

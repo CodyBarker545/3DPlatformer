@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://dyj8if0tvsrb0"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://s28lswed8ann" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="Script" path="res://Scripts/Levels/ReturnPad.cs" id="return"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
-[ext_resource type="PackedScene" uid="uid://ndw4lrsxea1g" path="res://Scenes/Player/PlayerController.tscn" id="player"]
-[ext_resource type="Script" uid="uid://sacn2xywu8ra" path="res://Scripts/Levels/ReturnPad.cs" id="return"]
-[ext_resource type="Script" uid="uid://0rfi3rqw7l0e" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
 
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
@@ -18,13 +18,16 @@ reflected_light_source = 1
 albedo_color = Color(0.33, 0.37, 0.43, 1)
 roughness = 0.82
 
+
 [sub_resource type="StandardMaterial3D" id="Deck"]
 albedo_color = Color(0.24, 0.42, 0.46, 1)
 roughness = 0.82
 
-[sub_resource type="StandardMaterial3D" id="Gold"]
-albedo_color = Color(0.74, 0.62, 0.29, 1)
+
+[sub_resource type="StandardMaterial3D" id="Moving"]
+albedo_color = Color(0.5, 0.78, 0.2, 1)
 roughness = 0.82
+
 
 [sub_resource type="StandardMaterial3D" id="Tongue"]
 albedo_color = Color(0.8, 0.25, 0.5, 1)
@@ -33,12 +36,38 @@ emission_enabled = true
 emission = Color(0.45, 0.05, 0.19, 1)
 emission_energy_multiplier = 0.35
 
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Goal"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Beacon"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.82
+emission_enabled = true
+emission = Color(0.9, 0.95, 1, 1)
+emission_energy_multiplier = 1.0
+
+
+[sub_resource type="StandardMaterial3D" id="Void"]
+albedo_color = Color(0.07, 0.09, 0.16, 1)
+roughness = 0.82
+
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="BoxShape3D" id="ReturnTrigger"]
+size = Vector3(1.6, 1, 1.6)
+
 [sub_resource type="BoxShape3D" id="FerryDeckShape"]
 size = Vector3(4, 0.6, 4)
-
-[sub_resource type="StandardMaterial3D" id="Moving"]
-albedo_color = Color(0.5, 0.78, 0.2, 1)
-roughness = 0.82
 
 [sub_resource type="BoxMesh" id="FerryDeckMesh"]
 material = SubResource("Moving")
@@ -79,6 +108,13 @@ size = Vector3(3, 0.6, 3)
 material = SubResource("Moving")
 size = Vector3(3, 0.6, 3)
 
+[sub_resource type="BoxShape3D" id="HighRidePanelShape"]
+size = Vector3(0.3, 3, 3)
+
+[sub_resource type="BoxMesh" id="HighRidePanelMesh"]
+material = SubResource("Tongue")
+size = Vector3(0.3, 3, 3)
+
 [sub_resource type="BoxShape3D" id="GateRideDeckShape"]
 size = Vector3(7, 0.6, 4.2)
 
@@ -107,1120 +143,1141 @@ size = Vector3(0.3, 2.2, 3.6)
 material = SubResource("Tongue")
 size = Vector3(0.3, 2.2, 3.6)
 
-[sub_resource type="StandardMaterial3D" id="Goal"]
-albedo_color = Color(0.75, 0.78, 0.82, 1)
-roughness = 0.82
-
-[sub_resource type="StandardMaterial3D" id="Beacon"]
-roughness = 0.82
-emission_enabled = true
-emission = Color(0.9, 0.95, 1, 1)
-
-[sub_resource type="BoxShape3D" id="ReturnTrigger"]
-size = Vector3(1.6, 1, 1.6)
-
-[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
-size = Vector3(2.6, 1.4, 2.6)
-
-[sub_resource type="StandardMaterial3D" id="Void"]
-albedo_color = Color(0.07, 0.09, 0.16, 1)
-roughness = 0.82
-
-[node name="TutorialLevel" type="Node3D" unique_id=1830938025]
+[node name="TutorialLevel" type="Node3D"]
 script = ExtResource("level")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1819613669]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1326482809]
+[node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
 light_energy = 1.1
 shadow_enabled = true
 directional_shadow_max_distance = 110.0
 
-[node name="B1_Jump" type="Node3D" parent="." unique_id=1498434110]
+[node name="B1_Jump" type="Node3D" parent="."]
 
-[node name="Ground" type="CSGBox3D" parent="B1_Jump" unique_id=127864123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, -0.3, 19.35)
+
+[node name="B2_TonguePull" type="Node3D" parent="."]
+
+
+[node name="B3_Shaft" type="Node3D" parent="."]
+
+
+[node name="B4_Ride" type="Node3D" parent="."]
+
+
+[node name="B5_Lift" type="Node3D" parent="."]
+
+
+[node name="B6_TinyPads" type="Node3D" parent="."]
+
+
+[node name="B7_MovingTarget" type="Node3D" parent="."]
+
+
+[node name="B8_KickToRide" type="Node3D" parent="."]
+
+
+[node name="B9_WallGates" type="Node3D" parent="."]
+
+
+[node name="B10_Finale" type="Node3D" parent="."]
+
+
+[node name="Goal" type="Node3D" parent="."]
+
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+
+[node name="Motes" type="Node3D" parent="."]
+
+
+[node name="Abyss" type="CSGBox3D" parent="."]
+position = Vector3(0, -8.95, 5)
+size = Vector3(150, 0.1, 120)
+material = SubResource("Void")
+
+[node name="Ground" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-45, -0.3, 19.35)
 use_collision = true
 size = Vector3(30, 0.6, 65.3)
 material = SubResource("Concrete")
 
-[node name="Step1" type="CSGBox3D" parent="B1_Jump" unique_id=1636474059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.5, 36)
+[node name="Step1" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 0.5, 36)
 use_collision = true
 size = Vector3(6, 1, 4)
 material = SubResource("Deck")
 
-[node name="Step1Edge" type="CSGBox3D" parent="B1_Jump" unique_id=833802005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.905, 37.935)
+[node name="Step1Edge" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 0.905, 37.935)
 size = Vector3(6, 0.21, 0.17)
 material = SubResource("Gold")
 
-[node name="Step2" type="CSGBox3D" parent="B1_Jump" unique_id=1882781808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1.25, 32)
+[node name="Step2" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 1.25, 32)
 use_collision = true
 size = Vector3(6, 2.5, 4)
 material = SubResource("Deck")
 
-[node name="Step2Edge" type="CSGBox3D" parent="B1_Jump" unique_id=514853170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.405, 33.935)
+[node name="Step2Edge" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 2.405, 33.935)
 size = Vector3(6, 0.21, 0.17)
 material = SubResource("Gold")
 
-[node name="Step3" type="CSGBox3D" parent="B1_Jump" unique_id=1613155481]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.1, 27)
+[node name="Step3" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 2.1, 27)
 use_collision = true
 size = Vector3(6, 4.2, 6)
 material = SubResource("Deck")
 
-[node name="Step3Edge" type="CSGBox3D" parent="B1_Jump" unique_id=186237753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.105, 29.935)
+[node name="Step3Edge" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 4.105, 29.935)
 size = Vector3(6, 0.21, 0.17)
 material = SubResource("Gold")
 
-[node name="Deck1" type="CSGBox3D" parent="B1_Jump" unique_id=1705965825]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.1, 18)
+[node name="Deck1" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 2.1, 18)
 use_collision = true
 size = Vector3(6, 4.2, 6)
 material = SubResource("Deck")
 
-[node name="Deck2" type="CSGBox3D" parent="B1_Jump" unique_id=2015602575]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.1, 8)
+[node name="Deck2" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 2.1, 8)
 use_collision = true
 size = Vector3(6, 4.2, 6)
 material = SubResource("Deck")
 
-[node name="Deck3" type="CSGBox3D" parent="B1_Jump" unique_id=101603460]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.1, -3)
+[node name="Deck3" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-40, 1.1, -4.75)
 use_collision = true
-size = Vector3(6, 4.2, 6)
+size = Vector3(6, 2.2, 9.5)
 material = SubResource("Deck")
 
-[node name="RampToDeck1" type="CSGBox3D" parent="B1_Jump" unique_id=1222502010]
-transform = Transform3D(1, 0, 0, 0, 0.9342308, -0.35666904, 0, 0.35666904, 0.9342308, -35.8, 1.8197, 22.393)
+[node name="RampToDeck1" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-35.8, 1.8197, 22.393)
+rotation = Vector3(0.3647, 0, 0)
 use_collision = true
 size = Vector3(2.4, 0.6, 11.7745)
 material = SubResource("Concrete")
 
-[node name="RampToDeck3" type="CSGBox3D" parent="B1_Jump" unique_id=357738780]
-transform = Transform3D(1, 0, 0, 0, 0.9342308, -0.35666904, 0, 0.35666904, 0.9342308, -35.8, 1.8197, 4.393)
+[node name="RampToDeck3" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-35.8, 0.8058, 4.4412)
+rotation = Vector3(0.1974, 0, 0)
 use_collision = true
-size = Vector3(2.4, 0.6, 11.7745)
+size = Vector3(2.4, 0.6, 11.2178)
 material = SubResource("Concrete")
 
-[node name="LongJumpDeck" type="CSGBox3D" parent="B1_Jump" unique_id=2076917170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 3.9, 8)
+[node name="LongJumpDeck" type="CSGBox3D" parent="B1_Jump"]
+position = Vector3(-54, 3.9, 8)
 use_collision = true
 size = Vector3(5, 0.6, 5)
 material = SubResource("Deck")
 
-[node name="Sign" type="Label3D" parent="B1_Jump" unique_id=2116264484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, 3.2, 39)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B1_Jump"]
+position = Vector3(-44.5, 3.2, 39)
 billboard = 1
-text = "1  JUMP
-Space. Hold it to go higher.
-Gold edge = grab it, then W to climb"
+pixel_size = 0.0055
+text = "1  JUMP\nSpace. Hold it to go higher.\nGold edge = grab it, then W to climb"
 font_size = 60
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B1_Jump" unique_id=257816970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 7.2, 5.5)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B1_Jump"]
+position = Vector3(-54, 7.2, 5.5)
 billboard = 1
-text = "LONG JUMP
-run, then Shift + Space"
+pixel_size = 0.0055
+text = "LONG JUMP\nrun, then Shift + Space"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B2_TonguePull" type="Node3D" parent="." unique_id=1274535969]
+[node name="Start" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-40, 0, 45)
+collision_layer = 0
 
-[node name="Cliff" type="CSGBox3D" parent="B2_TonguePull" unique_id=441670382]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 3, -17.15)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="LongJumpMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-54, 5.2, 8)
+
+[node name="Cliff" type="CSGBox3D" parent="B2_TonguePull"]
+position = Vector3(-45, 3, -17.15)
 use_collision = true
 size = Vector3(30, 7.2, 7.7)
 material = SubResource("Deck")
 
-[node name="CliffEdge" type="CSGBox3D" parent="B2_TonguePull" unique_id=960272429]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 6.505, -13.235)
+[node name="CliffEdge" type="CSGBox3D" parent="B2_TonguePull"]
+position = Vector3(-45, 6.505, -13.235)
 size = Vector3(30, 0.21, 0.17)
 material = SubResource("Gold")
 
-[node name="Panel" type="CSGBox3D" parent="B2_TonguePull" unique_id=260746103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 8.1, -14.65)
+[node name="Panel" type="CSGBox3D" parent="B2_TonguePull"]
+position = Vector3(-40, 6.2575, -13.58)
 use_collision = true
-size = Vector3(3, 3, 0.3)
+size = Vector3(3, 0.715, 0.6)
 material = SubResource("Tongue")
 
-[node name="HighPerch" type="CSGBox3D" parent="B2_TonguePull" unique_id=169191855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.75, 10.2, -3)
+[node name="HighPerch" type="CSGBox3D" parent="B2_TonguePull"]
+position = Vector3(-53.1, 9.1, -2.25)
 use_collision = true
-size = Vector3(2.5, 0.4, 2.5)
+size = Vector3(2, 0.6, 2.5)
 material = SubResource("Deck")
 
-[node name="HighPanel" type="CSGBox3D" parent="B2_TonguePull" unique_id=1955424618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.85, 11.4, -3)
+[node name="HighPanel" type="CSGBox3D" parent="B2_TonguePull"]
+position = Vector3(-51.8, 9.0575, -2.25)
 use_collision = true
-size = Vector3(0.3, 2, 2)
+size = Vector3(0.6, 0.715, 2.5)
 material = SubResource("Tongue")
 
-[node name="Sign" type="Label3D" parent="B2_TonguePull" unique_id=68399155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 8.6, -12.5)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B2_TonguePull"]
+position = Vector3(-45, 7.4, -12.5)
 billboard = 1
-text = "2  TONGUE
-Pink = shoot it. Click or E"
+pixel_size = 0.0055
+text = "2  TONGUE\nPink = shoot it. Click or E"
 font_size = 80
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B2_TonguePull" unique_id=686585241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.5, 13.4, -3)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B2_TonguePull"]
+position = Vector3(-52.5, 12.2, -2.2)
 billboard = 1
+pixel_size = 0.0055
 text = "Shoot at the top of a jump"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B3_Shaft" type="Node3D" parent="." unique_id=254457930]
+[node name="TonguePull" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-40, 2.2, -4)
+collision_layer = 0
 
-[node name="Courtyard" type="CSGBox3D" parent="B3_Shaft" unique_id=1274849142]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, -0.3, -30.5)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/TonguePull"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/TonguePull"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/TonguePull"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="HighPerchMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-52.9, 10.4, -2.2)
+
+[node name="Courtyard" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-45, -0.3, -30.5)
 use_collision = true
 size = Vector3(30, 0.6, 19)
 material = SubResource("Concrete")
 
-[node name="WestWall" type="CSGBox3D" parent="B3_Shaft" unique_id=2137064914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.5, 5.5, -31)
+[node name="WestWall" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-42.5, 5.5, -31)
 use_collision = true
 size = Vector3(1, 11, 5)
 material = SubResource("Concrete")
 
-[node name="BackWall" type="CSGBox3D" parent="B3_Shaft" unique_id=649032557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 5.5, -33.8)
+[node name="BackWall" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-40.5, 5.5, -33.8)
 use_collision = true
 size = Vector3(5, 11, 0.6)
 material = SubResource("Concrete")
 
-[node name="RestLedge" type="CSGBox3D" parent="B3_Shaft" unique_id=1578744836]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3.8, -32.7)
+[node name="RestLedge" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-40, 3.8, -32.7)
 use_collision = true
 size = Vector3(4, 0.4, 1.6)
 material = SubResource("Deck")
 
-[node name="RestLedgeEdge" type="CSGBox3D" parent="B3_Shaft" unique_id=2059634743]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3.905, -31.835)
+[node name="RestLedgeEdge" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-40, 3.905, -31.835)
 size = Vector3(4, 0.21, 0.17)
 material = SubResource("Gold")
 
-[node name="Plateau" type="CSGBox3D" parent="B3_Shaft" unique_id=461353881]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 4, -32)
+[node name="Plateau" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-34, 4, -32)
 use_collision = true
 size = Vector3(8, 8, 10)
 material = SubResource("Deck")
 
-[node name="PlateauEdge" type="CSGBox3D" parent="B3_Shaft" unique_id=827033873]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.935, 7.905, -30.25)
+[node name="PlateauEdge" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-37.935, 7.905, -30.25)
 size = Vector3(0.17, 0.21, 6.5)
 material = SubResource("Gold")
 
-[node name="HardWall" type="CSGBox3D" parent="B3_Shaft" unique_id=1022773269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 5.25, -20.4)
+[node name="HardWall" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-33.5, 5.25, -20.4)
 use_collision = true
 size = Vector3(5, 10.5, 1.2)
 material = SubResource("Concrete")
 
-[node name="HardWallNorth" type="CSGBox3D" parent="B3_Shaft" unique_id=1425580868]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 10.5, -27.3)
+[node name="HardWallNorth" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-33.5, 10.5, -27.3)
 use_collision = true
 size = Vector3(5, 5, 0.6)
 material = SubResource("Concrete")
 
-[node name="HardWallEdge" type="CSGBox3D" parent="B3_Shaft" unique_id=1449997589]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 10.405, -20.935)
+[node name="HardWallEdge" type="CSGBox3D" parent="B3_Shaft"]
+position = Vector3(-33.5, 10.405, -20.935)
 size = Vector3(5, 0.21, 0.17)
 material = SubResource("Gold")
 
-[node name="Sign" type="Label3D" parent="B3_Shaft" unique_id=726846511]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, 3.4, -27)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B3_Shaft"]
+position = Vector3(-44.5, 3.4, -27)
 billboard = 1
-text = "3  SHAFT
-Jump at a wall, Space again to kick.
-Hold toward the other wall"
+pixel_size = 0.0055
+text = "3  SHAFT\nJump at a wall, Space again to kick.\nHold toward the other wall"
 font_size = 60
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B3_Shaft" unique_id=476623286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 12.4, -20.4)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B3_Shaft"]
+position = Vector3(-33.5, 12.4, -20.4)
 billboard = 1
+pixel_size = 0.0055
 text = "Wide shaft, no rest"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B4_Ride" type="Node3D" parent="." unique_id=1401076213]
+[node name="Shaft" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-40, 0, -25.5)
+collision_layer = 0
 
-[node name="Mesa" type="CSGBox3D" parent="B4_Ride" unique_id=147535562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 1.6, -28)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Shaft"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Shaft"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Shaft"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WideShaftMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-33.5, 11.4, -20.4)
+
+[node name="Mesa" type="CSGBox3D" parent="B4_Ride"]
+position = Vector3(-19, 1.6, -28)
 use_collision = true
 size = Vector3(22, 4.4, 18)
 material = SubResource("Concrete")
 
-[node name="RampToDock" type="CSGBox3D" parent="B4_Ride" unique_id=712275918]
-transform = Transform3D(0.9342308, 0.35666904, 0, -0.35666904, 0.9342308, 0, 0, 0, 1, -24.607, 5.6197, -35.6)
+[node name="RampToDock" type="CSGBox3D" parent="B4_Ride"]
+position = Vector3(-24.607, 5.6197, -35.6)
+rotation = Vector3(0, 0, -0.3647)
 use_collision = true
 size = Vector3(11.7745, 0.6, 2.4)
 material = SubResource("Concrete")
 
-[node name="Ferry" type="AnimatableBody3D" parent="B4_Ride" unique_id=1991308861]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.8, 7.7, -30)
+[node name="Ferry" type="AnimatableBody3D" parent="B4_Ride"]
+position = Vector3(-27.8, 7.7, -30)
 script = ExtResource("shuttle")
 Travel = Vector3(10, 0, 0)
 OneWaySeconds = 5.0
+DockPauseSeconds = 1.5
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B4_Ride/Ferry" unique_id=567822357]
+[node name="DeckCollision" type="CollisionShape3D" parent="B4_Ride/Ferry"]
+position = Vector3(0, 0, 0)
 shape = SubResource("FerryDeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B4_Ride/Ferry" unique_id=595807441]
+[node name="DeckMesh" type="MeshInstance3D" parent="B4_Ride/Ferry"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("FerryDeckMesh")
 
-[node name="FarDock" type="CSGBox3D" parent="B4_Ride" unique_id=336630651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 5.9, -31.5)
+[node name="FarDock" type="CSGBox3D" parent="B4_Ride"]
+position = Vector3(-11.8, 5.9, -31.5)
 use_collision = true
 size = Vector3(7.6, 4.2, 7)
 material = SubResource("Deck")
 
-[node name="SideLedge" type="CSGBox3D" parent="B4_Ride" unique_id=1590694587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.8, 8.7, -21.25)
+[node name="SideLedge" type="CSGBox3D" parent="B4_Ride"]
+position = Vector3(-22.8, 8.7, -21.25)
 use_collision = true
 size = Vector3(2.5, 0.6, 2.5)
 material = SubResource("Deck")
 
-[node name="SideLedgeEdge" type="CSGBox3D" parent="B4_Ride" unique_id=227018405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.8, 8.905, -22.435)
+[node name="SideLedgeEdge" type="CSGBox3D" parent="B4_Ride"]
+position = Vector3(-22.8, 8.905, -22.435)
 size = Vector3(2.5, 0.21, 0.17)
 material = SubResource("Gold")
 
-[node name="Sign" type="Label3D" parent="B4_Ride" unique_id=1574372059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 10.6, -35)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B4_Ride"]
+position = Vector3(-31, 10.6, -35)
 billboard = 1
-text = "4  RIDE
-Green things move. Step on, step off"
+pixel_size = 0.0055
+text = "4  RIDE\nGreen things move. Step on, step off"
 font_size = 60
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B4_Ride" unique_id=773004765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.8, 11.4, -21)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B4_Ride"]
+position = Vector3(-22.8, 11.4, -21)
 billboard = 1
+pixel_size = 0.0055
 text = "Jump off as you pass"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B5_Lift" type="Node3D" parent="." unique_id=3498574]
+[node name="Ride" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-33, 8, -30)
+collision_layer = 0
 
-[node name="Lift" type="AnimatableBody3D" parent="B5_Lift" unique_id=721401884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7.7, -31)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Ride"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Ride"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Ride"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="SideLedgeMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-22.8, 10, -21.25)
+
+[node name="Lift" type="AnimatableBody3D" parent="B5_Lift"]
+position = Vector3(-5.8, 7.7, -31)
 script = ExtResource("shuttle")
 Travel = Vector3(0, 6, 0)
 OneWaySeconds = 1.7
+DockPauseSeconds = 1.5
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B5_Lift/Lift" unique_id=1725933501]
+[node name="DeckCollision" type="CollisionShape3D" parent="B5_Lift/Lift"]
+position = Vector3(0, 0, 0)
 shape = SubResource("LiftDeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B5_Lift/Lift" unique_id=254358826]
+[node name="DeckMesh" type="MeshInstance3D" parent="B5_Lift/Lift"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("LiftDeckMesh")
 
-[node name="TopDeck" type="CSGBox3D" parent="B5_Lift" unique_id=109814253]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 13.7, -31)
+[node name="TopDeck" type="CSGBox3D" parent="B5_Lift"]
+position = Vector3(0.2, 13.7, -31)
 use_collision = true
 size = Vector3(7.6, 0.6, 8)
 material = SubResource("Deck")
 
-[node name="TopDeckEdge" type="CSGBox3D" parent="B5_Lift" unique_id=1586094893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.535, 13.905, -31)
+[node name="TopDeckEdge" type="CSGBox3D" parent="B5_Lift"]
+position = Vector3(-3.535, 13.905, -31)
 size = Vector3(0.17, 0.21, 8)
 material = SubResource("Gold")
 
-[node name="Sign" type="Label3D" parent="B5_Lift" unique_id=663303885]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 11.6, -34.5)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B5_Lift"]
+position = Vector3(-9.2, 11.6, -34.5)
 billboard = 1
-text = "5  LIFT
-It throws you: jump WHILE it rises
-to reach the mote"
+pixel_size = 0.0055
+text = "5  LIFT\nIt throws you: jump WHILE it rises\nto reach the mote"
 font_size = 60
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B6_TinyPads" type="Node3D" parent="." unique_id=1580574935]
+[node name="Lift" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-11.5, 8, -31)
+collision_layer = 0
 
-[node name="Pad1" type="CSGBox3D" parent="B6_TinyPads" unique_id=243092417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 14, -31)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Lift"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Lift"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Lift"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="LiftMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-5.8, 18.85, -31)
+
+[node name="Pad1" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(7.75, 14, -31)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="Pad2" type="CSGBox3D" parent="B6_TinyPads" unique_id=1354892422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.75, 14.6, -30)
+[node name="Pad2" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(12.75, 14.6, -30)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="Pad3" type="CSGBox3D" parent="B6_TinyPads" unique_id=548741492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 15, -31.5)
+[node name="Pad3" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(18, 15, -31.5)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="Pad4" type="CSGBox3D" parent="B6_TinyPads" unique_id=1021003698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 15.6, -30.5)
+[node name="Pad4" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(23, 15.6, -30.5)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="Pad5" type="CSGBox3D" parent="B6_TinyPads" unique_id=703316191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 16, -31.5)
+[node name="Pad5" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(28, 16, -31.5)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="SavePost1" type="CSGBox3D" parent="B6_TinyPads" unique_id=1304173773]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 16, -36.15)
+[node name="SavePost1" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(13, 16, -34.15)
 use_collision = true
 size = Vector3(1.5, 14, 1.5)
 material = SubResource("Tongue")
 
-[node name="SavePost2" type="CSGBox3D" parent="B6_TinyPads" unique_id=2039618239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 16, -36.15)
+[node name="SavePost2" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(24, 16, -34.15)
 use_collision = true
 size = Vector3(1.5, 14, 1.5)
 material = SubResource("Tongue")
 
-[node name="HardPad1" type="CSGBox3D" parent="B6_TinyPads" unique_id=2009594203]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 14, -25)
+[node name="HardPad1" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(9.5, 14, -25)
 use_collision = true
 size = Vector3(1, 0.6, 1)
 material = SubResource("Deck")
 
-[node name="HardPad2" type="CSGBox3D" parent="B6_TinyPads" unique_id=1130663159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 14.5, -24)
+[node name="HardPad2" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(15.5, 14.5, -24)
 use_collision = true
 size = Vector3(1, 0.6, 1)
 material = SubResource("Deck")
 
-[node name="HardPad3" type="CSGBox3D" parent="B6_TinyPads" unique_id=919853147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 15.1, -24)
+[node name="HardPad3" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(21.5, 15.1, -24)
 use_collision = true
 size = Vector3(1, 0.6, 1)
 material = SubResource("Deck")
 
-[node name="HardPad4" type="CSGBox3D" parent="B6_TinyPads" unique_id=1268244875]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 15.7, -25)
+[node name="HardPad4" type="CSGBox3D" parent="B6_TinyPads"]
+position = Vector3(27.5, 15.7, -25)
 use_collision = true
 size = Vector3(1, 0.6, 1)
 material = SubResource("Deck")
 
-[node name="Sign" type="Label3D" parent="B6_TinyPads" unique_id=1812357398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 17.4, -34.5)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B6_TinyPads"]
+position = Vector3(6, 17.4, -34.5)
 billboard = 1
-text = "6  TINY PADS
-Missed? Shoot the pink post, then kick back"
+pixel_size = 0.0055
+text = "6  TINY PADS\nMissed? Shoot the pink post, then kick back"
 font_size = 60
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B6_TinyPads" unique_id=300475813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 17.6, -23.6)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B6_TinyPads"]
+position = Vector3(15.5, 17.6, -23.6)
 billboard = 1
+pixel_size = 0.0055
 text = "Smaller, wider, no post"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B7_MovingTarget" type="Node3D" parent="." unique_id=1573784583]
+[node name="TinyPads" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(1.6, 14, -31)
+collision_layer = 0
 
-[node name="Pier" type="CSGBox3D" parent="B7_MovingTarget" unique_id=1104589857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 16.2, -31)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/TinyPads"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/TinyPads"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/TinyPads"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="HardPadsMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(21.5, 16.4, -24)
+
+[node name="Pier" type="CSGBox3D" parent="B7_MovingTarget"]
+position = Vector3(34.5, 16.2, -29.25)
 use_collision = true
-size = Vector3(5, 0.6, 10)
+size = Vector3(5, 0.6, 13.5)
 material = SubResource("Deck")
 
-[node name="Sail" type="AnimatableBody3D" parent="B7_MovingTarget" unique_id=1831381676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 19.55, -18.6)
+[node name="Sail" type="AnimatableBody3D" parent="B7_MovingTarget"]
+position = Vector3(35, 20.15, -23.2)
 script = ExtResource("shuttle")
-Travel = Vector3(9, 0, 7.5)
-OneWaySeconds = 5.5
+Travel = Vector3(9, 0, 12.1)
+OneWaySeconds = 5.8
+DockPauseSeconds = 1.5
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B7_MovingTarget/Sail" unique_id=1169587247]
+[node name="DeckCollision" type="CollisionShape3D" parent="B7_MovingTarget/Sail"]
+position = Vector3(0, 0, 0)
 shape = SubResource("SailDeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B7_MovingTarget/Sail" unique_id=1130004683]
+[node name="DeckMesh" type="MeshInstance3D" parent="B7_MovingTarget/Sail"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("SailDeckMesh")
 
-[node name="PanelCollision" type="CollisionShape3D" parent="B7_MovingTarget/Sail" unique_id=1755491252]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.75)
+[node name="PanelCollision" type="CollisionShape3D" parent="B7_MovingTarget/Sail"]
+position = Vector3(0, 1.75, 0.75)
 shape = SubResource("SailPanelShape")
 
-[node name="PanelMesh" type="MeshInstance3D" parent="B7_MovingTarget/Sail" unique_id=2137358672]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.75)
+[node name="PanelMesh" type="MeshInstance3D" parent="B7_MovingTarget/Sail"]
+position = Vector3(0, 1.75, 0.75)
 mesh = SubResource("SailPanelMesh")
 
-[node name="KickWall" type="CSGBox3D" parent="B7_MovingTarget" unique_id=1791755164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 22.5, -36.3)
+[node name="KickWall" type="CSGBox3D" parent="B7_MovingTarget"]
+position = Vector3(34.5, 22.5, -36.3)
 use_collision = true
 size = Vector3(5, 12, 0.6)
 material = SubResource("Concrete")
 
-[node name="HighPerch" type="CSGBox3D" parent="B7_MovingTarget" unique_id=222585485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 31.9, -24.75)
+[node name="HighPerch" type="CSGBox3D" parent="B7_MovingTarget"]
+position = Vector3(35, 27.8, -25.7)
 use_collision = true
-size = Vector3(2.5, 0.6, 2.5)
+size = Vector3(2.5, 0.6, 2.4)
 material = SubResource("Deck")
 
-[node name="HighLip" type="CSGBox3D" parent="B7_MovingTarget" unique_id=1808609795]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 31.2, -26.25)
+[node name="HighLip" type="CSGBox3D" parent="B7_MovingTarget"]
+position = Vector3(35, 27.7575, -27.2)
 use_collision = true
-size = Vector3(2.5, 2, 0.5)
+size = Vector3(2.5, 0.715, 0.6)
 material = SubResource("Tongue")
 
-[node name="HighLipEdge" type="CSGBox3D" parent="B7_MovingTarget" unique_id=68643425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 32.105, -26.435)
-size = Vector3(2.5, 0.21, 0.17)
-material = SubResource("Gold")
-
-[node name="Sign" type="Label3D" parent="B7_MovingTarget" unique_id=130421451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.4, 19.9, -26.5)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B7_MovingTarget"]
+position = Vector3(31.4, 19.9, -26.5)
 billboard = 1
-text = "7  MOVING TARGET
-Pull to the pink sail, ride it, hop off"
+pixel_size = 0.0055
+text = "7  MOVING TARGET\nJump, then shoot the pink sail.\nRide it, hop off"
 font_size = 60
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B7_MovingTarget" unique_id=161108760]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 20.5, -35.5)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B7_MovingTarget"]
+position = Vector3(35, 20.5, -35.5)
 billboard = 1
-text = "Two kicks up, then shoot the lip above"
+pixel_size = 0.0055
+text = "Kick off the wall, then shoot the lip above"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B8_KickToRide" type="Node3D" parent="." unique_id=372407034]
+[node name="MovingTarget" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(35, 16.5, -29)
+collision_layer = 0
 
-[node name="Deck" type="CSGBox3D" parent="B8_KickToRide" unique_id=939283820]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 17.2, -3.5)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/MovingTarget"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/MovingTarget"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/MovingTarget"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="HighPerchMote7" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(35, 29.1, -25.4)
+
+[node name="Deck" type="CSGBox3D" parent="B8_KickToRide"]
+position = Vector3(53, 17.2, -3.5)
 use_collision = true
 size = Vector3(8, 0.6, 7)
 material = SubResource("Deck")
 
-[node name="Walkway" type="CSGBox3D" parent="B8_KickToRide" unique_id=1388960137]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.75, 17.2, 4)
+[node name="Walkway" type="CSGBox3D" parent="B8_KickToRide"]
+position = Vector3(55.75, 17.2, 4)
 use_collision = true
 size = Vector3(2.5, 0.6, 8)
 material = SubResource("Deck")
 
-[node name="SideWall" type="CSGBox3D" parent="B8_KickToRide" unique_id=894863093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.3, 22.7, 0.1)
+[node name="SideWall" type="CSGBox3D" parent="B8_KickToRide"]
+position = Vector3(57.3, 22.7, 0.1)
 use_collision = true
 size = Vector3(0.6, 11.6, 15.8)
 material = SubResource("Concrete")
 
-[node name="CatchTray" type="CSGBox3D" parent="B8_KickToRide" unique_id=31654894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.25, 15.8, 3.5)
+[node name="CatchTray" type="CSGBox3D" parent="B8_KickToRide"]
+position = Vector3(50.25, 15.8, 3.5)
 use_collision = true
 size = Vector3(8.5, 0.4, 7)
 material = SubResource("Concrete")
 
-[node name="PassingRide" type="AnimatableBody3D" parent="B8_KickToRide" unique_id=2066256510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 21.1, 4)
+[node name="PassingRide" type="AnimatableBody3D" parent="B8_KickToRide"]
+position = Vector3(50, 21.1, 4)
 script = ExtResource("shuttle")
 Travel = Vector3(0, 6, 17)
 OneWaySeconds = 6.5
+DockPauseSeconds = 1.5
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B8_KickToRide/PassingRide" unique_id=1473728807]
+[node name="DeckCollision" type="CollisionShape3D" parent="B8_KickToRide/PassingRide"]
+position = Vector3(0, 0, 0)
 shape = SubResource("PassingRideDeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B8_KickToRide/PassingRide" unique_id=358666864]
+[node name="DeckMesh" type="MeshInstance3D" parent="B8_KickToRide/PassingRide"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("PassingRideDeckMesh")
 
-[node name="HighRide" type="AnimatableBody3D" parent="B8_KickToRide" unique_id=604110047]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 23.7, -6)
+[node name="HighRide" type="AnimatableBody3D" parent="B8_KickToRide"]
+position = Vector3(49, 23.7, -6)
 script = ExtResource("shuttle")
 Travel = Vector3(0, 0, 6)
-OneWaySeconds = 2.5
+OneWaySeconds = 3.0
 DockPauseSeconds = 0.0
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B8_KickToRide/HighRide" unique_id=96647278]
+[node name="DeckCollision" type="CollisionShape3D" parent="B8_KickToRide/HighRide"]
+position = Vector3(0, 0, 0)
 shape = SubResource("HighRideDeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B8_KickToRide/HighRide" unique_id=2022303909]
+[node name="DeckMesh" type="MeshInstance3D" parent="B8_KickToRide/HighRide"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("HighRideDeckMesh")
 
-[node name="Sign" type="Label3D" parent="B8_KickToRide" unique_id=1865582495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 19.1, 9)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="PanelCollision" type="CollisionShape3D" parent="B8_KickToRide/HighRide"]
+position = Vector3(-0.05, 1.8, 0)
+shape = SubResource("HighRidePanelShape")
+
+[node name="PanelMesh" type="MeshInstance3D" parent="B8_KickToRide/HighRide"]
+position = Vector3(-0.05, 1.8, 0)
+mesh = SubResource("HighRidePanelMesh")
+
+[node name="Sign" type="Label3D" parent="B8_KickToRide"]
+position = Vector3(47.5, 19.1, 9)
 billboard = 1
-text = "8  KICK TO THE RIDE
-Jump at the wall.
-Ride beside you? Kick (Space)"
+pixel_size = 0.0055
+text = "8  KICK TO THE RIDE\nJump at the wall.\nRide beside you? Kick (Space)"
 font_size = 60
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B8_KickToRide" unique_id=1189771002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 25.1, -7.4)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B8_KickToRide"]
+position = Vector3(56, 25.1, -7.4)
 billboard = 1
-text = "Two kicks, smaller ride"
+pixel_size = 0.0055
+text = "Kick, then shoot the small ride"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B9_WallGates" type="Node3D" parent="." unique_id=938751039]
+[node name="KickToRide" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(53, 17.5, -3.5)
+collision_layer = 0
 
-[node name="StartDeck" type="CSGBox3D" parent="B9_WallGates" unique_id=1959598420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 27.1, 32)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/KickToRide"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/KickToRide"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/KickToRide"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="HighRideMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(49.8, 25.2, -3)
+
+[node name="StartDeck" type="CSGBox3D" parent="B9_WallGates"]
+position = Vector3(49, 27.1, 32)
 use_collision = true
 size = Vector3(10, 0.6, 10)
 material = SubResource("Deck")
 
-[node name="GateRide" type="AnimatableBody3D" parent="B9_WallGates" unique_id=651058941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.3, 27.1, 31.9)
+[node name="GateRide" type="AnimatableBody3D" parent="B9_WallGates"]
+position = Vector3(40.3, 27.1, 31.9)
 script = ExtResource("shuttle")
 Travel = Vector3(-14.2, 0, 0)
 OneWaySeconds = 7.1
 DockPauseSeconds = 1.0
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B9_WallGates/GateRide" unique_id=1892360893]
+[node name="DeckCollision" type="CollisionShape3D" parent="B9_WallGates/GateRide"]
+position = Vector3(0, 0, 0)
 shape = SubResource("GateRideDeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B9_WallGates/GateRide" unique_id=1372671112]
+[node name="DeckMesh" type="MeshInstance3D" parent="B9_WallGates/GateRide"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("GateRideDeckMesh")
 
-[node name="LowGate" type="CSGBox3D" parent="B9_WallGates" unique_id=1498658369]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 28.225, 31.55)
+[node name="LowGate" type="CSGBox3D" parent="B9_WallGates"]
+position = Vector3(35.6, 28.225, 31.55)
 use_collision = true
 size = Vector3(0.4, 1.35, 5.5)
 material = SubResource("Concrete")
 
-[node name="HighGate" type="CSGBox3D" parent="B9_WallGates" unique_id=38791070]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.2, 29.475, 30.55)
+[node name="HighGate" type="CSGBox3D" parent="B9_WallGates"]
+position = Vector3(30.2, 29.475, 30.55)
 use_collision = true
 size = Vector3(0.4, 3.85, 7.5)
 material = SubResource("Concrete")
 
-[node name="SideWall" type="CSGBox3D" parent="B9_WallGates" unique_id=100707204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 32.6, 34.6)
+[node name="SideWall" type="CSGBox3D" parent="B9_WallGates"]
+position = Vector3(32, 32.6, 34.6)
 use_collision = true
 size = Vector3(9, 11.6, 0.6)
 material = SubResource("Concrete")
 
-[node name="EndDeck" type="CSGBox3D" parent="B9_WallGates" unique_id=1685531848]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 27.1, 32)
+[node name="EndDeck" type="CSGBox3D" parent="B9_WallGates"]
+position = Vector3(15, 27.1, 32)
 use_collision = true
 size = Vector3(8, 0.6, 8)
 material = SubResource("Deck")
 
-[node name="Sign" type="Label3D" parent="B9_WallGates" unique_id=1389804329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.5, 30.6, 35.5)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B9_WallGates"]
+position = Vector3(44.5, 30.6, 35.5)
 billboard = 1
-text = "9  WALL GATES
-Jump the low gate.
-Kick off the side wall over the high one"
+pixel_size = 0.0055
+text = "9  WALL GATES\nJump the low gate.\nKick off the side wall over the high one"
 font_size = 60
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B9_WallGates" unique_id=120873585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.3, 35.8, 33.6)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="Hanger" type="CSGBox3D" parent="B9_WallGates"]
+position = Vector3(33.3, 38.6, 30.7)
+use_collision = true
+size = Vector3(3, 0.8, 3.4)
+material = SubResource("Tongue")
+
+[node name="HardSign" type="Label3D" parent="B9_WallGates"]
+position = Vector3(33.3, 40, 31)
 billboard = 1
-text = "Kick twice"
+pixel_size = 0.0055
+text = "Kick, then shoot up"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="B10_Finale" type="Node3D" parent="." unique_id=232351178]
+[node name="WallGates" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(48.5, 27.4, 32)
+collision_layer = 0
 
-[node name="ShaftFloor" type="CSGBox3D" parent="B10_Finale" unique_id=606957123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 27.1, 32)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/WallGates"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/WallGates"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/WallGates"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="GateMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(33.3, 36.4, 30.8)
+
+[node name="ShaftFloor" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(8.25, 27.1, 32)
 use_collision = true
 size = Vector3(5.5, 0.6, 5.2)
 material = SubResource("Deck")
 
-[node name="ShaftNorth" type="CSGBox3D" parent="B10_Finale" unique_id=2010806318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 32.15, 29.7)
+[node name="ShaftNorth" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(8.25, 32.15, 29.7)
 use_collision = true
 size = Vector3(5.5, 9.5, 0.6)
 material = SubResource("Concrete")
 
-[node name="ShaftSouth" type="CSGBox3D" parent="B10_Finale" unique_id=814941944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 35.4, 34.3)
+[node name="ShaftSouth" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(5.25, 35.4, 34.3)
 use_collision = true
 size = Vector3(11.5, 16, 0.6)
 material = SubResource("Concrete")
 
-[node name="RestDeck" type="CSGBox3D" parent="B10_Finale" unique_id=499885190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 30.6, 31.7)
+[node name="RestDeck" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(2.5, 30.6, 31.7)
 use_collision = true
 size = Vector3(6, 7.6, 4.6)
 material = SubResource("Deck")
 
-[node name="RestDeckEdge" type="CSGBox3D" parent="B10_Finale" unique_id=337229200]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.435, 34.305, 32)
+[node name="RestDeckEdge" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(5.435, 34.305, 32)
 size = Vector3(0.17, 0.21, 4)
 material = SubResource("Gold")
 
-[node name="CatchTray" type="CSGBox3D" parent="B10_Finale" unique_id=2002666356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 32.7, 26.7)
+[node name="CatchTray" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(2.5, 32.7, 26.7)
 use_collision = true
 size = Vector3(6, 0.4, 5.4)
 material = SubResource("Concrete")
 
-[node name="Ferry1" type="AnimatableBody3D" parent="B10_Finale" unique_id=677489212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 38, 27)
+[node name="Ferry1" type="AnimatableBody3D" parent="B10_Finale"]
+position = Vector3(2.5, 38, 27)
 script = ExtResource("shuttle")
 Travel = Vector3(-10, 0, 0)
 OneWaySeconds = 5.0
+DockPauseSeconds = 1.5
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B10_Finale/Ferry1" unique_id=1719761171]
+[node name="DeckCollision" type="CollisionShape3D" parent="B10_Finale/Ferry1"]
+position = Vector3(0, 0, 0)
 shape = SubResource("Ferry1DeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B10_Finale/Ferry1" unique_id=1095230191]
+[node name="DeckMesh" type="MeshInstance3D" parent="B10_Finale/Ferry1"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("Ferry1DeckMesh")
 
-[node name="Ferry2" type="AnimatableBody3D" parent="B10_Finale" unique_id=207046406]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 38, 8)
+[node name="Ferry2" type="AnimatableBody3D" parent="B10_Finale"]
+position = Vector3(-7.5, 38, 8)
 script = ExtResource("shuttle")
 Travel = Vector3(0, 0, 10)
 OneWaySeconds = 5.0
+DockPauseSeconds = 1.5
 
-[node name="DeckCollision" type="CollisionShape3D" parent="B10_Finale/Ferry2" unique_id=43352288]
+[node name="DeckCollision" type="CollisionShape3D" parent="B10_Finale/Ferry2"]
+position = Vector3(0, 0, 0)
 shape = SubResource("Ferry2DeckShape")
 
-[node name="DeckMesh" type="MeshInstance3D" parent="B10_Finale/Ferry2" unique_id=2029945178]
+[node name="DeckMesh" type="MeshInstance3D" parent="B10_Finale/Ferry2"]
+position = Vector3(0, 0, 0)
 mesh = SubResource("Ferry2DeckMesh")
 
-[node name="PanelCollision" type="CollisionShape3D" parent="B10_Finale/Ferry2" unique_id=1096026135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.4, 0)
+[node name="PanelCollision" type="CollisionShape3D" parent="B10_Finale/Ferry2"]
+position = Vector3(-1.85, 1.4, 0)
 shape = SubResource("Ferry2PanelShape")
 
-[node name="PanelMesh" type="MeshInstance3D" parent="B10_Finale/Ferry2" unique_id=594728688]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.4, 0)
+[node name="PanelMesh" type="MeshInstance3D" parent="B10_Finale/Ferry2"]
+position = Vector3(-1.85, 1.4, 0)
 mesh = SubResource("Ferry2PanelMesh")
 
-[node name="LastCheckpoint" type="CSGBox3D" parent="B10_Finale" unique_id=2024927194]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 38, 3.2)
+[node name="LastCheckpoint" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(-7.5, 38, 3.2)
 use_collision = true
 size = Vector3(5, 0.6, 5)
 material = SubResource("Deck")
 
-[node name="Pad1" type="CSGBox3D" parent="B10_Finale" unique_id=1643479481]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 38.3, 3.2)
+[node name="Pad1" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(0.4, 38.3, 3.2)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="Pad2" type="CSGBox3D" parent="B10_Finale" unique_id=639603786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 38.8, 1.5)
+[node name="Pad2" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(6.5, 38.8, 1.5)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="Pad3" type="CSGBox3D" parent="B10_Finale" unique_id=1117190859]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 39.2, 0)
+[node name="Pad3" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(12.6, 39.2, 0)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = SubResource("Deck")
 
-[node name="SavePost" type="CSGBox3D" parent="B10_Finale" unique_id=217685842]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 39.8, -3.95)
+[node name="SavePost" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(6.5, 39.8, -3.95)
 use_collision = true
 size = Vector3(1.5, 13, 1.5)
 material = SubResource("Tongue")
 
-[node name="SmallTarget1" type="CSGBox3D" parent="B10_Finale" unique_id=252599948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 37.7, 10)
+[node name="SmallTarget1" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(-0.5, 42.15, 8)
 use_collision = true
-size = Vector3(1.2, 0.6, 1.2)
+size = Vector3(1.4, 0.7, 1.4)
 material = SubResource("Tongue")
 
-[node name="SmallTarget2" type="CSGBox3D" parent="B10_Finale" unique_id=413312531]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 38.5, 10.5)
+[node name="SmallTarget2" type="CSGBox3D" parent="B10_Finale"]
+position = Vector3(4.5, 46.35, 9.5)
 use_collision = true
-size = Vector3(1.2, 0.6, 1.2)
+size = Vector3(1.4, 0.7, 1.4)
 material = SubResource("Tongue")
 
-[node name="Sign" type="Label3D" parent="B10_Finale" unique_id=752421553]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 30, 28.4)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="B10_Finale"]
+position = Vector3(11.6, 30, 28.4)
 billboard = 1
-text = "10  FINALE
-Shaft, ride, ferry, pads"
+pixel_size = 0.0055
+text = "10  FINALE\nShaft, ride, ferry, pads"
 font_size = 60
 outline_size = 14
-
-[node name="FerrySign" type="Label3D" parent="B10_Finale" unique_id=986243587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 36.8, 27)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="FerrySign" type="Label3D" parent="B10_Finale"]
+position = Vector3(-3, 36.8, 27)
 billboard = 1
+pixel_size = 0.0055
 text = "Kick north onto the ride"
 font_size = 48
 outline_size = 14
-
-[node name="PadsSign" type="Label3D" parent="B10_Finale" unique_id=433122081]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 40.9, -2.5)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="PadsSign" type="Label3D" parent="B10_Finale"]
+position = Vector3(-3, 40.9, -2.5)
 billboard = 1
+pixel_size = 0.0055
 text = "Pads to the tower. Post saves you"
 font_size = 48
 outline_size = 14
-
-[node name="HardSign" type="Label3D" parent="B10_Finale" unique_id=776268191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 39.9, 10.5)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HardSign" type="Label3D" parent="B10_Finale"]
+position = Vector3(-0.5, 44.6, 8)
 billboard = 1
-text = "Tongue only"
+pixel_size = 0.0055
+text = "Tongue ladder, then a long jump down"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="Goal" type="Node3D" parent="." unique_id=1129309144]
+[node name="Finale" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(14.5, 27.4, 32)
+collision_layer = 0
 
-[node name="Deck" type="CSGBox3D" parent="Goal" unique_id=538161703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 39.3, -1)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Finale"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Finale"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Finale"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="RestDeck" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(3.4, 34.4, 31.6)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/RestDeck"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/RestDeck"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/RestDeck"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="LastPads" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-7.5, 38.3, 3)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/LastPads"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/LastPads"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/LastPads"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="SmallTargetMote" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(4.5, 47.7, 9.5)
+
+[node name="Deck" type="CSGBox3D" parent="Goal"]
+position = Vector3(23, 39.3, -1)
 use_collision = true
 size = Vector3(10, 1.2, 10)
 material = SubResource("Goal")
 
-[node name="Column" type="CSGBox3D" parent="Goal" unique_id=1651700258]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 14.9, -1)
+[node name="Column" type="CSGBox3D" parent="Goal"]
+position = Vector3(23, 14.9, -1)
 size = Vector3(4, 47.6, 4)
 material = SubResource("Concrete")
 
-[node name="Beacon" type="CSGBox3D" parent="Goal" unique_id=1485357561]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 46.9, -1)
+[node name="Beacon" type="CSGBox3D" parent="Goal"]
+position = Vector3(26.5, 46.9, -1)
 size = Vector3(1.2, 14, 1.2)
 material = SubResource("Beacon")
 
-[node name="Sign" type="Label3D" parent="Goal" unique_id=1325991581]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 43.9, -1)
-visibility_range_end = 40.0
-pixel_size = 0.0055
+[node name="Sign" type="Label3D" parent="Goal"]
+position = Vector3(23, 43.9, -1)
 billboard = 1
+pixel_size = 0.0055
 text = "GOAL"
 font_size = 120
 outline_size = 14
-
-[node name="HomeSign" type="Label3D" parent="Goal" unique_id=664144474]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 41.9, 2)
 visibility_range_end = 40.0
-pixel_size = 0.0055
+
+[node name="HomeSign" type="Label3D" parent="Goal"]
+position = Vector3(25.5, 41.9, 2)
 billboard = 1
+pixel_size = 0.0055
 text = "White pad: back to the start"
 font_size = 48
 outline_size = 14
+visibility_range_end = 40.0
 
-[node name="ReturnPad" type="Area3D" parent="Goal" unique_id=116043269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 39.9, 2)
+[node name="Goal" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(20.1, 39.9, -1)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Goal"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Goal"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Goal"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="ReturnPad" type="Area3D" parent="Goal"]
+position = Vector3(25.5, 39.9, 2)
 collision_layer = 0
 script = ExtResource("return")
 Destination = NodePath("../../Checkpoints/Start/Spawn")
 
-[node name="Trigger" type="CollisionShape3D" parent="Goal/ReturnPad" unique_id=57797095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+[node name="Trigger" type="CollisionShape3D" parent="Goal/ReturnPad"]
+position = Vector3(0, 0.5, 0)
 shape = SubResource("ReturnTrigger")
 
-[node name="Pad" type="CSGBox3D" parent="Goal/ReturnPad" unique_id=1545548327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+[node name="Pad" type="CSGBox3D" parent="Goal/ReturnPad"]
+position = Vector3(0, 0.03, 0)
 size = Vector3(2, 0.06, 2)
 material = SubResource("Beacon")
 
-[node name="Checkpoints" type="Node3D" parent="." unique_id=1528682069]
-
-[node name="Start" type="Area3D" parent="Checkpoints" unique_id=1926998054 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 45)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start" unique_id=766672590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Start" unique_id=1700870195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start" unique_id=2094635340]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="TonguePull" type="Area3D" parent="Checkpoints" unique_id=546066258 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.2, -2.6)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/TonguePull" unique_id=1676165098]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/TonguePull" unique_id=822246156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/TonguePull" unique_id=1524659803]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="Shaft" type="Area3D" parent="Checkpoints" unique_id=964502063 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -25.5)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Shaft" unique_id=603680764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Shaft" unique_id=1897202348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Shaft" unique_id=1998030446]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="Ride" type="Area3D" parent="Checkpoints" unique_id=1960586032 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 8, -30)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Ride" unique_id=1098308388]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Ride" unique_id=844106920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Ride" unique_id=1431506747]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="Lift" type="Area3D" parent="Checkpoints" unique_id=883824405 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 8, -31)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Lift" unique_id=1643487692]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Lift" unique_id=602231165]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Lift" unique_id=1040425393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="TinyPads" type="Area3D" parent="Checkpoints" unique_id=1987109943 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 14, -31)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/TinyPads" unique_id=1299024368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/TinyPads" unique_id=1211785870]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/TinyPads" unique_id=383102086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="MovingTarget" type="Area3D" parent="Checkpoints" unique_id=35738196 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 16.5, -29)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/MovingTarget" unique_id=2089595848]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/MovingTarget" unique_id=85766601]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/MovingTarget" unique_id=1027976199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="KickToRide" type="Area3D" parent="Checkpoints" unique_id=2122500695 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 17.5, -3.5)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/KickToRide" unique_id=945328077]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/KickToRide" unique_id=644163149]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/KickToRide" unique_id=477977420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="WallGates" type="Area3D" parent="Checkpoints" unique_id=1303949017 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.5, 27.4, 32)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/WallGates" unique_id=1201190671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/WallGates" unique_id=1528448796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/WallGates" unique_id=26966200]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="Finale" type="Area3D" parent="Checkpoints" unique_id=1846880064 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 27.4, 32)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Finale" unique_id=95710003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Finale" unique_id=110615995]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Finale" unique_id=1256398528]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="RestDeck" type="Area3D" parent="Checkpoints" unique_id=49500666 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 34.4, 31.6)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/RestDeck" unique_id=646394206]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/RestDeck" unique_id=309480142]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/RestDeck" unique_id=301973151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="LastPads" type="Area3D" parent="Checkpoints" unique_id=1094081240 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 38.3, 3)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/LastPads" unique_id=1130353077]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/LastPads" unique_id=848585831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/LastPads" unique_id=306796381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="Goal" type="Area3D" parent="Checkpoints" unique_id=1798847569 groups=["playground_checkpoints"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.1, 39.9, -1)
-collision_layer = 0
-
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Goal" unique_id=1577082689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("CheckpointTrigger")
-
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Goal" unique_id=1549514780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Goal" unique_id=1080345039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-size = Vector3(2.8, 0.03, 2.8)
-material = SubResource("Gold")
-
-[node name="Motes" type="Node3D" parent="." unique_id=1380726389]
-
-[node name="LongJumpMote" parent="Motes" unique_id=581828638 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 5.2, 8)
-
-[node name="HighPerchMote" parent="Motes" unique_id=836900 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.6, 11.4, -3)
-
-[node name="WideShaftMote" parent="Motes" unique_id=1668562659 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 11.4, -20.4)
-
-[node name="SideLedgeMote" parent="Motes" unique_id=1852070525 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.8, 10, -21.25)
-
-[node name="LiftMote" parent="Motes" unique_id=837297877 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 18.85, -31)
-
-[node name="HardPadsMote" parent="Motes" unique_id=740230313 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 16.4, -24)
-
-[node name="HighPerchMote7" parent="Motes" unique_id=187620253 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 33.2, -24.6)
-
-[node name="HighRideMote" parent="Motes" unique_id=275047027 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 25.2, -3)
-
-[node name="GateMote" parent="Motes" unique_id=1715878348 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.3, 34.4, 32.2)
-
-[node name="SmallTargetMote" parent="Motes" unique_id=1917621165 instance=ExtResource("mote")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 39.8, 10.5)
-
-[node name="Abyss" type="CSGBox3D" parent="." unique_id=1254671254]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006436348, -8.95, 5.016216)
-size = Vector3(150, 0.1, 120)
-material = SubResource("Void")
-
-[node name="Player" parent="." unique_id=1579724414 instance=ExtResource("player")]
+[node name="Player" parent="." instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.04, 45)
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=540466993]
+[node name="CameraPivot" parent="Player"]
+transform = Transform3D(0.913545, 0, -0.406737, 0, 1, 0, 0.406737, 0, 0.913545, 0, 1.26, 0)
 
-[node name="Help" type="Label" parent="HUD" unique_id=1751086011]
+[node name="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3"]
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HUD"]
 offset_left = 18.0
 offset_top = 14.0
 theme_override_font_sizes/font_size = 18
 text = "TUTORIAL  (pink = shoot, gold edge = grab, gold pad = checkpoint, green = moves)
 WASD: run | Space: jump / wall kick | Click / E: tongue | Shift: crouch, slide | Tab: air dash | R: checkpoint | Esc: mouse"
 
-[node name="Status" type="Label" parent="HUD" unique_id=510157882]
+[node name="Status" type="Label" parent="HUD"]
 offset_left = 18.0
 offset_top = 66.0
 theme_override_font_sizes/font_size = 18
 text = "Checkpoint: Start | R / falls return here"
 
-[node name="Rewards" type="Label" parent="HUD" unique_id=906722714]
+[node name="Rewards" type="Label" parent="HUD"]
 offset_left = 18.0
 offset_top = 92.0
 theme_override_font_sizes/font_size = 18

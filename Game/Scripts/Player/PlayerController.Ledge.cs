@@ -149,7 +149,7 @@ public partial class PlayerController
             return false;
 
         Vector3 outward = new Vector3(normal.X, 0f, normal.Z).Normalized();
-        WallContact wall = new(face["rid"].AsRid(), outward);
+        WallContact wall = new(face["rid"].AsRid(), outward, face["position"].AsVector3());
         if (outward.Dot(approach) > -0.2f || !CanJumpFrom(wall))
             return false;
 
@@ -243,6 +243,7 @@ public partial class PlayerController
         _ledge = ledge;
         _ledgeMotionStart = GlobalPosition;
         _ledgeElapsed = _ledgePoseWeight = 0f;
+        LeaveKickedWall();
         _movement.SetLedgeState(LedgeCatch);
         _animationTree.Set("parameters/LedgeHangStart/seek_request", 0.0);
         ClearWallSlide();

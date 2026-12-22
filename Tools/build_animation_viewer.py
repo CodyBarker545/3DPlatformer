@@ -16,9 +16,9 @@ from run_checks import GAME, ROOT, find_godot
 
 OUT = ROOT / "Temp" / "FrogAnimations"
 IN_GAME = {
-    "idle/Sway": "Standing still (new)",
-    "Idle": "Flourish: the Jig, after standing a while",
-    "Running": "Walking and running",
+    "idle/Idle": "Standing still: tapping to a tune",
+    "idle/Step_Dance": "Flourish: step dance, after standing a while",
+    "idle/Running": "Walking and running: the hop-run",
     "Jump_Start": "Jump takeoff",
     "Jump_Rise": "Rising",
     "Falling": "Falling",

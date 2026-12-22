@@ -3,7 +3,7 @@ extends SceneTree
 # Godot .NET --headless --path Game --script res://Tests/TutorialLevelCheck.gd
 # Drives the real player through every beat of the tutorial level: the easy route, most hard
 # routes, and the shortcuts that must stay closed. TutorialLevelShortTongueCheck.gd repeats it
-# with a 10 m tongue. Add "-- 7 8" to run only some beats.
+# with a 6.5 m tongue, to prove there is some slack. Add "-- 7 8" to run only some beats.
 const LEVEL = preload("res://Scenes/Levels/TutorialLevel.tscn")
 const HANG := 5 # LedgeHang
 
@@ -17,7 +17,7 @@ var failures: Array[String] = []
 var checks := 0
 
 func tongue_range() -> float:
- return 12.0
+ return 7.0
 
 func _initialize() -> void:
  run.call_deferred()
@@ -237,13 +237,13 @@ func beat1() -> void:
  await leap(Vector3(-40, 0, 30.8), Vector3(-40, 4.2, 27), "1 step up 1.7 m")
  await leap(Vector3(-40, 0, 24.2), Vector3(-40, 4.2, 18), "1 gap of 3 m")
  await leap(Vector3(-40, 0, 15.2), Vector3(-40, 4.2, 8), "1 gap of 4 m")
- await leap(Vector3(-40, 0, 5.2), Vector3(-40, 4.2, -3), "1 gap of 5 m")
+ await leap(Vector3(-40, 0, 5.2), Vector3(-40, 2.2, -3), "1 gap of 5 m")
  await reaches_checkpoint("TonguePull")
- for ramp in [[Vector3(-35.8, 0, 28.5), Vector3(-35.8, 4.2, 17.6), Vector3(-40, 4.2, 17)], [Vector3(-35.8, 0, 10.5), Vector3(-35.8, 4.2, -0.5), Vector3(-40, 4.2, -2.5)]]:
+ for ramp in [[Vector3(-35.8, 0, 28.5), Vector3(-35.8, 4.2, 17.6), Vector3(-40, 4.2, 17)], [Vector3(-35.8, 0, 10.5), Vector3(-35.8, 2.2, -0.5), Vector3(-40, 2.2, -2.5)]]:
   await settle(ramp[0])
   await walk_to(ramp[1])
   await walk_to(ramp[2])
-  check(absf(player.global_position.y - 4.2) < 0.15, "1 ramp walks back up from the floor")
+  check(absf(player.global_position.y - ramp[2].y) < 0.15, "1 ramp walks back up from the floor")
 
 func beat1_hard() -> void:
  await settle(Vector3(-42.0, 4.2, 8))
@@ -252,29 +252,40 @@ func beat1_hard() -> void:
  await collected("LongJumpMote", "1 hard")
 
 func beat2() -> void:
- await settle(Vector3(-40, 4.2, -5.3))
- if await shoot(Vector3(-40, 8.2, -14.5), "2 panel"):
-  await land(Vector3(-40, 6.6, -14.0), 6.6, "2 tongue pull lands on the cliff")
+ # The cliff is too high to jump and grab.
+ await settle(Vector3(-40, 2.2, -6))
+ stick(Vector2.UP)
+ await wait_until(func(): return player.global_position.z < -9.2, "2 run-up", 60)
+ press("jump")
+ var held := false
+ for frame in 60:
+  await frames()
+  held = held or int(player.get("GameplayState")) == HANG
+ check(not held and player.global_position.y < 6.0, "2 a jump alone can't climb the cliff")
+ for from in [-9.0, -8.0]:
+  await settle(Vector3(-40, 2.2, from))
+  if await shoot(Vector3(-40, 6.25, -13.28), "2 panel from %.1f m back" % (from + 9.5)):
+   await land(Vector3(-40, 6.6, -14.4), 6.6, "2 tongue pull climbs the cliff")
  # Over the back edge to the courtyard.
- await walk_to(Vector3(-37.5, 6.6, -14.0))
+ await walk_to(Vector3(-37.5, 6.6, -14.4))
  await walk_to(Vector3(-37.5, 6.6, -19.5))
  await reaches_checkpoint("Shaft")
 
 func beat2_hard() -> void:
- await settle(Vector3(-42.6, 4.2, -3))
- var target := Vector3(-55.7, 11.7, -3)
- check(mouth.global_position.distance_to(target) > 12.0, "2 hard target is out of reach from standing (%.1f m)" % mouth.global_position.distance_to(target))
- await settle(Vector3(-39, 4.2, -3))
+ var target := Vector3(-51.5, 9.05, -2.4)
+ await settle(Vector3(-42.6, 2.2, -2.4))
+ check(mouth.global_position.distance_to(target) > tongue.Range + 1.0, "2 hard target is out of reach from standing (%.1f m)" % mouth.global_position.distance_to(target))
+ await settle(Vector3(-39, 2.2, -2.4))
  stick(Vector2.LEFT)
  await wait_until(func(): return player.global_position.x < -42.6, "2 hard run-up", 90)
  press("jump")
  await frames(8)
  await wait_until(func(): return player.velocity.y < 1.0, "2 hard jump", 60)
  if await shoot(target, "2 hard target from the jump"):
-  await land(Vector3(-54.6, 10.4, -3), 10.4, "2 hard perch reached")
-  await walk_to(Vector3(-54.6, 10.4, -3))
+  await land(Vector3(-52.6, 9.4, -2.4), 9.4, "2 hard perch reached")
+  await walk_to(Vector3(-52.8, 9.4, -2.3))
   await collected("HighPerchMote", "2 hard")
-  await leap(Vector3(-53.7, 0, -3), Vector3(-41, 4.2, -3), "2 hard perch rejoins the path")
+  await leap(Vector3(-51.8, 0, -2.4), Vector3(-41, 2.2, -3), "2 hard perch rejoins the path")
 
 # Kick back and forth. `sides` alternates the two wall directions.
 func climb_shaft(sides: Array, keep: Vector3, done: Callable, label: String, most := 8) -> int:
@@ -420,8 +431,8 @@ func beat6() -> void:
     steer(pads[i] + Vector3(0, 0, 1.8))
    await frames()
   stick(Vector2.ZERO)
-  var post := 13.0 if i < 2 else 24.0
-  if not await shoot(Vector3(post, pads[i].y + (1.8 if not far_side else -2.0), -35.4), "6 save from pad %d" % (i + 1)):
+  var post := 13.0 if i < 2 else 24.0 if i < 4 else 24.6
+  if not await shoot(Vector3(post, pads[i].y + (1.8 if not far_side else -2.0), -33.4), "6 save from pad %d" % (i + 1)):
    continue
   await to_wall(Vector2(0, -1), "6 save")
   await frames(3)
@@ -440,59 +451,82 @@ func beat6_hard() -> void:
   from = pads[i] + Vector3(0.2, 0, 0)
 
 func beat7() -> void:
- await settle(Vector3(35, 16.5, -26.4))
  var sail := "B7_MovingTarget/Sail"
  # A jump, even with a ledge grab, must not reach the shelf.
- await wait_until(func(): return at_start(sail), "7 sail")
  await settle(Vector3(35, 16.5, -29))
+ await wait_until(func(): return not at_start(sail), "7 sail")
+ await wait_until(func(): return at_start(sail), "7 sail")
  stick(Vector2(0, 1))
- await wait_until(func(): return player.global_position.z > -26.4, "7 run-up", 90)
+ await wait_until(func(): return player.global_position.z > -26.2, "7 run-up", 90)
  press("jump")
+ var held := false
  for frame in 60:
   await frames()
-  if frame == 22:
-   Input.action_press("air_dash")
- check(player.global_position.y < 16.0, "7 jump and dash can't reach the sail's shelf")
- # Shoot while it moves: on the way out and on the way back.
+  held = held or int(player.get("GameplayState")) == HANG
+  if player.global_position.z > -24.6:
+   stick(Vector2.ZERO)
+ check(not held and player.global_position.y < 17.0, "7 a jump can't reach the sail's shelf")
+ # Jump and shoot while it moves: on the way out and on the way back, from two distances.
  for part in ["leaving", "arriving"]:
-  await settle(Vector3(35, 16.5, -26.4))
-  if part == "leaving":
-   await wait_until(func(): return at_start(sail), "7 sail")
-   await wait_until(func(): return node(sail).position.x > 35.8, "7 sail")
-  else:
-   await wait_until(func(): return node(sail).position.x > 43.0, "7 sail")
-   await wait_until(func(): return node(sail).position.x < 36.2, "7 sail")
-  if await shoot(on_ride(sail, Vector3(0, 1.6, 0.6), 0.5), "7 sail while " + part):
-   await land(func(): return on_ride(sail, Vector3.ZERO, 0.5), NAN, "7 pulled onto the sail while it is " + part)
+  for back in [-27.3, -26.0]:
+   await settle(Vector3(35, 16.5, back))
+   if part == "leaving":
+    await wait_until(func(): return not at_start(sail), "7 sail")
+    await wait_until(func(): return at_start(sail), "7 sail")
+    await wait_until(func(): return node(sail).position.x > 35.3, "7 sail")
+   else:
+    await wait_until(func(): return node(sail).position.x > 43.0, "7 sail")
+    await wait_until(func(): return node(sail).position.x < 36.6, "7 sail")
+   press("jump")
+   await wait_until(func(): return player.velocity.y < 2.0 and not player.is_on_floor(), "7 jump", 60)
+   if await shoot(on_ride(sail, Vector3(0, 1.9, 0.6), 0.5), "7 sail while %s, from %.1f" % [part, back]):
+    await land(func(): return on_ride(sail, Vector3.ZERO, 0.5), NAN, "7 pulled onto the sail while it is " + part)
+ # A shot from the ground may bump the shelf. It must end on the sail or the pier, not in the void.
+ await settle(Vector3(35, 16.5, -26.6))
+ await wait_until(func(): return not at_start(sail), "7 sail")
+ await wait_until(func(): return at_start(sail), "7 sail")
+ if await shoot(on_ride(sail, Vector3(0, 1.9, 0.6), 0.5), "7 sail from the ground"):
+  await wait_until(func(): return not tongue.IsAttached, "7 ground pull", 90)
+  for frame in 150: # He may catch the shelf's edge and climb.
+   await frames()
+   if int(player.get("GameplayState")) == HANG:
+    tap_event("move_forward")
+  check(player.is_on_floor() and player.global_position.y > 16.4, "7 a shot from the ground ends somewhere safe")
+ # Ride it over.
+ await settle(on_ride(sail, Vector3.ZERO, 0.5))
  await wait_until(func(): return node(sail).position.x > 43.98, "7 sail ride")
- check(player.is_on_floor() and player.global_position.y > 19.5, "7 sail carries the frog across")
+ check(player.is_on_floor() and player.global_position.y > 20.2, "7 sail carries the frog across")
  await leap(on_ride(sail, Vector3(1.5, 0, 0.1), 0.5), Vector3(50.7, 17.5, -5.6), "7 hop off to the next deck")
  await reaches_checkpoint("KickToRide")
- await cannot_skip(Vector3(36.8, 16.5, -26.2), Vector3(49, 17.2, -7), "7 moving target")
+ await cannot_skip(Vector3(36.8, 16.5, -22.7), Vector3(49, 17.2, -7), "7 moving target")
 
 func beat7_hard() -> void:
- var lip := Vector3(35, 31.6, -26.5)
- await settle(Vector3(35, 16.5, -31))
+ var top := 28.1
+ var lip := Vector3(35, top - 0.35, -27.5)
+ # From a jump right below, even the lip's underside is too far.
+ await settle(Vector3(35, 16.5, -28.2))
  press("jump")
- await frames(12)
- check(mouth.global_position.distance_to(lip) > 11.0, "7 hard lip needs more than a jump")
+ await wait_until(func(): return player.velocity.y < 1.0 and player.global_position.y > 17.5, "7 hard jump", 60)
+ check(mouth.global_position.distance_to(Vector3(35, top - 0.7, -27.5)) > tongue.Range, "7 hard lip needs more than a jump (%.1f m)" % mouth.global_position.distance_to(Vector3(35, top - 0.7, -27.5)))
  await settle(Vector3(35, 16.5, -34.5))
  press("jump")
- for i in 2:
-  if not await to_wall(Vector2(0, -1), "7 hard", Vector3(35, 0, 0)):
-   return
-  await frames(3)
-  if not await kick("7 hard"):
-   return
+ if not await to_wall(Vector2(0, -1), "7 hard", Vector3(35, 0, 0)):
+  return
+ await frames(3)
+ if not await kick("7 hard"):
+  return
  stick(Vector2.ZERO)
- await wait_until(func(): return player.velocity.y < 1.5, "7 hard apex", 60)
- if await shoot(lip, "7 hard lip after two kicks"):
-  await wait_until(func(): return int(player.get("GameplayState")) == HANG, "7 hard lip caught", 60)
-  tap_event("move_forward") # Camera-relative, but any forward press climbs.
-  await wait_until(func(): return player.is_on_floor() and int(player.get("GameplayState")) == 0, "7 hard climb", 60)
-  await walk_to(Vector3(35, 32.2, -24.6))
+ await wait_until(func(): return player.velocity.y < 2.5, "7 hard apex", 60)
+ if await shoot(lip, "7 hard lip after one kick"):
+  await land(Vector3(35, top, -26.4), top, "7 hard lip climbed")
+  await walk_to(Vector3(35, top, -25.4))
   await collected("HighPerchMote7", "7 hard")
-  await long_jump(Vector2(0.65, 0.76), Vector3(51, 17.5, -5.5), "7 hard perch rejoins past the sail")
+  for frame in 60:
+   steer(Vector3(35, 16.5, -30.5))
+   await frames()
+   if not player.is_on_floor():
+    break
+  await land(Vector3(35, 16.5, -29.5), 16.5, "7 hard perch drops back to the pier")
 
 func beat8() -> void:
  var path := "B8_KickToRide/PassingRide"
@@ -534,17 +568,21 @@ func beat8() -> void:
 
 func beat8_hard() -> void:
  var path := "B8_KickToRide/HighRide"
- await settle(Vector3(55.8, 17.5, -3))
- # Start as the ride comes back past the middle: it is caught mid-travel, not at an end.
- await wait_until(func(): return node(path).position.z > -1.0, "8 hard ride")
- press("jump")
- for i in 2:
+ # At different points of its trip: it never needs one exact moment.
+ for z in [-4.5, -2.5]:
+  await settle(Vector3(55.8, 17.5, -3))
+  await wait_until(func(): return at_start(path), "8 hard ride")
+  await wait_until(func(): return node(path).position.z > z, "8 hard ride")
+  press("jump")
   if not await to_wall(Vector2.RIGHT, "8 hard", Vector3(0, 0, -3)):
    return
   await frames(3)
   if not await kick("8 hard"):
    return
- await land(func(): return on_ride(path), NAN, "8 hard two kicks catch the small ride mid-travel", 1.9)
+  stick(Vector2.ZERO)
+  await frames(20)
+  if await shoot(on_ride(path, Vector3(0.1, 2.4, 0)), "8 hard sail at z %.1f" % z):
+   await land(func(): return on_ride(path, Vector3(0.8, 0, 0)), NAN, "8 hard kick and pull catch the small ride", 1.9)
  await wait_until(func(): return node("Motes/HighRideMote").IsCollected, "8 hard mote", 300)
  await collected("HighRideMote", "8 hard")
 
@@ -606,19 +644,19 @@ func beat9_hard() -> void:
  press("jump")
  await land(func(): return Vector3(minf(34.2, on_ride(path).x), 27.4, 32.4), 27.4, "9 hard low gate", 2.2)
  press("jump")
- for i in 2:
-  if not await to_wall(Vector2(0, 1), "9 hard", Vector3(33.3, 0, 0)):
-   return
-  await frames(3)
-  if not await kick("9 hard"):
-   return
- for frame in 60:
-  steer(node("Motes/GateMote").global_position)
-  await frames()
-  if node("Motes/GateMote").IsCollected:
-   break
- await collected("GateMote", "9 hard")
- await land(func(): return Vector3(minf(29.0, on_ride(path).x), 27.4, 32.0) if player.global_position.y > 31.6 else on_ride(path), 27.4, "9 hard lands back on the ride", 4.0)
+ await wait_until(func(): return player.velocity.y < 1.0 and not player.is_on_floor(), "9 hard jump", 60)
+ check(38.2 - mouth.global_position.y > tongue.Range, "9 hard hanger needs more than a jump (%.1f m)" % (38.2 - mouth.global_position.y))
+ if not await to_wall(Vector2(0, 1), "9 hard", Vector3(33.3, 0, 0)):
+  return
+ await frames(3)
+ if not await kick("9 hard"):
+  return
+ stick(Vector2.ZERO)
+ await wait_until(func(): return player.velocity.y < 4.0, "9 hard apex", 60)
+ if await shoot(Vector3(33.3, 38.2, 30.8), "9 hard hanger after one kick"):
+  await wait_until(func(): return not tongue.IsAttached, "9 hard pull", 60)
+  await collected("GateMote", "9 hard")
+  await land(func(): return Vector3(minf(28.6, on_ride(path).x), 27.4, 32.0), 27.4, "9 hard comes down past the high gate, on the ride", 4.0)
 
 func beat10() -> void:
  await settle(spot("Finale"))
@@ -681,20 +719,21 @@ func on_ferry() -> bool:
 func beat10_hard() -> void:
  # Leave early: pull to the pink sail while ferry 2 is still approaching.
  if await on_ferry():
-  await walk_to(on_ride("B10_Finale/Ferry1", Vector3(-1.5, 0, -1.5)), 40)
-  await wait_until(func(): return node("B10_Finale/Ferry2").position.z > 14.0 and mouth.global_position.distance_to(on_ride("B10_Finale/Ferry2", Vector3(-1.7, 1.3, 0.8))) < tongue_range() - 0.8, "10 hard ferry 2")
-  if await shoot(on_ride("B10_Finale/Ferry2", Vector3(-1.7, 1.3, 0.8)), "10 hard sail while it approaches"):
+  await walk_to(on_ride("B10_Finale/Ferry1", Vector3(-1.6, 0, -1.7)), 40)
+  await wait_until(func(): return mouth.global_position.distance_to(on_ride("B10_Finale/Ferry2", Vector3(-1.7, 1.3, 1.4))) < tongue_range() - 0.3, "10 hard ferry 2")
+  if await shoot(on_ride("B10_Finale/Ferry2", Vector3(-1.7, 1.3, 1.4)), "10 hard sail while it approaches"):
    check(node("B10_Finale/Ferry2").position.z < 17.95, "10 hard pull starts before the ferries pause")
    await land(func(): return on_ride("B10_Finale/Ferry2"), NAN, "10 hard pulled onto ferry 2")
- # Small targets past the pads.
- await settle(Vector3(-5.4, 38.3, 5.2))
- if await shoot(Vector3(2.7, 38.0, 9.8), "10 hard target 1"):
-  await land(Vector3(3, 38, 10), 38.0, "10 hard target 1 landed", 1.2)
- if await shoot(Vector3(11.2, 38.8, 10.5), "10 hard target 2"):
-  await land(Vector3(11.5, 38.8, 10.5), 38.8, "10 hard target 2 landed", 1.2)
+ # The tongue ladder beside the pads: each top is over a jump and grab.
+ var ferry := 38.3
+ await settle(Vector3(-5.4, ferry, 5.2))
+ if await shoot(Vector3(-1.2, ferry + 3.85, 7.8), "10 hard target 1"):
+  await land(Vector3(-0.5, ferry + 4.2, 8), ferry + 4.2, "10 hard target 1 climbed", 1.2)
+ if await shoot(Vector3(3.8, ferry + 8.05, 9.3), "10 hard target 2"):
+  await land(Vector3(4.5, ferry + 8.4, 9.5), ferry + 8.4, "10 hard target 2 climbed", 1.2)
   await collected("SmallTargetMote", "10 hard")
- if await shoot(Vector3(18.7, 39.3, 4), "10 hard tower edge"):
-  await land(Vector3(19.5, 39.9, 2.5), 39.9, "10 hard line reaches the goal", 3.0)
+ await settle(Vector3(4.7, ferry + 8.4, 9.3))
+ await long_jump(flat(Vector3(22, 0, 0) - player.global_position).normalized(), Vector3(22, ferry + 1.6, 0), "10 hard long jump down to the goal")
 
 func run() -> void:
  level = LEVEL.instantiate()
