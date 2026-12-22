@@ -1,4 +1,4 @@
-"""Build Game/Scenes/Levels/WharfLevel.tscn: the first real level, in greybox.
+"""Build Game/Scenes/Levels/WharfLevel.tscn: the first real level.
 
     python Tools/build_wharf_level.py
 
@@ -10,7 +10,9 @@ Everything is about 10 times life size, because the frog is frog-sized.
 Rules the layout follows:
   - A jump, the mouth and the tongue reach 10.4 m up, so layers that must stay apart are 12 m or more.
   - The tongue comes back after every wall kick, so any tall plain wall can be climbed. Walls that would
-    skip the route are slick: the red shed, the tubs and the flume.
+    skip the route are slick: the red shed, the boat's wheelhouse, the tubs, the buoys and the flume.
+  - Props are Meshy models from SourceAssets/Props/Wharf over plain solid shapes, so the look can change without
+    changing a jump. The boat and the red shed are the exceptions: he walks on the models themselves.
   - A miss lands on a lower layer with a way back in view, or in the water, which returns to a checkpoint.
 """
 from pathlib import Path
@@ -31,7 +33,7 @@ def node(name, kind, parent=".", props="", extra=""):
     nodes.append(f'[node name="{name}" type="{kind}" parent="{parent}"{extra}]\n{props}\n')
 
 
-def box(name, parent, x, y, z, material="Wood", collide=True, slick=False):
+def box(name, parent, x, y, z, material="WarmPlanks", collide=True, slick=False):
     """An axis-aligned block from three (low, high) ranges."""
     center = [(a + b) / 2 for a, b in (x, y, z)]
     size = [b - a for a, b in (x, y, z)]
@@ -40,11 +42,53 @@ def box(name, parent, x, y, z, material="Wood", collide=True, slick=False):
          + f'size = {vec(size)}\nmaterial = SubResource("{material}")', ' groups=["tongue_slick"]' if slick else "")
 
 
-def slab(name, parent, x, z, top, material="Wood", thick=0.6):
+MODELS = ["Boat", "RedShed", "Cod", "Boot", "Tub", "FishBox", "LobsterPot", "Buoy", "RopeCoil", "Barrel", "MooringPost", "LongShed",
+          "TealShed", "Lantern", "Anchor", "Pulley"]
+
+
+def prop(name, parent, model, at, size=(1, 1, 1), turn=0):
+    """A model standing on a point. All but the boat and the red shed are 1 x 1 x 1, so size is in metres."""
+    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    rows = (c * size[0], 0, s * size[2], at[0], 0, size[1], 0, at[1], -s * size[0], 0, c * size[2], at[2])
+    basis = [rows[i] for i in (0, 1, 2, 4, 5, 6, 8, 9, 10)] + [rows[i] for i in (3, 7, 11)]
+    nodes.append(f'[node name="{name}" parent="{parent}" instance=ExtResource("m_{model}")]\n'
+                 f'transform = Transform3D({", ".join(f"{round(v, 4):g}" for v in basis)})\n')
+
+
+def solid(name, parent, x, y, z, slick=False, radius=None):
+    """An unseen solid block, or a drum when given a radius, for a model to dress."""
+    size = [b - a for a, b in (x, y, z)]
+    shape = f"{name}Solid"
+    resources.append(f'[sub_resource type="CylinderShape3D" id="{shape}"]\nheight = {round(size[1], 4)}\nradius = {radius}\n' if radius else
+                     f'[sub_resource type="BoxShape3D" id="{shape}"]\nsize = {vec(size)}\n')
+    node(name, "StaticBody3D", parent, f"position = {vec([(a + b) / 2 for a, b in (x, y, z)])}", ' groups=["tongue_slick"]' if slick else "")
+    node("Shape", "CollisionShape3D", f"{parent}/{name}", f'shape = SubResource("{shape}")')
+
+
+def dressed(name, parent, model, x, y, z, slick=False, turn=0, lid=None, layers=1):
+    """A solid block that looks like a model, or a stack of them, with an optional flat plank lid."""
+    solid(name, parent, x, y, z, slick)
+    top = y[1] - (0.16 if lid else 0)
+    each = (top - y[0]) / layers
+    wide = (x[1] - x[0], z[1] - z[0])
+    for i in range(layers):
+        size = (wide[1], each, wide[0]) if turn % 180 else (wide[0], each, wide[1])
+        prop(f"{name}Model{i + 1}", parent, model, ((x[0] + x[1]) / 2, y[0] + i * each, (z[0] + z[1]) / 2), size, turn + 180 * (i % 2))
+        if lid:  # A flat pallet on every layer, because the pots are domed.
+            box(f"{name}Lid{i + 1}", parent, x, (y[0] + (i + 1) * each - 0.12, y[0] + (i + 1) * each + 0.16), z, lid, collide=False)
+
+
+def lantern(name, at, tall=1.7):
+    prop(name, "Lights", "Lantern", at, (tall * 0.59, tall, tall * 0.54))
+    node(f"{name}Light", "OmniLight3D", "Lights", f"position = {vec((at[0], at[1] + tall * 0.6, at[2]))}\n"
+         "light_color = Color(1, 0.62, 0.3, 1)\nlight_energy = 3.0\nomni_range = 11.0")
+
+
+def slab(name, parent, x, z, top, material="WarmPlanks", thick=0.6):
     box(name, parent, x, (top - thick, top), z, material)
 
 
-def pad(name, parent, x, z, top, size, material="Wood"):
+def pad(name, parent, x, z, top, size, material="WarmPlanks"):
     slab(name, parent, (x - size / 2, x + size / 2), (z - size / 2, z + size / 2), top, material)
 
 
@@ -58,11 +102,11 @@ def lip(name, parent, x, z, top):
     box(name, parent, x, (top - 0.7, top + 0.015), z, "Tongue")
 
 
-def ride(name, parent, x, z, top, travel, seconds, pause, parts=None, thick=0.6):
+def ride(name, parent, x, z, top, travel, seconds, pause, parts=None, thick=0.6, model=None, waits=False, slick=False):
     """A ShuttlePlatform. Ranges give its starting place; parts are extra solid blocks on it."""
     center = ((x[0] + x[1]) / 2, top - thick / 2, (z[0] + z[1]) / 2)
     node(name, "AnimatableBody3D", parent, f"position = {vec(center)}\nscript = ExtResource(\"shuttle\")\n"
-         f"Travel = {vec(travel)}\nOneWaySeconds = {seconds}\nDockPauseSeconds = {pause}")
+         f"Travel = {vec(travel)}\nOneWaySeconds = {seconds}\nDockPauseSeconds = {pause}" + ("\nWaitsForRider = true" if waits else ""), ' groups=["tongue_slick"]' if slick else "")
     blocks = [("Wood", x, (top - thick, top), z, "Moving")] + (parts or [])
     for label, bx, by, bz, material in blocks:
         size = vec([b - a for a, b in (bx, by, bz)])
@@ -71,6 +115,9 @@ def ride(name, parent, x, z, top, travel, seconds, pause, parts=None, thick=0.6)
         resources.append(f'[sub_resource type="BoxShape3D" id="{shape}"]\nsize = {size}\n')
         resources.append(f'[sub_resource type="BoxMesh" id="{mesh}"]\nmaterial = SubResource("{material}")\nsize = {size}\n')
         node(f"{label}Collision", "CollisionShape3D", f"{parent}/{name}", f'position = {at}\nshape = SubResource("{shape}")')
+        if model:
+            prop("Model", f"{parent}/{name}", model[0], (0, thick / 2 - model[1][1], 0), model[1])
+            continue
         node(f"{label}Mesh", "MeshInstance3D", f"{parent}/{name}", f'position = {at}\nmesh = SubResource("{mesh}")')
 
 
@@ -94,7 +141,7 @@ def mote(name, position):
     nodes.append(f'[node name="{name}" parent="Motes" instance=ExtResource("mote")]\nposition = {vec(position)}\n')
 
 
-def tilted(name, parent, start, end, width, thick=0.5, material="Wood", offset=(0, 0, 0), slick=False):
+def tilted(name, parent, start, end, width, thick=0.5, material="WarmPlanks", offset=(0, 0, 0), slick=False):
     """A walkable plank whose top runs from start to end along x or z. offset is along its own axes."""
     dx, dy, dz = (b - a for a, b in zip(start, end))
     along_x = abs(dx) > abs(dz)
@@ -126,7 +173,7 @@ def robot(name, kind, x, y, z, facing=0):
                  f"rotation = {vec((0, math.radians(facing), 0))}\n")
 
 
-for g in ["Shore", "Wharf", "Climb", "Boat", "Tubs", "Buoys", "Shed", "Flume", "Shortcut", "Signs", "Robots", "Checkpoints", "Motes"]:
+for g in ["Shore", "Wharf", "Climb", "Boat", "Tubs", "Buoys", "Shed", "Flume", "Shortcut", "Lights", "Signs", "Robots", "Checkpoints", "Motes"]:
     node(g, "Node3D")
 nodes.append(f'[node name="Water" type="MeshInstance3D" parent="."]\nposition = {vec((42, WATER, 40))}\n'
              'mesh = SubResource("WaterMesh")\n')
@@ -137,99 +184,120 @@ for i, (x, z, radius, height, squash) in enumerate([(-95, -40, 70, 52, 1.3), (-2
     nodes.append(f'[node name="Hill{i + 1}" type="MeshInstance3D" parent="Shore"]\n'
                  f"transform = Transform3D({radius * squash}, 0, 0, 0, {height}, 0, 0, 0, {radius}, {x}, {WATER - 6}, {z})\n"
                  f'mesh = SubResource("HillMesh")\n')
-for i, (x, z, w, h, color) in enumerate([(-34, -46, 15, 11, "Paint"), (-14, -52, 11, 15, "Shed"), (6, -55, 17, 10, "Hull"), (100, -58, 14, 14, "Shed"),
-                                         (120, -46, 18, 10, "Paint"), (-52, -26, 12, 13, "Hull")]):
-    box(f"FarShed{i + 1}", "Shore", (x - w / 2, x + w / 2), (WATER + 3, WATER + 3 + h), (z - 6, z + 6), color, collide=False)
-    box(f"FarRoof{i + 1}", "Shore", (x - w / 2 - 1, x + w / 2 + 1), (WATER + 3 + h, WATER + 4.2 + h), (z - 7, z + 7), "Dark", collide=False)
-    for k in range(4):
-        box(f"FarStilt{i + 1}_{k + 1}", "Shore", (x - w / 2 + k * w / 3 - 0.4, x - w / 2 + k * w / 3 + 0.4), (WATER - 2, WATER + 3), (z + 4.6, z + 5.4), "Dark", collide=False)
+for i, (x, z, model, size, turn) in enumerate([(-34, -46, "LongShed", (24, 18.3, 18.9), 0), (-10, -54, "RedShed", (0.5, 0.5, 0.5), 0), (13, -57, "TealShed", (12, 19.5, 12.5), 0),
+                                               (100, -58, "RedShed", (0.55, 0.55, 0.55), -20), (124, -44, "LongShed", (26, 19.8, 20.5), -35), (-55, -26, "TealShed", (13, 21, 13.5), 40)]):
+    prop(f"FarShed{i + 1}", "Shore", model, (x, WATER - 1, z), size, turn)
+
+node("Gulls", "Node3D", "Shore", 'position = Vector3(44, 48, 22)\nscript = ExtResource("gulls")')
+# Slow banks of mist on the water, well outside the route so they never hide a jump.
+node("Mist", "CPUParticles3D", "Shore", f"position = {vec((42, WATER + 3, 20))}\namount = 26\nlifetime = 26.0\npreprocess = 26.0\n"
+     'mesh = SubResource("MistMesh")\nemission_shape = 6\nemission_ring_axis = Vector3(0, 1, 0)\nemission_ring_height = 2.0\nemission_ring_radius = 130.0\n'
+     "emission_ring_inner_radius = 75.0\ndirection = Vector3(1, 0, 0.3)\nspread = 10.0\ngravity = Vector3(0, 0, 0)\ninitial_velocity_min = 0.6\n"
+     'initial_velocity_max = 1.6\nscale_amount_min = 0.7\nscale_amount_max = 1.5\ncolor_ramp = SubResource("MistFade")\ncast_shadow = 0')
 
 # ---------------------------------------------------------------- the wharf itself: the ground
 W = "Wharf"
 box("SouthDeck", W, (0, 84), (-0.8, 0), (52, 80), "Planks")
-box("NorthDeck", W, (0, 84), (-0.8, 0), (0, 14), "Planks")
+box("NorthDeck", W, (0, 84), (-0.8, 0), (-20, 14), "Planks")
 box("WestDeck", W, (0, 25), (-0.8, 0), (14, 30), "Planks")
 for i, (x, z) in enumerate([(x, z) for z in (53, 79) for x in (2, 22, 42, 62, 82)] + [(x, 13) for x in (32, 52, 72, 82)]
                            + [(x, 29) for x in (2, 13, 24)]):
-    round_box(f"Piling{i + 1}", W, (x, z), 0.8, (-9, -0.8), "Dark", collide=False)
+    round_box(f"Piling{i + 1}", W, (x, z), 0.8, (-9, -0.8), "Piling", collide=False)
+for i, (x, z, turn) in enumerate([(21, 78.6, 0), (46, 78.6, 40), (72, 78.6, 0), (3, 53.4, 180), (81, 11.5, 90)]):
+    solid(f"Mooring{i + 1}", W, (x - 1, x + 1), (0, 1.9), (z - 1, z + 1), radius=1.05)
+    prop(f"Mooring{i + 1}Model", W, "MooringPost", (x, 0, z), (2.2, 2, 2.8), turn)
+solid("Anchor", W, (73, 77), (0, 7), (65.6, 66.4))
+prop("AnchorModel", W, "Anchor", (75, -0.2, 66), (5.8, 7.4, 2), 0)
 
 # ---------------------------------------------------------------- 1-4. boot, rope, boxes, pots
 C = "Climb"
-box("BootFoot", C, (14, 19), (0, 1.5), (66.6, 69.4), "Rubber")
-box("BootLeg", C, (14, 16.8), (1.5, 3.6), (66.6, 69.4), "Rubber")
-round_box("RopeCoil1", C, (18.4, 60), 2.6, (0, 1.0), "Rope")
-round_box("RopeCoil2", C, (18.8, 59.8), 1.7, (1.0, 2.0), "Rope")
+solid("BootFoot", C, (14, 19), (0, 1.5), (66.6, 69.4))
+solid("BootLeg", C, (14, 16.8), (1.5, 3.6), (66.6, 69.4))
+prop("BootModel", C, "Boot", (16.5, 0, 68), (5, 3.65, 2.8))
+solid("RopeCoil", C, (15.8, 21), (0, 1.8), (57.4, 62.6), radius=2.5)
+prop("RopeCoilModel", C, "RopeCoil", (18.4, 0, 60.63), (5.3, 1.8, 6.6))
+round_box("RopeCoilLid", C, (18.4, 60), 1.9, (1.4, 1.72), "WarmPlanks", collide=False)  # Something flat to stand on across the hole.
 for i, (x, z) in enumerate([((22.5, 30), (56, 60.5)), ((33, 41), (55, 59.5)), ((45, 53), (57, 61.5))]):
-    box(f"FishBox{i + 1}", C, x, (0, 3), z)
+    dressed(f"FishBox{i + 1}", C, "FishBox", x, (0, 3), z, lid="WarmPlanks")
 POTS = 8.0
-box("LobsterPot1", C, (57.5, 61.5), (0, 4), (54, 59), "Pot")
-box("LobsterPot2", C, (61.5, 69), (0, POTS), (53, 59), "Pot")
+dressed("LobsterPot1", C, "LobsterPot", (57.5, 61.5), (0, 4), (54, 59), turn=90, lid="WarmPlanks")
+dressed("LobsterPot2", C, "LobsterPot", (61.5, 69), (0, POTS), (53, 59), lid="WarmPlanks", layers=2)
 lip("PotTag", C, (61.46, 62.06), (55, 58), POTS)
 
 # ---------------------------------------------------------------- 5-6. the plank and the boat
+# He walks on the boat model itself. Its deck is 5 at the lowest and rises to both ends; the rails are 7.3 to 8.8.
 BOAT = 5.0
 B = "Boat"
-tilted("Plank", B, (65, POTS, 53.4), (65, BOAT + 0.02, 32.5), 2.2)
-box("Hull", B, (28, 78), (-6, BOAT - 0.3), (20, 34), "Hull")
-box("BoatDeck", B, (28, 78), (BOAT - 0.3, BOAT), (20, 34))
-for name, x, z in [("RailNorth", (28, 78), (20, 20.6)), ("RailSouth1", (28, 62.5), (33.4, 34)),
-                   ("RailSouth2", (67.5, 78), (33.4, 34)), ("RailEast", (77.4, 78), (20.6, 33.4))]:
-    box(name, B, x, (BOAT, BOAT + 1.2), z, "Rail")
-box("Wheelhouse", B, (70, 76), (BOAT, BOAT + 6), (23, 31), "Paint", slick=True)
-box("Bench1", B, (52, 53.6), (BOAT, BOAT + 1.2), (20.6, 28))
-box("Bench2", B, (42, 43.6), (BOAT, BOAT + 1.2), (26, 33.4))
-round_box("Bucket1", B, (58, 23), 1.3, (BOAT, BOAT + 2.2), "Tin")
-round_box("Bucket2", B, (47.5, 31), 1.3, (BOAT, BOAT + 2.2), "Tin")
-box("Catch", B, (34, 38), (BOAT, BOAT + 1.6), (21.2, 24.5))
-robot("BoatClocker1", "clocker", 56, BOAT, 29, 90)
-robot("BoatClocker2", "clocker", 49, BOAT, 24, 90)
-robot("BoatStamper", "stamper", 38, BOAT, 28.5, 90)
+prop("Model", B, "Boat", (53, BOAT - 10.35, 27))
+nodes.append('[node name="StaticBody3D" parent="Boat/Model/Wheelhouse" index="0" groups=["tongue_slick"]]\n')
+tilted("Plank", B, (65, POTS, 53.4), (65, 7.66, 33.4), 2.2, material="WarmPlanks")
+for i, (x, y, z) in enumerate([(63.6, 5.3, 21.6), (49.5, 5, 21.6)]):
+    solid(f"Barrel{i + 1}", B, (x - 1.2, x + 1.2), (y - 0.3, y + 2.2), (z - 1.2, z + 1.2), radius=1.25)
+    prop(f"Barrel{i + 1}Model", B, "Barrel", (x, y - 0.3, z), (2.6, 2.5, 2.6), 40 * i)
+dressed("SternBox", B, "FishBox", (30.1, 31.6), (6.2, 7.6), (25.3, 28.7), turn=90, lid="WarmPlanks")
+robot("BoatClocker1", "clocker", 59, 5.3, 21.5, 90)
+robot("BoatClocker2", "clocker", 40, 5.6, 22.4, 90)
+robot("BoatStamper", "stamper", 56.5, 5.9, 27, 90)
 robot("WharfClocker", "clocker", 38, 0, 66, -90)
 
+# Hard way over the water: zip, bounce, zip, up three hanging robots. They come back after a few seconds.
+node("Chain", "Node3D", ".", 'script = ExtResource("respawn")\nRobot = ExtResource("lookout")')
+for i, (y, z) in enumerate([(1.6, 47), (3.9, 42.3), (6.2, 37.6)]):
+    nodes.append(f'[node name="Lookout{i + 1}" parent="Chain" instance=ExtResource("lookout")]\nposition = {vec((55, y, z))}\n')
 # ---------------------------------------------------------------- 7. between the wet tubs
 T = "Tubs"
 TUBS = 17.0
-box("TubNorth", T, (18, 24), (0, TUBS), (18.8, 21), "Slick", slick=True)
-box("TubSouth", T, (18, 24), (0, TUBS), (25, 27.2), "Slick", slick=True)
-box("ShaftFloor", T, (17, 25), (0, BOAT), (21, 25))
-box("Shelf", T, (18, 19.8), (10.5, 11), (21, 25))
+dressed("TubNorth", T, "Tub", (18, 24), (0, TUBS), (17, 21), slick=True, layers=2)
+dressed("TubSouth", T, "Tub", (18, 24), (0, TUBS), (25, 29), slick=True, layers=2)
+dressed("ShaftFloor", T, "FishBox", (17, 25), (0, BOAT), (21, 25), lid="WarmPlanks", layers=2)
+box("Shelf", T, (18, 19.8), (10.5, 11), (21, 25), "WarmPlanks")
 stripe("ShelfEdge", T, (19.65, 19.82), (21, 25), 11)
-box("BackStep2", T, (13.5, 17), (0, 3.3), (21, 25))
-box("BackStep1", T, (10, 13.5), (0, 1.6), (21, 25))
+dressed("BackStep2", T, "FishBox", (13.5, 17), (0, 3.3), (21, 25), turn=90, lid="WarmPlanks")
+dressed("BackStep1", T, "FishBox", (10, 13.5), (0, 1.6), (21, 25), turn=90, lid="WarmPlanks")
 
 # ---------------------------------------------------------------- 8. the hanging buoys
-for i, (x, z, top) in enumerate([(28.4, 19, 17.0), (35, 14.4, 18.0), (42, 11.6, 19.0)]):
-    round_box(f"Buoy{i + 1}", "Buoys", (x, z), 1.5, (top - 0.9, top), "Buoy")
+# The last one swings from side to side, so the jump has to be timed.
+ride("SwingBuoy", "Buoys", (40.5, 43.5), (9.6, 12.6), 19.0, (0, 0, 5), 2.2, 0.5, thick=0.9, model=("Buoy", (3.5, 3.3, 3.5)), slick=True)
+round_box("SwingRope", "Buoys/SwingBuoy", (0, 0), 0.12, (0.4, 24), "Rope", collide=False)
+for i, (x, z, top) in enumerate([(28.4, 19, 17.0), (35, 14.4, 18.0)]):
+    solid(f"Buoy{i + 1}", "Buoys", (x - 1.5, x + 1.5), (top - 0.9, top), (z - 1.5, z + 1.5), slick=True, radius=1.6)
+    prop(f"Buoy{i + 1}Model", "Buoys", "Buoy", (x, top - 3.2, z), (3.4, 3.2, 3.4))
     round_box(f"BuoyRope{i + 1}", "Buoys", (x, z), 0.12, (top, 40), "Rope", collide=False)
 
 # ---------------------------------------------------------------- 9-10. the shed, its hoist and the loft
 S = "Shed"
 LOFT = 27.0
-box("Walls", S, (50, 80), (0, LOFT), (0, 8), "Shed", slick=True)
-box("LoftBack", S, (50, 80), (LOFT, LOFT + 8), (0, 0.6), "Shed", slick=True)
-box("LoftEast", S, (62, 80), (LOFT, LOFT + 8), (0.6, 8), "Shed", slick=True)
-box("LoftRoof", S, (49, 81), (LOFT + 8, LOFT + 9), (-0.6, 9), "Dark", slick=True)
-box("Cod", S, (55, 76), (LOFT + 11, LOFT + 17), (3, 5), "Cod", collide=False)
-box("CodTail", S, (50.5, 55), (LOFT + 10, LOFT + 18), (3.5, 4.5), "Cod", collide=False)
-box("CodPosts", S, (60, 71), (LOFT + 9, LOFT + 11), (3.7, 4.3), "Dark", collide=False)
-ride("Hoist", S, (46, 54), (9, 13.5), 19.0, (0, LOFT - 19.0, 0), 3.4, 2.0)
-stripe("LoftEdge", S, (50, 62), (7.85, 8.02), LOFT)
-nodes.append(f'[node name="LoftLamp" type="OmniLight3D" parent="Shed"]\nposition = {vec((57, LOFT + 5, 4))}\n'
-             "light_color = Color(1, 0.72, 0.42, 1)\nlight_energy = 6.0\nomni_range = 16.0\n")
+SHED = (48, -3.9)  # Its front wall is at z 3.6 and the loft doorway runs from x 44.6 to 51.4.
+prop("Model", S, "RedShed", (SHED[0], 0, SHED[1]))
+nodes.append('[node name="StaticBody3D" parent="Shed/Model/RedShed" index="0" groups=["tongue_slick"]]\n')
+box("LoftFloor", S, (38.4, 57.6), (LOFT - 0.9, LOFT), (-16.5, 3.7), "WarmPlanks", slick=True)
+box("Porch", S, (39, 46.2), (LOFT - 0.6, LOFT), (3.7, 8.6), "WarmPlanks", slick=True)
+prop("CodModel", S, "Cod", (SHED[0], 38.4, SHED[1] + 2), (24, 16.2, 7.5))
+prop("PulleyModel", S, "Pulley", (49.4, 30.4, 10.4), (2.2, 9, 1.9))
+# It waits below for him, and at the top until he steps off, so a slow player never misses it.
+ride("Hoist", S, (46.4, 52.4), (3.9, 8.6), 19.0, (0, LOFT - 19.0, 0), 3.0, 0.8, waits=True)
+nodes.append(f'[node name="LoftLamp" type="OmniLight3D" parent="Shed"]\nposition = {vec((48, LOFT + 6, -3))}\n'
+             "light_color = Color(1, 0.72, 0.42, 1)\nlight_energy = 6.0\nomni_range = 20.0\n")
 nodes.append(f'[node name="Star" parent="Motes" instance=ExtResource("mote")]\n'
-             f"transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, {58}, {LOFT + 1.6}, 3.6)\n")
+             f"transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, {48}, {LOFT + 1.6}, -9)\n")
 
 # ---------------------------------------------------------------- 11. the fish flume home, and the plank it shakes loose
 F = "Flume"
 TURN, END = 21.8, 15.0
-for label, a, b in [("North", (50, LOFT, 5.5), (10, TURN, 5.5)), ("West", (6.5, TURN, 9), (6.5, END, 56))]:
+def west(z):
+    """A point on the west flume's floor."""
+    return (6.5, round(TURN + (END - TURN) * (z - 9) / 47, 4), z)
+
+
+# Two sections have dropped out over the water. A fall there goes back to the loft.
+for label, a, b in [("North", (39.2, LOFT, 5.5), (10, TURN, 5.5)), ("West1", west(9), west(24)), ("West2", west(29), west(38)), ("West3", west(44), west(56))]:
     tilted(f"{label}Floor", F, a, b, 3.4, material="Slick", slick=True)
     for side in (-1, 1):
         tilted(f"{label}Side{'A' if side < 0 else 'B'}", F, a, b, 0.4, thick=1.3, material="Slick", offset=(side * 1.7, 0.9), slick=True)
 box("TurnFloor", F, (4.4, 10), (TURN - 0.5, TURN), (3.6, 9), "Slick", slick=True)
 box("TurnNorth", F, (4.4, 10), (TURN, TURN + 1.2), (3.4, 3.8), "Slick", slick=True)
 box("TurnWest", F, (4.4, 4.8), (TURN, TURN + 1.2), (3.8, 9), "Slick", slick=True)
-box("LoosePlank", "Shortcut", (13, 16), (-0.42, 0.02), (28.5, 53.5))
+box("LoosePlank", "Shortcut", (13, 16), (-0.42, 0.02), (28.5, 53.5), "WarmPlanks")
 node("Shake", "Area3D", "Shortcut", f'position = {vec((6.5, END + 1.6, 52))}\ncollision_layer = 0\n'
      'script = ExtResource("loose")\nPiece = NodePath("../LoosePlank")', ' node_paths=PackedStringArray("Piece")')
 node("Trigger", "CollisionShape3D", "Shortcut/Shake", 'shape = SubResource("ShakeTrigger")')
@@ -238,13 +306,17 @@ node("Trigger", "CollisionShape3D", "Shortcut/Shake", 'shape = SubResource("Shak
 sign("StartSign", "Signs", (11.5, 3.4, 62), "Get to the loft under the big cod")
 sign("PotSign", "Signs", (58.5, 6.6, 53.4), "Pink tag: shoot it", 48)
 sign("TubSign", "Signs", (26.5, 8.2, 27.6), "Wet tubs: the tongue slips off.\\nKick between them", 48)
-sign("HoistSign", "Signs", (45, 22.4, 14.2), "Ride it up", 48)
-sign("FlumeSign", "Signs", (47.5, 29.6, 8), "Slide home", 48)
-for name, at in [("Start", (7, 0, 70)), ("Pots", (66.5, POTS, 56)), ("Boat", (65, BOAT, 30)), ("Tubs", (24, BOAT, 23)), ("Loft", (54, LOFT, 4.5))]:
+sign("HoistSign", "Signs", (49.4, 21.6, 9.4), "Ride it up", 48)
+sign("FlumeSign", "Signs", (42.5, 29.6, 6.5), "Way home. Mind the gaps!", 48)
+sign("ChainSign", "Signs", (52.5, 5.4, 51.5), "Hard: shoot, bounce, shoot", 48)
+for name, at in [("Start", (7, 0, 70)), ("Pots", (66.5, POTS, 56)), ("Boat", (65, 5.62, 30)), ("Tubs", (24, BOAT, 23)), ("Loft", (48, LOFT, -1))]:
     checkpoint(name, at)
+for i, at in enumerate([(20.6, 0, 65), (68.2, POTS, 58.2), (28.4, 7.4, 24.4), (24.2, 0, 32.5), (55, LOFT, -4)]):
+    lantern(f"Lantern{i + 1}", at)
 for i, at in enumerate([(26, 4, 58.2), (31.5, 5.3, 57.8), (37, 4, 57.2), (43, 5.5, 58.4), (49, 4, 59.2), (55.2, 5.8, 57.6),
-                        (65, 7.6, 46), (65, 6.6, 39), (36, 7.8, 22.8), (21.5, 9, 23), (21.5, 13, 23), (28.4, 18, 19),
-                        (35, 19, 14.4), (42, 20, 11.6), (30, 25.6, 5.5), (6.5, 19.4, 32), (15.4, 4.6, 68)]):
+                        (65, 9, 46), (65, 8.8, 39), (36, 7.2, 22.7), (21.5, 9, 23), (21.5, 13, 23), (28.4, 18, 19),
+                        (35, 19, 14.4), (42, 20.2, 13.6), (28, 26.2, 5.5), (6.5, 21.6, 26.5), (6.5, 19.7, 41), (15.4, 4.6, 68)]
+                       + [(55, 6, 44.6), (55, 8.3, 39.9)]):
     mote(f"Mote{i + 1:02}", at)
 
 
@@ -253,13 +325,24 @@ def material(name, color, extra=""):
             f"albedo_color = Color({color}, 1)\nroughness = 0.85\n{extra}\n")
 
 
+def textured(name, picture, metres, extra="", tint="1, 1, 1", world=True):
+    """A tiling texture projected from three sides. Moving things must not use the world's position, or it would swim."""
+    return (f'[sub_resource type="StandardMaterial3D" id="{name}"]\nalbedo_color = Color({tint}, 1)\nalbedo_texture = ExtResource("t_{picture}")\n'
+            f"uv1_scale = {vec([1 / metres] * 3)}\nuv1_triplanar = true\n" + ("uv1_world_triplanar = true\n" if world else "") + f"roughness = 0.85\n{extra}\n")
+
+
 GLOW = "emission_enabled = true\nemission = Color({})\nemission_energy_multiplier = {}\n"
-WET = "metallic_specular = 0.8\n"
+PICTURES = ["Planks", "WarmPlanks", "WetMetal", "Rock"]
+EXTERNAL = "\n".join([f'[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/{m}.glb" id="m_{m}"]' for m in MODELS]
+                     + [f'[ext_resource type="Texture2D" path="res://Assets/Materials/{p}.png" id="t_{p}"]' for p in PICTURES])
 HEADER = f'''[gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
 [ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
 [ext_resource type="Script" path="res://Scripts/Levels/ShakenLoose.cs" id="loose"]
+[ext_resource type="Script" path="res://Scripts/Levels/RobotRespawner.cs" id="respawn"]
+[ext_resource type="Script" path="res://Scripts/Levels/Gulls.cs" id="gulls"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
 [ext_resource type="Environment" path="res://Scenes/Levels/WharfStorm.tres" id="storm"]
 [ext_resource type="Material" path="res://Assets/Materials/HarbourWater.tres" id="water"]
 [ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
@@ -267,21 +350,15 @@ HEADER = f'''[gd_scene format=3]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
 
-{material("Planks", "0.36, 0.33, 0.32", "roughness = 0.45")}
-{material("Wood", "0.52, 0.4, 0.29")}
-{material("Pot", "0.32, 0.43, 0.37")}
+{EXTERNAL}
+
+{textured("Planks", "Planks", 5, "roughness = 0.45")}
+{textured("WarmPlanks", "WarmPlanks", 4)}
+{textured("Moving", "WarmPlanks", 4, tint="1.0, 0.95, 0.75", world=False)}
+{textured("Piling", "WarmPlanks", 4, tint="0.45, 0.45, 0.5")}
+{textured("Slick", "WetMetal", 5, "roughness = 0.12")}
+{textured("Rock", "Rock", 26)}
 {material("Rope", "0.62, 0.52, 0.37")}
-{material("Rubber", "0.09, 0.11, 0.13", "roughness = 0.35")}
-{material("Dark", "0.15, 0.15, 0.19")}
-{material("Hull", "0.13, 0.4, 0.41")}
-{material("Rail", "0.6, 0.47, 0.33")}
-{material("Paint", "0.6, 0.57, 0.48")}
-{material("Tin", "0.4, 0.46, 0.5", "roughness = 0.4")}
-{material("Slick", "0.62, 0.74, 0.8", "roughness = 0.12")}
-{material("Buoy", "0.62, 0.17, 0.13")}
-{material("Shed", "0.44, 0.13, 0.12", "roughness = 0.5")}
-{material("Cod", "0.24, 0.55, 0.55")}
-{material("Moving", "0.5, 0.78, 0.2")}
 {material("Tongue", "0.8, 0.25, 0.5", GLOW.format("0.45, 0.05, 0.19, 1", 0.35))}
 {material("Gold", "0.74, 0.62, 0.29")}
 [sub_resource type="PlaneMesh" id="WaterMesh"]
@@ -290,7 +367,6 @@ size = Vector2(400, 400)
 subdivide_width = 160
 subdivide_depth = 160
 
-{material("Rock", "0.3, 0.33, 0.33")}
 [sub_resource type="SphereMesh" id="HillMesh"]
 material = SubResource("Rock")
 radius = 1.0
@@ -298,10 +374,86 @@ height = 2.0
 radial_segments = 14
 rings = 7
 
+[sub_resource type="Gradient" id="MistDisc"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.42, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="MistPicture"]
+gradient = SubResource("MistDisc")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="MistFade"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="MistMaterial"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.62, 0.68, 0.74, 0.3)
+albedo_texture = SubResource("MistPicture")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="MistMesh"]
+material = SubResource("MistMaterial")
+size = Vector2(70, 15)
+
 [sub_resource type="BoxShape3D" id="CheckpointTrigger"]
 size = Vector3(2.6, 1.4, 2.6)
 
 [sub_resource type="BoxShape3D" id="ShakeTrigger"]
 size = Vector3(3, 3, 3)
 
-'''.replac
+'''.replace("roughness = 0.85\nroughness", "roughness")
+YAW = math.radians(-40)
+SCENE = f'''[node name="WharfLevel" type="Node3D"]
+script = ExtResource("level")
+FallHeight = {WATER - 0.4}
+SplashTime = 0.7
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("storm")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = {vec((math.radians(-27), math.radians(-62), 0))}
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+'''
+PLAYER = f'''
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.04, 70)
+
+[node name="CameraPivot" parent="Player"]
+transform = Transform3D({math.cos(YAW):.6f}, 0, {math.sin(YAW):.6f}, 0, 1, 0, {-math.sin(YAW):.6f}, 0, {math.cos(YAW):.6f}, 0, 1.26, 0)
+
+[node name="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3"]
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_font_sizes/font_size = 18
+text = "Checkpoint: Start | R / falls return here"
+
+[node name="Rewards" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 40.0
+theme_override_font_sizes/font_size = 18
+text = "Dream motes: 0"
+'''
+OUT.write_text(HEADER + "\n".join(resources) + "\n" + SCENE + "\n".join(nodes) + PLAYER,
+               encoding="utf-8", newline="\n")
+print(f"wrote {OUT.relative_to(ROOT)} ({len(nodes)} nodes)")

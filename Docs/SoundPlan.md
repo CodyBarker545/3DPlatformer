@@ -1,6 +1,21 @@
 # Sound plan
 
-**Status: research and proposals, 22 December 2026. Nothing is built.** It expands [SoundDirection](SoundDirection.md). Licence and engine facts were read on the linked pages unless marked "excerpt" (seen only in a search result, so open the page before relying on it).
+**Status: a first set of effects is built (22 December 2026); music is still research and proposals.** It expands [SoundDirection](SoundDirection.md). Licence and engine facts were read on the linked pages unless marked "excerpt" (seen only in a search result, so open the page before relying on it).
+
+## What is built
+
+Checked by `Game/Tests/AudioRuntimeCheck.gd`; nobody has judged it by ear yet. Gameplay only raises signals; these listeners play the sounds.
+
+| Listener (`Game/Scripts/Audio/`) | Lives in | Plays, and when |
+| --- | --- | --- |
+| `FrogSounds` | player scene | Steps when a toe comes down while running; taps for step-dance feet; ugly-stick thump when the stick lands and clack when the beater falls; jump, long jump, flip, wall kick (`Jumped` signal); soft or hard landing (split at 17 m/s); skid, air dash, ledge catch and climb; slide and wall-slide loops; tongue shot, stick, rising pull loop, miss, slip, swallow, zip to an enemy; stomp bounce and hit |
+| `RobotSounds` | each robot scene, 3D | Clocker: notice, a tick per waddle step. Lookout: propeller hum that rises with fright, startle. Stamper: heave, smack, shock wave, clonk on a blocked hit. All three: springs-and-bolts burst |
+| `MoteSound` | mote scene, 3D | Spoon tick, climbing in pitch within 4 s of the last |
+| `LevelSounds` | player scene | Squeeze-box when the checkpoint changes; water and wind loops in scenes named in `AmbienceLevels` (`WharfLevel`) |
+
+- **Files:** `Game/Assets/Audio/Sfx/`, `<name>_<take>.wav` or `<name>_loop.wav`. `python Tools/make_sfx.py` rewrites all of them. To use a recording instead, replace the file and remove that sound from the script.
+- **Mix:** `Game/default_bus_layout.tres` has `Sfx` and `Ambience` under `Master`. Volumes and pitch ranges are exports on each listener; loudness between sounds is set by the peaks in the script. Each one-shot has at most two voices.
+- **Not yet:** music, surfaces (everything is wood), release from a pull, ledge drop, crouch squeak, moving-platform creak, respawn, gulls, star, ducking, volume settings.
 
 ## Direction
 
@@ -195,7 +210,7 @@ Every file gets a row in [AssetCredits](AssetCredits.md) with source and licence
 
 ## First step: one weekend
 
-Effects only, no music. On hold until milestone 7, by the developer's choice.
+Effects only, no music. The effects were started early, synthesized instead of recorded; see [What is built](#what-is-built). Recording your own is still the way to replace them.
 
 1. **Record** (a few hours): tongue shot, stick, pull, miss, swallow; wood footstep; jump; land; wall kick. Use the variation counts above, fewer if short of time.
 2. **Trim and export** in Audacity; log them in AssetCredits.
@@ -206,7 +221,7 @@ Then: dash, ledge and the other movement sounds; one 16 to 32 bar loop; stems; s
 
 ## Open questions
 
-1. ~~Do the first sounds now, or wait for milestone 7?~~ Answered 22 December 2026: wait.
+1. ~~Do the first sounds now, or wait for milestone 7?~~ Answered 22 December 2026: effects now.
 2. ~~Which music option?~~ Answered: A. Should tongue hits also add short licks (C)?
 3. "Newfie" or "Newfoundland" in anything public?
 4. Original tunes only, or traditional ones too once checked?

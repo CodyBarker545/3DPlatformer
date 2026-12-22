@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/RobotBurst.tscn" id="burst"]
 [ext_resource type="PackedScene" path="res://Assets/Enemies/Lookout/Lookout.glb" id="model"]
 
+[ext_resource type="Script" path="res://Scripts/Audio/RobotSounds.cs" id="sounds"]
+
 [sub_resource type="SphereShape3D" id="Body"]
 radius = 0.5
 
@@ -29,3 +31,6 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
 [node name="Burst" parent="." instance=ExtResource("burst")]
 position = Vector3(0, 0.45, 0)
+
+[node name="Sounds" type="Node3D" parent="."]
+script = ExtResource("sounds")

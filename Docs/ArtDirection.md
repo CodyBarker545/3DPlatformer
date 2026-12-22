@@ -8,6 +8,7 @@ This page is the whole look at a glance. Open the page below that fits the job.
 | --- | --- |
 | Props, scenery, textures, materials | [Props](Art/Props.md) |
 | A zone's theme, colors, weather, enemies | [Zones](Art/Zones.md) |
+| Sky, water, reflections, which effects to use | [Rendering](Art/Rendering.md) |
 | Lighting, fog, ink lines, making jumps readable | [Light and readability](Art/Light.md) |
 | Proving the look in the game | [Wharf style test](Art/StyleTest.md) |
 | The frog himself | [Frog hero](FrogHero.md) |

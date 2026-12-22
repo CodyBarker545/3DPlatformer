@@ -40,6 +40,9 @@ public partial class PlayerController
     private Vector3 _lastLedgePosition;
     private Vector3 _ledgeMotionStart;
     private float _ledgeElapsed;
+    private ulong _ledgeBody;
+    private Transform3D _ledgeBodyPlace;
+    private Vector3 _ledgeRide; // Speed of the thing he hangs from.
     private float _ledgeRegrabRemaining;
     private float _ledgePoseWeight;
     private float _climbInitialPoseWeight;
@@ -241,6 +244,9 @@ public partial class PlayerController
     private bool BeginLedgeCatch(Ledge ledge, float delta)
     {
         _ledge = ledge;
+        _ledgeBody = PhysicsServer3D.BodyGetObjectInstanceId(ledge.Wall.Collider);
+        _ledgeBodyPlace = LedgeBodyPlace(ledge);
+        _ledgeRide = _carried = Vector3.Zero;
         _ledgeMotionStart = GlobalPosition;
         _ledgeElapsed = _ledgePoseWeight = 0f;
         LeaveKickedWall();
@@ -254,6 +260,30 @@ public partial class PlayerController
         _tongue.ReleaseAttachment();
         UpdateLedgePose(ledge, delta);
         return true;
+    }
+
+    private static Transform3D LedgeBodyPlace(Ledge ledge) => PhysicsServer3D.BodyGetState(
+        ledge.Wall.Collider, PhysicsServer3D.BodyState.Transform).AsTransform3D();
+
+    /// <summary>Moves him, and everything remembered about the ledge, with whatever he is hanging from.</summary>
+    private void RideLedge(float delta)
+    {
+        if (_ledge is not Ledge ledge || !IsInstanceIdValid(_ledgeBody))
+            return;
+        Transform3D place = LedgeBodyPlace(ledge);
+        Vector3 shift = place * (_ledgeBodyPlace.AffineInverse() * ledge.Edge) - ledge.Edge;
+        _ledgeBodyPlace = place;
+        _ledgeRide = shift / delta;
+        if (shift.LengthSquared() < 1e-10f)
+            return;
+        _ledge = ledge with
+        {
+            Edge = ledge.Edge + shift, Hang = ledge.Hang + shift,
+            AboveLanding = ledge.AboveLanding + shift, LandingY = ledge.LandingY + shift.Y,
+            Wall = new WallContact(ledge.Wall.Collider, ledge.Wall.Direction, ledge.Wall.Point + shift)
+        };
+        _ledgeMotionStart += shift;
+        GlobalPosition += shift;
     }
 
     // Return false to hand the same physics tick back to ordinary air movement.
@@ -364,6 +394,7 @@ public partial class PlayerController
         _movement.ResetAirborneMovement();
         _wallContact = null;
         Velocity = Vector3.Down * 0.5f;
+        CarryPlatformSpeed(_ledgeRide);
     }
 
     private void UpdateLedgeRegrab(float delta)
@@ -392,6 +423,8 @@ public partial class PlayerController
             _animationState = PlayerAnimationState.Falling;
         }
         _mesh.GlobalPosition -= ledge.Wall.Direction * (HangVisualAdvance * _ledgePoseWeight);
+        // A moving ledge is drawn one tick ahead of its solid shape, so his hands lead with it.
+        _mesh.GlobalPosition += _ledgeRide * delta;
         _cameraArm.SetLedgeFocus(ledge.Wall.Direction, _ledgePoseWeight);
         _animationTree.Set("parameters/LedgePose/blend_amount", _ledgePoseWeight);
         _wallSlidePoseWeight = Mathf.MoveToward(_wallSlidePoseWeight, 0f, delta * 20f);

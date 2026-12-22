@@ -22,7 +22,7 @@ Everything else passes.
 ## 1. Tongue surfaces
 
 - [ ] Let the target decide what the tongue does ([Technology](Technology.md), "Tongue targets").
-- [ ] Slick walls that bounce the tongue.
+- [x] Slick walls: the tongue slips off. Their own sound and look are still to do.
 - [ ] Reticle feedback for attach, bounce and out of range.
 - [ ] A greybox course that mixes slick and ordinary walls.
 
@@ -58,7 +58,7 @@ Everything else passes.
 
 ## 5. Greybox verdict
 
-- [ ] One greybox level using every mechanic, with at least four stars.
+- [ ] One greybox level using every mechanic, with at least four stars. Started: the [wharf](WharfLevel.md), one star so far.
 - [ ] Watch at least three people play without helping them. Write down where they get lost or stop having fun.
 
 **Exit:** a clear decision to continue, change or cut each mechanic.

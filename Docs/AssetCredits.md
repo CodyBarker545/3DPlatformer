@@ -8,6 +8,10 @@ Every third-party or generated asset in `Game/` needs a row before it is committ
 | `Assets/Characters/Frog` model | Generated with Meshy, edited in Blender | Depends on the Meshy plan used | Check |
 | `Assets/Characters/Frog/FrogNewfie.glb` and its `FrogNewfie_*.png` textures | Body and sweater generated with Meshy; hat rebuilt in Blender from FrogHero's hat; eyes, jaw, skin weights and texture baking done in Blender. Rig and 30 clips from FrogHero. | Meshy plan and original frog animation terms | Check |
 | `Assets/Characters/Frog/FrogSkin_*.png`, `FrogSkin.gdshader`, `FrogSkinMaterial.tres` | Made for this project in Blender and Python, over the Meshy body's painted colour | Same as `FrogNewfie.glb` | Check |
+| `Assets/Enemies/Stapler/Stapler.glb`, `Assets/Enemies/DeskFan/DeskFan.glb`, `Assets/Enemies/CoffeeMachine/CoffeeMachine.glb` and their textures | Concept and models generated with Meshy from our own written descriptions; cut up, trimmed and baked in Blender by `build_office_robot.py`; the fan's cage and blades modelled for this project | Depends on the Meshy plan used | Check |
+| `Assets/Materials/HarbourWater.*`, `Scenes/Levels/StormSky.gdshader` | Written for this project | Project's own work | OK |
+| `Assets/Props/Wharf/*.glb` and their textures (16 props) | Concepts and models generated with Meshy from our own written descriptions, one shed sheet guided by a visitor photo that is not stored; trimmed and baked in Blender by `build_prop.py` | Depends on the Meshy plan used | Check |
+| `Assets/Materials/{Planks,WarmPlanks,Clapboard,WetMetal,Shingles,Rock}.png` | Painted by our own script, `SourceAssets/Props/Wharf/scripts/paint_boards.py` | Project's own work | OK |
 | `Assets/Enemies/Lookout/Lookout.glb`, `Assets/Enemies/Stamper/Stamper.glb` and their textures | Concept and models generated with Meshy from our own written descriptions; cut up, trimmed and baked in Blender by `build_lookout.py` and `build_stamper.py`; lids and eye of the Lookout modelled for this project | Depends on the Meshy plan used | Check |
 | `Assets/Props/UglyStick/UglyStick.glb` and its textures | Concept and model generated with Meshy from our own written description; trimmed and baked in Blender by `build_ugly_stick.py`; beater modelled for this project | Depends on the Meshy plan used | Check |
 | `Assets/Enemies/Clocker/Clocker.glb` and its textures | Concept and model generated with Meshy from our own written description; cut up, trimmed and baked in Blender by `build_clocker.py`; dial and eye modelled for this project | Depends on the Meshy plan used | Check |
@@ -21,6 +25,7 @@ Every third-party or generated asset in `Game/` needs a row before it is committ
 | `Assets/Characters/Frog/Punk.glb` | Meshy modular meshes assembled and skinned in Blender. Rig and 30 clips reused from FrogHero. | Meshy plan and original frog animation terms | Check |
 | `Assets/Characters/Frog/PunkParts` | Separate untextured Meshy mesh exports | Depends on the Meshy plan used | Check |
 | `Assets/Characters/DreamAnt` | Generated with Meshy | Depends on the Meshy plan used | Check; no longer the hero |
+| `Assets/Audio/Sfx/*.wav` | Synthesized for this project from noise and sine waves by `Tools/make_sfx.py`; no recordings or samples | Project's own work | OK |
 | `addons/csg_blockout` | Third party | `LICENSE` in the folder | Check it before release |
 | `addons/terrain_3d`, `demo` | Third party; `demo` appears to be Terrain3D's sample project | See the addon | Check |
 | `addons/sky_3d` | Third party, including moon and Milky Way textures | See `ThirdParty.md` and texture licenses in the folder | Check |

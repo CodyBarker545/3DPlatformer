@@ -6,11 +6,23 @@ Only the developer can move something out of **Waiting**. Agents add to it, and 
 
 | Added | Try | Look for |
 | --- | --- | --- |
+| 22 Dec | **Sound, first set**, sound on: run, jump, land, long jump, slide, skid, flip, dash, wall kick, ledge | Does anything feel late, harsh or tiring after ten minutes? Are the footsteps in step and quiet enough? |
+| 22 Dec | Sound: tongue at a wall, at nothing, at a slick wall, at an enemy | With eyes closed, can you tell stick, miss, slip and zip apart? Is the pull creak pleasant? |
+| 22 Dec | Sound: the robots in the Enemy Yard | Cheerful, not scary? Does each sound different before you see him? Is the propeller hum annoying with a line of Lookouts? Too loud or quiet with distance? |
+| 22 Dec | Sound: stand still for the ugly stick and step dance | Do thumps, clacks and taps land on the movements? |
+| 22 Dec | Sound: the wharf's motes, checkpoints, water and wind | Is the harbour noticeable without being a hiss? Does the mote chain climb nicely? |
 | 22 Dec | Wet skin | Wet enough, or too much? Is it still him from the normal camera? |
 | 22 Dec | Lookouts in the Enemy Yard, left of the start: shoot three in one jump | Is there time to hit all three? Does the fright read as funny, and the stare as watching you? |
 | 22 Dec | The second line of Lookouts: bounce across 19 m | Can you steer onto each one? Is 5 m apart right? |
-| 22 Dec | Shooting that second line, with `HitLift` at 0 and then at about 6 on each Lookout | Should an air hit lift the frog so shots can carry him across? |
-| 22 Dec | Concept sheets for the Shutter, Stapler, Desk Fan and Coffee Machine | Which design of each? |
+| 22 Dec | **Wharf level, start to star** (`WharfLevel.tscn`) | Where is it fun, flat, too easy or unfair? Did you ever not know where to go? Does he feel the right size? |
+| 22 Dec | Wharf: robot chain over the water, gaps in the flume | Worth trying again after a miss? Too hard? |
+| 22 Dec | Wharf with its props | Can you still tell what to stand on? Does the squeeze past the wheelhouse feel tight or annoying? Are the splash, gulls and mist right? |
+| 22 Dec | Jumping off the hoist and the swinging buoy; hanging from a moving ledge | Does the kept speed feel natural? Any jump that now overshoots? |
+| 22 Dec | Aim help near enemies (`AimHelp`, F1 menu, 5 degrees) | Is it a small help, or does it take over? Does it ever pick the wrong robot? |
+| 22 Dec | Wharf sky, light and water | Is this the storm you had in mind? |
+| 22 Dec | Shoot an enemy, zip to him and bounce off | Does it feel good? Should he bounce by himself, or wait for you to press jump? High enough? |
+| 22 Dec | Stapler, Desk Fan and Coffee Machine models, left of the start in the Enemy Yard | Do they match your picks? |
+| 22 Dec | Concept sheet for the Shutter | Which design? |
 | 22 Dec | Stampers in the Enemy Yard, right of the start | Is the smack and leg dangle funny enough? Is there time to jump the wave and hit him? Is it fair that the raised stamp blocks hits? |
 | 22 Dec | Lookout and Stamper models up close | Do they match the pictures you picked? |
 | 22 Dec | Stand still 8 s for the ugly stick, and 8 s more for the dance | Does the playing feel like the video? Do his hands look like they grip? |

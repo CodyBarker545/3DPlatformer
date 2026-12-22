@@ -103,6 +103,7 @@ public partial class PlayerController : CharacterBody3D
     private int _sweaterSlide = -1;
     private float _slidePoseWeight;
     private Vector3 _wallSlideOutward;
+    private Vector3 _carried; // Speed kept from the moving platform or ledge he left, until he lands.
     private readonly KinematicCollision3D _wallSlideProbe = new();
     private bool _separatedFromJumpWall;
     private bool _jumpCutConsumed;
@@ -179,6 +180,7 @@ public partial class PlayerController : CharacterBody3D
     public override void _Ready()
     {
         AddToGroup("player");
+        PlatformOnLeave = PlatformOnLeaveEnum.DoNothing; // CarryPlatformSpeed does this, and keeps it until he lands.
         _cameraArm = GetNode<ThirdPersonCamera>("CameraPivot/SpringArm3D");
         _camera = _cameraArm.GetNode<Camera3D>("Camera3D");
         _mesh = GetNode<Node3D>("VisualRoot");
@@ -261,6 +263,7 @@ public partial class PlayerController : CharacterBody3D
     {
         // Floor and wall contacts come from the previous MoveAndSlide.
         bool wasGrounded = IsOnFloor();
+        Vector3 platform = wasGrounded ? GetPlatformVelocity() : Vector3.Zero;
         float step = (float)delta;
         bool typing = MovementTuningMenu.IsTyping;
         bool jumpPressed = !typing && Input.IsActionJustPressed("jump");
@@ -275,11 +278,12 @@ public partial class PlayerController : CharacterBody3D
 
         if (_ledge.HasValue && GlobalPosition.DistanceSquaredTo(_lastLedgePosition) > 0.001f)
             LeaveLedge();
+        RideLedge(step);
 
         if (IsHoldingLedge && jumpPressed && _ledge is Ledge ledge && LedgeStillExists(ledge))
         {
             LeaveLedge(applyDropCooldown: false);
-            JumpFromWall(ledge.Wall, step);
+            JumpFromWall(ledge.Wall, step, _ledgeRide);
             return;
         }
 
@@ -315,7 +319,7 @@ public partial class PlayerController : CharacterBody3D
             return;
 
         if (wasAttached)
-            Velocity = Vector3.Zero;
+            Velocity = _carried = Vector3.Zero;
 
         Vector2 input = ReadMovementInput();
         Vector3 wishDirection = CalculateCameraRelativeMovement(
@@ -338,7 +342,7 @@ public partial class PlayerController : CharacterBody3D
         }
         PlayerMovement.MovementState previousState = GameplayState;
         Vector3 velocity = _movement.Step(
-            Velocity, wishDirection, wasGrounded, Input.IsActionPressed("crouch"),
+            Velocity - _carried, wishDirection, wasGrounded, Input.IsActionPressed("crouch"),
             jumpPressed || _jumpBufferRemaining > 0f, step, MovementSettings, airControl, dashDirection,
             wasGrounded ? FloorNormalAhead(wishDirection) : Vector3.Up
         );
@@ -350,6 +354,12 @@ public partial class PlayerController : CharacterBody3D
         if (jumpAccepted)
         {
             ConsumeJump();
+            EmitSignal(SignalName.Jumped, (int)(GameplayState switch
+            {
+                PlayerMovement.MovementState.LongJump => JumpKind.Long,
+                PlayerMovement.MovementState.SideSomersault => JumpKind.Somersault,
+                _ => JumpKind.Jump
+            }));
         }
         // Special jumps keep their authored arcs even when Space is tapped.
         if (Input.IsActionJustReleased("jump") && velocity.Y > 0f
@@ -389,10 +399,13 @@ public partial class PlayerController : CharacterBody3D
             facingDirection = wishDirection;
         if (isDashing || !IsWallSliding)
             FaceDirection(facingDirection, Mathf.Clamp(TurnSpeed * step * (isDashing ? 2f : 1f), 0f, 1f));
+        velocity += _carried;
         Velocity = velocity;
         if (!wasGrounded || jumpAccepted || wishDirection == Vector3.Zero
             || GameplayState != PlayerMovement.MovementState.Normal || !TrySmallStep(step))
             MoveAndCheckWall();
+        if (wasGrounded && !IsOnFloor())
+            CarryPlatformSpeed(platform);
         if (DebugTurnaroundMovement && (previousState != GameplayState
             || GameplayState == PlayerMovement.MovementState.TurnaroundSkid
             || (wasGrounded && _movement.SkidDirectionDot < SkidReversalDot)))
@@ -431,6 +444,7 @@ public partial class PlayerController : CharacterBody3D
         FaceDirection(_tongue.Tip - GlobalPosition, Mathf.Clamp(TurnSpeed * delta, 0f, 1f));
 
         Vector3 start = GlobalPosition;
+        _carried = Vector3.Zero;
         Velocity = velocity;
         MoveAndCheckWall();
         LeaveKickedWall();
@@ -467,10 +481,18 @@ public partial class PlayerController : CharacterBody3D
         _movement.EndWallKick();
     }
 
-    private void JumpFromWall(WallContact wall, float delta)
+    /// <summary>Leaving something that moves keeps its speed, as jumping off a bus would. A sinking one adds nothing.</summary>
+    private void CarryPlatformSpeed(Vector3 platform)
+    {
+        _carried = platform with { Y = 0f };
+        Velocity += platform with { Y = Mathf.Max(0f, platform.Y) };
+    }
+
+    private void JumpFromWall(WallContact wall, float delta, Vector3 ledgeSpeed = default)
     {
         Vector3 along = Vector3.Up.Cross(wall.Direction);
-        float keptSpeed = Mathf.Clamp(Velocity.Dot(along), -WallJumpKeptSpeed, WallJumpKeptSpeed);
+        // Bracing on this wall ends any earlier ride, so only his own speed carries through the kick.
+        float keptSpeed = Mathf.Clamp((Velocity - _carried).Dot(along), -WallJumpKeptSpeed, WallJumpKeptSpeed);
         ResetTurnaroundVisual();
         _tongueRequested = false;
         _tongue.ReleaseAttachment();
@@ -484,9 +506,11 @@ public partial class PlayerController : CharacterBody3D
         _separatedFromJumpWall = false;
         _wallRecontactRemaining = WallRecontactCooldown;
         _wallJumpControlRemaining = WallJumpControlLock * 2f;
+        EmitSignal(SignalName.Jumped, (int)JumpKind.WallKick);
 
         Velocity = wall.Direction * WallJumpHorizontalVelocity + along * keptSpeed
             + Vector3.Up * WallJumpVerticalVelocity;
+        CarryPlatformSpeed(ledgeSpeed);
         FaceDirection(Velocity, Mathf.Clamp(TurnSpeed * delta, 0f, 1f));
         MoveAndCheckWall();
         UpdateAnimation(delta, jumpAccepted: true, wasGrounded: false);
@@ -501,6 +525,11 @@ public partial class PlayerController : CharacterBody3D
         _wallContact = null;
         if (IsOnFloor())
         {
+            // Back on something that moves, its speed carries him again, so his own must not count it twice.
+            Vector3 platform = GetPlatformVelocity();
+            if (new Vector2(platform.X, platform.Z).LengthSquared() > 0.0001f)
+                Velocity -= _carried;
+            _carried = Vector3.Zero;
             _lastJumpWall = null;
             LeaveKickedWall();
             _wallJumpControlRemaining = 0f;
@@ -536,6 +565,8 @@ public partial class PlayerController : CharacterBody3D
             }
         }
 
+        if (_wallContact is WallContact blocking)
+            _carried -= blocking.Direction * Mathf.Min(0f, _carried.Dot(blocking.Direction));
         _separatedFromJumpWall |= !touchingJumpWall;
         if (IsOnWall())
             _movement.CancelAirDash();
@@ -609,6 +640,7 @@ public partial class PlayerController : CharacterBody3D
         if (_ledge.HasValue)
             LeaveLedge();
         _releasedLedge = null;
+        _carried = Vector3.Zero;
         _ledgeRegrabRemaining = 0f;
         _tongueRequested = false;
         _tongue.Reset();

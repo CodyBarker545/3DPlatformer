@@ -51,9 +51,9 @@ Change renderer only if the style test shows it is needed.
 
 ### Tongue targets
 
-**Built:** `TongueGrapple` attaches to anything it hits, unless the collider has `ITongueTarget`. Then it calls `TakeTongueHit(direction)` and comes back. Enemies use this. They sit on physics layer 2, so the frog never stands on, grabs or kicks off them; the enemy decides what a touch means and calls `BounceUp` or `KnockBack` on the player.
+**Built:** `TongueGrapple` attaches to anything it hits, unless the collider has `ITongueTarget`. Then it calls `TakeTongueHit(direction)`: true means it holds and the frog zips to `TonguePerch`, false means it slips off. A solid shape in the group `tongue_slick` also makes it slip off. Enemies use this. They sit on physics layer 2, so the frog never stands on, grabs or kicks off them; the enemy decides what a touch means and calls `BounceUp` or `KnockBack` on the player.
 
-**Proposed for milestone 1:** swing hooks and slick walls need other answers, so grow it into this:
+**Proposed for milestone 1:** swing hooks and the reticle need other answers, so grow it into this:
 
 ```csharp
 public enum TongueResponse { Pull, Bounce, Swing, Strike }

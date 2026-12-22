@@ -2,11 +2,18 @@ using Godot;
 
 public partial class TongueGrapple : Node3D
 {
+    /// <summary>The shot hit something that will not hold it.</summary>
+    [Signal] public delegate void SlippedOffEventHandler();
+    /// <summary>The tongue is back in his mouth. A reset does not raise this.</summary>
+    [Signal] public delegate void ReturnedEventHandler();
+
     [Export(PropertyHint.Range, "0.5,30,0.25")] public float Range { get; set; } = 7f;
     [Export(PropertyHint.Range, "1,120,1")] public float ExtensionSpeed { get; set; } = 70f;
     [Export(PropertyHint.Range, "1,120,1")] public float RetractionSpeed { get; set; } = 85f;
     [Export(PropertyHint.Range, "1,40,1")] public float PullSpeed { get; set; } = 20f;
     [Export(PropertyHint.Range, "0.1,3,0.05")] public float PullTimeout { get; set; } = 1.2f;
+    /// <summary>How far off an enemy the reticle may be and still hit it, in degrees. 0 turns the help off.</summary>
+    [Export(PropertyHint.Range, "0,15,0.5")] public float AimHelp { get; set; } = 5f;
     [Export(PropertyHint.Layers3DPhysics)] public uint SurfaceMask { get; set; } = uint.MaxValue;
 
     private enum Phase { Ready, Extending, Attached, Retracting }
@@ -87,7 +94,43 @@ public partial class TongueGrapple : Node3D
         _shotQuery.To = _shotQuery.From + camera.ProjectRayNormal(screenPoint) * aimDistance;
         _shotQuery.CollisionMask = SurfaceMask;
         var hit = _player.GetWorld3D().DirectSpaceState.IntersectRay(_shotQuery);
-        return hit.Count > 0 ? hit["position"].AsVector3() : _shotQuery.To;
+        if (hit.Count > 0 && hit["collider"].AsGodotObject() is ITongueTarget)
+            return hit["position"].AsVector3();
+        Vector3 aimPoint = hit.Count > 0 ? hit["position"].AsVector3() : _shotQuery.To;
+        return NearestEnemy(_shotQuery.From, camera.ProjectRayNormal(screenPoint)) ?? aimPoint;
+    }
+
+    // The enemy closest to the reticle, if it is close enough, in reach and in plain sight of his mouth.
+    private Vector3? NearestEnemy(Vector3 eye, Vector3 look)
+    {
+        if (AimHelp <= 0f)
+            return null;
+        var space = _player.GetWorld3D().DirectSpaceState;
+        Vector3 mouth = ShotOrigin;
+        var around = new PhysicsShapeQueryParameters3D
+        {
+            Shape = new SphereShape3D { Radius = Range }, Transform = new Transform3D(Basis.Identity, mouth),
+            CollisionMask = SurfaceMask, Exclude = [_player.GetRid()]
+        };
+        Vector3? best = null;
+        float closest = Mathf.DegToRad(AimHelp);
+        foreach (var found in space.IntersectShape(around, 128))
+        {
+            if (found["collider"].AsGodotObject() is not (ITongueTarget target and Node3D enemy))
+                continue;
+            Vector3 middle = (enemy.GlobalPosition + target.TonguePerch) * 0.5f;
+            float angle = look.AngleTo(middle - eye);
+            if (angle >= closest || mouth.DistanceTo(middle) > Range)
+                continue;
+            _shotQuery.From = mouth;
+            _shotQuery.To = middle;
+            var sight = space.IntersectRay(_shotQuery);
+            if (sight.Count == 0 || sight["collider"].AsGodotObject() != enemy)
+                continue;
+            closest = angle;
+            best = middle;
+        }
+        return best;
     }
 
     private Vector2 ReticleScreenPoint => _reticle.GetGlobalTransformWithCanvas() * (_reticle.Size * 0.5f);
@@ -126,7 +169,10 @@ public partial class TongueGrapple : Node3D
             Vector3 mouth = ShotOrigin;
             _tip = _tip.MoveToward(mouth, RetractionSpeed * delta);
             if (_tip == mouth)
+            {
                 _phase = Phase.Ready;
+                EmitSignal(SignalName.Returned);
+            }
         }
     }
 
@@ -151,6 +197,7 @@ public partial class TongueGrapple : Node3D
         {
             if (!target.TakeTongueHit(_shotDirection))
             {
+                EmitSignal(SignalName.SlippedOff);
                 Retract();
                 return;
             }
@@ -162,6 +209,7 @@ public partial class TongueGrapple : Node3D
 
         if (hit["collider"].AsGodotObject() is Node wall && wall.IsInGroup(SlickGroup))
         {
+            EmitSignal(SignalName.SlippedOff);
             Retract();
             return;
         }

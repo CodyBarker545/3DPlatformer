@@ -36,6 +36,7 @@ public partial class PlayerController
         _bounced = true;
         Velocity = new Vector3(forward.X, speed, forward.Z);
         MoveAndCheckWall();
+        EmitSignal(SignalName.Bounced);
     }
 
     /// <summary>Knocks him away from a hit. Returns false if he was still safe from the last one.</summary>
@@ -49,6 +50,7 @@ public partial class PlayerController
         _wallJumpControlRemaining = WallJumpControlLock * 2f;
         Velocity = velocity;
         MoveAndCheckWall();
+        EmitSignal(SignalName.Knocked);
         return true;
     }
 
@@ -58,6 +60,7 @@ public partial class PlayerController
             LeaveLedge();
         _tongueRequested = false;
         _zipJump = false;
+        _carried = Vector3.Zero;
         _tongue.ReleaseAttachment();
         _movement.ResetAirborneMovement();
         ClearWallSlide();

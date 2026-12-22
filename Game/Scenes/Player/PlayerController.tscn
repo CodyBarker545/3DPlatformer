@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://Scripts/Player/TongueView.cs" id="12_tongue_view"]
 [ext_resource type="Script" path="res://Scripts/Player/FrogFace.cs" id="15_frog_face"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/FaceAnimations.tres" id="16_faces"]
+[ext_resource type="Script" path="res://Scripts/Audio/FrogSounds.cs" id="18_frog_sounds"]
+[ext_resource type="Script" path="res://Scripts/Audio/LevelSounds.cs" id="19_level_sounds"]
 [ext_resource type="PackedScene" path="res://Assets/Characters/Frog/FrogTongue.glb" id="13_tongue_model"]
 [ext_resource type="Material" path="res://Assets/Characters/Frog/TongueMaterial.tres" id="14_tongue_material"]
 
@@ -343,6 +345,12 @@ script = ExtResource("11_tongue_pose")
 [node name="FrogFace" type="Node" parent="."]
 script = ExtResource("15_frog_face")
 Faces = ExtResource("16_faces")
+
+[node name="FrogSounds" type="Node" parent="."]
+script = ExtResource("18_frog_sounds")
+
+[node name="LevelSounds" type="Node" parent="."]
+script = ExtResource("19_level_sounds")
 
 [node name="TongueAimHUD" type="CanvasLayer" parent="."]
 layer = 2

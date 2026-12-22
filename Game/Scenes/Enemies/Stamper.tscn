@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/ShockWave.tscn" id="wave"]
 [ext_resource type="PackedScene" path="res://Assets/Enemies/Stamper/Stamper.glb" id="model"]
 
+[ext_resource type="Script" path="res://Scripts/Audio/RobotSounds.cs" id="sounds"]
+
 [sub_resource type="CapsuleShape3D" id="Body"]
 radius = 0.55
 height = 1.3
@@ -28,3 +30,6 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
 [node name="Burst" parent="." instance=ExtResource("burst")]
 position = Vector3(0, 0.7, 0)
+
+[node name="Sounds" type="Node3D" parent="."]
+script = ExtResource("sounds")

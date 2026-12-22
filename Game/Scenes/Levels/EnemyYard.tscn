@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
 
+[ext_resource type="PackedScene" path="res://Assets/Enemies/Stapler/Stapler.glb" id="Stapler"]
+[ext_resource type="PackedScene" path="res://Assets/Enemies/DeskFan/DeskFan.glb" id="DeskFan"]
+[ext_resource type="PackedScene" path="res://Assets/Enemies/CoffeeMachine/CoffeeMachine.glb" id="CoffeeMachine"]
+
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
 background_color = Color(0.28, 0.43, 0.6, 1)
@@ -304,6 +308,25 @@ rotation = Vector3(0, 3.1415927, 0)
 position = Vector3(3.5, 0.05, -30)
 rotation = Vector3(0, 3.1415927, 0)
 StartDelay = 1.5
+
+[node name="ModelsOnly" type="Node3D" parent="."]
+
+[node name="Sign" type="Label3D" parent="ModelsOnly"]
+position = Vector3(-9.5, 3, -5)
+billboard = 1
+pixel_size = 0.0055
+text = "NEW MODELS, NO GAMEPLAY YET"
+font_size = 48
+outline_size = 14
+
+[node name="Stapler" parent="ModelsOnly" instance=ExtResource("Stapler")]
+position = Vector3(-6.5, 0, -5)
+
+[node name="DeskFan" parent="ModelsOnly" instance=ExtResource("DeskFan")]
+position = Vector3(-9.5, 0, -5)
+
+[node name="CoffeeMachine" parent="ModelsOnly" instance=ExtResource("CoffeeMachine")]
+position = Vector3(-12.5, 0, -5)
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector3(0, 0.05, 0)

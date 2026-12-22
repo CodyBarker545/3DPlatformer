@@ -72,4 +72,6 @@ void fragment() {
 	color = mix(color, shallow, light_band * 0.35);
 	ALBEDO = mix(color, foam, clamp(edge + caps * 0.3, 0.0, 1.0));
 	ALPHA = clamp(0.8 + through / depth_fade * 0.2 + edge, 0.0, 1.0);
-	ROUGHNESS = mix(0.12, 0.8, clamp(e
+	ROUGHNESS = mix(0.12, 0.8, clamp(edge + caps, 0.0, 1.0));
+	SPECULAR = 0.6;
+}

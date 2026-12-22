@@ -27,4 +27,6 @@ void sky() {
 	float cover = smoothstep(0.42, 0.56, puff) * smoothstep(0.02, 0.2, up);
 	float rim = cover * (1.0 - smoothstep(0.5, 0.64, puff));
 	color = mix(color, cloud, cover * 0.8);
-	color += warm * rim * (0.03 +
+	color += warm * rim * (0.03 + pow(sun, 4.0) * 0.6);
+	COLOR = mix(low * 0.8, color, smoothstep(-0.15, 0.02, EYEDIR.y));
+}

@@ -1,6 +1,6 @@
 # Sound direction
 
-**Status: not started.** Sound begins at milestone 7. This page sets the direction so earlier work leaves room for it. Everything here is proposed.
+**Status:** a first set of sound effects is built (22 December 2026, see the [sound plan](SoundPlan.md)); no music yet. The rest of this page is direction, and is proposed.
 
 `SourceAssets/Music` holds screen recordings. Ignore them: do not use, copy, analyze or imitate them for the game.
 

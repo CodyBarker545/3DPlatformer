@@ -3,6 +3,7 @@ using Godot;
 /// <summary>Temporary session-local exploration reward, with no inventory or new ability.</summary>
 public partial class ExplorationMarker : Area3D
 {
+    [Signal] public delegate void CollectedEventHandler();
     public bool IsCollected { get; private set; }
     private MeshInstance3D _mesh;
     private double _time;
@@ -24,6 +25,7 @@ public partial class ExplorationMarker : Area3D
         if (body is not PlayerController || IsCollected) return;
         IsCollected = true;
         Hide();
+        EmitSignal(SignalName.Collected);
         SetDeferred("monitoring", false);
         Node parent = GetParent();
         while (parent != null && parent is not Playground) parent = parent.GetParent();

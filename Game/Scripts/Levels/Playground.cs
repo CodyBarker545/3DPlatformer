@@ -6,6 +6,10 @@ public partial class Playground : Node3D
     /// <summary>Below this height he goes back to the checkpoint. Water levels set it just under the surface.</summary>
     [Export] public float FallHeight { get; set; } = -6f;
 
+    /// <summary>Seconds the camera stays on the splash before he is back at the checkpoint. 0 is a plain fall with no splash.</summary>
+    [Export(PropertyHint.Range, "0,2,0.05")] public float SplashTime { get; set; }
+
+    private double _splashRemaining;
     private PlayerController _player;
     private Vector3 _spawnPosition;
     private Label _status;
@@ -47,8 +51,19 @@ public partial class Playground : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_player.GlobalPosition.Y < FallHeight)
-            ResetPlayer();
+        if (_splashRemaining > 0)
+        {
+            _splashRemaining -= delta;
+            if (_splashRemaining <= 0)
+                ResetPlayer();
+        }
+        else if (_player.GlobalPosition.Y < FallHeight)
+        {
+            if (SplashTime > 0f)
+                FallInWater();
+            else
+                ResetPlayer();
+        }
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -70,8 +85,21 @@ public partial class Playground : Node3D
         if (_rewards != null) _rewards.Text = $"Dream motes: {CollectedMarkers} / {TotalMarkers}";
     }
 
+    private void FallInWater()
+    {
+        AddChild(new Splash { Position = _player.GlobalPosition with { Y = FallHeight + 0.4f } });
+        _player.ResetTongueGrapple();
+        _player.Velocity = Vector3.Zero;
+        _player.Visible = false;
+        _player.SetPhysicsProcess(false);
+        _splashRemaining = SplashTime;
+    }
+
     private void ResetPlayer()
     {
+        _splashRemaining = 0;
+        _player.Visible = true;
+        _player.SetPhysicsProcess(true);
         _player.ResetTongueGrapple();
         _player.GlobalPosition = _spawnPosition;
         _player.Velocity = Vector3.Zero;

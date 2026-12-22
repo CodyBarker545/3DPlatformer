@@ -13,7 +13,7 @@ These rules apply to every AI tool working here. Keep this file under 100 lines:
 | Rules, mechanics, collectibles | `Docs/GameDesign.md` |
 | Enemies | `Docs/Enemies.md`, then "Combat" in `Docs/GameDesign.md` |
 | Code | `Docs/Technology.md`, then the mechanic's own doc such as `Docs/Movement.md` |
-| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelResearch.md` (how players move), `Docs/Playground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md` |
+| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelResearch.md` (how players move), `Docs/Playground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md`, `Docs/WharfLevel.md` |
 | Planning, handing out work, switching tools | `Docs/Studio/orchestrator.md`, `Docs/Handoff.md` |
 | Models, textures, light, zones | `Docs/ArtDirection.md`, then the one page in `Docs/Art/` it points to |
 | Character models | `Docs/Studio/modeler.md`, `Docs/FrogHero.md` |

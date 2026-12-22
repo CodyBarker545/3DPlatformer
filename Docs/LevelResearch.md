@@ -395,7 +395,7 @@ Several older numbers in the design guide were still built on the 12 m tongue. T
 
 # Proposed wharf route
 
-**Proposed, not built.** It tests [the little stuff is the level](ArtDirection.md#the-little-stuff-is-the-level) at 10 to 1. The ideas are borrowed, the layout is ours.
+**Now built in greybox, with changes: see [WharfLevel](WharfLevel.md).** It tests [the little stuff is the level](ArtDirection.md#the-little-stuff-is-the-level) at 10 to 1. The ideas are borrowed, the layout is ours.
 
 ![Proposed wharf route](Images/route-wharf-proposed.svg)
 

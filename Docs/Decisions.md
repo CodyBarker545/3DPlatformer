@@ -2,6 +2,35 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## 22 December 2026: Wharf props and first playtest
+
+Decided by the developer:
+
+- **The boat is the red one,** design 1. All 16 wharf props were made in 3D with Meshy (560 credits).
+- **The row of round mooring posts is gone** from the wharf. He didn't like that path.
+- **A jump off something moving keeps its speed,** and a held ledge takes the frog along.
+- **A little aim help near enemies,** "not too much": the shot bends onto an enemy up to 5 degrees off the reticle. `AimHelp` on the tongue, also in the F1 menu.
+
+Chosen while building, easy to change: the hoist waits for him; a kick off a still wall ends the ride's speed.
+
+## 22 December 2026: Sound effects start now
+
+The developer asked for sound effects in the game, matched to the animations. This replaces "sound waits for milestone 7" for effects; music is still to come. The first set is synthesized by script and can be replaced by recordings file for file.
+
+## 22 December 2026: The first level, and zipping to enemies
+
+Decided by the developer:
+
+- **The tongue pulls the frog to an enemy, and he can jump off it.** This gives the bounce for chaining enemies, and replaces the older rule that the tongue only hits them. Stomping also kills.
+- **The wharf is the first level:** boot, boxes, pots, boat, wet tubs, buoys, hoist, star under the wooden cod. Greybox first.
+- **Falling in the water returns him to the checkpoint for now.** Water gets coded later.
+- **Wharf weather: the storm has just passed.**
+- **Real places are only a reference for the look.** The level has to be fun to play first.
+- **Meshy draws the wharf props, the developer picks, then Meshy makes them in 3D.**
+- **Stapler: left design. Desk Fan: middle. Coffee Machine: left.** Models only; the developer comes up with their gameplay.
+
+Chosen while building, easy to change: he bounces off by himself on arrival, and holding or tapping jump on the way in bounces him higher.
+
 ## 22 December 2026: After the first playtest
 
 Decided by the developer:

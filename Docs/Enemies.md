@@ -81,13 +81,27 @@ In the Enemy Yard, to the right of the start: one alone, then two out of step.
 
 `Scenes/Enemies/Lookout.tscn`, rules in `LookoutBrain.cs`, movement of the parts in `LookoutView.cs`. Meshy's model from the left-hand design, cut into hull, lids, eye, propeller and cable (10,578 triangles) by `SourceAssets/Enemies/Lookout/scripts/build_lookout.py`. He hovers in place, dozing with a half-shut lid and sweeping his eye about. When the frog comes within 12 m he wobbles in fright for 0.7 s, then stares at him until he is 16 m away. One tongue hit or one stomp destroys him; the stomp bounce is the Clocker's. Touching him does no harm, only startles him again. He counts in `RobotTally`.
 
-A tongue hit doesn't pull the frog, and the shot comes back about 0.2 s after firing. `HitLift`, the upward push an air hit gives the frog, is **Open** in [GameDesign](GameDesign.md), so it is built but set to 0.
+The tongue pulls the frog onto him and he bounces off, with the shot back in the air, so a line of Lookouts can be crossed with shots alone.
 
-In the Enemy Yard, to the left of the start: three Lookouts 2.5 m apart over a 6.5 m gap, for three shots in one jump; then three 5 m apart over a 19 m gap, crossed by bouncing. Shooting that second line leaves the frog with nothing to bounce on while the lift is 0.
+In the Enemy Yard, to the left of the start: three Lookouts 2.5 m apart over a 6.5 m gap, for three shots in one jump; then three 5 m apart over a 19 m gap, crossed by bouncing.
 
-### Concept sheets waiting for a pick
+### Stapler, Desk Fan and Coffee Machine: models only
 
-Three designs each, in `SourceAssets/Enemies/`, with the prompt beside each: `Shutter/shutter_concept_1.png`, `Stapler/stapler_concept_1.png`, `DeskFan/deskfan_concept_1.png`, `CoffeeMachine/coffeemachine_concept_1.png`.
+**No gameplay yet; the developer comes up with it.** They stand to the left of the start in the Enemy Yard. Meshy's models, cut and trimmed by `SourceAssets/Enemies/build_office_robot.py`. No skeletons; these parts can already turn:
+
+| Robot | Parts | Triangles |
+| --- | --- | --- |
+| Stapler | Body, jaw (hinged at the back) | 7,596 |
+| Desk Fan | Body, hub with the eye, cage, blades, two legs | 9,008 |
+| Coffee Machine | Body, two arms, two legs | 8,500 |
+
+### Zipping to an enemy
+
+`ITongueTarget.TakeTongueHit` returns true when the tongue holds. The frog flies to `TonguePerch`, the robot is destroyed and he bounces off going the way he was shooting. `ZipExitSpeed` on the player sets how fast. Tested on all three built robots.
+
+### Concept sheet waiting for a pick
+
+The Shutter: three designs in `SourceAssets/Enemies/Shutter/shutter_concept_1.png`.
 
 ### How the twist comes out
 

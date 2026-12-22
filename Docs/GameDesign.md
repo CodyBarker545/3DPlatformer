@@ -22,7 +22,9 @@ Use these to settle arguments and cut ideas.
 | Hero | The frog. The ant is retired. |
 | Core movement | Tongue first. No double jump. |
 | Tongue on walls and objects | It attaches, and the frog flies to them. |
-| Tongue on enemies | It hits them, giving combat a close-range shooter feel: hit, stun, then act. Small enemies take damage and knockback. Bigger ones are stunned, so the frog can zip in or finish them. |
+| Tongue on enemies | It pulls him to them. He lands on a small one, destroys it and bounces off, so enemies can be chained. Bigger ones are stunned first, so he can zip in or finish them. |
+| First level | The [wharf](WharfLevel.md) |
+| Water | For now, falling in returns him to the checkpoint. Swimming comes later. |
 | Walls that refuse the tongue | Some walls cannot be attached to. |
 | Tongue length | 7 m, about 4.7 times his body length. |
 | Swing hooks | Rope play in the spirit of Donkey Kong. |
@@ -48,9 +50,9 @@ What the tongue does depends on what it hits.
 | Target | Result | Status |
 | --- | --- | --- |
 | Ordinary wall or object | Pulls the frog to it | Built |
-| Slick wall | Tongue bounces off with a clear sound and look | To build |
+| Slick wall | The tongue slips off. Put the solid shape in the group `tongue_slick` | Built; still needs its own sound, look and reticle |
 | Swing hook | Attaches as a rope | To build |
-| Small enemy | Damage and knockback | To build |
+| Small enemy | Pulls him to it; it is destroyed and he bounces off. Jump on the way in bounces higher | Built |
 | Large enemy | Stun, opening it to a zip or finisher | To build |
 
 Proposed: ordinary geometry stays attachable by default, so existing levels keep working and only slick surfaces need marking. The aim reticle should show which result the player will get before firing.
@@ -106,7 +108,7 @@ Proposed details:
 | Letting go of a swing hook | Given back |
 | Shot hits an enemy | Given back, so hits can be chained (decided) |
 
-The frog should show whether his shot is ready, on his body as well as on the reticle. Also decide whether a tongue pull should keep refreshing the air dash, as it does today, and whether an air hit gives the frog a small lift so he can cross a gap by chaining enemies.
+The frog should show whether his shot is ready, on his body as well as on the reticle. Also decide whether a tongue pull should keep refreshing the air dash, as it does today.
 
 ### Stars and places
 
@@ -129,7 +131,7 @@ Decided: every star is the reward for beating a challenge, and harder sections s
 | Final name | Before any public page |
 | How big everyday objects are next to the frog. 10 to 1 is proposed; compare it with 6 to 1 in greybox | Before building a zone from objects |
 | How jumping, holding jump and aiming share a gamepad | With the gamepad bindings |
-| Which Newfoundland places become the first zones. A wharf is the leading idea. Ideas are in [Zones](Art/Zones.md) | Before the style test |
+| Which Newfoundland places come after the wharf. Ideas are in [Zones](Art/Zones.md) | Before the style test |
 | What the level entrances are | Before the style test; a greybox entrance is enough until then |
 | Stars per level, and whether the player leaves after each | Star loop milestone |
 | Whether the gold motes stay, and what they are for | After the star loop is playable |

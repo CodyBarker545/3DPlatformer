@@ -115,3 +115,9 @@ Manual playtesting is still needed for the subjective feel of slide friction, st
 Normal jumps and falling turn VisualRoot toward the current camera-relative movement input, using the existing TurnSpeed smoothing. The existing AirAcceleration continues to steer horizontal travel. Releasing all direction buttons retains the last airborne facing. The long jump retains its momentum and steering limits; the long-jump model follows its constrained travel direction. Ground slides retain their previous facing behavior.
 
 AirControlTests covers facing selection and physical air steering; MovementRuntimeCheck presses left and then right during a jump and verifies both velocity and model facing while preserving jump/slide/long-jump checks.
+
+## Moving platforms
+
+- **Leaving one keeps its speed** until he lands, touches a wall that stops it, or the tongue pulls him. Upward speed adds to the jump; a sinking platform takes nothing away. `CarryPlatformSpeed` in `PlayerController.cs`.
+- **A held ledge takes him along,** and he can climb, drop or kick off while it moves. `RideLedge` in `PlayerController.Ledge.cs`. Only sliding is followed, not turning.
+- `MovingPlatformRuntimeCheck` covers both. `ShuttlePlatform.WaitsForRider` makes a lift wait for him.
