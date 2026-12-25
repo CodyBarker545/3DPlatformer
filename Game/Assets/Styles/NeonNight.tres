@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LookStyle" format=3 uid="uid://djt4m6qf6q486"]
+
+[ext_resource type="Script" uid="uid://cshbn8phv2uak" path="res://Scripts/Styles/LookStyle.cs" id="1"]
+[ext_resource type="Environment" uid="uid://d4nyp8xaewqur" path="res://Assets/Styles/NeonNightSky.tres" id="2"]
+[ext_resource type="ShaderInclude" uid="uid://dj5jljxpyxbll" path="res://Assets/Styles/NeonNight.gdshaderinc" id="3"]
+[ext_resource type="Shader" uid="uid://df14i7cocwf6f" path="res://Assets/Styles/InkOver.gdshader" id="4"]
+
+[sub_resource type="ShaderMaterial" id="over"]
+shader = ExtResource("4")
+shader_parameter/ink = Color(0.03, 0.015, 0.08, 1)
+shader_parameter/clean = 7.0
+shader_parameter/width = 1.6
+shader_parameter/bite = 0.34
+shader_parameter/black = 0.09
+shader_parameter/levels = 5.0
+shader_parameter/loud = 1.1
+
+[resource]
+script = ExtResource("1")
+Title = "E  Comic night"
+Sky = ExtResource("2")
+Light = ExtResource("3")
+Over = SubResource("over")
+SunColor = Color(0.45, 0.72, 1, 1)
+SunEnergy = 1.0
+LampEnergy = 4.0
+LampReach = 1.6
+ActorBumps = 1.0
+ActorLight = 0.55
+RobotMetal = Color(0.86, 0.84, 0.7, 1)
+SceneryInk = 2.2
+ActorInk = 3.0
+EdgeLight = 0.6
+ShoreLean = 8.0
+ShoreStretch = 1.2
+WaterDeep = Color(0.03, 0.02, 0.14, 1)
+WaterShallow = Color(0.1, 0.06, 0.3, 1)
+WaterCrest = Color(0.55, 0.16, 0.48, 1)
+WaterFoam = Color(0.95, 0.62, 0.85, 1)

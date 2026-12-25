@@ -28,8 +28,13 @@ public partial class PlayerController : CharacterBody3D
     [ExportGroup("Jump Feel")]
     [Export(PropertyHint.Range, "0,0.5,0.01")] public float CoyoteTime = 0.12f;
     [Export(PropertyHint.Range, "0,0.3,0.01")] public float JumpBufferTime = 0.12f;
-    [Export(PropertyHint.Range, "0.1,1,0.05")] public float JumpCutMultiplier = 0.5f;
+    /// <summary>Upward speed kept when jump is let go early. 1 makes every press a full jump; 0.5 makes a tap a small hop.</summary>
+    [Export(PropertyHint.Range, "0.1,1,0.05")] public float JumpCutMultiplier = 1f;
     [Export] public float MaximumFallSpeed = 35f;
+    /// <summary>Metres he drops before he starts to panic. Looks only.</summary>
+    [Export(PropertyHint.Range, "1,30,0.5")] public float PanicFrom = 6f;
+    /// <summary>Metres at which he is flailing as hard as he can.</summary>
+    [Export(PropertyHint.Range, "2,60,0.5")] public float PanicFull = 18f;
     [ExportGroup("Wall Jump")]
     [Export(PropertyHint.Range, "0.1,30,0.1")] public float WallJumpVerticalVelocity = 12.5f;
     [Export(PropertyHint.Range, "0.1,30,0.1")] public float WallJumpHorizontalVelocity = 9f;
@@ -71,6 +76,9 @@ public partial class PlayerController : CharacterBody3D
     /// <summary>Tongue shot, tongue pull, wall slide and ledge hang.</summary>
     [Export] private AnimationLibrary _actionAnimations;
     [Export] private AnimationLibrary _groundAnimations;
+    [ExportGroup("Look")]
+    [Export] public Material EdgeLight; // Bright painted edge over his skin and clothes.
+    [Export] public Color SweaterEdgeTint = new(1f, 0.5f, 0.56f); // Lit red wool. Untinted, the edge turns it cream.
     [ExportGroup("Movement Debug")]
     [Export] public bool DebugTurnaroundMovement;
 
@@ -104,6 +112,8 @@ public partial class PlayerController : CharacterBody3D
     private float _slidePoseWeight;
     private Vector3 _wallSlideOutward;
     private Vector3 _carried; // Speed kept from the moving platform or ledge he left, until he lands.
+    /// <summary>Speed of whatever carries him. What hangs on him moves against this, not against the world.</summary>
+    public Vector3 CarriedVelocity => IsOnFloor() ? GetPlatformVelocity() : _carried;
     private readonly KinematicCollision3D _wallSlideProbe = new();
     private bool _separatedFromJumpWall;
     private bool _jumpCutConsumed;
@@ -123,7 +133,7 @@ public partial class PlayerController : CharacterBody3D
         SomersaultHorizontalSpeed: SomersaultHorizontalSpeed, SomersaultAirAcceleration: SomersaultAirAcceleration,
         AirDashSpeed: AirDashSpeed, AirDashDuration: AirDashDuration, AirDashDownwardSpeed: AirDashDownwardSpeed,
         WallKickBraking: WallKickBraking, WallReturnAcceleration: WallReturnAcceleration, LongJumpSlopeLift: LongJumpSlopeLift,
-        LongJumpSlopeLiftLimit: LongJumpSlopeLiftLimit);
+        LongJumpSlopeLiftLimit: LongJumpSlopeLiftLimit, FlightDrag: SwingFlightDrag);
     private Node3D _mesh;
     private float _visualYaw;
     private Camera3D _camera;
@@ -131,6 +141,7 @@ public partial class PlayerController : CharacterBody3D
     private TongueGrapple _tongue;
     private TongueBodyPose _tonguePose;
     private FrogFace _face;
+    private readonly FallPose _fall = new();
     private bool _resting;
     private CanvasLayer _aimHud;
     private float _lastHorizontalKeyDirection;
@@ -200,6 +211,10 @@ public partial class PlayerController : CharacterBody3D
         _face = GetNode<FrogFace>("FrogFace");
         _face.Setup(_animationTree.GetNode<Node3D>(_animationTree.RootNode));
         _sweater = _mesh.FindChild("NewfieSweater", true, false) as MeshInstance3D;
+        foreach (string part in new[] { "NewfieBody", "NewfieSweater", "NewfieHat" })
+            if (_mesh.FindChild(part, true, false) is MeshInstance3D worn)
+                worn.MaterialOverlay = EdgeLight;
+        _sweater?.SetInstanceShaderParameter("tint", SweaterEdgeTint);
         _sweaterHang = _sweater?.FindBlendShapeByName("Hang") ?? -1;
         _sweaterWall = _sweater?.FindBlendShapeByName("Wall") ?? -1;
         _sweaterSlide = _sweater?.FindBlendShapeByName("Slide") ?? -1;
@@ -261,20 +276,27 @@ public partial class PlayerController : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (AdvanceDefeat((float)delta))
+            return;
         // Floor and wall contacts come from the previous MoveAndSlide.
         bool wasGrounded = IsOnFloor();
         Vector3 platform = wasGrounded ? GetPlatformVelocity() : Vector3.Zero;
         float step = (float)delta;
-        bool typing = MovementTuningMenu.IsTyping;
+        bool typing = MovementTuningMenu.IsTyping || IsDefeated;
         bool jumpPressed = !typing && Input.IsActionJustPressed("jump");
         _jumpBufferRemaining = jumpPressed ? JumpBufferTime : Mathf.Max(0f, _jumpBufferRemaining - step);
         _wallJumpBufferRemaining = jumpPressed ? WallJumpBufferTime : Mathf.Max(0f, _wallJumpBufferRemaining - step);
         _wallRecontactRemaining = Mathf.Max(0f, _wallRecontactRemaining - step);
         _wallSlideRemaining = Mathf.Max(0f, _wallSlideRemaining - step);
         _hitSafeRemaining = Mathf.Max(0f, _hitSafeRemaining - step);
+        AdvanceBounceTaps(jumpPressed && !IsSwinging, step);
         bool bounced = _bounced;
         _bounced = false;
         UpdateLedgeRegrab(step);
+
+        // While the tongue still pulls him, touching the ground gives nothing back.
+        if ((wasGrounded || _ledge.HasValue) && !_tongue.IsAttached)
+            _tongue.Recharge();
 
         if (_ledge.HasValue && GlobalPosition.DistanceSquaredTo(_lastLedgePosition) > 0.001f)
             LeaveLedge();
@@ -299,13 +321,16 @@ public partial class PlayerController : CharacterBody3D
             && Input.MouseMode == Input.MouseModeEnum.Captured)
         {
             Vector3 aimPoint = _tongue.GetAimPoint(_camera);
-            if (!IsHoldingLedge)
+            if (!IsHoldingLedge && _tongue.HasShot)
                 FaceDirection(aimPoint - GlobalPosition, 1f);
             _tongue.FireAtReticle(aimPoint, _camera);
         }
-        _tongueRequested = false;
+        // After a hook the tongue is home in a moment, so an early shot at the next one waits for it.
+        _tongueRequested &= _tongue.IsLeavingHook;
 
         _tongue.Advance(step);
+        if (AdvanceSwing(step, jumpPressed, wasGrounded))
+            return;
         bool wasAttached = _tongue.IsAttached;
         if (_tongue.TryGetPullVelocity(step, MaximumWallNormalY, out Vector3 pullVelocity))
         {
@@ -425,7 +450,7 @@ public partial class PlayerController : CharacterBody3D
 
     private Vector2 ReadMovementInput()
     {
-        if (MovementTuningMenu.IsTyping)
+        if (MovementTuningMenu.IsTyping || IsDefeated)
             return Vector2.Zero;
         Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
         // A quick keyboard reversal can arrive before the original key is released.
@@ -496,6 +521,7 @@ public partial class PlayerController : CharacterBody3D
         ResetTurnaroundVisual();
         _tongueRequested = false;
         _tongue.ReleaseAttachment();
+        _tongue.Recharge();
         _movement.ResetAirborneMovement();
         ClearWallSlide();
         ConsumeJump();
@@ -635,6 +661,16 @@ public partial class PlayerController : CharacterBody3D
         }
     }
 
+    /// <summary>Puts him somewhere at rest, with him and the camera looking along the way.</summary>
+    public void PlaceAt(Vector3 position, Vector3 way)
+    {
+        ResetTongueGrapple();
+        GlobalPosition = position;
+        Velocity = Vector3.Zero;
+        FaceDirection(way, 1f);
+        _cameraArm.LookAlong(way);
+    }
+
     public void ResetTongueGrapple()
     {
         if (_ledge.HasValue)
@@ -644,6 +680,9 @@ public partial class PlayerController : CharacterBody3D
         _ledgeRegrabRemaining = 0f;
         _tongueRequested = false;
         _tongue.Reset();
+        _hook = null;
+        _movement.EndFlight();
+        _bounceTapRemaining = _lateBounceRemaining = 0f;
         _tonguePose.Reset();
         _face.Reset();
         if (GameplayState is PlayerMovement.MovementState.TurnaroundSkid or PlayerMovement.MovementState.SideSomersault)
@@ -775,7 +814,9 @@ public partial class PlayerController : CharacterBody3D
             _animationTree.Set("parameters/Movement/JumpRise/blend_position", longJumpBlend);
         }
         if (nextState == PlayerAnimationState.Falling && _animationState != PlayerAnimationState.Falling)
-            _animationTree.Set("parameters/Movement/Falling/blend_position", longJumpBlend);
+            _animationTree.Set("parameters/Movement/Falling/Reach/blend_position", longJumpBlend);
+        _fall.Advance(nextState == PlayerAnimationState.Falling && !pulledByTongue && !IsWallSliding, Velocity.Y, delta, PanicFrom, PanicFull);
+        ShowFall();
         if (nextState != _animationState || (jumpAccepted && !isGrounded))
         {
             bool reversingCrouch = (_animationState == PlayerAnimationState.CrouchEnter
@@ -826,6 +867,13 @@ public partial class PlayerController : CharacterBody3D
         UpdateTurnaroundVisual(delta);
     }
 
+    private void ShowFall()
+    {
+        _animationTree.Set("parameters/Movement/Falling/Paddle/blend_amount", _fall.Paddle);
+        _animationTree.Set("parameters/Movement/Falling/Flail/blend_amount", _fall.Panic);
+        _animationTree.Set("parameters/Movement/Falling/Pace/scale", 0.8f + 0.35f * _fall.Panic);
+    }
+
     // The tongue poses sit on top of the finished movement pose, which alone decides where shots start.
     private void AdvancePose(float delta, float gripWeight)
     {
@@ -849,10 +897,10 @@ public partial class PlayerController : CharacterBody3D
             _sweater.SetBlendShapeValue(_sweaterWall, _wallSlidePoseWeight * (1f - _sweaterHangWeight));
         if (_sweaterSlide >= 0)
             _sweater.SetBlendShapeValue(_sweaterSlide, _slidePoseWeight);
-        _tonguePose.Apply(_tongue, _tongue.IsAttached && !IsOnFloor(), gripWeight, delta);
+        _tonguePose.Apply(_tongue, _tongue.IsAttached && !IsSwinging && !IsOnFloor(), gripWeight, delta);
         _face.Apply(new FaceChoice.Situation(_animationState, _tongue.IsExtending, _tongue.IsAttached, _tongue.CanFire,
             _ledge.HasValue, IsWallSliding, _resting && !_ledge.HasValue, _idleFlourish.IsPlaying,
-            GameplayState == PlayerMovement.MovementState.LongJump), delta);
+            GameplayState == PlayerMovement.MovementState.LongJump, _fall.Panic > 0.5f, IsSwinging, IsLeaping), delta);
     }
 
     // Last of all, once the body is in place: line the mouth up with the tongue, then draw it.

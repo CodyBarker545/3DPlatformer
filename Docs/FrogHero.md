@@ -26,8 +26,9 @@ In the game since 22 December 2026, as `Game/Assets/Characters/Frog/FrogNewfie.g
 | --- | --- | --- |
 | `NewfieBody` | 4,711 | Includes the inside of the mouth, as its own material |
 | `NewfieUnderSweater` | 833 | Skin the sweater covers. Hide it while the sweater is on, or it pokes through |
-| `NewfieSweater` | 7,804 | One joined mesh with folds modelled in. The whole frog is about 14,200, over the 8,000 target |
-| `NewfieHat` | 760 | Separate, follows the head. The back brim has its own bone |
+| `NewfieSweater` | 7,804 | One joined mesh with folds modelled in. The whole frog is about 16,000, over the 8,000 target |
+| `NewfieHat` | 2,100 | Smooth sou'wester with a rolled brim. Separate, follows the head. The back brim has its own bone |
+| `NewfieStrap` | 488 | Chin strap: cord, lock and two loose ends. Shares the hat's material and pictures |
 | `NewfieEyes` | 920 | Eyeballs and eyelids, own 1024 x 512 texture |
 
 Face bones, all under the head: `Jaw`, `EyeL/R`, `LidTopL/R`, `LidLowL/R`, `BrowL/R`, `MouthL/R`. `HatBack` lifts the back brim off the sweater and is already keyed in the clips that need it. A full blink turns the top lid 84 degrees and the lower lid -32.
@@ -38,7 +39,9 @@ Colour, normal and roughness are baked from the detailed sculpts in `NewfieFrog_
 
 ### Wet skin
 
-`FrogSkinMaterial.tres` with `FrogSkin.gdshader` replaces the body's imported material. The link is in `FrogNewfie.glb.import` (`use_external`), so it survives a new export.
+The hat and sweater use `FrogHatMaterial.tres` and `FrogSweaterMaterial.tres` (calmer yellow and red), linked the same way. `FrogSkinMaterial.tres` with `FrogSkin.gdshader` replaces the body's imported material. The link is in `FrogNewfie.glb.import` (`use_external`), so it survives a new export.
+
+**Edge light.** `EdgeLight.gdshader` lays a thin painted edge of light over skin, sweater and hat. Until 24 December 2026 it painted cream patches on the sweater ([before and after](Images/frog-armpit.jpg)). A raised arm stretches the wool so far that its smooth normals point away from us, and the shader took that for an edge. It now skips any place where the triangle itself still faces us. On the sweater the light is red (`SweaterEdgeTint` on the player), because broad cream edges looked like holes in the wool.
 
 | Technique | What it does here |
 | --- | --- |
@@ -55,7 +58,7 @@ Colour, normal and roughness are baked from the detailed sculpts in `NewfieFrog_
 
 ### Face library
 
-`MeshyNewfie/NewfieFrog_Faces.blend` holds 20 actions named `Face_<Name>`, 24 fps. Each keys all 11 face bones and nothing else, so it plays over any body clip and fully replaces another face. No face action means the resting smirk. "Suits" lists good uses; the pairings in the game are below.
+`MeshyNewfie/NewfieFrog_Faces.blend` holds 21 actions named `Face_<Name>`, 24 fps. Each keys all 11 face bones and nothing else, so it plays over any body clip and fully replaces another face. No face action means the resting smirk. "Suits" lists good uses; the pairings in the game are below.
 
 `FaceChoice.cs` picks the face and `FrogFace.cs` plays it over the body clip, from `FaceAnimations.tres`. `python Tools/convert_blender_actions.py` rebuilds that file from the .blend.
 
@@ -65,9 +68,12 @@ Colour, normal and roughness are baked from the detailed sculpts in `NewfieFrog_
 | 30 s without input | `Yawn`, then `Sleepy`. He stops dancing until he moves. |
 | Run, dash, take-off, crouch, slide, tongue shot | `Determined` |
 | Rise, somersault | `Wheee` |
-| Falling | Resting smirk; `Worried` after 0.6 s; `BigGrin` from a long jump |
+| On a hook, by what he is doing | `Whoa` kicking, `Strain` holding on, `Gulp` looking down, `Dizzy` worn out |
+| Leap off a hook | `BigGrin`, until a long drop worries him |
+| Falling | Resting smirk; `Worried` after 0.6 s; `Panic` (the wide-eyed middle of `Surprised`, looped) once he is half panicked; `BigGrin` from a long jump |
 | Landing; skid | `Blink`; `Surprised` |
-| Tongue pull and ledge; after a pull | `Strain`; `Gulp` |
+| Tongue pull; hitting the wall; after a pull | `Whoa`, or `Strain` when he tugs; `Ouch`; `Gulp` |
+| Ledge | `Strain` |
 | Wall slide | `Worried` |
 
 | Face | Type | Frames | Suits |
@@ -81,10 +87,11 @@ Colour, normal and roughness are baked from the detailed sculpts in `NewfieFrog_
 | `Wink` | one-shot | 28 | Tongue hit, checkpoint, idle |
 | `Smug` | hold, loops 16 to 78 | 78 | Walking, idle, posing |
 | `Determined` | hold, loops 10 to 46 | 46 | Running, dash, take-off, tongue shot |
-| `Strain` | loop | 24 | Tongue pull, ledge, wall slide (mouth shut) |
+| `Strain` | loop | 24 | Holding his own tongue, ledge, wall slide (mouth shut) |
+| `Whoa` | loop | 12 | Hauled along or hung up by his own tongue: brows up, eyes darting |
 | `Surprised` | one-shot | 36 | Skid, near miss, new enemy |
 | `Worried` | loop | 22 | Long fall |
-| `Wheee` | loop | 16 | Jump rise, long jump, swing, somersault |
+| `Wheee` | loop | 16 | Jump rise, long jump, somersault |
 | `Ouch` | one-shot | 34 | Hurt, bonk |
 | `Dizzy` | loop | 40 | After a bonk or a hard fall |
 | `Angry` | hold, loops 13 to 60 | 60 | Taunting an enemy, playful huff |
@@ -111,10 +118,13 @@ The idle, step dance and run are in `RunIdleAnimations.tres`, built by `scripts/
 | Running | `idle/Running`: a bounding hop-run, two bounds in 0.8 s, about 0.22 s of air each. The feet match the floor at 10 m/s with pace 1.15; if `MoveSpeed` or the pace changes, edit `GROUND_SPEED` in `build_run_idle.py` and rebuild. |
 | Jump Start | `action/Frog_Jump_Start`: deep squat, then a snap to a full stretch with the legs trailing. |
 | Jump Rise | `action/Frog_Jump_Rise`: the stretch folds into a knees-out frog tuck at the top. |
-| Falling | `action/Frog_Falling`: from the tuck, feet reach down and forward and the arms spread. |
+| Falling | `action/Frog_Falling`: from the tuck, feet reach down and forward and the arms spread. After about half a second he paddles in `action/Frog_Fall_Easy`. From `PanicFrom` (6 m) to `PanicFull` (18 m) of drop it blends into `action/Frog_Fall_Panic`: arms windmill, legs run. `FallPose.cs` holds the rule; `fall_clips.py` makes both loops. [Picture](Images/frog-fall-panic.jpg) |
 | Landing | `action/Frog_Landing`: feet touch, he sinks deep with his hands low, then rises into the first idle pose. On the move only the first knee bend shows, then it blends into the run over `RunningLandingBlend` (0.18 s). |
-| Tongue shot | `action/Tongue_Shot`: a lunge toward the target, then recoil. Upper body only, over whatever he is doing, and turned toward the aim. On a wall or ledge only the head reacts. |
-| Tongue pull | `action/Tongue_Pull` over `Falling`: head up, arms and legs trailing. The game tips and stretches the model along the tongue, and fades the pose over the last 1.2 m so the wall, ledge or fall pose takes over. |
+| Tongue shot | The [recoil](#recoil-of-a-shot) throws his whole body away from the shot, over whatever he is doing, with a little of `action/Tongue_Shot` under it. On a wall or ledge only the clip and the head react. |
+| Tongue pull | `swing/Pull_Brake`, `Pull_Bolt` or `Pull_Tug` in turn: whoa, stop! [Pictures and rules](#fighting-his-own-tongue) |
+| Swing | `swing/Kick_Behind`, `_Under` and `_Ahead`, mixed by where his legs are, with `Struggle_` loops over them. The calmer `Swing_` loops show through when he is worn out. [Rules](#swing-catch-and-leap), [the fight](#fighting-his-own-tongue) |
+| Catch | `swing/Swing_Catch`: a stretched jolt for about 0.07 s as the tongue goes tight. |
+| Leap | `swing/Swing_Leap`: Space lets go. Coil, legs snap back, arms wide, held while he shoots up, then a tuck into `Falling`. |
 | Wall slide | `action/Wall_Slide`: feet and hands on the wall, one hand slipping and grabbing again. Restarts on contact because the slide lasts only 0.24 s. |
 | Ledge hang | `action/Ledge_Hang`: hips swing under fixed hands, feet arrive late, one lazy paddle per 3 s loop. |
 | Crouch | `ground/Crouch` folds into a wide, forward-leaning squat over four frames at 24 fps. Hold the last pose and reverse on release. |
@@ -127,7 +137,7 @@ To see every clip in motion, run `python Tools/build_animation_viewer.py`.
 
 The four `action/` clips live in `ActionAnimations.tres`. They were posed in Blender, in `SourceAssets/Characters/Frog/Model/MeshyNewfie/NewfieFrog.blend`, as the actions `Tongue_Shot`, `Tongue_Pull`, `Wall_Slide_Grip` and `Ledge_Hang_Sway`. That file is a copy of `FrogHero.blend` and is ignored by Git. After editing an action, save the file and run `python Tools/convert_blender_actions.py`. It also converts the model's old `Wall_Slide` and saves nothing if that does not match `FrogHero.glb`. The `AnimReference` collection holds stand-in wall and ledge blocks for posing.
 
-The wall and ledge clips play in the AnimationTree. The shot and pull are layered on afterwards by `TongueBodyPose`, whose exports hold the timing, lean and stretch; `TonguePose` holds the tested rules. `TongueGrapple` starts each shot from the mouth of the pose *underneath* those two layers, so they cannot change a hit or a pull. The wall and ledge poses do set where a shot starts, as before, so keep the mouth within about 2 cm of where it is now when editing them.
+The wall and ledge clips play in the AnimationTree. The shot and pull are layered on afterwards by `TongueBodyPose`, whose exports hold the timing, lean and stretch; `TonguePose` holds the tested rules. The pull now uses the loops in [Fighting his own tongue](#fighting-his-own-tongue); the old `Tongue_Pull` clip is still in the library, unused. `TongueGrapple` starts each shot from the mouth of the pose *underneath* those two layers, so they cannot change a hit or a pull. The wall and ledge poses do set where a shot starts, as before, so keep the mouth within about 2 cm of where it is now when editing them.
 
 The additional source actions remain in the export. The Blender file retains the original takes for edited actions. The mouth marker `VisualRoot/MouthAttachment/TongueOrigin` follows the frog’s head bone.
 
@@ -141,9 +151,109 @@ The tongue is hidden until a shot. It grows from the marker `VisualRoot/JawAttac
 
 To edit the model, open `SourceAssets/Characters/Frog/Model/FrogTongue.blend` (ignored by Git) and run its `build_tongue.py` text, which rebuilds the tongue and exports the GLB. Keep the bone distances the same as in `TongueShape`.
 
+### Recoil of a shot
+
+![Before and after](Images/frog-recoil.jpg)
+
+Added 24 December 2026, looks only. No clip: `TongueRecoil.cs` holds springs and small steps, and `TongueBodyPose.ApplyRecoil` draws them after the shot origin is read. The kick starts on the tick of the button, is full by the fourth, swings a little past rest and is gone within a second. Arms and legs follow a tick or two late. His back twists the other way each shot.
+
+- **On his feet** he sits back into bent, wide knees and takes two quick steps back, one foot at a time. Two-bone IK keeps his feet where the movement put them. While he runs, his feet stay with the run.
+- **In the air** he tips over by about 45 degrees and both legs fly up ahead of him.
+- **Direction:** up squashes him, down kicks him up with his heels tucked, level shoves him back, sideways tips and turns him.
+- **A catch** ends it in a few ticks and the pull or swing takes over. **A miss** ends in a second, smaller kick as the tongue slaps home. The empty click has none.
+- **Crouched or sliding** it shows at about half. On a wall or ledge it is off.
+
+`ShotRecoil` on `TongueBodyPose` is the strength: 0 is exactly the old look, 1 is the default, 1.5 is wild. `TongueRecoilRuntimeCheck` compares path, speed and timing at all three, and covers rapid shots, the return to rest, and ground against air. Leaning him back on a downward shot lays his chin strap on the tongue, so that lean is turned down.
+
+### Swing, catch and leap
+
+![Before and after](Images/frog-swing.jpg)
+
+`TongueBodyPose` layers these over the jump and fall clips, after the shot origin is read, so they change no shot, speed or path. `SwingPose.cs` holds the rules; the tuning is in the exports on `TongueBodyPose`.
+
+- **Legs** are a weight on a spring, driven by `SwingAhead` and `SwingSpeedAhead`. They trail on the way down, pass under him a little late and float up ahead. Past 45 degrees they dangle, so he isn't flat on the far side.
+- **Body** hangs in line with the tongue and droops once it passes 40 degrees (`SwingDroop`).
+- **Leap** shows for at least `LeapHold`, and starts to tuck when he rises slower than `LeapTuckSpeed`. A hit, dash, wall or ledge ends it.
+- **Hat:** `HatFlip` throws the `NewfieHat` mesh back on a hinge at his nape while the tongue is out, so his head and the root of the tongue show from behind. `HatOpen` is how far, limited by `HatMaximumBack`. Any tool that treats the hat as fixed to the head must use the mesh node's transform. It also moves on its own: see [Floppy hat](#floppy-hat).
+
+To rebuild, change the numbers in `MeshyNewfie/scripts/swing_clips.py`, run it with Blender in the background to write `NewfieFrog_Swing.blend`, then run `python Tools/convert_blender_actions.py --swing`, which saves `SwingAnimations.tres`. `SwingPoseRuntimeCheck` covers the legs, joints, leap, hat and reset, and compares the path with the poses on and off.
+
+### Fighting his own tongue
+
+![Before and after](Images/frog-pull.jpg)
+
+He hates being hauled about by the tongue. Added 24 December 2026, looks only. `TongueStruggle.cs` holds the tested rules and `TongueBodyPose` draws them. Legs, body and each arm run on their own clocks, so a long hang does not repeat. The choices are counted, not random: the same play looks the same, and a respawn starts the count again.
+
+- **On a hook** he kicks, then does one other thing, then kicks again: grabs his tongue with both hands or one and slips off, curls up and gulps at the drop, or dangles worn out. He never does the same one twice in a row. Kicks speed up through the fast bottom and where the swing turns back.
+- **In a pull** a two-tick yank, then heels out and arms windmilling (`Brake`), running the other way (`Bolt`) or both hands heaving on his tongue (`Tug`). Each pull takes the next one, and past 0.42 s he changes. He leans back, but comes upright when hauled downward, or the tongue would run through his lap. On the floor he skids on his heels or his backside.
+- **At a wall** he is squashed flat for a moment and springs back. That fades into the wall slide or ledge as before.
+- **Hands** reach the drawn tongue with two-bone IK after the head is aimed. His arms are too short for it, so they grow (`GrabSize`) while they hold.
+
+| To change | Setting on `TongueBodyPose` |
+| --- | --- |
+| Everything at once, 0 is calm, 1.5 is wilder | `SwingFrenzy`, `PullFrenzy` |
+| How far he leans back; how flat he goes on the wall | `PullLeanBack`; `WallSplat` |
+| Rubber arms, legs and eyes, 1 is off | `ThrashSize`, `GrabSize`, `EyeBulge` |
+
+The loops are in `swing_clips.py` too. `TonguePoseRuntimeCheck` covers the pulls, `SwingPoseRuntimeCheck` a 20 s hang, and `TongueClearanceRuntimeCheck` keeps body, arms and legs off the tongue.
+
 ### Head aim
 
-The body keeps playing its own animation. As the last step of each tick, `TongueBodyPose.AimHead` turns the neck and head so the open mouth points at the tongue's tip, for as long as the tongue is out. He turns his whole body for anything past `HeadMaximumYaw`, except on a ledge, and looks down no further than `HeadMaximumDown` so the tongue clears his belly. This is drawing only and changes no shot. `TongueClearanceRuntimeCheck` fires in 41 directions while falling and 24 while running, plus four from a ledge, and fails if the tongue passes through him.
+The body keeps playing its own animation. As the last step of each tick, `TongueBodyPose.AimHead` turns the neck and head so the open mouth points at the tongue's tip, for as long as the tongue is out. He turns his whole body for anything past `HeadMaximumYaw`, except on a ledge, and looks down no further than `HeadMaximumDown` so the tongue clears his belly. This is drawing only and changes no shot. `TongueClearanceRuntimeCheck` fires in 41 directions while falling and 24 while running, plus four from a ledge and three long swings, and fails if the tongue passes through him.
+
+### Floppy hat
+
+![Before and after](Images/frog-hat-motion.jpg)
+
+Added 24 December 2026, looks only. The hat moves like floppy rubber with its own weight, held by the chin strap. `HatFlop.cs` holds the tested rules. It is driven by how his head really moves, not by clips, so any new move shakes the hat too.
+
+- **On his head:** the brim flaps with each step, the hat floats up on its strap as he falls, and slaps down with a squashed crown when he lands. Turns, skids, the dash and the somersault leave it behind.
+- **A shot** blows it back a tick late. The strap stops it, it wobbles while the tongue is out, then it slaps back on crooked and he hitches it straight. Each shot differs a little, by count and not by chance.
+- **Bending:** `HatBend.cs` adds five blend shapes (four parts of the brim, and the crown) to the hat's mesh when he appears. The outline, edge light, hit flash and shadow bend with it. The GLB is unchanged.
+- **At rest** it lies exactly as modelled. Standing, his idle bounce does not stir it; only a big move such as a dance does.
+- Speed is measured against the platform that carries him, so a lift does not blow it about.
+
+Settings on `TongueBodyPose`: `HatFloppy` is the strength (0 is the old stiff flip, 1 the default, 1.5 wild), `HatWeight` how hard his moves throw it, `HatWind` how hard the air lifts it, `HatReach` how far the strap lets it go (more than 0.15 stretches the strap past its limit), `HatLean` how far it tips.
+
+`HatRuntimeCheck` covers 15 moves at three strengths: same path and timing, clear of the tongue, strap attached, no jumps, full rest, lifts, teleport, pause and frame rates from 15 to 120. Tools that need the hat's true shape must use `BendHat` as well as the mesh node's transform.
+
+### Swinging sweater
+
+![Before and after](Images/frog-sweater-motion.jpg)
+
+Added 24 December 2026, looks only. The sweater moves like heavy, damp wool: the same events as the hat, but later, slower and lower. `WoolSwing.cs` holds the tested rules, driven by how his hips and arms really move.
+
+- **Hem:** swings out and twists on turns and skids, puffs up in a fall, flares and settles on landing, trails in a pull and whips after a shot. It is about half as strong in a run, where the hat and limbs are already busy.
+- **Sleeves:** the slack at the elbow and cuff lags the arms. **Body:** a small squash on landing. The collar never moves.
+- **Under the thrown-back hat** the back of the wool stays flatter, most of all on a hook, or it shows through the crown.
+- **Bending:** `SweaterBend.cs` adds 16 blend shapes when he appears, after `Hang`, `Slide` and `Wall`, which calm it while they show. The GLB is unchanged, and it works with any material.
+- **Lining:** 24 triangles close the inside just above the hem, because his covered skin is left out and a raised hem showed a dark hole.
+- **At rest** it hangs exactly as modelled.
+
+Settings on `TongueBodyPose`: `SweaterSwing` is the strength (0 follows only his bones, 1 the default, 1.5 wild), `SweaterWeight` how hard his moves throw it, `SweaterWind` how hard the air blows it.
+
+`SweaterRuntimeCheck` covers 14 moves at three strengths: same path and timing, no jumps, close to his body, no more skin through the wool, full rest, lifts, teleport, pause and frame rates from 15 to 120.
+
+### Hat and chin strap
+
+![Hat before and after](Images/frog-hat.jpg)
+
+Rebuilt 24 December 2026. The outline of the first hat is kept: its corners are the numbers in `hat_shape.py`, smoothed, with panels, folds and a rolled edge added. Colour, normal and roughness are painted from the shape, so no facets are baked in.
+
+`ChinStrap.cs` places the strap each tick, after head, jaw and hat are final. It only draws.
+
+- Each point of the cord is tied to the skin it lies on, so it follows any pose or face without a clip. As `HatAngle` grows, the cord slides to his throat. Both ends stay in the brim.
+- The 26 strap bones sit under the head: `Strap00` to `Strap20`, `StrapLock` and `StrapEndL1/L2/R1/R2`. Don't key them. Without the script, as in the animation viewer, the strap stays as modelled on his head, and does not follow the jaw.
+- `ChinStrapRuntimeCheck` throws his head and jaw about, plays every face, shoots, swings and leaps. It fails if an end leaves the brim, or the strap crosses the tongue or his mouth.
+
+To rebuild, run from `MeshyNewfie/`, with `--factory-startup` and full paths for the files after `--`:
+
+1. `blender -b NewfieFrog_Jump.blend --python scripts/hat_and_strap.py -- NewfieFrog_Hat.blend PICTURE_FOLDER`
+2. `blender -b NewfieFrog_Hat.blend --python scripts/export_game.py -- NewfieFrog_Ground.blend FrogNewfie.glb`
+3. Copy the GLB, `FrogHat_Color.png` and the three `Newfie_hat_*.png` (as `FrogNewfie_Newfie_hat_*.png`) into `Game/Assets/Characters/Frog/`.
+4. If the shape changed, paste the printed `THROAT`, `EDGES` and `TIPS` numbers into `ChinStrap.cs`.
+
+Export the game file from `NewfieFrog_Hat.blend` from now on. `NewfieFrog_Jump.blend` still has the old hat. The old game files are in `MeshyNewfie/old_hat/`.
 
 ### Jump and slide clips
 
@@ -155,7 +265,7 @@ The ground actions live in `MeshyNewfie/NewfieFrog_Ground.blend`. Convert its sa
 
 The sweater is one welded mesh, built by `sweater_knit.py` as a grid whose ribs run from collar to hem and cuff. A slim raglan seam runs from collar to armpit. The folds are real geometry: creases from each armpit, rings at the elbow, and a gather above the hem. Three shape keys fit it to poses that skinning alone gets wrong: `Hang` (ledge), `Slide`, and `Wall` (wall slide). The game fades each one in.
 
-To rebuild, in `MeshyNewfie/scripts/`, each step working on the file the last one wrote: `sweater_sleeves.py` on `NewfieFrog.blend`, then `sweater_knit.py`, then `jump_clips.py`, then `run_arms.py`, which swings the arms of `Running` clear of the wool (run it once per rebuild), then `finger_bones.py`, saved as `NewfieFrog_Jump.blend`, then `export_game.py`, which builds the blend shapes and exports `FrogNewfie.glb`. `NewfieFrog.blend` itself still has the old sweater; run the sleeves only on that file, because they replace the original ones. The `Slide` shape is fitted to `Frog_Glide` in `NewfieFrog_Ground.blend`, so run `export_game.py` again whenever that pose changes.
+To rebuild, in `MeshyNewfie/scripts/`, each step working on the file the last one wrote: `sweater_sleeves.py` on `NewfieFrog.blend`, then `sweater_knit.py`, then `jump_clips.py`, then `run_arms.py`, which swings the arms of `Running` clear of the wool (run it once per rebuild), then `finger_bones.py`, saved as `NewfieFrog_Jump.blend`, then `hat_and_strap.py` (see [Hat and chin strap](#hat-and-chin-strap)), then `export_game.py`, which builds the blend shapes and exports `FrogNewfie.glb`. `NewfieFrog.blend` itself still has the old sweater; run the sleeves only on that file, because they replace the original ones. The `Slide` shape is fitted to `Frog_Glide` in `NewfieFrog_Ground.blend`, so run `export_game.py` again whenever that pose changes.
 
 ## Changed Godot files
 
@@ -167,8 +277,6 @@ To rebuild, in `MeshyNewfie/scripts/`, each step working on the file the last on
 ## GameCube frog
 
 **Rejected by the developer on 22 December 2026. Do not use this model.** See [Decisions](Decisions.md).
-
-**Rejected 22 December 2026 and unused.**
 
 This is the same character at GameCube quality, dressed as a Newfoundland fisherman: a yellow sou'wester with a low, soft crown, a short front brim turned up and a long back brim that droops, and a red cable-knit sweater with a rolled turtleneck. Keep it warm and affectionate, not a joke costume. The punk design is not used.
 
@@ -186,8 +294,8 @@ Comparison sheets: `Temp/FrogAnimations/gamecube-turnaround.png`, `gamecube-pose
 
 `SourceAssets/Characters/Frog/Model/Punk.blend` is the editable bucket-hat frog. `Game/Assets/Characters/Frog/Punk.glb` exports the original 32-bone hierarchy and its 30 embedded clips. The base frog, hoodie, and shorts have separate skin weights. The hat, headphones, wrist wrap, pouch, and each drumstick are separate bone-parented objects. The sticks follow the hips in the original clips and can be keyed independently for a later draw animation.
 
-`Game/Assets/Characters/Frog/PunkParts` contains the eight standalone untextured GLBs for rebuilding or swapping gear. Use the fitted objects in the Blender file as the starting point for rerigging. The prototype player scene still instances FrogHero. Check for clothing intersections and foot contact from the gameplay camera before swapping the player mesh.
+`Game/Assets/Characters/Frog/PunkParts` contains the eight standalone untextured GLBs for rebuilding or swapping gear. Use the fitted objects in the Blender file as the starting point for rerigging. The player scene now uses `FrogNewfie.glb`. Check for clothing intersections and foot contact from the gameplay camera before swapping the player mesh.
 
 ## Verification
 
-The C# project builds with zero warnings and errors. Godot checks exercised repeated idle loops, both hands moving, four running directions and reversals, run cadence, stationary and moving jump and landing, double jump, falling, crouch, slide, long jump, camera follow, texture loading, and mouth attachment. Rendered frames in the prototype were reviewed for silhouette, textures, ground contact, and visibility. The broader playground traversal suite reports the same six route failures and identical positions in the original ant build and the frog build.
+Checked when the first frog replaced the ant. For today, run `python Tools/run_checks.py`.

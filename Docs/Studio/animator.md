@@ -6,9 +6,9 @@
 
 1. Read `Docs/FrogHero.md` for what each state plays today.
 2. See the clips first: `python Tools/build_animation_viewer.py` writes `Temp/FrogAnimations/viewer.html`, with every clip playing at real speed. Add new libraries and in-game clips to the lists in that script and in `Tools/render_animations.gd`.
-3. Put a new or changed clip in its own `.tres` library, as `IdleAnimations.tres` and `AirDashAnimations.tres` do. This leaves `FrogHero.glb` alone and works on any model with the same 32 bones.
+3. Put a new or changed clip in its own `.tres` library, as `IdleAnimations.tres` and `AirDashAnimations.tres` do. This leaves the model file alone and works on any model with the same 32 bones.
 4. Author character motion in Blender through the Blender MCP tools, and judge it there with `look` in `frames` mode, from behind. Scripts are for wiring and small procedural clips such as `Tools/build_idle_animation.gd`.
-   - Work in `SourceAssets/Characters/Frog/Model/FrogHeroAnimations.blend`, or another copy. Never save over `FrogHero.blend`, a `Punk*` file or any other original.
+   - Work in a copy of the `.blend` that `Docs/FrogHero.md` names for that clip. Never save over `FrogHero.blend`, a `Punk*` file or any other original.
    - Before opening it, check `bpy.data.filepath` and `bpy.data.is_dirty`. If the developer has unsaved changes, do not open yours.
    - Make new actions with a fake user and leave existing ones alone. Confirm `bpy.data.filepath` is your copy before every save. Reopen the developer's file when done.
    - The text block `pose_tools.py` in that file has the helpers used so far: turn, point, two-bone IK and keying.
@@ -44,3 +44,7 @@ Add one dated line when something would have changed how you worked. Keep the 15
 - 2026-12-22: For a run, work out the foot's floor speed first (game speed / model scale / playback pace) and plant the ball of the foot at exactly that speed. Contact lasts about 4 ticks, so drawing it by eye always skates.
 - 2026-12-22: A one-shot clip that ignores speed looks like sliding. Let it hand over to the run early, but only after its own fade-in ends, or the next blend becomes a cut.
 - 2026-12-22: For held props, animate the prop first and solve the hands from it. Pick a spot the arm can reach (0.25 m) through the whole bounce, and print the shortfall. `NewfieUnderSweater` shows as green patches in Blender renders; it isn't in the game.
+- 2026-12-24: From behind, the hat is his whole head, so no head pose can show the mouth. Move the hat mesh. Judge level shots in the air separately: a hat that clears an upward shot can still hide a level one.
+- 2026-12-24: A loop played 4 or 5 times a second covers a joint's fastest key in one tick. Print the biggest turn per 1/60 of the clip and multiply by the playback pace; the arm "pops" were elbows flipping where the hand passed close to the shoulder, and moving the hand path outward cured them.
+- 2026-12-24: From behind, a shove toward the camera is invisible. A kick reads through height and width: hips down, knees and arms wide, legs up. A nearly straight leg folds 60 degrees for a 10 cm drop, so cap leg turns per tick when IK can restart.
+- 2026-12-24: For loose clothing, drive springs from the bone's real motion in the world (less the platform's) and bend the mesh with blend shapes built in code: outline, flash and shadow follow for free. His idle moves his head at 1 m/s, so "at rest" needs its own gate. Don't keep Godot objects in C# statics; a check crashed once on exit until one was removed. Clothes over left-out skin need a lining before the hem may lift, and must stay flat under anything that rests on them.

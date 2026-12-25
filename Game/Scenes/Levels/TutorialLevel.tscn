@@ -585,7 +585,7 @@ material = SubResource("Gold")
 position = Vector3(-9.2, 11.6, -34.5)
 billboard = 1
 pixel_size = 0.0055
-text = "5  LIFT\nIt throws you: jump WHILE it rises\nto reach the mote"
+text = "5  LIFT\nIt throws you: jump WHILE it rises\nto reach the fly"
 font_size = 60
 outline_size = 14
 visibility_range_end = 40.0
@@ -608,6 +608,7 @@ material = SubResource("Gold")
 
 [node name="LiftMote" parent="Motes" instance=ExtResource("mote")]
 position = Vector3(-5.8, 18.85, -31)
+TongueReach = 0.0
 
 [node name="Pad1" type="CSGBox3D" parent="B6_TinyPads"]
 position = Vector3(7.75, 14, -31)
@@ -748,13 +749,13 @@ size = Vector3(5, 12, 0.6)
 material = SubResource("Concrete")
 
 [node name="HighPerch" type="CSGBox3D" parent="B7_MovingTarget"]
-position = Vector3(35, 27.8, -25.7)
+position = Vector3(35, 29.3, -25.7)
 use_collision = true
 size = Vector3(2.5, 0.6, 2.4)
 material = SubResource("Deck")
 
 [node name="HighLip" type="CSGBox3D" parent="B7_MovingTarget"]
-position = Vector3(35, 27.7575, -27.2)
+position = Vector3(35, 29.2575, -27.2)
 use_collision = true
 size = Vector3(2.5, 0.715, 0.6)
 material = SubResource("Tongue")
@@ -794,7 +795,7 @@ size = Vector3(2.8, 0.03, 2.8)
 material = SubResource("Gold")
 
 [node name="HighPerchMote7" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(35, 29.1, -25.4)
+position = Vector3(35, 30.6, -25.4)
 
 [node name="Deck" type="CSGBox3D" parent="B8_KickToRide"]
 position = Vector3(53, 17.2, -3.5)
@@ -950,13 +951,13 @@ outline_size = 14
 visibility_range_end = 40.0
 
 [node name="Hanger" type="CSGBox3D" parent="B9_WallGates"]
-position = Vector3(33.3, 38.6, 30.7)
+position = Vector3(33.3, 40.1, 30.7)
 use_collision = true
 size = Vector3(3, 0.8, 3.4)
 material = SubResource("Tongue")
 
 [node name="HardSign" type="Label3D" parent="B9_WallGates"]
-position = Vector3(33.3, 40, 31)
+position = Vector3(33.3, 41.5, 31)
 billboard = 1
 pixel_size = 0.0055
 text = "Kick, then shoot up"
@@ -1281,4 +1282,4 @@ text = "Checkpoint: Start | R / falls return here"
 offset_left = 18.0
 offset_top = 92.0
 theme_override_font_sizes/font_size = 18
-text = "Dream motes: 0"
+text = "Flies: 0"

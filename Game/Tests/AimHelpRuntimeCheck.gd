@@ -50,14 +50,16 @@ func aim(degrees: float, distance: float, wall := false, help := 5.0) -> Array:
 	camera.top_level = true
 	camera.global_position = Vector3(0, 2.2, 5)
 	var middle: Vector3 = (enemy.global_position + enemy.get("TonguePerch")) * 0.5
-	camera.look_at(middle)
 	await process_frame
+	camera.look_at(middle) # Only now is the camera where it stays.
 	# The reticle is not at the exact centre of the view, so line it up first.
 	var reticle: Control = player.get_node("TongueAimHUD/Center/Reticle")
 	var point: Vector2 = reticle.get_global_transform_with_canvas() * (reticle.size * 0.5)
 	var off := camera.global_basis.inverse() * camera.project_ray_normal(point)
 	camera.global_basis = camera.global_basis * Basis(Quaternion(off, Vector3.FORWARD))
 	camera.global_rotate(Vector3.UP, deg_to_rad(degrees))
+	var seen := rad_to_deg(camera.project_ray_normal(point).angle_to(middle - camera.project_ray_origin(point)))
+	check(absf(seen - absf(degrees)) < 0.3, "aimed %.1f degrees off from %.1f m back" % [seen, camera.global_position.distance_to(player.global_position)])
 	return [tongue.GetAimPoint(camera), middle]
 
 func run() -> void:

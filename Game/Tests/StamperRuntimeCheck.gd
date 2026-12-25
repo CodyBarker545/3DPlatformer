@@ -33,7 +33,7 @@ func box(at: Vector3, size: Vector3) -> void:
 	body.position = at
 	world.add_child(body)
 
-func setup(player_at: Vector3) -> CharacterBody3D:
+func setup(player_at: Vector3, step := 0.0) -> CharacterBody3D:
 	Input.action_release("jump")
 	if is_instance_valid(world):
 		world.free()
@@ -44,7 +44,9 @@ func setup(player_at: Vector3) -> CharacterBody3D:
 	player.position = player_at
 	world.add_child(player)
 	var stamper := STAMPER.instantiate()
-	stamper.position = Vector3(0, 0.02, 0)
+	stamper.position = Vector3(0, 0.02 + step, 0)
+	if step > 0.0:
+		box(Vector3(0, step * 0.5, 0), Vector3(6, step, 6))
 	world.add_child(stamper)
 	destroyed = 0
 	blocked = 0
@@ -91,8 +93,10 @@ func run() -> void:
 	check(view.BodyTilt < 10.0, "and comes back down onto his feet")
 
 	# The wave catches a frog who stands still, misses one who jumps, and stops at a wall.
-	for way in ["stand", "jump", "wall"]:
-		stamper = await setup(Vector3(0, 0.05, -6))
+	# From a step up, like the hatch on the boat, it still goes through him. From a floor up it does not.
+	for way in ["stand", "jump", "wall", "step below", "jump from below", "floor below"]:
+		var step: float = 0.9 if way in ["step below", "jump from below"] else 1.8 if way == "floor below" else 0.0
+		stamper = await setup(Vector3(0, 0.05, -6), step)
 		if way == "wall":
 			box(Vector3(0, 0.4, -4), Vector3(4, 0.8, 0.5))
 			player.position.z = -4.8
@@ -106,12 +110,12 @@ func run() -> void:
 		var caught := false
 		var airborne := false
 		for i in 70:
-			if way == "jump" and is_instance_valid(ring) and ring.Radius > gap - 2.2 and not airborne:
+			if way.begins_with("jump") and is_instance_valid(ring) and ring.Radius > gap - (2.2 if step == 0.0 else 3.6) and not airborne:
 				Input.action_press("jump")
 				airborne = true
 			await physics_frame
 			caught = caught or player.IsSafeFromHits
-		check(caught == (way == "stand"), "%s: %s" % [way, "knocked back" if caught else "not touched"])
+		check(caught == (way in ["stand", "step below"]), "%s: %s" % [way, "knocked back" if caught else "not touched"])
 		check(not is_instance_valid(ring), "%s: the wave ends" % way)
 
 	# His stamp covers him while it is up, then he is open.
@@ -134,6 +138,23 @@ func run() -> void:
 			await physics_frame
 			peak = maxf(peak, player.velocity.y)
 		check(destroyed == (1 if open else 0) and peak > 5.0, "a stomp %s (up at %.1f m/s)" % ["destroys him while he hangs" if open else "bounces off the raised stamp", peak])
+
+	# Bowed over, he is nearly two metres long. The stamp end counts as him, and the air beyond it does not.
+	for spot in [[-1.6, 1], [-2.7, 0], [1.4, 0]]:
+		stamper = await setup(Vector3(0, 0.05, -9))
+		await until(stamper, HANG)
+		player.position = Vector3(0, 2.6, spot[0])
+		player.velocity = Vector3.ZERO
+		await ticks(35)
+		check(destroyed == spot[1], "while he hangs, a stomp %.1f m %s him %s" % [absf(spot[0]), "in front of" if spot[0] < 0 else "behind", "counts" if spot[1] else "misses"])
+	stamper = await setup(Vector3(0, 0.05, -9))
+	await until(stamper, HANG)
+	player.position = Vector3(4, 0.05, -1.5)
+	await ticks(2)
+	var mouth: Vector3 = player.global_position + Vector3.UP * 1.2
+	player.get_node("TongueGrapple").Fire(Vector3(0, 0.6, -1.5), (Vector3(0, 0.6, -1.5) - mouth).normalized())
+	await ticks(45)
+	check(destroyed == 1, "a shot at the planted stamp catches him")
 
 	# Enemy Yard: the pair slam out of step.
 	world.free()

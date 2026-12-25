@@ -356,7 +356,7 @@ Numbers are changed to frog metres and seconds at 10 m/s. All are starting point
 | 4 | **Same crossing, narrower** | 6 m wide, then 4 m, then 2.2 m. Raise the cost of a miss with it | Bob-omb |
 | 5 | **Beat of moving things** | One every 8 to 10 m on a path 5 m wide, three in a row, each with a place to wait | Whomp's |
 | 6 | **Test, then rest** | 3 to 6 s of running per test. A flat, safe place at least 7 m wide after one or two | Hillside, Whomp's |
-| 7 | **Heights that link or lock** | The frog reaches about 10.4 m up (2.1 jump + 1.3 mouth + 7 tongue). Under 8 m apart links two layers; over 12 m keeps them apart. Kicks and high ground add to it | Ricco's stacked layers |
+| 7 | **Heights that link or lock** | The frog reaches about 11.9 m up (2.1 jump + 1.3 mouth + 8.5 tongue). Under 8 m apart links two layers; over 12 m keeps them apart. Kicks and high ground add to it | Ricco's stacked layers |
 | 8 | **Gear points the way** | Planks, boats, booms and coils aim at the next stop. A line of small pickups on each ramp | Ricco, Rusty Bucket |
 | 9 | **Short falls, visible way back** | Back to the failed spot in 10 s or less. In water, a way out in view within 5 s | Praise and complaints: Ricco, Tall Mountain, Click Clock |
 | 10 | **Earn a permanent shortcut** | After the first star, start to final climb in 10 s or less | Bob-omb's gate, Tall Mountain's missing one |
@@ -368,6 +368,22 @@ Numbers are changed to frog metres and seconds at 10 m/s. All are starting point
 Patterns 9 and 10 set our own limits. The games show the problem but not those numbers.
 
 # What this changes in our plans
+
+## How far the camera stands
+
+Distance alone misleads, because a wide view makes the hero smaller. Compare the share of the screen's height he fills: `height / (2 * distance * tan(view angle / 2))`.
+
+| Game and camera | Distance | Hero heights away | View angle | Share of the screen |
+| --- | --- | --- | --- | --- |
+| Super Mario 64, close | 800 units | 5 | 45° | 24% |
+| Super Mario 64, open levels | 1,000 | 6.3 | 45° | 19% |
+| Super Mario 64, zoomed out | 1,200 | 7.5 | 45° | 16% |
+| Super Mario 64, Mario camera zoomed out | 1,400 | 8.8 | 45° | 14% |
+| Ours at first | 5 m | 3.3 | 70° | 21% |
+| Ours before | 7 m | 4.7 | 70° | 15% |
+| **Ours** | **10 m** | **6.7** | **70°** | **11%** |
+
+Read from the fan-decoded source on 24 December 2026: distances and angle in [camera.c](https://github.com/n64decomp/sm64/blob/master/src/game/camera.c), and Mario's 160-unit collision height in [mario.c](https://github.com/n64decomp/sm64/blob/master/src/game/mario.c). The shares are our arithmetic for a hero in the middle of the screen. Banjo-Kazooie's view angle is 40° ([viewport.c](https://github.com/n64decomp/banjo-kazooie/blob/master/src/core1/viewport.c)) and Super Mario Galaxy's default is 45° ([Luma's Workshop](https://lumasworkshop.com/wiki/Cameras)), both narrower than ours. No trustworthy distance was found for Sunshine, Odyssey, Spyro or A Hat in Time.
 
 ## Our level recipe
 
@@ -425,9 +441,9 @@ Heights are above the wharf deck. The water is 4 m below it. The floor is 84 × 
 
 **Before building, settle or test:**
 
-1. **What does harbour water do?** GameDesign has no rule for water. A hit and a checkpoint would work, but swimming out would suit a frog and this route better. **The developer decides.**
+1. **Water:** settled. Falling in returns him to the checkpoint for now; swimming comes later.
 2. **Scale.** Test 10 to 1 against 6 to 1 first, as the design guide says.
-3. **Slick tubs and the hoist.** Slick walls are not built. Without them, one pull reaches the shelf in step 7.
+3. **Slick tubs and the hoist.** Slick walls are built (group `tongue_slick`).
 4. **Skips.** Can a jump and pull from the boat catch the underside of a buoy? By the numbers it can touch one, so they may need to be higher or wet. Also check the 18 m of water beside the plank and the 22 m gap in the boards.
 5. **Flume end.** It stops at 15 m so nobody can climb in from the boot, which allows about 14 m. Check that the drop feels fine.
 6. **Camera** between the tubs, which are 4 m apart, and under the buoys.

@@ -1,6 +1,6 @@
 # Workflow
 
-One developer, two $20 AI plans, ten roles and an orchestrator. The developer decides what is fun and what ships.
+One developer, two $20 AI plans, eleven roles and an orchestrator. The developer decides what is fun and what ships.
 
 The [orchestrator](Studio/orchestrator.md) is the main session. It plans, hands out jobs, checks them and reports. This page covers the roles and the plans.
 
@@ -26,9 +26,10 @@ Each role has one playbook in [Docs/Studio](Studio), used by both tools. The fil
 | [gameplay-programmer](Studio/gameplay-programmer.md) | Build and tune mechanics | Claude |
 | [level-designer](Studio/level-designer.md) | Greybox courses and star routes | Claude |
 | [modeler](Studio/modeler.md) | Character models, textures, clothing, jaw | Claude |
+| [art-director](Studio/art-director.md) | Find and test the overall look | Claude |
 | [artist](Studio/artist.md) | Concepts, scenery, shaders, effects | Claude; Codex for concept images |
 | [animator](Studio/animator.md) | Character clips, blends and timing | Claude |
-| [sound-designer](Studio/sound-designer.md) | Sound list, buses, integration | Claude, from milestone 7 |
+| [sound-designer](Studio/sound-designer.md) | Sound list, buses, integration | Claude; music later |
 | [debugger](Studio/debugger.md) | Find a root cause | Claude; Codex for a second opinion |
 | [code-reviewer](Studio/code-reviewer.md) | Review a diff | Claude; Codex for a second opinion |
 | [docs-keeper](Studio/docs-keeper.md) | Update docs, tidy lessons | Claude |
@@ -46,13 +47,13 @@ To switch, use the [handoff steps](Studio/orchestrator.md#switching-between-clau
 | Agent | Model, effort | Why |
 | --- | --- | --- |
 | modeler | Opus, high | Topology and weights are slow to redo |
-| animator, artist | Opus, medium | Visual judgment plus code or Blender work |
+| animator, artist, art-director | Opus, medium | Visual judgment plus code or Blender work |
 | gameplay-programmer | Opus, medium | Movement code is linked and easy to break |
 | game-designer | Opus, medium | Rules affect everything built afterward |
 | level-designer | Opus, medium; Sonnet for research | Building needs careful spatial reasoning; research is mostly looking and notes |
 | debugger, code-reviewer | Opus, high | A missed cause or bug costs more than extra thinking |
 | docs-keeper | Sonnet, low | Routine edits |
-| sound-designer | Sonnet, medium | Lists and setup until milestone 7 |
+| sound-designer | Sonnet, medium | Lists and setup; effects are built |
 
 Run two agents at once only when they touch different files.
 

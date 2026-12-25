@@ -46,7 +46,13 @@ func walk_to(target: Vector3,label: String,limit := 650):
  clear()
  await frames(18)
  check(player.position.distance_to(target)<1.2,label)
-func jump_to(start: Vector3,target: Vector3,label: String, hold_frames := 2, brake_distance := 0.7):
+# Every press is a full jump, so like a player he eases off the stick to come down on the target.
+func aim_landing(target: Vector3):
+ var away=Vector2(target.x-player.position.x,target.z-player.position.z)
+ var fall: float=maxf(player.velocity.y*player.velocity.y+2.0*player.Gravity*(player.position.y-target.y),0.0)
+ var time: float=maxf((player.velocity.y+sqrt(fall))/player.Gravity,1.0/60.0)
+ movement=away.normalized()*clampf(away.length()/time/player.MoveSpeed,0.0,1.0)
+func jump_to(start: Vector3,target: Vector3,label: String, hold_frames := 2):
  await settle(start)
  var delta=Vector3(target.x-start.x,0,target.z-start.z).normalized()
  player.velocity=delta*8.5
@@ -59,9 +65,7 @@ func jump_to(start: Vector3,target: Vector3,label: String, hold_frames := 2, bra
  var left_ground := false
  var landed := false
  for i in 100:
-  var distance=Vector2(target.x-player.position.x,target.z-player.position.z).length()
-  if distance<brake_distance: movement=Vector2.ZERO
-  elif movement!=Vector2.ZERO: steer(target)
+  aim_landing(target)
   await frames(1)
   left_ground=left_ground or not player.is_on_floor()
   if left_ground and i>10 and player.is_on_floor():
@@ -357,14 +361,14 @@ func run_checks():
  await walk_to(Vector3(-14.5,-1.98,8),"courtyard ramp foot")
  await walk_to(Vector3(0,0,8),"recovery route reconnects with hub")
  await jump_to(Vector3(-7.2,3.05,-22),Vector3(-13,3,-22),"ordinary jump: first island")
- await jump_to(Vector3(-14.2,3.05,-22),Vector3(-20,3.6,-22),"ordinary jump: 3 m gap and +0.6 rise", 4, 1.2)
+ await jump_to(Vector3(-14.2,3.05,-22),Vector3(-20,3.6,-22),"ordinary jump: 3 m gap and +0.6 rise", 4)
  await jump_to(Vector3(-4,6.05,1.8),Vector3(-4,6.8,-.5),"precision lookout rise 1")
  await jump_to(Vector3(-4,6.85,-1.2),Vector3(-4,7.6,-3.5),"precision lookout rise 2")
  await jump_to(Vector3(-4,7.65,-4.2),Vector3(-4,8.4,-6.5),"precision lookout rise 3")
  await jump_to(Vector3(5,3.05,-26.7),Vector3(5,4,-30),"upper spur 1.8 m gap and +1 m rise", 8)
  await jump_to(Vector3(5.7,4.05,-30),Vector3(9,4.7,-30),"upper spur small offset landing")
  await wall_jump()
- await jump_to(Vector3(12.5,7.35,-30),Vector3(16,6,-30),"advanced drop to first safe pad", 2, 1.6)
+ await jump_to(Vector3(12.5,7.35,-30),Vector3(16,6,-30),"advanced drop to first safe pad", 2)
  await jump_to(Vector3(16.5,6.05,-30),Vector3(20,4.5,-27),"advanced diagonal air-control descent")
  await jump_to(Vector3(20.5,4.55,-27),Vector3(24,3,-23),"drop route rejoins middle height")
  await walk_to(Vector3(24,3,-14),"precision spur reconnects to middle terrace")

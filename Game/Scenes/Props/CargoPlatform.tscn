@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CargoPlatform.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="Deck"]
+size = Vector3(4.0, 0.47, 4.0)
+
+[node name="CargoPlatform" type="AnimatableBody3D"]
+script = ExtResource("1")
+Travel = Vector3(0, 0, -9)
+OneWaySeconds = 4.5
+
+[node name="DeckCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.235, 0)
+shape = SubResource("Deck")
+
+[node name="Model" parent="." instance=ExtResource("2")]

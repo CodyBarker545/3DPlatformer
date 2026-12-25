@@ -16,7 +16,8 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
     /// <summary>He gives up when the frog is farther than this.</summary>
     [Export(PropertyHint.Range, "1,30,0.5")] public float LoseRange { get; set; } = 11f;
     [Export(PropertyHint.Range, "0,2,0.05")] public float StartleTime { get; set; } = 0.6f;
-    [Export(PropertyHint.Range, "0,3,0.05")] public float RecoverTime { get; set; } = 0.7f;
+    /// <summary>He stops and laughs this long after bumping the frog, which is a chance to hit him back.</summary>
+    [Export(PropertyHint.Range, "0,3,0.05")] public float RecoverTime { get; set; } = 1.2f;
     /// <summary>How long he keeps coming once something hides the frog.</summary>
     [Export(PropertyHint.Range, "0,10,0.1")] public float ForgetTime { get; set; } = 1.5f;
     [ExportGroup("Movement")]
@@ -30,7 +31,7 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
     [ExportGroup("Hits")]
     [Export(PropertyHint.Range, "0,20,0.5")] public float BumpSpeed { get; set; } = 9f;
     [Export(PropertyHint.Range, "0,20,0.5")] public float BumpLift { get; set; } = 5f;
-    [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounce { get; set; } = 9f;
+    [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounce { get; set; } = 6.5f;
     /// <summary>The bounce when jump is held.</summary>
     [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounceHeld { get; set; } = 12.5f;
 
@@ -111,7 +112,7 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
 
     private bool CanSeePlayer()
     {
-        var query = PhysicsRayQueryParameters3D.Create(GlobalPosition + Vector3.Up * 0.9f,
+        using var query = PhysicsRayQueryParameters3D.Create(GlobalPosition + Vector3.Up * 0.9f,
             _player.GlobalPosition + Vector3.Up * 0.9f, WorldLayer, [_player.GetRid()]);
         return GetWorld3D().DirectSpaceState.IntersectRay(query).Count == 0;
     }
@@ -126,6 +127,9 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
                 break;
             case ClockerBrain.Mood.Startled:
                 Face(toPlayer, 720f * step);
+                break;
+            case ClockerBrain.Mood.Recover:
+                Face(toPlayer, 300f * step); // Laughs right at him.
                 break;
             case ClockerBrain.Mood.Rush:
                 Face(toPlayer, RushTurnRate * step);
@@ -176,7 +180,7 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
     private bool FloorAhead(Vector3 direction)
     {
         Vector3 from = GlobalPosition + direction * 0.7f + Vector3.Up * 0.5f;
-        var query = PhysicsRayQueryParameters3D.Create(from, from + Vector3.Down * 1.2f, WorldLayer, [_player.GetRid()]);
+        using var query = PhysicsRayQueryParameters3D.Create(from, from + Vector3.Down * 1.2f, WorldLayer, [_player.GetRid()]);
         return GetWorld3D().DirectSpaceState.IntersectRay(query).Count > 0;
     }
 
@@ -210,7 +214,7 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
     private void BeStomped()
     {
         WasStomped = true;
-        _player.BounceUp(_player.WantsHighBounce ? StompBounceHeld : StompBounce);
+        _player.BounceOff(StompBounce, StompBounceHeld);
         Velocity = Vector3.Zero;
         StartDying(StompDeathDelay);
     }
@@ -240,7 +244,7 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
 
     private void BlowUp()
     {
-        RobotTally.Add();
+        RobotTally.Add(this);
         EmitSignal(SignalName.Destroyed);
         QueueFree();
     }

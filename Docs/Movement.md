@@ -12,7 +12,7 @@
 - Press Space again during airborne wall contact to jump up and away from the wall. Space also buffers briefly before contact. The wall jump ends long jumps and active tongue pulls, then briefly locks steering. See [Wall kick](#wall-kick) for steering afterwards.
 - If Shift and Space are pressed together at valid slide-entry speed, slide entry happens first and the player long-jumps. If Shift is released together with Space during a slide, release exits the slide first and Space performs a normal jump.
 
-Shift is assigned to crouch/slide. The earlier dash request was interrupted before implementation; there is no dash binding or dash mechanic. No ledge-grab mechanic was found.
+Shift is crouch and slide. The air dash (Tab) and ledge grab are also built, but this page does not describe them yet.
 
 ## New exported settings
 
@@ -35,11 +35,14 @@ All settings are exposed on PlayerController.
 | WallJumpKeptSpeed | 8 m/s | Most speed along the wall that a kick keeps |
 | WallKickBraking | 55 m/s² | How hard he can slow his flight away from a kicked wall |
 | WallReturnAcceleration | 8 m/s² | Once stopped, how hard he can head back to that wall |
-| HideBodyDistance (camera) | 1 m | Closer to his body than this, only his shadow is drawn; 0 turns it off |
+| Distance (camera) | 10 m | How far behind him it stands in the open. Was 5 m; the developer tried 6.5, then 7, and chose 10 after playing with it, on 24 December 2026 ([compared](Images/camera-distance.jpg)). He fills 11% of the screen's height; Mario 64's hero fills 14 to 24% ([other games](LevelResearch.md#how-far-the-camera-stands)) |
+| HideBodyDistance (camera) | 0.55 m | Closer to his body or hat than this, only his shadow is drawn; 0 turns it off |
+| EaseOut, EaseOutDelay (camera) | 2.5, 0.2 s | How fast it drifts back out, and how long it waits first. Lower EaseOut is calmer. It never drifts faster than 12 m/s |
+| FadeRadius (camera) | 0.8 m | How wide a hole is cleared in flags, nets and the like when they hide him |
 
 The long jump has an ideal apex of **0.93 m**, same-height airtime of **0.59 s**, and range of **10.1 m**, including faster gravity on descent. Tapping Space gives the full low arc. An undirected jump from a stationary crouch uses the normal jump.
 
-Current normal tuning is preserved: MoveSpeed 10, Acceleration 55, Deceleration 65, JumpVelocity 10, Gravity 24, TurnSpeed 16, AirAcceleration 55. Wall jumps start at 12.5 m/s upward and 9 m/s outward. Their control lock, recontact cooldown, wall-angle limit and input buffer are adjustable under **Wall Jump** on PlayerController.
+Current normal tuning is preserved: MoveSpeed 10, Acceleration 55, Deceleration 65, JumpVelocity 10, JumpCutMultiplier 1 (every press is a full 2.08 m jump; 0.5 would make a tap a small hop), Gravity 24, TurnSpeed 16, AirAcceleration 55. Wall jumps start at 12.5 m/s upward and 9 m/s outward. Their control lock, recontact cooldown, wall-angle limit and input buffer are adjustable under **Wall Jump** on PlayerController.
 
 ## Wall kick
 
@@ -49,6 +52,41 @@ After a kick, steering along or away from the wall is normal and he can brake, b
 - A dash back can still reach a ledge on that wall.
 - Two facing walls climb as before. Touching the side wall of an inside corner counts as a different wall.
 - Keep WallKickBraking at 45 or more. At 36 he overshoots the top of the 6 m wide shaft in the tutorial, and at 28 the narrower finale shaft too.
+
+## Tongue swing
+
+Shoot a `SwingHook` and the tongue sticks; nothing is held. He swings under it by himself, and Space lets go. Rules are in `TongueSwing.cs`, the connection in `PlayerController.Swing.cs`. All values are under **Tongue Swing** in F1.
+
+| Parameter | Value | Purpose |
+| --- | --- | --- |
+| AirShots (tongue) | 1 | Shots each time he is in the air. Given back by landing, a ledge, a wall kick, a hook or an enemy; a pull to a wall uses it. 0 takes the limit off |
+| SwingLength | 6.5 m | A shot from closer lets out to this, once per swing, and the drop turns into speed. Not when a floor is just below or after a wall. 2 leaves the tongue as it was shot |
+| SwingLetOutSpeed | 12 m/s | How fast it lets out |
+| SwingGravity | 28 m/s² | Higher crosses faster |
+| SwingRestAngle | 55° | Size a slow swing builds up to and keeps while he waits |
+| SwingAssist | 30 m/s² | How hard a slow swing is helped, only in the lower half |
+| SwingMaximumAngle | 80° | Even the fastest swing turns back here |
+| SwingMaximumSpeed | 19 m/s | Gravity never takes him past this |
+| SwingCatchTime | 0.07 s | How fast his flight bends into the arc. All his speed is kept |
+| SwingStraighten | 2 | How fast a sideways wobble settles |
+| SwingFloorClearance | 0.5 m | The tongue shortens by itself so his feet clear the floor under the hook |
+| SwingReleaseLift | 3 m/s | Upward help when he lets go |
+| SwingReleaseMinimumRise | 6 m/s | He always leaves going up at least this fast |
+| SwingFlightDrag | 3 m/s² | How slowly speed above his run fades until he lands or dashes |
+
+Measured with a hook 7 m over the deck and 5 m past its edge. `SwingBench.gd` prints the whole table.
+
+| Entry | Speed at the catch, at the bottom | Let go at | After | Flies | Lands past the edge |
+| --- | --- | --- | --- | --- | --- |
+| Standing jump | 5.2, 12.7 | 0° / 41° / 57° | 0.62 / 1.02 / 1.43 s | 5.2 / 7.7 / 6.1 m | 10.6 / 17.1 / 16.4 m |
+| Running jump | 11.8, 16.4 | 2° / 42° / 75° | 0.28 / 0.57 / 1.02 s | 6.8 / 10.3 / 7.4 m | 12.6 / 19.9 / 18.7 m |
+| Long jump | 17.7, 18.9 | 2° / 41° / 76° | 0.18 / 0.40 / 0.70 s | 9.3 / 12.8 / 8.7 m | 15.1 / 22.0 / 19.2 m |
+
+- **Ways it ends:** Space, landing, a hit, a respawn, or the hook disappearing. A wall throws him back a little and the swing goes on.
+- **A moving hook** carries him, and he leaves with its speed.
+- Aim help is the same 5° as for enemies.
+- The dash does nothing while he swings. It is ready again when he lets go.
+- Checks: `TongueSwingTests.cs`, `SwingRuntimeCheck.gd`, `SwingYardCheck.gd`.
 
 ## Slopes
 
@@ -68,7 +106,12 @@ On the ground, leftover upward speed is dropped each tick. Godot refuses to snap
 
 ## Camera
 
-With a wall close behind him the camera sits about 0.3 m from his center, inside the model. ThirdPersonCamera then draws only his shadow, and shows him again 0.2 m further out than HideBodyDistance. The tongue stays visible.
+The mouse turns the arm at once. Only the distance is eased (`CameraBoom`):
+
+- **Solid things:** it moves in at once, waits, then drifts back out. Near the floor it slides along the boards instead of coming close, so he can look up.
+- **A wall right behind him:** it rises a little to look over his hat. If it is still too close, only his shadow is drawn. The tongue stays visible. In a tight corner that is accepted.
+- **Things without collision** (flags, nets, the anchor's flukes, the squeezebox): `SeeThrough` clears only the part between camera and frog, with a smooth fade. It lists them once as the level loads.
+- **After a fall, R or a defeat** it faces the way on: the checkpoint's `WayOn` marker if it has one, else the next checkpoint. Touching a checkpoint never turns it.
 
 ## Tuning menu
 
@@ -76,7 +119,7 @@ Press **F1** in any level to change movement while playing. Debug builds only.
 
 - It lists every exported number on the player, tongue and camera, so a new export appears by itself. Animation-only groups can be hidden with `HiddenGroups`.
 - The top shows how far each move goes with the current values. `MovementReach.cs` runs the real movement rules, and matched the measured player to within 5 cm.
-- **Tongue length** buttons set the range in frog lengths of 1.5 m: 0.5x, 1x, 2x, 3x, 5x and the normal 7 m.
+- **Tongue length** buttons set the range in frog lengths of 1.5 m: 0.5x, 1x, 2x, 3x, 5x and the normal 8.5 m.
 - Click the game to play with the menu open, and press Esc to get the mouse back.
 - **Save** keeps one set of changes on this computer and **Load saved** brings it back. Changes also survive a level reload, but not closing the game.
 - **Copy changes** lists old and new values. The menu never edits the project: make a value permanent in the script or scene, then rerun the checks.
@@ -99,7 +142,7 @@ CrouchEnter takes one sixth of a second. CrouchIdle holds its final pose and Cro
 - `Tests/Player/CrouchSlideLongJumpTests.cs`: 18 new xUnit cases.
 - `Game/Tests/MovementRuntimeCheck.gd` and `.tscn`: opt-in runtime checks with the real player, input map, floor collision and physics. They do not alter the project's main scene.
 - `Tests/Player/WallKickAndSlopeTests.cs`: wall return, slope launch and leftover upward speed.
-- `Game/Tests/WallJumpRuntimeCheck.gd`, `SlopeSlideRuntimeCheck.gd`, `CameraHideRuntimeCheck.gd`: the same with real input.
+- `Game/Tests/WallJumpRuntimeCheck.gd`, `SlopeSlideRuntimeCheck.gd`, `CameraHideRuntimeCheck.gd`, `CameraRuntimeCheck.gd`: the same with real input.
 - `Docs/Movement.md`: this handoff.
 
 ## Verification
@@ -108,7 +151,7 @@ CrouchEnter takes one sixth of a second. CrouchIdle holds its final pose and Cro
 - `dotnet test Tests/Platformer.Tests.csproj --no-restore --disable-build-servers`: **85 passed, 0 failed, 0 skipped**. The sandboxed test runner stalled; running outside the sandbox completed successfully.
 - Godot MCP ran `res://Tests/MovementRuntimeCheck.tscn` in Godot **4.7.2 Mono**. The Godot log reported **MOVEMENT RUNTIME CHECK PASSED**, with no errors. This checks the physical Left Shift mapping, stationary crouch, running, slide entry/deceleration, long-jump launch velocities, airborne facing, landing recovery and sliding off a ledge. The test exits automatically.
 
-Manual playtesting is still needed for the subjective feel of slide friction, steering and jump range. This implementation is ready for review; animation work is intentionally deferred.
+Manual playtesting is still needed for the subjective feel of slide friction, steering and jump range.
 
 ## Midair directional control
 

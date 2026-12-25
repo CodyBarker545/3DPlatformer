@@ -12,6 +12,7 @@ public partial class StamperView : Node3D
     private const float PressCarried = 14f;
     private const float BowedBody = 80f;
     private const float FlatBody = 98f;
+    private const float Hops = 4f;
     private const float LegsDangling = -20f;
     /// <summary>How long he stays bowed over the stamp before his legs fly up.</summary>
     private const float SmackTime = 0.13f;
@@ -34,6 +35,7 @@ public partial class StamperView : Node3D
     public override void _Ready()
     {
         _stamper = GetParent<Stamper>();
+        Ink.Outline(this);
         _body = GetNode<Node3D>("Model/Body");
         _press = GetNode<Node3D>("Model/Press");
         _leftLeg = _body.GetNode<Node3D>("LeftLeg");
@@ -55,6 +57,7 @@ public partial class StamperView : Node3D
 
         float t = _stamper.Progress;
         float press = PressCarried, tilt = 0f, roll = 0f, squash = 0f, lift = 0f, kick = 0f, legs = 0f, stretch = 1f;
+        float hop = 0f, hoist = 0f;
         bool planted = false;
         Vector3 shoulders = _standing;
         switch (_stamper.Mood)
@@ -97,7 +100,7 @@ public partial class StamperView : Node3D
                 // The force runs back through him: his legs whip up past flat, then settle and dangle.
                 tilt = Mathf.Lerp(FlatBody, BowedBody, Mathf.Exp(-9f * seconds));
                 legs = Mathf.Lerp(LegsDangling, -BowedBody, Mathf.Exp(-6f * seconds) * Mathf.Cos(seconds * 15f));
-                kick = 24f * Mathf.SmoothStep(0.2f, 0.45f, seconds);
+                kick = (_stamper.IsCrowing ? 46f : 24f) * Mathf.SmoothStep(0.2f, 0.45f, seconds); // Gleeful if it got the frog.
                 break;
             case StamperBrain.Mood.Drop:
                 float fall = t * t;
@@ -106,6 +109,20 @@ public partial class StamperView : Node3D
                 shoulders = PlantedShoulders.Lerp(_standing, fall) + Vector3.Up * (0.25f * Mathf.Sin(Mathf.Pi * t));
                 lift = HangLift * (1f - fall);
                 legs = LegsDangling * (1f - fall);
+                break;
+            case StamperBrain.Mood.Rest when _stamper.IsCrowing:
+                // Jumps from foot to foot, hoisting the stamp like a trophy.
+                float show = Mathf.SmoothStep(0f, 0.1f, t) * (1f - Mathf.SmoothStep(0.86f, 1f, t));
+                float beat = t * Hops * Mathf.Pi;
+                float up = Mathf.Abs(Mathf.Sin(beat));
+                hop = 0.34f * up * show;
+                hoist = (0.35f + 0.25f * up) * show;
+                press = PressCarried - 24f * show;
+                roll = Mathf.Sin(beat) * 13f * show;
+                tilt = -9f * show;
+                squash = 0.2f * Mathf.Pow(1f - up, 4f) * show;
+                legs = 9f * show;
+                kick = 26f * show * up;
                 break;
             case StamperBrain.Mood.Rest:
                 // Lands with a squash, then sways, dizzy.
@@ -126,7 +143,8 @@ public partial class StamperView : Node3D
 
         BodyTilt = tilt;
         press += Mathf.Sin(_time * 60f) * 7f * _blocked;
-        _press.Position = shoulders;
+        Position = Vector3.Up * hop;
+        _press.Position = shoulders + Vector3.Up * hoist;
         _press.RotationDegrees = new Vector3(press, 0f, 0f);
         _body.Position = shoulders + Vector3.Up * lift;
         _body.RotationDegrees = new Vector3(tilt, 0f, 0f);

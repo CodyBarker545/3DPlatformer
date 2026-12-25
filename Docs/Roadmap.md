@@ -1,75 +1,51 @@
 # Roadmap
 
-Milestones are finished when their exit test passes, not on a date. Work on one at a time. Sized for a part-time developer using free tools.
+What we are building and what comes after. Milestones are finished when their exit test passes, not on a date. Rewritten 23 December 2026 with the developer, because the old order no longer matched the work.
 
-## Now: 0. Solid ground
+**How we pick work:** follow the fun. The developer brings what excites him that day, and the orchestrator keeps this page true around it. A swap is fine; losing track is not, so anything set aside goes under **Set aside**.
 
-- [x] Commit the work in progress: Tongue Gauntlet, art direction, level concepts, studio setup.
-- [x] Fix the playground check's 7 failures. A stray cube blocked the path north from the hub.
-- [ ] Add gamepad bindings. The input map has only keyboard and mouse today, and the tongue needs stick aiming tested early.
-- [ ] Bring `Movement.md` up to date with the air dash, ledge grab, wall slide and current values.
+## Now: the big playground
 
-**Exit:** `python Tools/run_checks.py` passes fully, and the playground can be finished with a gamepad.
+Back to how the game feels. One big, cool greybox place holding every move and many platforming challenges, where new ideas get worked out. The [challenge](ChallengeCourses.md) and [retro](RetroChallenges.md) levels taught us the most, so it grows from what was fun there.
 
-### Known check failures
+1. [ ] **Tongue swinging.** Built 24 December 2026 in `SwingYard.tscn`, waits for the developer to play it. **Must be in.** Rules are in [GameDesign](GameDesign.md), "Swing hooks".
+2. [ ] **Healing.** A pickup and enemy drops, both built 24 December 2026; play both and keep what works.
+3. [ ] **Enemy spawn menu.** Built 24 December 2026 as F4, waits for the developer to try it. Also goes to stations and compares the ways to heal.
+4. [ ] **The place itself,** built and checked 24 December 2026 as [BigPlayground](BigPlayground.md), waits for the developer to play it: swinging, walls, enemies, moving things and speed, each easy to hard.
 
-One engine check, since 22 December 2026. It needs changes to the developer's own `test_level.tscn`:
+**Exit:** the developer messes around in it for ten minutes without being asked to, and swinging for its own sake is fun for five.
 
-- `PlaygroundTraversalCheck`: Sluice Crossing needs a 12 m tongue, and the normal length is now 7 m. The check stops there, so the rest of that course is untested. Also, the optional plinth was reached by kicking off it and steering back. It can still be reached with a jump and ledge grab.
+## Beside it
 
-Everything else passes.
+- **[Feel issues](FeelIssues.md):** twelve things that get in the way of the fun, worst first. The camera and the facing after a fall are built and wait for a playtest.
+- **Lobster boss:** the harder version is built and waits for a playtest. His 3D model is being made at 16 m; then the round 2 climb, then the model goes into the fight. See [BossLobster](BossLobster.md).
+- **Effects:** the first four are liked and need improving. See [Effects](Effects.md).
 
-## 1. Tongue surfaces
+## Next
 
-- [ ] Let the target decide what the tongue does ([Technology](Technology.md), "Tongue targets").
-- [x] Slick walls: the tongue slips off. Their own sound and look are still to do.
-- [ ] Reticle feedback for attach, bounce and out of range.
-- [ ] A greybox course that mixes slick and ordinary walls.
+- **Tongue surfaces:** a sound and look for slick walls. No crosshair feedback (tried and dropped).
+- **Gamepad:** a control plan, then stick aiming.
+- **Star loop:** a small overworld with a way into a level and back, a count, one door, save and load, pause menu.
+- **Greybox verdict:** at least three people play without help. Keep, change or cut each mechanic.
 
-**Exit:** a first-time player can tell slick from ordinary walls without being told.
+## Set aside
 
-## 2. Swing hooks
+- Wharf art: sunny water, the cel shaded looks, and the gaps in [WhatsMissing](Art/WhatsMissing.md).
+- Bell checkpoint and jam jar in 3D, bouncy things, breakable crates.
+- Music, swimming, explosions, hurt and defeat animations.
+- First polished level, then more zones.
 
-- [ ] Swing, pump, release with momentum.
-- [ ] Chain swing to pull, wall kick and air dash.
-- [ ] A greybox swing course with a safe practice hook first.
+**Squeezebox celebration:** when he wakes a squeezebox, he pulls out the ugly stick and plays along to a short jingle.
+- A celebration clip that starts from the ugly stick idle he already has, 3 to 4 s, and skippable so it never slows a replay.
+- The squeezebox opens and closes in time with the tune. It can already squeeze: set `open` through `LanternReward.cs`.
+- One original jingle for accordion and ugly stick. Nothing from `SourceAssets/Music`.
+- Decide then: does the camera turn to face him, and does each level get its own tune?
 
-**Exit:** swinging for its own sake is fun for five minutes.
+## Known check failures
 
-## 3. Tongue combat
-
-- [ ] Three-hit health with 1.5 s of safety after a hit. Falls cost one hit.
-- [ ] Defeat: return to the checkpoint, refill health, reset nearby enemies, keep stars.
-- [ ] Two ways to heal: a pickup and enemy drops. Playtest both.
-- [ ] One small enemy: hit, knockback, defeat. Built early as the greybox Clocker, to settle tongue length; not yet played.
-- [ ] One large enemy: stun, zip in, finish.
-- [ ] An arena that uses movement as well as aiming.
-
-**Exit:** fighting while moving works better than standing still and shooting.
-
-## 4. Star loop
-
-- [ ] A small greybox overworld with one entrance that loads a level and returns the frog to the same spot.
-- [ ] Unique stars, a star count, and one door that needs stars.
-- [ ] Save and load, with unit tests for the rules.
-- [ ] Pause menu and return to the start.
-
-**Exit:** collect stars, quit, reopen, and the door is still open.
-
-## 5. Greybox verdict
-
-- [ ] One greybox level using every mechanic, with at least four stars. Started: the [wharf](WharfLevel.md), one star so far.
-- [ ] Watch at least three people play without helping them. Write down where they get lost or stop having fun.
-
-**Exit:** a clear decision to continue, change or cut each mechanic.
-
-## Later
-
-- **6. Style test:** one small wharf corner in the final look. See [StyleTest](Art/StyleTest.md).
-- **7. Sound start:** movement and tongue sounds, one piece of zone music.
-- **8. First polished level:** premise settled, final art, sound, enemies and stars.
-- **9. More zones:** plan the number from how long the first one took.
+- `PlaygroundTraversalCheck`: Sluice Crossing needs a 12 m tongue, and the normal length is 8.5 m. The check stops there, so the rest of that course is untested. On the upper spur he also grabs the tall plinth from the small offset landing, and the plinth itself needs a jump and ledge grab since wall kicks steer back less. It needs changes to the developer's own `test_level.tscn`.
+- `RetroChallengesACheck`: in `Retro6_TickTockClock.tscn`, two swinging bobs lost their `SwingDegrees` (40 on `B1/Bob`, 24 on `B3/Bob`).
 
 ## Not now
 
-Shops, upgrades, bosses, cutscenes, extra characters, other platforms, multiplayer. Move one up only by recording it in [Decisions](Decisions.md).
+Shops, upgrades, more bosses (the [lobster](BossLobster.md) was moved up on 23 December 2026), cutscenes, extra characters, other platforms, multiplayer. Move one up only by recording it in [Decisions](Decisions.md).

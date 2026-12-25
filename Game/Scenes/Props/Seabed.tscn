@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Seabed.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/WaterWeb.png" id="web"]
+
+[sub_resource type="ShaderMaterial" id="Sand"]
+shader = ExtResource("1")
+shader_parameter/web = ExtResource("web")
+
+[sub_resource type="PlaneMesh" id="Floor"]
+material = SubResource("Sand")
+size = Vector2(320, 320)
+subdivide_width = 79
+subdivide_depth = 79
+
+[node name="Seabed" type="MeshInstance3D"]
+position = Vector3(42, -12, 40)
+cast_shadow = 0
+extra_cull_margin = 16.0
+mesh = SubResource("Floor")

@@ -3,6 +3,9 @@ using Godot;
 /// <summary>A low ring that spreads over the ground and knocks the frog back unless he is above it. Walls shelter him.</summary>
 public partial class ShockWave : Node3D
 {
+    /// <summary>It knocked the frog back. The robot who made it listens, so only he shows off.</summary>
+    [Signal] public delegate void HitPlayerEventHandler();
+
     [Export] public float Speed { get; set; } = 9f;
     [Export] public float Reach { get; set; } = 9f;
     [Export] public float Height { get; set; } = 0.5f;
@@ -31,8 +34,9 @@ public partial class ShockWave : Node3D
         {
             Vector3 offset = player.GlobalPosition - GlobalPosition;
             Vector3 flat = new(offset.X, 0f, offset.Z);
-            if (StamperBrain.WaveCatches(before, Radius, flat.Length(), offset.Y, Height) && !IsSheltered(player))
-                player.KnockBack(flat.Normalized() * PushSpeed + Vector3.Up * PushLift);
+            if (StamperBrain.WaveCatches(before, Radius, flat.Length(), offset.Y, Height) && !IsSheltered(player)
+                && player.KnockBack(flat.Normalized() * PushSpeed + Vector3.Up * PushLift))
+                EmitSignal(SignalName.HitPlayer);
         }
         if (Radius >= Reach)
             QueueFree();
@@ -42,8 +46,11 @@ public partial class ShockWave : Node3D
 
     private bool IsSheltered(PlayerController player)
     {
-        Vector3 up = Vector3.Up * 0.3f;
-        var query = PhysicsRayQueryParameters3D.Create(GlobalPosition + up, player.GlobalPosition + up, WorldLayer, [player.GetRid()]);
+        // Level with the ring when he stands below it, or the edge of the wave's own floor would count as a wall.
+        Vector3 from = GlobalPosition + Vector3.Up * 0.3f;
+        Vector3 to = player.GlobalPosition;
+        to.Y = Mathf.Max(to.Y + 0.3f, from.Y);
+        using var query = PhysicsRayQueryParameters3D.Create(from, to, WorldLayer, [player.GetRid()]);
         return GetWorld3D().DirectSpaceState.IntersectRay(query).Count > 0;
     }
 

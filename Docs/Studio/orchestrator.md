@@ -30,7 +30,7 @@ Skip a stage that doesn't apply. Don't start one until the stage before it has p
 | 2. Greybox | level-designer or gameplay-programmer | It can be finished with plain shapes, and checks pass |
 | 3. **Developer plays it** | — | The developer says keep, change or drop |
 | 4. Art and animation | modeler, artist, animator | It looks right in Godot from the gameplay camera, and the route still works |
-| 5. Sound | sound-designer | From milestone 7 only |
+| 5. Sound | sound-designer | Effects when asked (started 22 December); music later |
 | 6. Review | code-reviewer, for gameplay code | Real problems are fixed |
 | 7. **Developer plays it again** | — | Approved |
 

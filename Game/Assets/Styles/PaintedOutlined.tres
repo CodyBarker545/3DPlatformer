@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LookStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Styles/LookStyle.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Title = "Painted, outlined characters"
+InkOff = true
+OutlineFrog = 3.4
+OutlineRobots = 1.8

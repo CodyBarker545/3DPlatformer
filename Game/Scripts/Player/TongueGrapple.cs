@@ -6,14 +6,19 @@ public partial class TongueGrapple : Node3D
     [Signal] public delegate void SlippedOffEventHandler();
     /// <summary>The tongue is back in his mouth. A reset does not raise this.</summary>
     [Signal] public delegate void ReturnedEventHandler();
+    /// <summary>The tip met something, at this point and facing. Held is false when it slips off or is blocked.</summary>
+    [Signal] public delegate void StruckEventHandler(Vector3 at, Vector3 normal, Node3D what, bool held);
 
-    [Export(PropertyHint.Range, "0.5,30,0.25")] public float Range { get; set; } = 7f;
+    [Export(PropertyHint.Range, "0.5,30,0.25")] public float Range { get; set; } = 8.5f;
     [Export(PropertyHint.Range, "1,120,1")] public float ExtensionSpeed { get; set; } = 70f;
     [Export(PropertyHint.Range, "1,120,1")] public float RetractionSpeed { get; set; } = 85f;
     [Export(PropertyHint.Range, "1,40,1")] public float PullSpeed { get; set; } = 20f;
     [Export(PropertyHint.Range, "0.1,3,0.05")] public float PullTimeout { get; set; } = 1.2f;
-    /// <summary>How far off an enemy the reticle may be and still hit it, in degrees. 0 turns the help off.</summary>
+    /// <summary>How far off an enemy the reticle may be and still hit it, in degrees. Swing hooks get the same help. 0 turns the help off.</summary>
     [Export(PropertyHint.Range, "0,15,0.5")] public float AimHelp { get; set; } = 5f;
+    /// <summary>Shots he gets each time he is in the air. Landing, a ledge, a wall kick, a swing or an enemy gives them back.
+    /// Being pulled to a wall uses one, even from the ground. 0 takes the limit off.</summary>
+    [Export(PropertyHint.Range, "0,5,1")] public float AirShots { get; set; } = 1f;
     [Export(PropertyHint.Layers3DPhysics)] public uint SurfaceMask { get; set; } = uint.MaxValue;
 
     private enum Phase { Ready, Extending, Attached, Retracting }
@@ -43,14 +48,24 @@ public partial class TongueGrapple : Node3D
     private Vector3 _contactPoint;
     private Vector3 _contactNormal;
     private Vector3 _surfaceNormal = Vector3.Up;
+    private int _airShotsUsed;
     private float _pullTime;
     private float _stallTime;
+    private float _lastDistance; // From the end of the pull, a tick ago.
 
     public bool CanFire => _phase == Phase.Ready;
+    /// <summary>False once he has used his shot in the air and has not earned it back.</summary>
+    public bool HasShot => AirShots <= 0f || _airShotsUsed < AirShots;
+    /// <summary>Counts tries with no shot left, so sound and pose can answer each one.</summary>
+    public int EmptyCount { get; private set; }
     public bool IsExtending => _phase == Phase.Extending;
     public bool IsAttached => _phase == Phase.Attached;
     /// <summary>The enemy he is zipping to, or null.</summary>
     public ITongueTarget Catch { get; private set; }
+    /// <summary>The hook he is swinging under, or null.</summary>
+    public SwingHook Hook { get; private set; }
+    /// <summary>On its way home from a hook he let go of.</summary>
+    public bool IsLeavingHook { get; private set; }
     public Vector3 Tip => _tip;
     /// <summary>Counts shots, so the body pose can react to each one.</summary>
     public int ShotCount { get; private set; }
@@ -94,20 +109,20 @@ public partial class TongueGrapple : Node3D
         _shotQuery.To = _shotQuery.From + camera.ProjectRayNormal(screenPoint) * aimDistance;
         _shotQuery.CollisionMask = SurfaceMask;
         var hit = _player.GetWorld3D().DirectSpaceState.IntersectRay(_shotQuery);
-        if (hit.Count > 0 && hit["collider"].AsGodotObject() is ITongueTarget)
+        if (hit.Count > 0 && hit["collider"].AsGodotObject() is ITongueTarget or SwingHook)
             return hit["position"].AsVector3();
         Vector3 aimPoint = hit.Count > 0 ? hit["position"].AsVector3() : _shotQuery.To;
-        return NearestEnemy(_shotQuery.From, camera.ProjectRayNormal(screenPoint)) ?? aimPoint;
+        return NearestTarget(_shotQuery.From, camera.ProjectRayNormal(screenPoint)) ?? aimPoint;
     }
 
-    // The enemy closest to the reticle, if it is close enough, in reach and in plain sight of his mouth.
-    private Vector3? NearestEnemy(Vector3 eye, Vector3 look)
+    // The enemy or swing hook closest to the reticle, if it is close enough, in reach and in plain sight of his mouth.
+    private Vector3? NearestTarget(Vector3 eye, Vector3 look)
     {
         if (AimHelp <= 0f)
             return null;
         var space = _player.GetWorld3D().DirectSpaceState;
         Vector3 mouth = ShotOrigin;
-        var around = new PhysicsShapeQueryParameters3D
+        using var around = new PhysicsShapeQueryParameters3D
         {
             Shape = new SphereShape3D { Radius = Range }, Transform = new Transform3D(Basis.Identity, mouth),
             CollisionMask = SurfaceMask, Exclude = [_player.GetRid()]
@@ -116,9 +131,10 @@ public partial class TongueGrapple : Node3D
         float closest = Mathf.DegToRad(AimHelp);
         foreach (var found in space.IntersectShape(around, 128))
         {
-            if (found["collider"].AsGodotObject() is not (ITongueTarget target and Node3D enemy))
+            if (found["collider"].AsGodotObject() is not (Node3D enemy and (ITongueTarget or SwingHook)))
                 continue;
-            Vector3 middle = (enemy.GlobalPosition + target.TonguePerch) * 0.5f;
+            Vector3 middle = enemy is ITongueTarget target
+                ? (enemy.GlobalPosition + target.TonguePerch) * 0.5f : enemy.GlobalPosition;
             float angle = look.AngleTo(middle - eye);
             if (angle >= closest || mouth.DistanceTo(middle) > Range)
                 continue;
@@ -133,13 +149,23 @@ public partial class TongueGrapple : Node3D
         return best;
     }
 
-    private Vector2 ReticleScreenPoint => _reticle.GetGlobalTransformWithCanvas() * (_reticle.Size * 0.5f);
+    public Vector2 ReticleScreenPoint => _reticle.GetGlobalTransformWithCanvas() * (_reticle.Size * 0.5f);
 
     public void FireAtReticle(Vector3 aimPoint, Camera3D camera) =>
         Fire(aimPoint, camera.ProjectRayNormal(ReticleScreenPoint));
 
+    /// <summary>Gives back his shot in the air.</summary>
+    public void Recharge() => _airShotsUsed = 0;
+
     public void Fire(Vector3 aimPoint, Vector3 cameraForward)
     {
+        if (!HasShot)
+        {
+            EmptyCount++;
+            return;
+        }
+        if (!_player.IsOnFloor())
+            _airShotsUsed++;
         _tip = ShotOrigin;
         // Pressed against a wall, the mouth sits just inside it and a ray from there would pass
         // through. Start from the body so a hugged wall still blocks the shot.
@@ -162,6 +188,13 @@ public partial class TongueGrapple : Node3D
 
     public void Advance(float delta)
     {
+        if (Hook != null)
+        {
+            if (IsInstanceValid(Hook) && Hook.IsInsideTree())
+                _tip = Hook.GlobalPosition;
+            else
+                Retract();
+        }
         if (_phase == Phase.Extending)
             Extend(delta);
         else if (_phase == Phase.Retracting)
@@ -171,6 +204,7 @@ public partial class TongueGrapple : Node3D
             if (_tip == mouth)
             {
                 _phase = Phase.Ready;
+                IsLeavingHook = false;
                 EmitSignal(SignalName.Returned);
             }
         }
@@ -193,17 +227,31 @@ public partial class TongueGrapple : Node3D
         }
 
         _tip = hit["position"].AsVector3();
+        Vector3 at = _tip, normal = hit["normal"].AsVector3();
+        var what = hit["collider"].AsGodotObject() as Node3D;
         if (hit["collider"].AsGodotObject() is ITongueTarget target)
         {
             if (!target.TakeTongueHit(_shotDirection))
             {
                 EmitSignal(SignalName.SlippedOff);
                 Retract();
+                EmitSignal(SignalName.Struck, at, normal, what, false);
                 return;
             }
             Catch = target;
+            Recharge();
             _pullTime = _stallTime = 0f;
             _phase = Phase.Attached;
+            EmitSignal(SignalName.Struck, at, normal, what, true);
+            return;
+        }
+
+        if (what is SwingHook hook)
+        {
+            Hook = hook;
+            _tip = hook.GlobalPosition;
+            _phase = Phase.Attached;
+            EmitSignal(SignalName.Struck, at, normal, what, true);
             return;
         }
 
@@ -211,6 +259,7 @@ public partial class TongueGrapple : Node3D
         {
             EmitSignal(SignalName.SlippedOff);
             Retract();
+            EmitSignal(SignalName.Struck, at, normal, what, false);
             return;
         }
 
@@ -223,9 +272,12 @@ public partial class TongueGrapple : Node3D
             _contactNormal = _surface.GlobalBasis.Transposed() * _contactNormal;
         }
 
+        _airShotsUsed = Mathf.Max(_airShotsUsed, 1);
         _pullTime = 0f;
         _stallTime = 0f;
+        _lastDistance = float.PositiveInfinity;
         _phase = Phase.Attached;
+        EmitSignal(SignalName.Struck, at, normal, what, true);
     }
 
     public bool TryGetPullVelocity(float delta, float maximumWallNormalY, out Vector3 velocity)
@@ -259,8 +311,12 @@ public partial class TongueGrapple : Node3D
         Vector3 offset = destination - _bodyShape.GlobalPosition;
         PullOffset = offset;
         PullRemaining = Mathf.Max(0f, offset.Length() - PullSpeed * delta);
-        if ((!pullToWall && offset.LengthSquared() <= ArrivalDistance * ArrivalDistance) || _pullTime >= PullTimeout)
+        bool arrived = !pullToWall && offset.LengthSquared() <= ArrivalDistance * ArrivalDistance;
+        if (arrived || _pullTime >= PullTimeout)
         {
+            // Being set down on top of something is a landing, a moment before his feet touch.
+            if (arrived && normal.Y > 0f)
+                Recharge();
             Retract();
             return false;
         }
@@ -290,8 +346,17 @@ public partial class TongueGrapple : Node3D
     public bool FinishPullStep(float delta, Vector3 requestedMove, Vector3 actualMove)
     {
         _pullTime += delta;
-        float progress = actualMove.Dot(requestedMove.Normalized());
-        _stallTime = progress < requestedMove.Length() * 0.1f ? _stallTime + delta : 0f;
+        bool stalled;
+        if (Catch != null)
+            stalled = actualMove.Dot(requestedMove.Normalized()) < requestedMove.Length() * 0.1f;
+        else
+        {
+            // Only getting closer counts. Being swept along by a wall that moves is not being pulled.
+            float distance = PullOffset.Length();
+            stalled = _lastDistance - distance < PullSpeed * delta * 0.1f;
+            _lastDistance = distance;
+        }
+        _stallTime = stalled ? _stallTime + delta : 0f;
         if (_stallTime < StallTimeout)
             return false;
 
@@ -303,6 +368,8 @@ public partial class TongueGrapple : Node3D
     {
         _surface = null;
         Catch = null;
+        IsLeavingHook = Hook != null;
+        Hook = null;
         _phase = Phase.Retracting;
     }
 
@@ -316,7 +383,10 @@ public partial class TongueGrapple : Node3D
     {
         _surface = null;
         Catch = null;
+        Hook = null;
+        IsLeavingHook = false;
         _phase = Phase.Ready;
+        Recharge();
         _view.Clear();
     }
 
@@ -325,6 +395,8 @@ public partial class TongueGrapple : Node3D
     {
         // The controller advances the animation manually before drawing the tongue.
         _mouthAttachment.OnSkeletonUpdate();
+        if (Hook != null)
+            _surfaceNormal = (_mouth.GlobalPosition - _tip).Normalized();
         TongueShape.Phase phase = _phase switch
         {
             Phase.Extending => TongueShape.Phase.Extending,

@@ -1,0 +1,1040 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/BossArena.cs" id="level"]
+[ext_resource type="Script" path="res://Scripts/Levels/SmashPlatform.cs" id="smash"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/LobsterBoss.tscn" id="boss"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.28, 0.43, 0.6, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 1
+
+[sub_resource type="StandardMaterial3D" id="Floor"]
+albedo_color = Color(0.36, 0.41, 0.47, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Ring"]
+albedo_color = Color(0.25, 0.29, 0.35, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Water"]
+albedo_color = Color(0.08, 0.24, 0.32, 1)
+roughness = 0.3
+
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
+
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.13, 0.15, 0.19, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="IronTop"]
+albedo_color = Color(0.24, 0.27, 0.33, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.3, 0.2, 0.16, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="WoodTop"]
+albedo_color = Color(0.47, 0.34, 0.28, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Rise2"]
+albedo_color = Color(0.1, 0.33, 0.34, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Rise2Top"]
+albedo_color = Color(0.2, 0.52, 0.52, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="IronEdge"]
+albedo_color = Color(0.38, 0.42, 0.5, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="WoodEdge"]
+albedo_color = Color(0.58, 0.45, 0.39, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Rise2Edge"]
+albedo_color = Color(0.34, 0.64, 0.64, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Rise3"]
+albedo_color = Color(0.25, 0.2, 0.42, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Rise3Top"]
+albedo_color = Color(0.42, 0.36, 0.64, 1)
+roughness = 0.82
+
+
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+material = SubResource("Water")
+size = Vector2(400, 400)
+
+[sub_resource type="BoxMesh" id="MeshIron_1_3_1"]
+material = SubResource("Iron")
+size = Vector3(1, 3, 1)
+
+[sub_resource type="BoxShape3D" id="Box_4_1p8_4"]
+size = Vector3(4, 1.8, 4)
+
+[sub_resource type="BoxMesh" id="MeshWood_4_1p8_4"]
+material = SubResource("Wood")
+size = Vector3(4, 1.8, 4)
+
+[sub_resource type="BoxMesh" id="MeshWoodTop_3p7_0p02_3p7"]
+material = SubResource("WoodTop")
+size = Vector3(3.7, 0.02, 3.7)
+
+[sub_resource type="BoxShape3D" id="Box_3p8_0p7_3p8"]
+size = Vector3(3.8, 0.7, 3.8)
+
+[sub_resource type="BoxMesh" id="MeshIronEdge_3p8_0p7_3p8"]
+material = SubResource("IronEdge")
+size = Vector3(3.8, 0.7, 3.8)
+
+[sub_resource type="BoxMesh" id="MeshIronTop_3p5_0p02_3p5"]
+material = SubResource("IronTop")
+size = Vector3(3.5, 0.02, 3.5)
+
+[sub_resource type="BoxShape3D" id="Box_1p3_3p8_1p3"]
+size = Vector3(1.3, 3.8, 1.3)
+
+[sub_resource type="BoxMesh" id="MeshIron_1p3_3p8_1p3"]
+material = SubResource("Iron")
+size = Vector3(1.3, 3.8, 1.3)
+
+[sub_resource type="BoxShape3D" id="Box_5_1p8_3"]
+size = Vector3(5, 1.8, 3)
+
+[sub_resource type="BoxMesh" id="MeshWood_5_1p8_3"]
+material = SubResource("Wood")
+size = Vector3(5, 1.8, 3)
+
+[sub_resource type="BoxMesh" id="MeshWoodTop_4p7_0p02_2p7"]
+material = SubResource("WoodTop")
+size = Vector3(4.7, 0.02, 2.7)
+
+[sub_resource type="BoxMesh" id="MeshWoodEdge_3p8_0p7_3p8"]
+material = SubResource("WoodEdge")
+size = Vector3(3.8, 0.7, 3.8)
+
+[sub_resource type="BoxMesh" id="MeshWoodTop_3p5_0p02_3p5"]
+material = SubResource("WoodTop")
+size = Vector3(3.5, 0.02, 3.5)
+
+[sub_resource type="BoxShape3D" id="Box_0p7_3p8_0p7"]
+size = Vector3(0.7, 3.8, 0.7)
+
+[sub_resource type="BoxMesh" id="MeshWood_0p7_3p8_0p7"]
+material = SubResource("Wood")
+size = Vector3(0.7, 3.8, 0.7)
+
+[sub_resource type="BoxShape3D" id="Box_3p2_1p8_3p2"]
+size = Vector3(3.2, 1.8, 3.2)
+
+[sub_resource type="BoxMesh" id="MeshRise2_3p2_1p8_3p2"]
+material = SubResource("Rise2")
+size = Vector3(3.2, 1.8, 3.2)
+
+[sub_resource type="BoxMesh" id="MeshRise2Top_2p9_0p02_2p9"]
+material = SubResource("Rise2Top")
+size = Vector3(2.9, 0.02, 2.9)
+
+[sub_resource type="BoxMesh" id="MeshRise2Edge_3p8_0p7_3p8"]
+material = SubResource("Rise2Edge")
+size = Vector3(3.8, 0.7, 3.8)
+
+[sub_resource type="BoxMesh" id="MeshRise2Top_3p5_0p02_3p5"]
+material = SubResource("Rise2Top")
+size = Vector3(3.5, 0.02, 3.5)
+
+[sub_resource type="BoxMesh" id="MeshRise2_0p7_3p8_0p7"]
+material = SubResource("Rise2")
+size = Vector3(0.7, 3.8, 0.7)
+
+[sub_resource type="BoxMesh" id="MeshRise3_3p2_1p8_3p2"]
+material = SubResource("Rise3")
+size = Vector3(3.2, 1.8, 3.2)
+
+[sub_resource type="BoxMesh" id="MeshRise3Top_2p9_0p02_2p9"]
+material = SubResource("Rise3Top")
+size = Vector3(2.9, 0.02, 2.9)
+
+[sub_resource type="BoxShape3D" id="Box_4p4_0p6_7"]
+size = Vector3(4.4, 0.6, 7)
+
+[sub_resource type="BoxMesh" id="MeshWood_4p4_0p6_7"]
+material = SubResource("Wood")
+size = Vector3(4.4, 0.6, 7)
+
+[sub_resource type="BoxShape3D" id="Box_1p8_2p6_1p8"]
+size = Vector3(1.8, 2.6, 1.8)
+
+[sub_resource type="BoxMesh" id="MeshTongue_1p8_2p6_1p8"]
+material = SubResource("Tongue")
+size = Vector3(1.8, 2.6, 1.8)
+
+[sub_resource type="BoxMesh" id="MeshIron_0p12_0p8_0p12"]
+material = SubResource("Iron")
+size = Vector3(0.12, 0.8, 0.12)
+
+[sub_resource type="BoxMesh" id="MeshIron_0p5_0p5_4"]
+material = SubResource("Iron")
+size = Vector3(0.5, 0.5, 4)
+
+[sub_resource type="BoxMesh" id="MeshIron_0p6_15_0p6"]
+material = SubResource("Iron")
+size = Vector3(0.6, 15, 0.6)
+
+[sub_resource type="BoxShape3D" id="Box_0p8_0p9_0p8"]
+size = Vector3(0.8, 0.9, 0.8)
+
+[sub_resource type="BoxMesh" id="MeshIron_0p8_0p9_0p8"]
+material = SubResource("Iron")
+size = Vector3(0.8, 0.9, 0.8)
+
+[node name="BossArena" type="Node3D"]
+script = ExtResource("level")
+FallHeight = -2.2
+SplashTime = 0.7
+metadata/built = "8cf9c20bd56c0b0d"
+Edge = NodePath("Edge")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 110.0
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.6, 0)
+mesh = SubResource("WaterMesh")
+
+[node name="Pieces" type="Node3D" parent="."]
+
+
+[node name="Tongue" type="Node3D" parent="."]
+
+
+[node name="Floor" type="CSGCylinder3D" parent="."]
+position = Vector3(0, -0.5, 0)
+use_collision = true
+radius = 23.0
+height = 1.0
+sides = 64
+material = SubResource("Floor")
+
+[node name="Middle" type="CSGTorus3D" parent="."]
+position = Vector3(0, 0.0, 0)
+scale = Vector3(1, 0.1, 1)
+inner_radius = 9.8
+outer_radius = 10.0
+sides = 64
+ring_sides = 6
+material = SubResource("Ring")
+
+[node name="Edge" type="CSGTorus3D" parent="."]
+position = Vector3(0, 0.0, 0)
+scale = Vector3(1, 0.1, 1)
+inner_radius = 22.6
+outer_radius = 23.0
+sides = 64
+ring_sides = 6
+material = SubResource("Ring")
+
+[node name="Pile1" type="MeshInstance3D" parent="."]
+position = Vector3(5.694, -2.5, 21.2504)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile2" type="MeshInstance3D" parent="."]
+position = Vector3(15.5563, -2.5, 15.5563)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile3" type="MeshInstance3D" parent="."]
+position = Vector3(21.2504, -2.5, 5.694)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile4" type="MeshInstance3D" parent="."]
+position = Vector3(21.2504, -2.5, -5.694)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile5" type="MeshInstance3D" parent="."]
+position = Vector3(15.5563, -2.5, -15.5563)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile6" type="MeshInstance3D" parent="."]
+position = Vector3(5.694, -2.5, -21.2504)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile7" type="MeshInstance3D" parent="."]
+position = Vector3(-5.694, -2.5, -21.2504)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile8" type="MeshInstance3D" parent="."]
+position = Vector3(-15.5563, -2.5, -15.5563)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile9" type="MeshInstance3D" parent="."]
+position = Vector3(-21.2504, -2.5, -5.694)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile10" type="MeshInstance3D" parent="."]
+position = Vector3(-21.2504, -2.5, 5.694)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile11" type="MeshInstance3D" parent="."]
+position = Vector3(-15.5563, -2.5, 15.5563)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Pile12" type="MeshInstance3D" parent="."]
+position = Vector3(-5.694, -2.5, 21.2504)
+mesh = SubResource("MeshIron_1_3_1")
+
+[node name="Low015" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(4.5293, 0.9, 16.9037)
+rotation = Vector3(0, 0.26180, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(4, 1.8, 4)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low015"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_4_1p8_4")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low015"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_4_1p8_4")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low015"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_3p7_0p02_3p7")
+
+[node name="High045" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(10.9602, 2.25, 10.9602)
+rotation = Vector3(0, 0.78540, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = true
+Size = Vector3(3.8, 4.5, 3.8)
+
+[node name="SlabShape" type="CollisionShape3D" parent="Pieces/High045"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Box_3p8_0p7_3p8")
+
+[node name="Slab" type="MeshInstance3D" parent="Pieces/High045"]
+position = Vector3(0, 1.9, 0)
+mesh = SubResource("MeshIronEdge_3p8_0p7_3p8")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/High045"]
+position = Vector3(0, 2.255, 0)
+mesh = SubResource("MeshIronTop_3p5_0p02_3p5")
+
+[node name="LegShape" type="CollisionShape3D" parent="Pieces/High045"]
+position = Vector3(0, -0.35, 0)
+shape = SubResource("Box_1p3_3p8_1p3")
+
+[node name="Leg" type="MeshInstance3D" parent="Pieces/High045"]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("MeshIron_1p3_3p8_1p3")
+
+[node name="Low075" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(16.9037, 0.9, 4.5293)
+rotation = Vector3(0, 1.30900, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(5, 1.8, 3)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low075"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_5_1p8_3")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low075"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_5_1p8_3")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low075"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_4p7_0p02_2p7")
+
+[node name="Low105" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(17.8696, 0.9, -4.7882)
+rotation = Vector3(0, 1.83260, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(4, 1.8, 4)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low105"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_4_1p8_4")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low105"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_4_1p8_4")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low105"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_3p7_0p02_3p7")
+
+[node name="High135" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(10.9602, 2.25, -10.9602)
+rotation = Vector3(0, 2.35619, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(3.8, 4.5, 3.8)
+
+[node name="SlabShape" type="CollisionShape3D" parent="Pieces/High135"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Box_3p8_0p7_3p8")
+
+[node name="Slab" type="MeshInstance3D" parent="Pieces/High135"]
+position = Vector3(0, 1.9, 0)
+mesh = SubResource("MeshWoodEdge_3p8_0p7_3p8")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/High135"]
+position = Vector3(0, 2.255, 0)
+mesh = SubResource("MeshWoodTop_3p5_0p02_3p5")
+
+[node name="LegShape" type="CollisionShape3D" parent="Pieces/High135"]
+position = Vector3(0, -0.35, 0)
+shape = SubResource("Box_0p7_3p8_0p7")
+
+[node name="Leg" type="MeshInstance3D" parent="Pieces/High135"]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("MeshWood_0p7_3p8_0p7")
+
+[node name="Low165" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(4.7882, 0.9, -17.8696)
+rotation = Vector3(0, 2.87979, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(5, 1.8, 3)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low165"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_5_1p8_3")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low165"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_5_1p8_3")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low165"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_4p7_0p02_2p7")
+
+[node name="Low195" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-4.9176, 0.9, -18.3526)
+rotation = Vector3(0, 3.40339, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(4, 1.8, 4)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low195"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_4_1p8_4")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low195"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_4_1p8_4")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low195"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_3p7_0p02_3p7")
+
+[node name="High225" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-10.9602, 2.25, -10.9602)
+rotation = Vector3(0, 3.92699, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = true
+Size = Vector3(3.8, 4.5, 3.8)
+
+[node name="SlabShape" type="CollisionShape3D" parent="Pieces/High225"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Box_3p8_0p7_3p8")
+
+[node name="Slab" type="MeshInstance3D" parent="Pieces/High225"]
+position = Vector3(0, 1.9, 0)
+mesh = SubResource("MeshIronEdge_3p8_0p7_3p8")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/High225"]
+position = Vector3(0, 2.255, 0)
+mesh = SubResource("MeshIronTop_3p5_0p02_3p5")
+
+[node name="LegShape" type="CollisionShape3D" parent="Pieces/High225"]
+position = Vector3(0, -0.35, 0)
+shape = SubResource("Box_1p3_3p8_1p3")
+
+[node name="Leg" type="MeshInstance3D" parent="Pieces/High225"]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("MeshIron_1p3_3p8_1p3")
+
+[node name="Low255" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-16.9037, 0.9, -4.5293)
+rotation = Vector3(0, 4.45059, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(5, 1.8, 3)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low255"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_5_1p8_3")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low255"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_5_1p8_3")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low255"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_4p7_0p02_2p7")
+
+[node name="Low285" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-17.8696, 0.9, 4.7882)
+rotation = Vector3(0, 4.97419, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(4, 1.8, 4)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low285"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_4_1p8_4")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low285"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_4_1p8_4")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low285"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_3p7_0p02_3p7")
+
+[node name="High315" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-10.9602, 2.25, 10.9602)
+rotation = Vector3(0, 5.49779, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(3.8, 4.5, 3.8)
+
+[node name="SlabShape" type="CollisionShape3D" parent="Pieces/High315"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Box_3p8_0p7_3p8")
+
+[node name="Slab" type="MeshInstance3D" parent="Pieces/High315"]
+position = Vector3(0, 1.9, 0)
+mesh = SubResource("MeshWoodEdge_3p8_0p7_3p8")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/High315"]
+position = Vector3(0, 2.255, 0)
+mesh = SubResource("MeshWoodTop_3p5_0p02_3p5")
+
+[node name="LegShape" type="CollisionShape3D" parent="Pieces/High315"]
+position = Vector3(0, -0.35, 0)
+shape = SubResource("Box_0p7_3p8_0p7")
+
+[node name="Leg" type="MeshInstance3D" parent="Pieces/High315"]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("MeshWood_0p7_3p8_0p7")
+
+[node name="Low345" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-4.5293, 0.9, 16.9037)
+rotation = Vector3(0, 6.02139, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(5, 1.8, 3)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Low345"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_5_1p8_3")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Low345"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_5_1p8_3")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Low345"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshWoodTop_4p7_0p02_2p7")
+
+[node name="Rise2Low085" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(12.7513, 0.9, 1.1156)
+rotation = Vector3(0, 1.48353, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 1
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise2Low085"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise2Low085"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise2_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise2Low085"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise2Top_2p9_0p02_2p9")
+
+[node name="Rise2High180" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(0, 2.25, -14)
+rotation = Vector3(0, 3.14159, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 1
+Unbreakable = false
+Size = Vector3(3.8, 4.5, 3.8)
+
+[node name="SlabShape" type="CollisionShape3D" parent="Pieces/Rise2High180"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Box_3p8_0p7_3p8")
+
+[node name="Slab" type="MeshInstance3D" parent="Pieces/Rise2High180"]
+position = Vector3(0, 1.9, 0)
+mesh = SubResource("MeshRise2Edge_3p8_0p7_3p8")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise2High180"]
+position = Vector3(0, 2.255, 0)
+mesh = SubResource("MeshRise2Top_3p5_0p02_3p5")
+
+[node name="LegShape" type="CollisionShape3D" parent="Pieces/Rise2High180"]
+position = Vector3(0, -0.35, 0)
+shape = SubResource("Box_0p7_3p8_0p7")
+
+[node name="Leg" type="MeshInstance3D" parent="Pieces/Rise2High180"]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("MeshRise2_0p7_3p8_0p7")
+
+[node name="Rise2Low265" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-12.7513, 0.9, -1.1156)
+rotation = Vector3(0, 4.62512, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 1
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise2Low265"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise2Low265"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise2_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise2Low265"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise2Top_2p9_0p02_2p9")
+
+[node name="Rise2Low336" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-5.2062, 0.9, 11.6934)
+rotation = Vector3(0, 5.86431, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 1
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise2Low336"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise2Low336"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise2_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise2Low336"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise2Top_2p9_0p02_2p9")
+
+[node name="Rise3Low024" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(5.2062, 0.9, 11.6934)
+rotation = Vector3(0, 0.41888, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 2
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise3Low024"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise3Low024"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise3_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise3Low024"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise3Top_2p9_0p02_2p9")
+
+[node name="Rise3Low066" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(11.6934, 0.9, 5.2062)
+rotation = Vector3(0, 1.15192, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 2
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise3Low066"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise3Low066"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise3_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise3Low066"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise3Top_2p9_0p02_2p9")
+
+[node name="Rise3Low104" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(12.4198, 0.9, -3.0966)
+rotation = Vector3(0, 1.81514, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 2
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise3Low104"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise3Low104"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise3_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise3Low104"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise3Top_2p9_0p02_2p9")
+
+[node name="Rise3Low204" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-5.2062, 0.9, -11.6934)
+rotation = Vector3(0, 3.56047, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 2
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise3Low204"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise3Low204"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise3_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise3Low204"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise3Top_2p9_0p02_2p9")
+
+[node name="Rise3Low246" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-11.6934, 0.9, -5.2062)
+rotation = Vector3(0, 4.29351, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 2
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise3Low246"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise3Low246"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise3_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise3Low246"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise3Top_2p9_0p02_2p9")
+
+[node name="Rise3Low284" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(-12.4198, 0.9, 3.0966)
+rotation = Vector3(0, 4.95674, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 2
+Unbreakable = false
+Size = Vector3(3.2, 1.8, 3.2)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Rise3Low284"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_3p2_1p8_3p2")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Rise3Low284"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshRise3_3p2_1p8_3p2")
+
+[node name="Top" type="MeshInstance3D" parent="Pieces/Rise3Low284"]
+position = Vector3(0, 0.905, 0)
+mesh = SubResource("MeshRise3Top_2p9_0p02_2p9")
+
+[node name="Pier" type="AnimatableBody3D" parent="Pieces"]
+position = Vector3(0, -0.24, 24.5)
+rotation = Vector3(0, 0.00000, 0)
+sync_to_physics = false
+script = ExtResource("smash")
+FromRound = 0
+Unbreakable = false
+Size = Vector3(4.4, 0.6, 7)
+
+[node name="BlockShape" type="CollisionShape3D" parent="Pieces/Pier"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_4p4_0p6_7")
+
+[node name="Block" type="MeshInstance3D" parent="Pieces/Pier"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshWood_4p4_0p6_7")
+
+[node name="Buoy060" type="StaticBody3D" parent="Tongue"]
+position = Vector3(20.9578, 5.9, 12.1)
+rotation = Vector3(0, 1.04720, 0)
+
+[node name="FloatShape" type="CollisionShape3D" parent="Tongue/Buoy060"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_1p8_2p6_1p8")
+
+[node name="Float" type="MeshInstance3D" parent="Tongue/Buoy060"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshTongue_1p8_2p6_1p8")
+
+[node name="Cap" type="CSGCylinder3D" parent="Tongue/Buoy060" groups=["tongue_slick"]]
+position = Vector3(0, 3.8, 0)
+rotation = Vector3(0, 0.785398, 0)
+use_collision = true
+radius = 1.27
+height = 5.0
+sides = 4
+cone = true
+material = SubResource("Iron")
+
+[node name="Rope" type="MeshInstance3D" parent="Tongue/Buoy060"]
+position = Vector3(0, 6.6, 0)
+mesh = SubResource("MeshIron_0p12_0p8_0p12")
+
+[node name="Arm" type="MeshInstance3D" parent="Tongue/Buoy060"]
+position = Vector3(0, 6.9, 1.6)
+mesh = SubResource("MeshIron_0p5_0p5_4")
+
+[node name="Mast" type="MeshInstance3D" parent="Tongue/Buoy060"]
+position = Vector3(0, -0.4, 3.4)
+mesh = SubResource("MeshIron_0p6_15_0p6")
+
+[node name="Buoy180" type="StaticBody3D" parent="Tongue"]
+position = Vector3(0, 5.9, -24.2)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="FloatShape" type="CollisionShape3D" parent="Tongue/Buoy180"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_1p8_2p6_1p8")
+
+[node name="Float" type="MeshInstance3D" parent="Tongue/Buoy180"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshTongue_1p8_2p6_1p8")
+
+[node name="Cap" type="CSGCylinder3D" parent="Tongue/Buoy180" groups=["tongue_slick"]]
+position = Vector3(0, 3.8, 0)
+rotation = Vector3(0, 0.785398, 0)
+use_collision = true
+radius = 1.27
+height = 5.0
+sides = 4
+cone = true
+material = SubResource("Iron")
+
+[node name="Rope" type="MeshInstance3D" parent="Tongue/Buoy180"]
+position = Vector3(0, 6.6, 0)
+mesh = SubResource("MeshIron_0p12_0p8_0p12")
+
+[node name="Arm" type="MeshInstance3D" parent="Tongue/Buoy180"]
+position = Vector3(0, 6.9, 1.6)
+mesh = SubResource("MeshIron_0p5_0p5_4")
+
+[node name="Mast" type="MeshInstance3D" parent="Tongue/Buoy180"]
+position = Vector3(0, -0.4, 3.4)
+mesh = SubResource("MeshIron_0p6_15_0p6")
+
+[node name="Buoy300" type="StaticBody3D" parent="Tongue"]
+position = Vector3(-20.9578, 5.9, 12.1)
+rotation = Vector3(0, 5.23599, 0)
+
+[node name="FloatShape" type="CollisionShape3D" parent="Tongue/Buoy300"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_1p8_2p6_1p8")
+
+[node name="Float" type="MeshInstance3D" parent="Tongue/Buoy300"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshTongue_1p8_2p6_1p8")
+
+[node name="Cap" type="CSGCylinder3D" parent="Tongue/Buoy300" groups=["tongue_slick"]]
+position = Vector3(0, 3.8, 0)
+rotation = Vector3(0, 0.785398, 0)
+use_collision = true
+radius = 1.27
+height = 5.0
+sides = 4
+cone = true
+material = SubResource("Iron")
+
+[node name="Rope" type="MeshInstance3D" parent="Tongue/Buoy300"]
+position = Vector3(0, 6.6, 0)
+mesh = SubResource("MeshIron_0p12_0p8_0p12")
+
+[node name="Arm" type="MeshInstance3D" parent="Tongue/Buoy300"]
+position = Vector3(0, 6.9, 1.6)
+mesh = SubResource("MeshIron_0p5_0p5_4")
+
+[node name="Mast" type="MeshInstance3D" parent="Tongue/Buoy300"]
+position = Vector3(0, -0.4, 3.4)
+mesh = SubResource("MeshIron_0p6_15_0p6")
+
+[node name="Bollard030" type="StaticBody3D" parent="Tongue"]
+position = Vector3(11.15, 0.45, 19.3124)
+rotation = Vector3(0, 0.52360, 0)
+
+[node name="PostShape" type="CollisionShape3D" parent="Tongue/Bollard030"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_0p8_0p9_0p8")
+
+[node name="Post" type="MeshInstance3D" parent="Tongue/Bollard030"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshIron_0p8_0p9_0p8")
+
+[node name="Bollard090" type="StaticBody3D" parent="Tongue"]
+position = Vector3(22.3, 0.45, 0)
+rotation = Vector3(0, 1.57080, 0)
+
+[node name="PostShape" type="CollisionShape3D" parent="Tongue/Bollard090"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_0p8_0p9_0p8")
+
+[node name="Post" type="MeshInstance3D" parent="Tongue/Bollard090"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshIron_0p8_0p9_0p8")
+
+[node name="Bollard150" type="StaticBody3D" parent="Tongue"]
+position = Vector3(11.15, 0.45, -19.3124)
+rotation = Vector3(0, 2.61799, 0)
+
+[node name="PostShape" type="CollisionShape3D" parent="Tongue/Bollard150"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_0p8_0p9_0p8")
+
+[node name="Post" type="MeshInstance3D" parent="Tongue/Bollard150"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshIron_0p8_0p9_0p8")
+
+[node name="Bollard210" type="StaticBody3D" parent="Tongue"]
+position = Vector3(-11.15, 0.45, -19.3124)
+rotation = Vector3(0, 3.66519, 0)
+
+[node name="PostShape" type="CollisionShape3D" parent="Tongue/Bollard210"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_0p8_0p9_0p8")
+
+[node name="Post" type="MeshInstance3D" parent="Tongue/Bollard210"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshIron_0p8_0p9_0p8")
+
+[node name="Bollard270" type="StaticBody3D" parent="Tongue"]
+position = Vector3(-22.3, 0.45, -0)
+rotation = Vector3(0, 4.71239, 0)
+
+[node name="PostShape" type="CollisionShape3D" parent="Tongue/Bollard270"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_0p8_0p9_0p8")
+
+[node name="Post" type="MeshInstance3D" parent="Tongue/Bollard270"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshIron_0p8_0p9_0p8")
+
+[node name="Bollard330" type="StaticBody3D" parent="Tongue"]
+position = Vector3(-11.15, 0.45, 19.3124)
+rotation = Vector3(0, 5.75959, 0)
+
+[node name="PostShape" type="CollisionShape3D" parent="Tongue/Bollard330"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Box_0p8_0p9_0p8")
+
+[node name="Post" type="MeshInstance3D" parent="Tongue/Bollard330"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("MeshIron_0p8_0p9_0p8")
+
+[node name="Edge" type="Marker3D" parent="."]
+position = Vector3(0, 0.1, 21.6)
+
+[node name="Boss" parent="." instance=ExtResource("boss")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 0.1, 26)
+
+[node name="CameraPivot" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26, 0)
+
+[node name="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3"]
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_font_sizes/font_size = 18
+text = "THE LOBSTER  (pink = shoot it, dark iron = he cannot break it, the tongue holds any dry edge)
+WASD: run | Space: jump / wall kick | Click / E: tongue
+Shift: crouch, slide | Tab: air dash | R: back to the edge | Esc: mouse"
+
+[editable path="Player"]

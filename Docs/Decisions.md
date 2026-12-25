@@ -2,6 +2,137 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## 24 December 2026: Hooks, houses, cellars, lighthouse and icebergs picked
+
+From [six Meshy sheets](Images/pieces-concepts.jpg): all three hooks (jigger, pulley, killick), all three saltbox houses, the round and the stepped root cellar, the striped lighthouse, and the arch and slide icebergs. Which places become levels is still open.
+
+## 24 December 2026: His tongue slips off company metal
+
+The one wall that refuses the tongue is shiny, pale metal the evil company bolts over the old walls, in every level. The developer: "yes like the evil metal idea". It gives the white test shape a reason and hints at the story. Slime and ice were the other ideas. The rule that dry-looking walls must hold still stands.
+
+## 24 December 2026: Outline 1
+
+The developer set the ink outline on the frog, robots, orca girl and squeezebox to 1, down from 2. With the camera at 10 m he is smaller, so the old line looked heavier on him. `GameLine` in `StyleSwitcher.cs` must match `pixels` in `Ink.gdshader`.
+
+## 24 December 2026: Camera at 10 m
+
+The developer played with the camera at 10 m and liked it, so it replaces 7. He fills 11% of the screen's height, smaller than in any Super Mario 64 view we measured (14 to 24%), which suits big open levels but makes his face and animations harder to read.
+
+## 24 December 2026: One tongue shot in the air
+
+Decided by the developer after five minutes in the big playground: firing at a wall over and over climbed it, so the tongue was too easy to spam. One shot each time he is in the air, earned back by a wall kick, a swing or an enemy, to reward the shot and the timing of the jump. Landing and grabbing a ledge also give it back, as in the 21 December proposal.
+
+## 24 December 2026: Close swings let the tongue out
+
+The developer likes the big playground and how it is all connected, with many ways to come at a challenge. Swinging is fun for a first try, but the tongue was short when he shot from close to a pole; he asked for the longest tongue or a way to control it. Tried 5.5 to 8.5 m: at 8.5 he hits the far platforms and the courses break, so it lets out to 6.5 m by itself. Controlling it by hand is kept for later, if this is not enough.
+
+## 24 December 2026: The crosshair stays plain
+
+Tried a crosshair that changed color and shape for sticks, enemy and out of reach. Dropped: the changes were distracting. Players should learn the tongue's range instead.
+
+## 24 December 2026: Full jump every time, camera at 7 m
+
+The developer chose both. A tap of jump now gives the full height; `JumpCutMultiplier` in F1 brings the small hop back. The camera stands 7 m behind the frog instead of 5 (`Distance` in F1); 6.5 was tried first.
+
+## 24 December 2026: Jump off enemies
+
+The developer: jump when near an enemy and he bounces as high as a jump; do not, and it is a short bounce. Built with a little forgiveness on both sides of the landing. The high bounce stays at the 3 m it had when jump was held, because the courses are built around it. The middle Lookout of the wharf's chain stays out.
+
+## 24 December 2026: The lobster is about 16 m tall
+
+Chosen by the developer after seeing the 3D model. It replaces "10 to 12 m". Bigger is scarier and makes his tail wide enough to run on.
+
+## 24 December 2026: The dark look is dropped
+
+The developer: the dark look was the wrong direction, he "just didn't feel it". He does feel it a bit in the robots, even though they are cute too. So the world is bright, and only the robots and the lobster boss keep an eerie touch. This replaces "dark, inked, stormy look" in every page, and the darker wharf of 23 December as a goal. The current pick stays: regular sky, regular water, very crooked, ink outline on the characters.
+
+## 24 December 2026: His tongue is the rope
+
+Swinging is "more like Samus grapple beam": the tongue sticks to a spot overhead and he swings on it. There are no ropes to grab. He first showed two Donkey Kong clips, which still guide the timing: the swing keeps going by itself and the player times when to let go. Details in [GameDesign](GameDesign.md), "Swing hooks".
+
+## 23 December 2026: Back to feel, the big playground
+
+Answered by the developer. The [roadmap](Roadmap.md) is rewritten around it.
+
+- **Next goal:** a big, cool playground area with all the moves and a bunch of platforming challenges, where we work things out. The challenge levels really helped.
+- It has the debug menu and an **enemy spawn menu**.
+- **Swinging must be in:** like Donkey Kong, but he grabs things with his tongue instead of jumping onto a rope. **Healing** gets done too.
+- **How we pick work:** follow the fun.
+- He has played all the challenge and retro levels. He likes the first four effects; they will need improving.
+
+## 23 December 2026: First boss, a chrome lobster mech
+
+Answered by the developer. This moves one boss up from "Not now" in the Roadmap, as a greybox fight first.
+
+- **Animal:** a lobster, and **he is the machine.** He was a lobster, so the machine is a giant lobster. It has taken him over; it is not armor he wears or an upgrade. Only small remains of him show.
+- **Look:** huge and polished **mirror silver**, unlike the dull little robots.
+- **Picked: the walking factory** (middle of sheet 3): chrome lobster machine with smokestacks, cranes, a giant rubber stamp on a hook and many spiked legs. He must be a **massive terror robot**, the kind that makes you ask why anyone would build it. He stays in the middle of the arena, 10 to 12 m tall. This is a second exception to the no-scares tone, for this boss only: awe at first sight, still no gore, and he still acts like a fed-up manager.
+- **How to win:** bait a big attack so he gets stuck, zip in with the tongue, stomp. Three times, harder each time.
+- **Attacks:** claw slam that gets stuck, floor sweep, tail snap, thrown lobster pots.
+- **Arena:** platforms that change each round.
+- **Attitude:** an overworked manager.
+- **Last round:** he loses a claw, and it crawls around on its own.
+
+**He is a crane machine, and partly a platform (developer, 23 December 2026).** Inspired by the port cranes in St. John's harbour. The cranes belong in his design and in the fight, and the frog can climb on him. Real place as a look reference only: no company names, colors or logos.
+
+**The crane drawing was too friendly (developer, 23 December 2026):** go all in on the factory, and bring back the eerie "what is that, and why is this even a thing" feeling. Climbing on him and the cranes stay.
+
+**Final pick (23 December 2026): the cathedral.** A haunted iron factory of tall windows and smokestacks riding on a living lobster, with claws hanging from crane arms. This replaces the walking factory picked from sheet 3, and its dark iron replaces "mirror silver" unless the developer asks for the chrome back.
+
+**First playtest (23 December 2026):** the developer said it was fun, liked the concept, found it far too easy, and asked for the 3D model.
+
+Details and what is still open: [Boss: the lobster](BossLobster.md).
+
+## 23 December 2026: No colored landing edges, and he panics as he falls
+
+Asked for by the developer:
+
+- **No straw or gold rim on landing spots.** The developer could not tell what it was. This replaces "pale straw" below.
+- **Thinner ink on lids.**
+- **Barrels are modeled in Blender,** not by Meshy.
+- **A normal fall, then more panic the further the frog drops.** Panic from 6 m to 18 m is our starting guess, to be judged in play.
+- **Crooked, but not leaning walls.** Buildings and props stay bent; the wheelhouse wall was too much and is now close to upright.
+- **A lid should look like the box it sits on.**
+
+## 23 December 2026: Regular sky, regular water, crooked wharf
+
+Picked by the developer in the art menu, after trying every look side by side:
+
+- **The look the game already has:** painted surfaces with ink lines, on scenery too.
+- **A regular blue sky and regular water** in place of the painted green storm.
+- **Very crooked buildings and props.** Tops and floors he lands on never move.
+- **Outline 2** on the frog and robots, the size it already was.
+
+This replaces "storm just passed" for the wharf. It is in the real level, not only the test. Whether other zones get it is open.
+
+## 23 December 2026: Darker wharf
+
+Decided by the developer:
+
+- **The wharf is darker:** less fog, deep violet shade, stronger color. Measured against similar games it was too pale for a dark, inked look. See the [report](Art/LookReport.md#our-biggest-gap-the-wharf-is-not-dark).
+- **The painted fish box replaces the old one.**
+
+The final art style is still open: [Art plan](ArtPlan.md).
+
+## 22 December 2026: Life circle and collectibles
+
+Decided by the developer:
+
+- **"Star" and "coin" are only working names.** Each can be any object worth collecting.
+- **The small one leads players toward objectives without telling them.**
+- **Health on screen is one simple circle.** Each hit takes away a third, and losing all of it is a defeat.
+
+## 22 December 2026: Painted look on the wharf
+
+Decided by the developer:
+
+- **The shed is the stepped one,** the middle of three Meshy drawings (9 credits, then 35 for the model).
+- **Walls that look dry must hold the tongue.** Only pale, wet-looking things refuse it.
+- **The skip from the second buoy to the shed's low roof stays,** as a trick for good players.
+- **No bright gold on landing edges.** They are pale straw now, still to be judged in play.
+- **The painted look tried on the red shed goes on the rest of the wharf.** Not approved as finished until he plays it.
+- **House boards run level and lap,** like old Newfoundland clapboard, not upright.
+
 ## 22 December 2026: Wharf props and first playtest
 
 Decided by the developer:
@@ -42,7 +173,8 @@ Decided by the developer:
 - **The company turns animal people into robots,** and the player finds out gradually: stronger robots show more of the animal. Beaten robots blow up, and the ending asks how many the player destroyed. They can never be saved. This replaces the idea of a company taking the edge off music. The frog keeps his Newfoundland music and dances.
 - **The "never creepy" rule now allows an eerie robot look and this dark turn in the story.** Acting and moment-to-moment play stay funny and energetic.
 - **Minions are robots and animals, and the animals boss the robots.** Weak ones come in groups with trickier ones mixed in, and return later in harder versions. Stomping hurts weak ones. See [Enemies](Enemies.md).
-- **The tongue reaches 7 m,** about 4.7 body lengths, settled in the Enemy Yard. It was 12 m.
+- **The tongue reaches 8.5 m,** about 5.7 body lengths. It was 12 m, then 7 m, and the developer set it to 8.5 m on 22 December 2026.
+- **The small collectible is a glowing fly and the big one is a squeezebox (button accordion) they light up.** The first build used a lantern, and the developer changed it the same day. He picked a black and gold accordion with gold scrollwork, after turning down three cartoon squeezeboxes: he wanted a real instrument. When he wakes one, he will play his ugly stick along with it to a short jingle (later work). Flies lead players without telling them, as small hints: three pointing at a platform, one where you turn, none where the way is plain. A line of them all the way to the end was built and rejected. They replace "coin" and "star", which were only working names.
 - **Meshy makes the Clocker,** from the middle design on the second concept sheet. Plain shapes are only for testing.
 - **Robots are the company's pointless little office objects, played as corporate slaves:** overworked, loyal and badly treated. The developer comes up with the gameplay for the new ones.
 - **The Stamper is the right design on his sheet.** He smacks the ground so hard that his legs whip up flat and his feet dangle, then he drops back down. The smack sends out a shock wave to jump over.

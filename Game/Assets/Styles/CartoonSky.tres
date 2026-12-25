@@ -1,0 +1,39 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Styles/Cartoon/Sky.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="SkyLook"]
+shader = ExtResource("1")
+shader_parameter/dark = Color(0.10, 0.31, 0.64, 1)
+shader_parameter/middle = Color(0.27, 0.57, 0.80, 1)
+shader_parameter/light = Color(0.70, 0.72, 0.88, 1)
+shader_parameter/cream = Color(1, 0.97, 0.92, 1)
+shader_parameter/far = Color(0.99, 0.83, 0.68, 1)
+shader_parameter/warm = Color(1, 0.88, 0.68, 1)
+shader_parameter/drift = 0.006
+shader_parameter/cloudy = 0.42
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyLook")
+process_mode = 1
+radiance_size = 1
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.66, 0.64, 0.92, 1)
+ambient_light_sky_contribution = 0.2
+ambient_light_energy = 0.62
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.70, 0.77, 0.90, 1)
+fog_density = 0.0019
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_brightness = 0.95
+adjustment_contrast = 1.18
+adjustment_saturation = 1.2

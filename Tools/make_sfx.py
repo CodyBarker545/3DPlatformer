@@ -272,6 +272,13 @@ def tongue_miss():
                (0.14, 0.3, slap(0.05, 1300, 0.01)))
 
 
+def tongue_empty():
+    """A small dry lip pop: he tried, and there is no shot left."""
+    f = vary(420, 0.06)
+    pop = tone(curve(0.06, [(0, f), (1, f * 0.55)]), (1.0, 0.3)) * swell(0.06, 0.1, 1.4)
+    return mix((0, 0.7, pop), (0.005, 0.3, slap(0.03, 1400, 0.006)))
+
+
 def tongue_slip():
     """Squeaky boing-skid: unmistakably 'that will not hold'."""
     f = vary(760, 0.08)
@@ -322,6 +329,71 @@ def stick_hit():
 
 def tap():
     return mix((0, 0.9, wood(vary(300, 0.15), 0.1, 0.018)), (0, 0.7, slap(0.05, 3200, 0.008)))
+
+
+# ---------------------------------------------------------------- swinging
+TWANG_NOTE = 196.0  # G. FrogSounds raises it in pentatonic steps along a chain, so keep every take exactly on it.
+
+
+def swing_catch():
+    """A palm-sized wet slap with a smack of suction: the bright front of a catch. No pitch of its own."""
+    suck = resonant(noise(0.09), curve(0.09, [(0, vary(2600)), (0.4, vary(900)), (1, 1300)]), 3.5) * decay(0.09, 0.022, 0.001)
+    return mix((0, 1.0, slap(0.07, 5200, 0.009)), (0, 0.7, suck),
+               (0.002, 0.45, bubble(0.04, vary(900), vary(330), 0.009)),
+               (vary(0.02, 0.3), 0.3, slap(0.04, 3800, 0.006)))
+
+
+def swing_twang():
+    """A plucked rubber band, with a tiny ting from the ring. A touch sharp at the pluck, then true."""
+    seconds = 0.55
+    t = t_of(seconds)
+    f = TWANG_NOTE * (1 + vary(0.07, 0.15) * np.exp(-t / 0.025)
+                      + 0.012 * np.sin(2 * np.pi * vary(13) * t) * np.exp(-t / 0.18))
+    band = tone(f, (1.0, vary(0.75), vary(0.45), vary(0.3), 0.16, 0.08)) * decay(seconds, vary(0.14, 0.08), 0.003)
+    bright = tone(f * 3, (1.0, 0.0, 0.3)) * decay(seconds, 0.035, 0.001)
+    ting = modes(0.3, [(TWANG_NOTE * 8, 0.07, 1.0), (TWANG_NOTE * 16, 0.03, 0.3)])
+    return mix((0, 1.0, band), (0, 0.3, bright), (0.004, vary(0.13), ting))
+
+
+def swing_stretch_loop():
+    """Rubber paying out: quick stick-slip chatter, higher and busier than the pull's creak."""
+    seconds = 0.8
+    pulses = np.zeros(n_of(seconds))
+    at = 0.0
+    while at < seconds - 0.001:
+        pulses[n_of(at)] = rng.uniform(0.6, 1.0)
+        at += rng.uniform(0.92, 1.08) / 95.0
+    x = resonant(pulses, np.full_like(pulses, 880.0), 7) + 0.6 * resonant(pulses, np.full_like(pulses, 1650.0), 9)
+    return seamless(lp(x, 4200), 0.12)
+
+
+def swing_whoosh_loop():
+    """Air past a small frog. Steady on purpose: the game shapes it, so nothing repeats to the ear."""
+    seconds = 3.4
+    body = resonant(noise(seconds), np.full(n_of(seconds), 560.0), 1.1)
+    air = bp(noise(seconds), 900, 2600) * 0.12
+    return seamless(lp(body + air, 2400), 0.4)
+
+
+def swing_creak():
+    """The tongue taking his weight at the top of a swing: a small, short rubber creak."""
+    f = vary(300, 0.15)
+    bend = 1.35 if rng.uniform() < 0.5 else 0.74
+    s = squeak(vary(0.17, 0.15), [(0, f), (1, f * bend)], rough=34, bright=0.55)
+    s *= np.sin(np.pi * np.linspace(0, 1, len(s))) ** 1.5
+    return lp(s, 1700)
+
+
+def swing_release():
+    """Unstick, and the rubber throws him: a fat rising boing."""
+    f = vary(205, 0.06)
+    return mix((0, 0.55, bubble(0.04, vary(260), vary(820), 0.011)), (0, 0.3, slap(0.04, 2600, 0.007)),
+               (0.006, 1.0, spring(0.42, f, f * 2.7, wobble=vary(17), depth=0.16, tau=0.13)))
+
+
+def swing_fly():
+    """The air he flies off into."""
+    return whoosh(vary(0.6, 0.08), [(0, 450), (0.3, vary(1900)), (1, 500)], 1.5, 0.28)
 
 
 # ---------------------------------------------------------------- robots
@@ -456,9 +528,13 @@ SOUNDS = {
     "ledge_grab": (ledge_grab, 3, -7), "ledge_climb": (ledge_climb, 2, -10),
     "tongue_shot": (tongue_shot, 4, -6), "tongue_stick": (tongue_stick, 4, -5),
     "tongue_pull": (tongue_pull_loop, 0, -13), "tongue_miss": (tongue_miss, 3, -10),
-    "tongue_slip": (tongue_slip, 3, -8), "tongue_return": (tongue_return, 3, -12),
+    "tongue_empty": (tongue_empty, 2, -16), "tongue_slip": (tongue_slip, 3, -8), "tongue_return": (tongue_return, 3, -12),
     "zip": (zip_to, 3, -7), "bounce": (bounce, 3, -6), "hurt": (hurt, 4, -8),
     "stick_thump": (stick_thump, 3, -7), "stick_hit": (stick_hit, 4, -10), "tap": (tap, 4, -12),
+    "swing_catch": (swing_catch, 4, -6), "swing_twang": (swing_twang, 3, -8),
+    "swing_stretch": (swing_stretch_loop, 0, -14), "swing_whoosh": (swing_whoosh_loop, 0, -10),
+    "swing_creak": (swing_creak, 4, -14), "swing_release": (swing_release, 4, -6),
+    "swing_fly": (swing_fly, 3, -8),
     "clock_notice": (clock_notice, 2, -6), "clock_tick": (clock_tick, 4, -10),
     "lamp_hum": (lamp_hum_loop, 0, -14), "lamp_startle": (lamp_startle, 2, -7),
     "stamp_heave": (stamp_heave, 2, -7), "stamp_smack": (stamp_smack, 3, -3),

@@ -13,7 +13,7 @@ The lineup for the company's minions. Rules shared by all combat are in [GameDes
 - **No music theme** in the story or the enemies. The frog keeps his Newfoundland soundtrack and dances.
 - Minions are **robots and animals**, and **animals boss the robots**. The animal list below is liked and can grow later.
 - Fights are **a mix**: groups of weak enemies with trickier ones among them. They return in later levels in harder versions and combinations.
-- **Stomping hurts weak enemies** and bounces the frog up. The tongue is for reach, tricky enemies and chaining in the air.
+- **Stomping hurts weak enemies** and bounces the frog up: 0.7 m by itself, about 3 m if he presses or holds jump. A tap up to 0.2 s before landing or 0.12 s after still counts (`BounceTapBefore`, `BounceTapAfter` on the player; `StompBounce`, `StompBounceHeld` on each robot). `BounceRuntimeCheck` tests it. The tongue is for reach, tricky enemies and chaining in the air.
 - The big celebration is saved for collecting a star.
 
 **Open:** whether the animal staff know, and what the minions are doing in the levels.
@@ -44,7 +44,7 @@ Design: the middle robot on `SourceAssets/Enemies/Clocker/clocker_concept_2.png`
 2. **Startled:** when the frog enters its field it jumps, scared to find him there, and the lid flies open. This is the warning.
 3. **Rushes** straight at him, but slowly, like a Goomba.
 
-Built: `Scenes/Enemies/Clocker.tscn`. The model is Meshy's, cut into hull, eyelid, dial, eye and legs and trimmed from 901,000 to 7,748 triangles by `SourceAssets/Enemies/Clocker/scripts/build_clocker.py`. `ClockerView.cs` moves the parts, so he has no skeleton or clips. Try him in `Scenes/Levels/EnemyYard.tscn`. He notices the frog at 6 m, takes 0.6 s of fright, then rushes at 3.2 m/s (the frog runs at 10) and gives up at 11 m. One stomp or tongue hit destroys him. His bump only knocks the frog back until health exists. `RobotTally` keeps the hidden count for the session; it isn't saved yet.
+Built: `Scenes/Enemies/Clocker.tscn`. The model is Meshy's, cut into hull, eyelid, dial, eye and legs and trimmed from 901,000 to 7,748 triangles by `SourceAssets/Enemies/Clocker/scripts/build_clocker.py`. `ClockerView.cs` moves the parts, so he has no skeleton or clips. Try him in `Scenes/Levels/EnemyYard.tscn`. He notices the frog at 6 m, takes 0.6 s of fright, then rushes at 3.2 m/s (the frog runs at 10) and gives up at 11 m. One stomp or tongue hit destroys him. His bump costs the frog a third of his health, and then he stops and laughs at him for 1.2 s (`RecoverTime`), a chance to hit back. `RobotTally` keeps the hidden count for the session; it isn't saved yet.
 
 ### Office objects to pick from
 
@@ -71,9 +71,9 @@ Ideas only. The developer fills in the gameplay. "The joke" is how the company m
 
 1. **Notices** the frog at 10 m and heaves the stamp up (0.8 s). This is the warning.
 2. **Smacks** the ground. His legs whip up flat behind the blow, his feet dangle, then he drops back (1.7 s in all).
-3. **Rests** 0.9 s, then starts again.
+3. **Rests** 0.9 s, then starts again. If he or his own wave hit the frog, he hops from foot to foot with the stamp held up like a trophy for 1.3 s instead (`CrowTime`), open to a hit.
 
-The wave rolls out at 9 m/s to 9 m and is 0.5 m high, so any jump clears it; walls stop it. It knocks the frog back until health exists. While the stamp is up it blocks the tongue and stomps; the rest of the time one of either destroys him. That blocking is **proposed**. All the numbers are in the Inspector.
+The wave rolls out at 9 m/s to 9 m and is 0.5 m high, so any jump clears it; walls stop it. It hits whatever the ring passes through, so standing a step below him is no shelter, but a floor 1.4 m or more down is. It costs the frog a third of his health. While the stamp is up it blocks the tongue and stomps; the rest of the time one of either destroys him. That blocking is **proposed**. All the numbers are in the Inspector.
 
 In the Enemy Yard, to the right of the start: one alone, then two out of step.
 
@@ -123,6 +123,8 @@ Keep explosions cartoony: springs, bolts and smoke. No blood or bodies at any st
 | 5 | Moose security | Tiny cap, tight uniform | Charges in a straight line | Make him hit a wall, then zip in while he is dazed | Luring and dodging |
 | 6 | Walrus manager | Suit, tusks, gold pen | Mini-boss: belly slides and sends in robots | Uses everything the level taught | End-of-zone test |
 
+The first boss is separate from this list: [the lobster mech](BossLobster.md).
+
 ## Harder versions for later levels
 
 Change one thing at a time, and make it visible from the game camera.
@@ -144,7 +146,7 @@ Change one thing at a time, and make it visible from the game camera.
 
 ## Build order
 
-1. **Clocker**, with distance marks on the floor, to settle tongue length, plus the hidden count. **Built; the tongue is 7 m.**
+1. **Clocker**, with distance marks on the floor, to settle tongue length, plus the hidden count. **Built; the tongue is now 8.5 m.**
 2. **Lookout**, to test chaining hits in the air. **Built; waiting for a playtest.** The **Stamper** is built too.
 3. **Shutter**, which needs the "tongue bounces off" rule that slick walls also use.
 4. **Rat clerk**, the first animal.

@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bo2rs7a040gu0"]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedDeck.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/WetMask.png" id="t_mask"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/mask = ExtResource("t_mask")
+shader_parameter/color_a = Color(0.541, 0.675, 0.737, 1)
+shader_parameter/color_b = Color(0.478, 0.612, 0.698, 1)
+shader_parameter/color_c = Color(0.612, 0.737, 0.776, 1)
+shader_parameter/under = Color(0.588, 0.322, 0.220, 1)
+shader_parameter/board_width = 2.4
+shader_parameter/board_length = 9.0
+shader_parameter/metres = 5.0
+shader_parameter/nail = 0.06
+shader_parameter/nail_step = 0.9
+shader_parameter/under_amount = 0.55
+shader_parameter/wet = 0.6
+shader_parameter/shine = 0.75

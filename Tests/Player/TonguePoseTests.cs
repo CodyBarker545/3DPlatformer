@@ -118,13 +118,4 @@ public class TonguePoseTests
         float y = Mathf.DegToRad(yaw), p = Mathf.DegToRad(pitch);
         return new Vector3(Mathf.Sin(y) * Mathf.Cos(p), Mathf.Sin(p), Mathf.Cos(y) * Mathf.Cos(p));
     }
-
-    [Fact]
-    public void LeanFollowsTheTargetPitch()
-    {
-        float quarter = MathF.PI / 2f;
-        Assert.Equal(0f, TonguePose.Lean(quarter, 0.65f, 1.4f), 5);
-        Assert.Equal(quarter * 0.65f, TonguePose.Lean(0f, 0.65f, 1.4f), 5);
-        Assert.Equal(1.4f, TonguePose.Lean(-quarter, 0.65f, 1.4f), 5);
-    }
 }

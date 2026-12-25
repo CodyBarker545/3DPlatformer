@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LookStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Styles/LookStyle.cs" id="1"]
+[ext_resource type="Environment" path="res://Assets/Styles/NightSky.tres" id="2"]
+[ext_resource type="ShaderInclude" path="res://Assets/Styles/Night.gdshaderinc" id="3"]
+
+[resource]
+script = ExtResource("1")
+Title = "A  Storybook night"
+Sky = ExtResource("2")
+Light = ExtResource("3")
+SunColor = Color(0.66, 0.76, 0.96, 1)
+SunEnergy = 0.75
+LampEnergy = 4.0
+LampReach = 1.7
+SceneryInk = 0.0
+ActorInk = 2.4
+EdgeLight = 0.7
+WaterDeep = Color(0.02, 0.06, 0.13, 1)
+WaterShallow = Color(0.05, 0.15, 0.24, 1)
+WaterCrest = Color(0.16, 0.32, 0.42, 1)
+WaterFoam = Color(0.62, 0.72, 0.84, 1)
+RobotMetal = Color(0.6, 0.66, 0.8, 1)

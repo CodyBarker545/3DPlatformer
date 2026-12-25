@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/TurningPlatform.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/PlankSwing.glb" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/SwingBeam.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="Deck"]
+size = Vector3(3.4, 0.26, 1.44)
+
+[node name="PlankSwing" type="Node3D"]
+
+[node name="Beam" parent="." instance=ExtResource("3")]
+position = Vector3(0, 6, 0)
+
+[node name="Swing" type="AnimatableBody3D" parent="."]
+script = ExtResource("1")
+Pivot = Vector3(0, 6, 0)
+Axis = Vector3(1, 0, 0)
+SecondsPerTurn = 4.6
+SwingDegrees = 24.0
+StaysUpright = false
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Swing"]
+position = Vector3(0, 0.11, 0)
+shape = SubResource("Deck")
+
+[node name="Model" parent="Swing" instance=ExtResource("2")]

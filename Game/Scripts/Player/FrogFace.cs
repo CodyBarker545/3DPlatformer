@@ -29,6 +29,7 @@ public partial class FrogFace : Node
     private readonly List<Part> _parts = [];
     private readonly Dictionary<FaceChoice.Face, Animation> _clips = [];
     private Skeleton3D _skeleton;
+    private TongueBodyPose _body;
     private float _fade = 1f;
 
     public FaceChoice.Face Current => _choice.Current;
@@ -38,12 +39,13 @@ public partial class FrogFace : Node
     public void Setup(Node3D model)
     {
         _skeleton = (Skeleton3D)model.FindChildren("*", "Skeleton3D", true, false)[0];
+        _body = GetParent().GetNodeOrNull<TongueBodyPose>("TongueBodyPose");
         var parts = new Dictionary<int, Part>();
         foreach (FaceChoice.Face face in System.Enum.GetValues<FaceChoice.Face>())
         {
             if (face == FaceChoice.Face.Neutral)
                 continue;
-            Animation clip = _clips[face] = Faces.GetAnimation(face.ToString());
+            Animation clip = _clips[face] = Faces.GetAnimation(face == FaceChoice.Face.Panic ? "Surprised" : face.ToString());
             for (int track = 0; track < clip.GetTrackCount(); track++)
             {
                 if (clip.TrackGetType(track) != Animation.TrackType.Rotation3D)
@@ -68,8 +70,10 @@ public partial class FrogFace : Node
     }
 
     /// <summary>Call once a tick after the body pose and before the tongue is drawn.</summary>
-    public void Apply(in FaceChoice.Situation now, float delta)
+    public void Apply(FaceChoice.Situation now, float delta)
     {
+        if (_body != null)
+            now = _body.Describe(now);
         FaceChoice.Face before = _choice.Current;
         _choice.Advance(now, delta, new FaceChoice.Settings(LongDrop, SleepyDelay));
         FaceChoice.Face face = _choice.Current;

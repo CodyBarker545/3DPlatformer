@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Effects/FrogEffects.cs" id="effects"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/LandingDust.tscn" id="landing"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/StepDust.tscn" id="step"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/ScuffDust.tscn" id="scuff"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/TongueSplat.tscn" id="splat"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/TongueDrops.tscn" id="drops"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/HitStar.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/HurtStar.tscn" id="hurt"]
+
+[node name="FrogEffects" type="Node"]
+script = ExtResource("effects")
+LandingDust = ExtResource("landing")
+StepDust = ExtResource("step")
+ScuffDust = ExtResource("scuff")
+TongueSplat = ExtResource("splat")
+TongueDrops = ExtResource("drops")
+HitStar = ExtResource("star")
+HurtStar = ExtResource("hurt")

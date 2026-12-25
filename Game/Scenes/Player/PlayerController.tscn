@@ -12,14 +12,19 @@
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/RunIdleAnimations.tres" id="9_idle"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/ActionAnimations.tres" id="10_action"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/GroundAnimations.tres" id="ground"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/SwingAnimations.tres" id="swing_clips"]
 [ext_resource type="Script" path="res://Scripts/Player/TongueBodyPose.cs" id="11_tongue_pose"]
 [ext_resource type="Script" path="res://Scripts/Player/TongueView.cs" id="12_tongue_view"]
 [ext_resource type="Script" path="res://Scripts/Player/FrogFace.cs" id="15_frog_face"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/FaceAnimations.tres" id="16_faces"]
 [ext_resource type="Script" path="res://Scripts/Audio/FrogSounds.cs" id="18_frog_sounds"]
+[ext_resource type="Script" path="res://Scripts/Player/HealthRing.cs" id="21_health"]
+[ext_resource type="Script" path="res://Scripts/Player/HitBlink.cs" id="22_blink"]
+[ext_resource type="Script" path="res://Scripts/Player/ChinStrap.cs" id="23_strap"]
 [ext_resource type="Script" path="res://Scripts/Audio/LevelSounds.cs" id="19_level_sounds"]
 [ext_resource type="PackedScene" path="res://Assets/Characters/Frog/FrogTongue.glb" id="13_tongue_model"]
 [ext_resource type="Material" path="res://Assets/Characters/Frog/TongueMaterial.tres" id="14_tongue_material"]
+[ext_resource type="Material" path="res://Assets/Characters/Frog/EdgeLight.tres" id="20_edge_light"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c17k3"]
 radius = 0.4
@@ -104,6 +109,18 @@ animation = &"action/Frog_Falling"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_long_falling"]
 animation = &"action/Frog_Long_Falling"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fall_easy"]
+animation = &"action/Frog_Fall_Easy"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fall_panic"]
+animation = &"action/Frog_Fall_Panic"
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_fall"]
+
+[sub_resource type="AnimationNodeBlend2" id="Blend2_paddle"]
+
+[sub_resource type="AnimationNodeBlend2" id="Blend2_flail"]
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_falling"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_falling")
 blend_point_0/pos = 0.0
@@ -112,6 +129,21 @@ blend_point_1/pos = 1.0
 min_space = 0.0
 max_space = 1.0
 blend_mode = 1
+
+[sub_resource type="AnimationNodeBlendTree" id="BlendTree_falling"]
+nodes/Reach/node = SubResource("AnimationNodeBlendSpace1D_falling")
+nodes/Reach/position = Vector2(-620, -40)
+nodes/Easy/node = SubResource("AnimationNodeAnimation_fall_easy")
+nodes/Easy/position = Vector2(-620, 140)
+nodes/Panic/node = SubResource("AnimationNodeAnimation_fall_panic")
+nodes/Panic/position = Vector2(-620, 280)
+nodes/Pace/node = SubResource("TimeScale_fall")
+nodes/Pace/position = Vector2(-380, 280)
+nodes/Paddle/node = SubResource("Blend2_paddle")
+nodes/Paddle/position = Vector2(-380, 40)
+nodes/Flail/node = SubResource("Blend2_flail")
+nodes/Flail/position = Vector2(-140, 100)
+node_connections = [&"output", 0, &"Flail", &"Flail", 0, &"Paddle", &"Flail", 1, &"Pace", &"Paddle", 0, &"Reach", &"Paddle", 1, &"Easy", &"Pace", 0, &"Panic"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_landing"]
 animation = &"action/Frog_Landing"
@@ -184,7 +216,7 @@ states/JumpStart/node = SubResource("AnimationNodeBlendSpace1D_jump_start")
 states/JumpStart/position = Vector2(540, 100)
 states/JumpRise/node = SubResource("AnimationNodeBlendSpace1D_jump_rise")
 states/JumpRise/position = Vector2(780, 100)
-states/Falling/node = SubResource("AnimationNodeBlendSpace1D_falling")
+states/Falling/node = SubResource("BlendTree_falling")
 states/Falling/position = Vector2(540, 260)
 states/Landing/node = SubResource("AnimationNodeAnimation_landing")
 states/Landing/position = Vector2(300, 260)
@@ -259,6 +291,7 @@ _airDashAnimations = ExtResource("8_air_dash")
 _idleAnimations = ExtResource("9_idle")
 _actionAnimations = ExtResource("10_action")
 _groundAnimations = ExtResource("ground")
+EdgeLight = ExtResource("20_edge_light")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=676284404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -283,7 +316,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.965
 collision_mask = 1
 shape = SubResource("SphereShape3D_camera")
 margin = 0.08
-spring_length = 5.0
+spring_length = 10.0
 script = ExtResource("2_gxkvy")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1205836233]
@@ -341,16 +374,38 @@ TongueMaterial = ExtResource("14_tongue_material")
 
 [node name="TongueBodyPose" type="Node" parent="."]
 script = ExtResource("11_tongue_pose")
+SwingClips = ExtResource("swing_clips")
 
 [node name="FrogFace" type="Node" parent="."]
 script = ExtResource("15_frog_face")
 Faces = ExtResource("16_faces")
+
+[node name="ChinStrap" type="Node" parent="."]
+script = ExtResource("23_strap")
+
+[node name="HitBlink" type="Node" parent="."]
+script = ExtResource("22_blink")
 
 [node name="FrogSounds" type="Node" parent="."]
 script = ExtResource("18_frog_sounds")
 
 [node name="LevelSounds" type="Node" parent="."]
 script = ExtResource("19_level_sounds")
+
+[node name="HealthHUD" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Ring" type="Control" parent="HealthHUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 22.0
+offset_right = -24.0
+offset_bottom = 106.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("21_health")
 
 [node name="TongueAimHUD" type="CanvasLayer" parent="."]
 layer = 2

@@ -9,6 +9,8 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
     [Signal] public delegate void SlammedEventHandler();
     /// <summary>A hit that his stamp stopped.</summary>
     [Signal] public delegate void BlockedEventHandler();
+    /// <summary>He or his own shock wave hit the frog.</summary>
+    [Signal] public delegate void HitPlayerEventHandler();
     [Signal] public delegate void DestroyedEventHandler();
 
     /// <summary>Longer than the tongue, so the frog has to deal with the wave.</summary>
@@ -21,6 +23,8 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
     [Export(PropertyHint.Range, "0.1,3,0.05")] public float HangTime { get; set; } = 1.2f;
     [Export(PropertyHint.Range, "0.05,2,0.05")] public float DropTime { get; set; } = 0.3f;
     [Export(PropertyHint.Range, "0,4,0.05")] public float RestTime { get; set; } = 0.9f;
+    /// <summary>How long he shows off after hitting the frog, in place of the rest.</summary>
+    [Export(PropertyHint.Range, "0.3,4,0.05")] public float CrowTime { get; set; } = 1.3f;
     /// <summary>Degrees a second while the stamp is going up. He can't turn during the slam.</summary>
     [Export(PropertyHint.Range, "0,720,10")] public float TurnRate { get; set; } = 200f;
     /// <summary>Extra seconds before his first slam each time the frog turns up, to put neighbours out of step.</summary>
@@ -35,7 +39,7 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
     [ExportGroup("Hits")]
     [Export(PropertyHint.Range, "0,20,0.5")] public float BumpSpeed { get; set; } = 9f;
     [Export(PropertyHint.Range, "0,20,0.5")] public float BumpLift { get; set; } = 5f;
-    [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounce { get; set; } = 9f;
+    [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounce { get; set; } = 6.5f;
     [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounceHeld { get; set; } = 12.5f;
     /// <summary>The bounce off the raised stamp, which does him no harm.</summary>
     [Export(PropertyHint.Range, "0,20,0.5")] public float StampBounce { get; set; } = 7f;
@@ -46,6 +50,9 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
     private const float BodyHeight = 1.25f;
     private const float RaisedHeight = 2.1f;
     private const float ContactRadius = 0.9f;
+    // Bowed over the planted stamp he is this much longer in front than when he stands.
+    private const float BowedReach = 1.25f;
+    private const float StandingReach = 0.3f;
     private const float StompReach = 1.05f;
     private const float StompDeathDelay = 0.1f;
     private const float PlayerHeight = 1.8f;
@@ -53,6 +60,7 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
 
     private readonly StamperBrain _brain = new();
     private PlayerController _player;
+    private CollisionShape3D _stampShape;
     private float _playerFeet;
     private float _deathDelay = -1f;
     private bool _caught;
@@ -61,14 +69,29 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
     public StamperBrain.Mood Mood => _brain.Current;
     public float Progress => _brain.Progress;
     public bool CanBeHurt => _brain.CanBeHurt;
+    public bool IsCrowing => _brain.IsCrowing;
     public bool IsDying => _deathDelay >= 0f;
     public Vector3 TonguePerch => GlobalPosition + Vector3.Up * BodyHeight;
     public bool WasStomped { get; private set; }
     public Vector3 Center => GlobalPosition + Vector3.Up * 0.8f;
 
-    private StamperBrain.Settings Beat => new(SightRange, RaiseTime, SlamTime, HangTime, DropTime, RestTime);
+    private StamperBrain.Settings Beat => new(SightRange, RaiseTime, SlamTime, HangTime, DropTime, RestTime, CrowTime);
 
-    public override void _Ready() => _wait = StartDelay;
+    /// <summary>How far his body stretches in front of his feet, following StamperView's poses.</summary>
+    private float ForwardReach => Mood switch
+    {
+        StamperBrain.Mood.Raise => Mathf.Lerp(StandingReach, 0f, Progress),
+        StamperBrain.Mood.Slam => BowedReach * Progress * Progress,
+        StamperBrain.Mood.Hang => BowedReach,
+        StamperBrain.Mood.Drop => Mathf.Lerp(BowedReach, StandingReach, Progress * Progress),
+        _ => StandingReach,
+    };
+
+    public override void _Ready()
+    {
+        _wait = StartDelay;
+        _stampShape = GetNode<CollisionShape3D>("StampShape");
+    }
 
     public override void _PhysicsProcess(double delta)
     {
@@ -91,8 +114,10 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
             _wait = offset.Length() <= SightRange ? _wait - step : StartDelay;
         if (_wait <= 0f && _brain.Step(offset.Length(), CanSeePlayer(), step, Beat) && Mood == StamperBrain.Mood.Hang)
             Slam();
-        if (Mood == StamperBrain.Mood.Raise)
+        if (Mood == StamperBrain.Mood.Raise || (IsCrowing && Mood == StamperBrain.Mood.Rest))
             Face(offset, TurnRate * step);
+        // The tongue can catch him by the stamp while it is planted.
+        _stampShape.Disabled = Mood is not (StamperBrain.Mood.Hang or StamperBrain.Mood.Drop);
         TouchPlayer(offset);
         _playerFeet = _player.GlobalPosition.Y;
     }
@@ -108,6 +133,7 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
         wave.Height = WaveHeight;
         wave.PushSpeed = BumpSpeed;
         wave.PushLift = BumpLift;
+        wave.HitPlayer += Crow;
         GetParent().AddChild(wave);
         wave.GlobalPosition = GlobalPosition - GlobalBasis.Z * StampAhead;
     }
@@ -127,7 +153,7 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
 
     private bool CanSeePlayer()
     {
-        var query = PhysicsRayQueryParameters3D.Create(GlobalPosition + Vector3.Up * 0.9f,
+        using var query = PhysicsRayQueryParameters3D.Create(GlobalPosition + Vector3.Up * 0.9f,
             _player.GlobalPosition + Vector3.Up * 0.9f, WorldLayer, [_player.GetRid()]);
         return GetWorld3D().DirectSpaceState.IntersectRay(query).Count == 0;
     }
@@ -144,6 +170,9 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
     private void TouchPlayer(Vector3 offset)
     {
         float height = CanBeHurt ? BodyHeight : RaisedHeight;
+        // From the nearest point of the line between his feet and the stamp, so all of him counts.
+        Vector3 forward = -GlobalBasis.Z;
+        offset -= forward * Mathf.Clamp(offset.Dot(forward), 0f, ForwardReach);
         float distance = new Vector2(offset.X, offset.Z).Length();
         if (offset.Y > height || offset.Y < -PlayerHeight || distance > StompReach)
             return;
@@ -152,7 +181,7 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
         {
             if (!CanBeHurt)
             {
-                _player.BounceUp(StampBounce);
+                _player.BounceOff(StampBounce, StompBounceHeld);
                 EmitSignal(SignalName.Blocked);
                 return;
             }
@@ -161,14 +190,23 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
         else if (distance <= ContactRadius && !CanBeHurt)
         {
             Vector3 away = distance > 0.01f ? new Vector3(offset.X, 0f, offset.Z) / distance : -GlobalBasis.Z;
-            _player.KnockBack(away * BumpSpeed + Vector3.Up * BumpLift);
+            if (_player.KnockBack(away * BumpSpeed + Vector3.Up * BumpLift))
+                Crow();
         }
+    }
+
+    private void Crow()
+    {
+        if (IsDying)
+            return;
+        _brain.HitFrog(Beat);
+        EmitSignal(SignalName.HitPlayer);
     }
 
     private void BeStomped()
     {
         WasStomped = true;
-        _player.BounceUp(_player.WantsHighBounce ? StompBounceHeld : StompBounce);
+        _player.BounceOff(StompBounce, StompBounceHeld);
         Velocity = Vector3.Zero;
         StartDying(StompDeathDelay);
     }
@@ -203,7 +241,7 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
 
     private void BlowUp()
     {
-        RobotTally.Add();
+        RobotTally.Add(this);
         EmitSignal(SignalName.Destroyed);
         QueueFree();
     }

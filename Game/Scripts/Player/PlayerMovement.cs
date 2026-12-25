@@ -23,7 +23,8 @@ public sealed class PlayerMovement
         float SkidMaximumDuration = 0.35f, float SomersaultVerticalVelocity = 13.5f,
         float SomersaultHorizontalSpeed = 5.5f, float SomersaultAirAcceleration = 8f,
         float AirDashSpeed = 17f, float AirDashDuration = 0.26f, float AirDashDownwardSpeed = 2.5f,
-        float WallKickBraking = 55f, float WallReturnAcceleration = 8f, float LongJumpSlopeLift = 1f, float LongJumpSlopeLiftLimit = 8f)
+        float WallKickBraking = 55f, float WallReturnAcceleration = 8f, float LongJumpSlopeLift = 1f, float LongJumpSlopeLiftLimit = 8f,
+        float FlightDrag = 3f)
     {
         public float SomersaultSpeedLimit => Mathf.Clamp(SomersaultHorizontalSpeed, 0f, Mathf.Max(0f, MoveSpeed));
     }
@@ -50,6 +51,13 @@ public sealed class PlayerMovement
     public void BeginWallKick(Vector3 outward) => _kickedWall = outward;
     public void EndWallKick() => _kickedWall = Vector3.Zero;
 
+    private bool _flying;
+
+    /// <summary>Call as he lets go of a hook. Until he lands, dashes or does another move, extra speed only fades slowly.</summary>
+    public void BeginFlight() => _flying = true;
+    public void EndFlight() => _flying = false;
+    public bool IsFlying => _flying;
+
     public void SetLedgeState(MovementState state)
     {
         ResetAirborneMovement();
@@ -65,6 +73,7 @@ public sealed class PlayerMovement
         SkidElapsed = 0f;
         _airDashRemaining = 0f;
         EndWallKick();
+        EndFlight();
     }
 
     public void UpdateFloorContact(bool grounded)
@@ -73,6 +82,7 @@ public sealed class PlayerMovement
         {
             RechargeAirDash();
             EndWallKick();
+            EndFlight();
         }
         if ((State == MovementState.TurnaroundSkid && !grounded)
             || (State == MovementState.SideSomersault && grounded))
@@ -151,6 +161,7 @@ public sealed class PlayerMovement
                 && settings.AirDashSpeed > 0f && !(jumpPressed && _coyoteRemaining > 0f))
             {
                 _airDashUsed = true;
+                EndFlight();
                 _airDashRemaining = settings.AirDashDuration - delta;
                 _coyoteRemaining = 0f;
                 State = MovementState.AirDash;
@@ -224,6 +235,14 @@ public sealed class PlayerMovement
                 if (horizontal.Length() <= settings.SlideMinimumExitSpeed)
                     State = MovementState.Crouching;
             }
+        }
+        else if (_flying && !grounded)
+        {
+            // Steering turns him and pulling back brakes him as usual, but speed above his run only fades.
+            float fading = Mathf.Max(0f, horizontal.Length() - Mathf.Max(0f, settings.FlightDrag) * delta);
+            horizontal += wishDirection * settings.AirAcceleration * airControl * delta;
+            horizontal = horizontal.LimitLength(wishDirection.LengthSquared() > 0.0001f
+                ? Mathf.Max(settings.MoveSpeed, fading) : fading);
         }
         else
         {

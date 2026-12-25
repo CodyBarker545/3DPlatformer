@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/SmashPlatform.cs" id="platform"]
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.72, 0.5, 0.28, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Slat"]
+albedo_color = Color(0.45, 0.3, 0.17, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="PotBox"]
+size = Vector3(2.1, 1.3, 2.1)
+
+[sub_resource type="BoxMesh" id="PotSlat"]
+size = Vector3(2.2, 0.2, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(2.2, 1.4, 2.2)
+
+[node name="LobsterPotPlatform" type="AnimatableBody3D"]
+script = ExtResource("platform")
+Size = Vector3(2.2, 1.4, 2.2)
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Box" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Wood")
+mesh = SubResource("PotBox")
+
+[node name="SlatTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+
+[node name="SlatLow" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+

@@ -2,6 +2,7 @@
 
     python Tools/convert_blender_actions.py
     python Tools/convert_blender_actions.py --ground
+    python Tools/convert_blender_actions.py --swing
 
 Edit the actions listed in CLIPS in MeshyNewfie/NewfieFrog.blend, save the file, then run this.
 It reads the saved file in a background Blender, so an open Blender session is not touched.
@@ -22,8 +23,20 @@ MODELS = ROOT / "SourceAssets" / "Characters" / "Frog" / "Model" / "MeshyNewfie"
 SOURCE = MODELS / "NewfieFrog.blend"
 GROUND_SOURCE = MODELS / "NewfieFrog_Ground.blend"
 GROUND_CLIPS = {"Frog_Crouch": ("Crouch", False), "Frog_Glide": ("Slide", True)}
+# The swing, his struggle on it, its catch, the leap off it, and the ways he fights a pull. MeshyNewfie/scripts/swing_clips.py rebuilds it.
+SWING_SOURCE = MODELS / "NewfieFrog_Swing.blend"
+SWING_CLIPS = {"Swing_Behind": ("Swing_Behind", True), "Swing_Under": ("Swing_Under", True),
+               "Swing_Ahead": ("Swing_Ahead", True), "Swing_Catch": ("Swing_Catch", False),
+               "Swing_Leap": ("Swing_Leap", False)} | {name: (name, True) for name in (
+                   "Kick_Behind", "Kick_Under", "Kick_Ahead", "Struggle_Look", "Struggle_Limp", "Struggle_Reach",
+                   "Pull_Brake", "Pull_Bolt", "Pull_Tug")}
+# Sources that fill a library of their own: file, clips, library.
+OWN = {"--ground": (GROUND_SOURCE, GROUND_CLIPS, "GroundAnimations"),
+       "--swing": (SWING_SOURCE, SWING_CLIPS, "SwingAnimations")}
 # A copy of SOURCE plus the jump clips. MeshyNewfie/scripts/jump_clips.py rebuilds it.
 JUMP_SOURCE = MODELS / "NewfieFrog_Jump.blend"
+# The easy and panicking falls. MeshyNewfie/scripts/fall_clips.py rebuilds it.
+FALL_SOURCE = MODELS / "NewfieFrog_Fall.blend"
 # The face library. MeshyNewfie/scripts/faces/build.py rebuilds it.
 FACE_SOURCE = MODELS / "NewfieFrog_Faces.blend"
 SAMPLES = ROOT / "Temp" / "blender_actions.json"
@@ -42,25 +55,28 @@ CLIPS = {
 JUMP_CLIPS = {name: (name, False) for name in (
     "Frog_Jump_Start", "Frog_Jump_Rise", "Frog_Falling", "Frog_Landing",
     "Frog_Long_Jump_Start", "Frog_Long_Jump_Rise", "Frog_Long_Falling")} | {"Frog_Slide": ("Frog_Slide", True)}
+FALL_CLIPS = {name: (name, True) for name in ("Frog_Fall_Easy", "Frog_Fall_Panic")}
 
 
 def sample_in_blender():
     """Runs inside Blender. Writes each bone's transform relative to its parent, Y up."""
     import bpy
 
-    ground = Path(bpy.data.filepath) == GROUND_SOURCE
-    names = GROUND_CLIPS if ground else CLIPS | JUMP_CLIPS
-    clips = sample_actions([*(GROUND_CLIPS if ground else CLIPS), REFERENCE])
+    own = next((entry for entry in OWN.values() if entry[0] == Path(bpy.data.filepath)), None)
+    names = own[1] if own else CLIPS | JUMP_CLIPS | FALL_CLIPS
+    clips = sample_actions([*(own[1] if own else CLIPS), REFERENCE])
     faces = {}
-    if not ground:
+    if not own:
         bpy.ops.wm.open_mainfile(filepath=str(JUMP_SOURCE))
         clips |= sample_actions(JUMP_CLIPS)
+        bpy.ops.wm.open_mainfile(filepath=str(FALL_SOURCE))
+        clips |= sample_actions(FALL_CLIPS)
         bpy.ops.wm.open_mainfile(filepath=str(FACE_SOURCE))
         faces = sample_faces()
     SAMPLES.parent.mkdir(exist_ok=True)
     SAMPLES.write_text(json.dumps({
         "clips": clips, "faces": faces, "reference": REFERENCE,
-        "ground": ground,
+        "library": own[2] if own else "",
         "names": {action: {"name": name, "loop": loop} for action, (name, loop) in names.items()},
     }), encoding="utf-8")
 
@@ -130,7 +146,7 @@ def main():
     if blender is None:
         sys.exit("Blender not found. Set the BLENDER environment variable to its exe.")
     SAMPLES.unlink(missing_ok=True)
-    source = GROUND_SOURCE if "--ground" in sys.argv else SOURCE
+    source = next((entry[0] for flag, entry in OWN.items() if flag in sys.argv), SOURCE)
     subprocess.run([blender, "--background", str(source), "--python-exit-code", "1", "--python", __file__],
                    check=True, stdout=subprocess.DEVNULL, timeout=300)
     sys.exit(subprocess.run([find_godot(), "--headless", "--path", str(GAME), "--script",

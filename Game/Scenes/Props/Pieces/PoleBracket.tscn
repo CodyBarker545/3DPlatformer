@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/PoleBracket.glb" id="model"]
+
+[node name="PoleBracket" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="HookPoint" type="Marker3D" parent="."]
+position = Vector3(0, 7.5, 0)

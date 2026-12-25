@@ -55,6 +55,7 @@ public partial class FrogSounds : Node
     private PlayerMovement.MovementState _state;
     private bool _started, _grounded = true, _attached, _shotLive, _slipped;
     private int _shotCount;
+    private int _emptyCount;
     private float _fallSpeed, _stepWait, _pullTime;
 
     public override void _Ready()
@@ -75,7 +76,7 @@ public partial class FrogSounds : Node
         foreach (string name in new[] { "jump", "long_jump", "somersault", "air_dash", "wall_kick", "skid",
                      "land_soft", "land_hard", "ledge_grab", "ledge_climb" })
             Add(name, MovementDb, MovementPitchRange);
-        foreach (string name in new[] { "tongue_shot", "tongue_stick", "tongue_miss", "tongue_slip", "tongue_return", "zip" })
+        foreach (string name in new[] { "tongue_shot", "tongue_stick", "tongue_miss", "tongue_slip", "tongue_return", "tongue_empty", "zip" })
             Add(name, TongueDb, TonguePitchRange);
         foreach (string name in new[] { "bounce", "hurt" })
             Add(name, HitDb, HitPitchRange);
@@ -84,6 +85,7 @@ public partial class FrogSounds : Node
         _slide = AddLoop("slide");
         _wallSlide = AddLoop("wall_slide");
         _pull = AddLoop("tongue_pull");
+        AddSwingSounds();
 
         _player.Jumped += OnJumped;
         _player.Bounced += () => Play("bounce");
@@ -119,13 +121,19 @@ public partial class FrogSounds : Node
         EmitSignal(SignalName.Played, name);
     }
 
-    private void OnJumped(int kind) => Play((PlayerController.JumpKind)kind switch
+    private void OnJumped(int kind)
     {
-        PlayerController.JumpKind.Long => "long_jump",
-        PlayerController.JumpKind.Somersault => "somersault",
-        PlayerController.JumpKind.WallKick => "wall_kick",
-        _ => "jump"
-    });
+        if ((PlayerController.JumpKind)kind == PlayerController.JumpKind.SwingLeap)
+            PlayRelease();
+        else
+            Play((PlayerController.JumpKind)kind switch
+            {
+                PlayerController.JumpKind.Long => "long_jump",
+                PlayerController.JumpKind.Somersault => "somersault",
+                PlayerController.JumpKind.WallKick => "wall_kick",
+                _ => "jump"
+            });
+    }
 
     public override void _PhysicsProcess(double delta)
     {
@@ -142,12 +150,14 @@ public partial class FrogSounds : Node
             _fallSpeed = 0f;
             _left.Reset();
             _right.Reset();
+            ResetSwingSounds();
         }
         float speed = new Vector2(_player.Velocity.X, _player.Velocity.Z).Length();
         _stepWait = Mathf.Max(0f, _stepWait - step);
 
         UpdateBody(grounded, state);
         UpdateTongue(step);
+        UpdateSwing(step, grounded, state);
         UpdateFeet(grounded, state, speed);
 
         bool sliding = state == Sliding && grounded && speed > 1f;
@@ -182,6 +192,11 @@ public partial class FrogSounds : Node
 
     private void UpdateTongue(float delta)
     {
+        if (_tongue.EmptyCount != _emptyCount)
+        {
+            _emptyCount = _tongue.EmptyCount;
+            Play("tongue_empty");
+        }
         if (_tongue.ShotCount != _shotCount)
         {
             _shotCount = _tongue.ShotCount;
@@ -195,7 +210,10 @@ public partial class FrogSounds : Node
         bool attached = _tongue.IsAttached;
         if (attached && !_attached)
         {
-            Play(_tongue.Catch != null ? "zip" : "tongue_stick");
+            if (_tongue.Hook != null)
+                PlayCatch(_tongue.Hook);
+            else
+                Play(_tongue.Catch != null ? "zip" : "tongue_stick");
             _shotLive = false;
             _pullTime = 0f;
         }
@@ -209,7 +227,7 @@ public partial class FrogSounds : Node
 
         _pullTime += delta;
         _pull.PitchScale = 0.9f + 0.5f * Mathf.Min(_pullTime, 1f); // Stretches tighter as it goes.
-        SoundBank.Fade(_pull, attached, PullLoopDb, delta, 0.04f);
+        SoundBank.Fade(_pull, attached && _tongue.Hook == null, PullLoopDb, delta, 0.04f);
     }
 
     private float Height(int bone) =>

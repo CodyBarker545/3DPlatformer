@@ -1,0 +1,3299 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="Script" path="res://Scripts/Levels/ReturnPad.cs" id="return"]
+[ext_resource type="Script" path="res://Scripts/Levels/RobotRespawner.cs" id="respawn"]
+[ext_resource type="Script" path="res://Scripts/Levels/TurningPlatform.cs" id="turning"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/LanternReward.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/SwingHook.tscn" id="hook"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/HealPickup.tscn" id="heal"]
+[ext_resource type="PackedScene" path="res://Scenes/Debug/PlaygroundMenu.tscn" id="menu"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.56, 0.78, 0.93, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 1
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.33, 0.37, 0.43, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.86, 0.71, 0.5, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Moving"]
+albedo_color = Color(0.5, 0.78, 0.2, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
+
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Slick"]
+albedo_color = Color(0.8, 0.9, 0.95, 1)
+roughness = 0.08
+metallic_specular = 0.9
+
+
+[sub_resource type="StandardMaterial3D" id="Goal"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Beacon"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.95, 1, 1)
+emission_energy_multiplier = 1.0
+
+
+[sub_resource type="StandardMaterial3D" id="Void"]
+albedo_color = Color(0.07, 0.09, 0.16, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DeckYard"]
+albedo_color = Color(0.86, 0.71, 0.5, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="GroundYard"]
+albedo_color = Color(0.68, 0.6, 0.46, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DeckStones"]
+albedo_color = Color(0.3, 0.55, 0.72, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="GroundStones"]
+albedo_color = Color(0.45, 0.72, 0.82, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DeckSwings"]
+albedo_color = Color(0.58, 0.48, 0.78, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="GroundSwings"]
+albedo_color = Color(0.44, 0.4, 0.58, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DeckWorks"]
+albedo_color = Color(0.86, 0.5, 0.27, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="GroundWorks"]
+albedo_color = Color(0.6, 0.46, 0.38, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DeckClimb"]
+albedo_color = Color(0.56, 0.4, 0.27, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="GroundClimb"]
+albedo_color = Color(0.42, 0.52, 0.3, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DeckRobots"]
+albedo_color = Color(0.76, 0.38, 0.38, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="GroundRobots"]
+albedo_color = Color(0.58, 0.42, 0.42, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DeckTower"]
+albedo_color = Color(0.42, 0.5, 0.68, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="GroundTower"]
+albedo_color = Color(0.7, 0.72, 0.76, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Lawn"]
+albedo_color = Color(0.36, 0.58, 0.36, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Sea"]
+albedo_color = Color(0.2, 0.6, 0.75, 1)
+roughness = 0.3
+
+
+[sub_resource type="StandardMaterial3D" id="Bark"]
+albedo_color = Color(0.72, 0.58, 0.42, 1)
+roughness = 0.82
+
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="BoxShape3D" id="ReturnTrigger"]
+size = Vector3(1.4, 1, 1.4)
+
+[sub_resource type="BoxMesh" id="Trolley"]
+material = SubResource("Moving")
+size = Vector3(1.6, 0.4, 0.8)
+
+[sub_resource type="BoxShape3D" id="SwingsLiftShape"]
+size = Vector3(5.5, 0.6, 5.6)
+
+[sub_resource type="BoxMesh" id="SwingsLiftMesh"]
+material = SubResource("Slick")
+size = Vector3(5.5, 0.6, 5.6)
+
+[sub_resource type="BoxMesh" id="SwingsLiftMoving176"]
+material = SubResource("Moving")
+size = Vector3(5.2, 0.63, 5.3)
+
+[sub_resource type="BoxShape3D" id="WorksLift1Shape"]
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxMesh" id="WorksLift1Mesh"]
+material = SubResource("Moving")
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxMesh" id="WorksCarSpoke"]
+material = SubResource("Concrete")
+size = Vector3(8, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="WorksCar1Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar1Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar1Tongue238"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="WorksCar2Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar2Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar2Tongue242"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="WorksCar3Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar3Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar3Tongue246"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="WorksCar4Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar4Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar4Tongue250"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="WorksCar5Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar5Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar5Tongue254"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="WorksCar6Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar6Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="WorksCar6Tongue258"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="WorksDrawer1Shape"]
+size = Vector3(5.45, 1.4, 3.4)
+
+[sub_resource type="BoxMesh" id="WorksDrawer1Mesh"]
+material = SubResource("Slick")
+size = Vector3(5.45, 1.4, 3.4)
+
+[sub_resource type="BoxMesh" id="WorksDrawer1Moving272"]
+material = SubResource("Moving")
+size = Vector3(5.47, 0.24, 3.42)
+
+[sub_resource type="BoxShape3D" id="WorksDrawer2Shape"]
+size = Vector3(5.45, 1.4, 3.4)
+
+[sub_resource type="BoxMesh" id="WorksDrawer2Mesh"]
+material = SubResource("Slick")
+size = Vector3(5.45, 1.4, 3.4)
+
+[sub_resource type="BoxMesh" id="WorksDrawer2Moving276"]
+material = SubResource("Moving")
+size = Vector3(5.47, 0.24, 3.42)
+
+[sub_resource type="BoxShape3D" id="WorksDrawer3Shape"]
+size = Vector3(5.45, 1.4, 3.4)
+
+[sub_resource type="BoxMesh" id="WorksDrawer3Mesh"]
+material = SubResource("Slick")
+size = Vector3(5.45, 1.4, 3.4)
+
+[sub_resource type="BoxMesh" id="WorksDrawer3Moving280"]
+material = SubResource("Moving")
+size = Vector3(5.47, 0.24, 3.42)
+
+[sub_resource type="BoxShape3D" id="WorksHandShape"]
+size = Vector3(17, 0.6, 2.6)
+
+[sub_resource type="BoxMesh" id="WorksHandMesh"]
+material = SubResource("Moving")
+size = Vector3(17, 0.6, 2.6)
+
+[sub_resource type="BoxShape3D" id="WorksLift2Shape"]
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxMesh" id="WorksLift2Mesh"]
+material = SubResource("Moving")
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxShape3D" id="WorksHomeShape"]
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxMesh" id="WorksHomeMesh"]
+material = SubResource("Moving")
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxShape3D" id="TowerThrowerShape"]
+size = Vector3(5.2, 0.6, 4.7)
+
+[sub_resource type="BoxMesh" id="TowerThrowerMesh"]
+material = SubResource("Slick")
+size = Vector3(5.2, 0.6, 4.7)
+
+[sub_resource type="BoxMesh" id="TowerThrowerMoving522"]
+material = SubResource("Moving")
+size = Vector3(4.9, 0.63, 4.4)
+
+[sub_resource type="BoxShape3D" id="TowerLiftLiftShape"]
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxMesh" id="TowerLiftLiftMesh"]
+material = SubResource("Moving")
+size = Vector3(4, 0.6, 4)
+
+[sub_resource type="BoxShape3D" id="TowerSwayShape"]
+size = Vector3(3.4, 0.5, 3.2)
+
+[sub_resource type="BoxMesh" id="TowerSwayMesh"]
+material = SubResource("Slick")
+size = Vector3(3.4, 0.5, 3.2)
+
+[sub_resource type="BoxMesh" id="TowerSwayMoving534"]
+material = SubResource("Moving")
+size = Vector3(3.1, 0.53, 2.9)
+
+[sub_resource type="BoxMesh" id="TowerWheelCarSpoke"]
+material = SubResource("Concrete")
+size = Vector3(6.5, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="TowerWheelCar1Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar1Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar1Tongue545"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="TowerWheelCar2Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar2Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar2Tongue549"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="TowerWheelCar3Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar3Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar3Tongue553"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="TowerWheelCar4Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar4Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar4Tongue557"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[sub_resource type="BoxShape3D" id="TowerWheelCar5Shape"]
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar5Mesh"]
+material = SubResource("Moving")
+size = Vector3(3.4, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="TowerWheelCar5Tongue561"]
+material = SubResource("Tongue")
+size = Vector3(3.44, 0.5, 3.04)
+
+[node name="BigPlayground" type="Node3D"]
+script = ExtResource("level")
+FallHeight = -12.0
+SplashTime = 0.45
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+
+[node name="Stations" type="Node3D" parent="."]
+
+
+[node name="Motes" type="Node3D" parent="."]
+
+
+[node name="Beacons" type="Node3D" parent="."]
+
+
+[node name="Heals" type="Node3D" parent="."]
+
+
+[node name="Green" type="Node3D" parent="."]
+
+
+[node name="Lawn" type="CSGPolygon3D" parent="Green"]
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-17.3205, 30.0000, -34.6410, 0.0000, -17.3205, -30.0000, 17.3205, -30.0000, 34.6410, -0.0000, 17.3205, 30.0000)
+depth = 13
+material = SubResource("Lawn")
+
+[node name="Sea" type="CSGBox3D" parent="Green"]
+position = Vector3(0, -11.55, 0)
+size = Vector3(800, 0.1, 800)
+material = SubResource("Sea")
+
+[node name="Yard" type="Node3D" parent="."]
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Floor" type="CSGPolygon3D" parent="Yard"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-17.3205, 30.0000, 17.3205, 30.0000, 38.1051, 66.0000, -38.1051, 66.0000)
+depth = 13
+material = SubResource("GroundYard")
+
+[node name="Yard" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-0, 0, 58)
+rotation = Vector3(0, 6.2832, 0)
+
+[node name="Start" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-0, 0, 58)
+rotation = Vector3(0, 3.1416, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0, 1)
+
+[node name="Hello" type="Label3D" parent="Yard"]
+position = Vector3(-4.5, 3, -53)
+billboard = 1
+pixel_size = 0.0093
+text = "Run anywhere.\nThe Tower is the way up."
+font_size = 60
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Line0" type="CSGBox3D" parent="Yard"]
+position = Vector3(0, 0.01, -49)
+size = Vector3(8, 0.02, 0.2)
+material = SubResource("Goal")
+
+[node name="LineSign0" type="Label3D" parent="Yard"]
+position = Vector3(4.8, 0.6, -49)
+billboard = 1
+pixel_size = 0.0093
+text = "jump here"
+font_size = 44
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Line1" type="CSGBox3D" parent="Yard"]
+position = Vector3(0, 0.01, -44)
+size = Vector3(8, 0.02, 0.2)
+material = SubResource("Goal")
+
+[node name="LineSign1" type="Label3D" parent="Yard"]
+position = Vector3(4.8, 0.6, -44)
+billboard = 1
+pixel_size = 0.0093
+text = "5"
+font_size = 44
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Line2" type="CSGBox3D" parent="Yard"]
+position = Vector3(0, 0.01, -41)
+size = Vector3(8, 0.02, 0.2)
+material = SubResource("Goal")
+
+[node name="LineSign2" type="Label3D" parent="Yard"]
+position = Vector3(4.8, 0.6, -41)
+billboard = 1
+pixel_size = 0.0093
+text = "8"
+font_size = 44
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Line3" type="CSGBox3D" parent="Yard"]
+position = Vector3(0, 0.01, -39)
+size = Vector3(8, 0.02, 0.2)
+material = SubResource("Goal")
+
+[node name="LineSign3" type="Label3D" parent="Yard"]
+position = Vector3(4.8, 0.6, -39)
+billboard = 1
+pixel_size = 0.0093
+text = "10"
+font_size = 44
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="RangeLine" type="CSGBox3D" parent="Yard"]
+position = Vector3(15.75, 0.01, -54)
+size = Vector3(12.5, 0.02, 0.2)
+material = SubResource("Gold")
+
+[node name="Post1" type="CSGBox3D" parent="Yard"]
+position = Vector3(11, 2, -49.7)
+use_collision = true
+size = Vector3(2.2, 4, 0.6)
+material = SubResource("Concrete")
+
+[node name="Range1" type="CSGBox3D" parent="Yard"]
+position = Vector3(11, 1.9, -50.05)
+use_collision = true
+size = Vector3(1.8, 1.8, 0.1)
+material = SubResource("Tongue")
+
+[node name="RangeSign1" type="Label3D" parent="Yard"]
+position = Vector3(11, 4.7, -50)
+billboard = 1
+pixel_size = 0.0093
+text = "4 m"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Post2" type="CSGBox3D" parent="Yard"]
+position = Vector3(14.2, 2, -47.7)
+use_collision = true
+size = Vector3(2.2, 4, 0.6)
+material = SubResource("Concrete")
+
+[node name="Range2" type="CSGBox3D" parent="Yard"]
+position = Vector3(14.2, 1.9, -48.05)
+use_collision = true
+size = Vector3(1.8, 1.8, 0.1)
+material = SubResource("Tongue")
+
+[node name="RangeSign2" type="Label3D" parent="Yard"]
+position = Vector3(14.2, 4.7, -48)
+billboard = 1
+pixel_size = 0.0093
+text = "6 m"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Post3" type="CSGBox3D" parent="Yard"]
+position = Vector3(17.4, 2, -45.7)
+use_collision = true
+size = Vector3(2.2, 4, 0.6)
+material = SubResource("Concrete")
+
+[node name="Range3" type="CSGBox3D" parent="Yard"]
+position = Vector3(17.4, 1.9, -46.05)
+use_collision = true
+size = Vector3(1.8, 1.8, 0.1)
+material = SubResource("Tongue")
+
+[node name="RangeSign3" type="Label3D" parent="Yard"]
+position = Vector3(17.4, 4.7, -46)
+billboard = 1
+pixel_size = 0.0093
+text = "8 m"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Post4" type="CSGBox3D" parent="Yard"]
+position = Vector3(20.6, 2, -40.7)
+use_collision = true
+size = Vector3(2.2, 4, 0.6)
+material = SubResource("Concrete")
+
+[node name="Range4" type="CSGBox3D" parent="Yard"]
+position = Vector3(20.6, 1.9, -41.05)
+use_collision = true
+size = Vector3(1.8, 1.8, 0.1)
+material = SubResource("Tongue")
+
+[node name="RangeSign4" type="Label3D" parent="Yard"]
+position = Vector3(20.6, 4.7, -41)
+billboard = 1
+pixel_size = 0.0093
+text = "13 m\ntoo far"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Step" type="CSGBox3D" parent="Yard"]
+position = Vector3(-14, 0.8, -55)
+use_collision = true
+size = Vector3(5, 1.6, 4)
+material = SubResource("DeckYard")
+
+[node name="Ledge" type="CSGBox3D" parent="Yard"]
+position = Vector3(-14, 2.4, -47.5)
+use_collision = true
+size = Vector3(6, 4.8, 6)
+material = SubResource("DeckYard")
+
+[node name="LedgeEdge" type="CSGBox3D" parent="Yard"]
+position = Vector3(-14, 4.685, -50.435)
+size = Vector3(6.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="Wall" type="CSGBox3D" parent="Yard"]
+position = Vector3(-17.5, 7.75, -47.5)
+use_collision = true
+size = Vector3(1, 15.5, 6)
+material = SubResource("DeckYard")
+
+[node name="House" type="CSGBox3D" parent="Yard"]
+position = Vector3(-8.5, 6.5, -47.5)
+use_collision = true
+size = Vector3(5, 13, 6)
+material = SubResource("DeckYard")
+
+[node name="HouseEdge" type="CSGBox3D" parent="Yard"]
+position = Vector3(-10.935, 12.885, -47.5)
+size = Vector3(0.17, 0.27, 6.04)
+material = SubResource("Gold")
+
+[node name="KickSign" type="Label3D" parent="Yard"]
+position = Vector3(-14, 7.6, -51)
+billboard = 1
+pixel_size = 0.0093
+text = "Kick wall to wall"
+font_size = 44
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Hill" type="CSGBox3D" parent="Yard"]
+transform = Transform3D(1, -0, -0, 0, 0.946773, -0.321903, 0, 0.321903, 0.946773, -14, 1.41597, -32.0966)
+use_collision = true
+size = Vector3(5, 0.6, 10.5622)
+material = SubResource("DeckYard")
+
+[node name="HillTop" type="CSGBox3D" parent="Yard"]
+position = Vector3(-14, 1.7, -39.5)
+use_collision = true
+size = Vector3(5, 3.4, 5)
+material = SubResource("DeckYard")
+
+[node name="Arch" type="CSGBox3D" parent="Yard" groups=["tongue_slick"]]
+position = Vector3(0, 12.5, -33.75)
+use_collision = true
+size = Vector3(20, 1, 4.5)
+material = SubResource("Slick")
+
+[node name="ArchTop" type="CSGBox3D" parent="Yard"]
+position = Vector3(0, 13.007, -33.75)
+size = Vector3(20, 0.01, 4.5)
+material = SubResource("DeckYard")
+
+[node name="ArchEdge" type="CSGBox3D" parent="Yard"]
+position = Vector3(0, 12.885, -35.935)
+size = Vector3(20.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="ArchLeg1" type="CSGBox3D" parent="Yard" groups=["tongue_slick"]]
+position = Vector3(-9.4, 6, -33.75)
+use_collision = true
+size = Vector3(1.2, 12, 3.3)
+material = SubResource("Slick")
+
+[node name="ArchLeg2" type="CSGBox3D" parent="Yard" groups=["tongue_slick"]]
+position = Vector3(9.4, 6, -33.75)
+use_collision = true
+size = Vector3(1.2, 12, 3.3)
+material = SubResource("Slick")
+
+[node name="Yard" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(-6.5, 14.35, 33.75)
+
+[node name="Yard" type="CSGBox3D" parent="Beacons"]
+position = Vector3(-6.5, 23, 33.75)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="HomeHook" parent="Yard" instance=ExtResource("hook")]
+position = Vector3(0, 20, -26)
+
+[node name="Mast1" type="CSGBox3D" parent="Yard"]
+position = Vector3(-3.5, 17.25, -31.9)
+size = Vector3(0.4, 8.5, 0.4)
+material = SubResource("Concrete")
+
+[node name="MastArm1" type="CSGBox3D" parent="Yard"]
+position = Vector3(-1.75, 21.4, -28.95)
+rotation = Vector3(0, -2.6062, 0)
+size = Vector3(0.25, 0.25, 6.86)
+material = SubResource("Concrete")
+
+[node name="Mast2" type="CSGBox3D" parent="Yard"]
+position = Vector3(3.5, 17.25, -31.9)
+size = Vector3(0.4, 8.5, 0.4)
+material = SubResource("Concrete")
+
+[node name="MastArm2" type="CSGBox3D" parent="Yard"]
+position = Vector3(1.75, 21.4, -28.95)
+rotation = Vector3(0, 2.6062, 0)
+size = Vector3(0.25, 0.25, 6.86)
+material = SubResource("Concrete")
+
+[node name="Fly01" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(14, 2.6, 55)
+
+[node name="Fly02" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(14, 6.2, 49)
+
+[node name="Fly03" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(14, 9, 47.5)
+
+[node name="Fly04" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(8, 15.4, 40.2)
+
+[node name="Fly05" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-0, 14.4, 32.5)
+
+[node name="Fly06" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-0, 16.2, 30)
+
+[node name="Stones" type="Node3D" parent="."]
+rotation = Vector3(0, 2.0944, 0)
+
+[node name="Pool" type="CSGPolygon3D" parent="Stones"]
+position = Vector3(0, -1, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-17.3205, 30.0000, 17.3205, 30.0000, 42.7239, 74.0000, -42.7239, 74.0000)
+depth = 12
+material = SubResource("GroundStones")
+
+[node name="Stones" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-12.3385, 0, 14.6292)
+rotation = Vector3(0, 2.0944, 0)
+
+[node name="Stones" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-18.2667, 0, 20.3612)
+rotation = Vector3(0, 2.0944, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Stones"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Stones"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Stones"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Stones"]
+position = Vector3(0.15, 0, -1)
+
+[node name="Sign" type="Label3D" parent="Stones"]
+position = Vector3(-5.5, 3, -29)
+billboard = 1
+pixel_size = 0.0093
+text = "Hop, or launch off the slope"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Hop1" type="CSGBox3D" parent="Stones"]
+position = Vector3(-9.5, 0, -34)
+use_collision = true
+size = Vector3(2.5, 0.6, 2.5)
+material = SubResource("DeckStones")
+
+[node name="HopLeg1" type="CSGBox3D" parent="Stones"]
+position = Vector3(-9.5, -0.65, -34)
+size = Vector3(0.4, 0.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="Hop2" type="CSGBox3D" parent="Stones"]
+position = Vector3(-3.8, 0.6, -35.6)
+use_collision = true
+size = Vector3(2.5, 0.6, 2.5)
+material = SubResource("DeckStones")
+
+[node name="HopLeg2" type="CSGBox3D" parent="Stones"]
+position = Vector3(-3.8, -0.35, -35.6)
+size = Vector3(0.4, 1.3, 0.4)
+material = SubResource("Concrete")
+
+[node name="Hop3" type="CSGBox3D" parent="Stones"]
+position = Vector3(1.8, 1.3, -36.6)
+use_collision = true
+size = Vector3(2.5, 0.6, 2.5)
+material = SubResource("DeckStones")
+
+[node name="HopLeg3" type="CSGBox3D" parent="Stones"]
+position = Vector3(1.8, 0, -36.6)
+size = Vector3(0.4, 2, 0.4)
+material = SubResource("Concrete")
+
+[node name="Hop4" type="CSGBox3D" parent="Stones"]
+position = Vector3(5.2, 2, -41.3)
+use_collision = true
+size = Vector3(2.5, 0.6, 2.5)
+material = SubResource("DeckStones")
+
+[node name="HopLeg4" type="CSGBox3D" parent="Stones"]
+position = Vector3(5.2, 0.35, -41.3)
+size = Vector3(0.4, 2.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="Hop5" type="CSGBox3D" parent="Stones"]
+position = Vector3(4.8, 2.7, -47)
+use_collision = true
+size = Vector3(2.5, 0.6, 2.5)
+material = SubResource("DeckStones")
+
+[node name="HopLeg5" type="CSGBox3D" parent="Stones"]
+position = Vector3(4.8, 0.7, -47)
+size = Vector3(0.4, 3.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Hop6" type="CSGBox3D" parent="Stones"]
+position = Vector3(0.5, 3.4, -50.6)
+use_collision = true
+size = Vector3(2.5, 0.6, 2.5)
+material = SubResource("DeckStones")
+
+[node name="HopLeg6" type="CSGBox3D" parent="Stones"]
+position = Vector3(0.5, 1.05, -50.6)
+size = Vector3(0.4, 4.1, 0.4)
+material = SubResource("Concrete")
+
+[node name="Hop7" type="CSGBox3D" parent="Stones"]
+position = Vector3(-4.5, 4, -53.6)
+use_collision = true
+size = Vector3(2.5, 0.6, 2.5)
+material = SubResource("DeckStones")
+
+[node name="HopLeg7" type="CSGBox3D" parent="Stones"]
+position = Vector3(-4.5, 1.35, -53.6)
+size = Vector3(0.4, 4.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="Slope" type="CSGBox3D" parent="Stones"]
+transform = Transform3D(1, -0, -0, 0, 0.964205, -0.265156, 0, 0.265156, 0.964205, -1.5, 0.810738, -23.0795)
+use_collision = true
+size = Vector3(5, 0.6, 8.297)
+material = SubResource("DeckStones")
+
+[node name="Skip1" type="CSGBox3D" parent="Stones"]
+position = Vector3(-3.6, 2.9, -43.5)
+use_collision = true
+size = Vector3(8.8, 0.6, 9)
+material = SubResource("DeckStones")
+
+[node name="Meet" type="CSGBox3D" parent="Stones"]
+position = Vector3(-15, 4.7, -60.5)
+use_collision = true
+size = Vector3(14, 0.6, 11)
+material = SubResource("DeckStones")
+
+[node name="MeetEdge" type="CSGBox3D" parent="Stones"]
+position = Vector3(-8.065, 4.885, -60.5)
+size = Vector3(0.17, 0.27, 11.04)
+material = SubResource("Gold")
+
+[node name="Leg1" type="CSGBox3D" parent="Stones"]
+position = Vector3(-6, 0.8, -45)
+size = Vector3(0.4, 3.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg2" type="CSGBox3D" parent="Stones"]
+position = Vector3(-1, 0.8, -41)
+size = Vector3(0.4, 3.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg3" type="CSGBox3D" parent="Stones"]
+position = Vector3(-20, 1.7, -57)
+size = Vector3(0.4, 5.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg4" type="CSGBox3D" parent="Stones"]
+position = Vector3(-11, 1.7, -64)
+size = Vector3(0.4, 5.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="StonesMeet" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-43.5955, 5, 42.4904)
+rotation = Vector3(0, 2.0944, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/StonesMeet"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/StonesMeet"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/StonesMeet"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/StonesMeet"]
+position = Vector3(1, 0, -0.1)
+
+[node name="Heal1" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(-45.9256, 5, 48.4545)
+
+[node name="Climb1" type="CSGBox3D" parent="Stones"]
+transform = Transform3D(-0, -0.356506, -0.934293, 0, 0.934293, -0.356506, 1, -0, -0, -4.69305, 6.16971, -62)
+use_collision = true
+size = Vector3(5.5, 0.6, 8.1345)
+material = SubResource("DeckStones")
+
+[node name="Climb2" type="CSGBox3D" parent="Stones"]
+transform = Transform3D(-0, -0.338719, -0.940887, 0, 0.940887, -0.338719, 1, -0, -0, 14.1016, 10.1177, -62)
+use_collision = true
+size = Vector3(5.5, 0.6, 10.6283)
+material = SubResource("DeckStones")
+
+[node name="High" type="CSGBox3D" parent="Stones"]
+position = Vector3(34, 12.9, -62)
+use_collision = true
+size = Vector3(11, 0.6, 9)
+material = SubResource("DeckStones")
+
+[node name="BackLeg1" type="CSGBox3D" parent="Stones"]
+position = Vector3(-1.6, 3, -62)
+size = Vector3(0.4, 8, 0.4)
+material = SubResource("Concrete")
+
+[node name="BackLeg2" type="CSGBox3D" parent="Stones"]
+position = Vector3(9.6, 3.55, -62)
+size = Vector3(0.4, 9.1, 0.4)
+material = SubResource("Concrete")
+
+[node name="BackLeg3" type="CSGBox3D" parent="Stones"]
+position = Vector3(18.4, 5.15, -62)
+size = Vector3(0.4, 12.3, 0.4)
+material = SubResource("Concrete")
+
+[node name="BackLeg4" type="CSGBox3D" parent="Stones"]
+position = Vector3(33, 5.8, -62)
+size = Vector3(0.4, 13.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="StonesHigh" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-70.9256, 13.2, 5.1532)
+rotation = Vector3(0, 2.0944, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/StonesHigh"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/StonesHigh"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/StonesHigh"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/StonesHigh"]
+position = Vector3(-0.4, 0, 1)
+
+[node name="Stones" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(-70.9436, 14.55, 1.1221)
+
+[node name="Stones" type="CSGBox3D" parent="Beacons"]
+position = Vector3(-70.9436, 23.2, 1.1221)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="Road1" type="CSGBox3D" parent="Stones"]
+transform = Transform3D(-0.873799, -0.166186, 0.45701, 0, 0.939793, 0.341743, -0.486288, 0.298615, -0.82119, 28.984, 10.9181, -52.0806)
+use_collision = true
+size = Vector3(5, 0.6, 11.7047)
+material = SubResource("DeckStones")
+
+[node name="Road2" type="CSGBox3D" parent="Stones"]
+transform = Transform3D(-0.873799, 0, 0.486288, 0, 1, -0, -0.486288, 0, -0.873799, 19.2084, 5.9, -34.515)
+use_collision = true
+size = Vector3(5, 0.6, 7)
+material = SubResource("DeckStones")
+
+[node name="Kicker" type="CSGBox3D" parent="Stones"]
+transform = Transform3D(-0.873799, 0.140727, 0.46548, 0, 0.957211, -0.28939, -0.486288, -0.252868, -0.83641, 15.4217, 7.21284, -27.7109)
+use_collision = true
+size = Vector3(5, 0.6, 8.9844)
+material = SubResource("DeckStones")
+
+[node name="RoadLeg1" type="CSGBox3D" parent="Stones"]
+position = Vector3(26.5027, -2.15, -47.622)
+size = Vector3(0.4, 21.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="RoadLeg2" type="CSGBox3D" parent="Stones"]
+position = Vector3(20.4241, -3.7, -36.6995)
+size = Vector3(0.4, 18.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="RoadLeg3" type="CSGBox3D" parent="Stones"]
+position = Vector3(17.5064, -3.7, -31.4568)
+size = Vector3(0.4, 18.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="RoadLeg4" type="CSGBox3D" parent="Stones"]
+position = Vector3(13.7133, 4, -24.6411)
+size = Vector3(0.4, 8, 0.4)
+material = SubResource("Concrete")
+
+[node name="Fly07" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-24.6949, 1.8, 25.2272)
+
+[node name="Fly08" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-28.9305, 2.4, 21.0909)
+
+[node name="Fly09" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-32.5965, 3.1, 16.7412)
+
+[node name="Fly10" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-26.0968, 5.2, 16.799)
+
+[node name="Fly11" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-28.6949, 6, 18.299)
+
+[node name="Fly12" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-55.6936, 11.3, 27.5359)
+
+[node name="Fly13" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-65.4436, 15.6, 10.6484)
+
+[node name="Fly14" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-48.9939, 10.8, 0.7723)
+
+[node name="Swings" type="Node3D" parent="."]
+rotation = Vector3(0, 1.0472, 0)
+
+[node name="Swings" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-25.2846, 0, -4.2058)
+rotation = Vector3(0, 1.1469, 0)
+
+[node name="Swings" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-27.4497, 0, -5.4558)
+rotation = Vector3(0, 1.0472, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Swings"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Swings"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Swings"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Swings"]
+position = Vector3(-0.1, 0, -1)
+
+[node name="Sign" type="Label3D" parent="Swings"]
+position = Vector3(-5, 3, -29)
+billboard = 1
+pixel_size = 0.0093
+text = "Shoot a ring. Space lets go"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Ring1" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(-10.2, 7, -35.5)
+
+[node name="Ring1Arm" type="CSGBox3D" parent="Swings"]
+position = Vector3(-13.2, 8.4, -35.5)
+rotation = Vector3(0, 1.5708, 0)
+size = Vector3(0.3, 0.3, 6)
+material = SubResource("Concrete")
+
+[node name="Ring1Post" type="CSGBox3D" parent="Swings"]
+position = Vector3(-16.2, -2.25, -35.5)
+size = Vector3(0.4, 21.5, 0.4)
+material = SubResource("Concrete")
+
+[node name="Rest1" type="CSGBox3D" parent="Swings"]
+position = Vector3(-13.25, -1.5, -47.5)
+use_collision = true
+size = Vector3(9.5, 1, 7)
+material = SubResource("DeckSwings")
+
+[node name="Ring2" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(-13.2, 6.6, -57)
+
+[node name="Ring2Arm" type="CSGBox3D" parent="Swings"]
+position = Vector3(-16.7, 8, -57)
+rotation = Vector3(0, 1.5708, 0)
+size = Vector3(0.3, 0.3, 7)
+material = SubResource("Concrete")
+
+[node name="Ring2Post" type="CSGBox3D" parent="Swings"]
+position = Vector3(-20.2, -2.45, -57)
+size = Vector3(0.4, 21.1, 0.4)
+material = SubResource("Concrete")
+
+[node name="Ring3" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(-7.5, 7, -65.3)
+
+[node name="Ring3Arm" type="CSGBox3D" parent="Swings"]
+position = Vector3(-10, 8.4, -67.8)
+rotation = Vector3(0, 0.7854, 0)
+size = Vector3(0.3, 0.3, 7.0711)
+material = SubResource("Concrete")
+
+[node name="Ring3Post" type="CSGBox3D" parent="Swings"]
+position = Vector3(-12.5, -2.25, -70.3)
+size = Vector3(0.4, 21.5, 0.4)
+material = SubResource("Concrete")
+
+[node name="Ring4" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(1.7, 7.6, -69.2)
+
+[node name="Ring4Arm" type="CSGBox3D" parent="Swings"]
+position = Vector3(1.7, 9, -72.7)
+rotation = Vector3(0, -0, 0)
+size = Vector3(0.3, 0.3, 7)
+material = SubResource("Concrete")
+
+[node name="Ring4Post" type="CSGBox3D" parent="Swings"]
+position = Vector3(1.7, -1.95, -76.2)
+size = Vector3(0.4, 22.1, 0.4)
+material = SubResource("Concrete")
+
+[node name="Rest2" type="CSGBox3D" parent="Swings"]
+position = Vector3(14.5, 1, -69.5)
+use_collision = true
+size = Vector3(8, 1, 9)
+material = SubResource("DeckSwings")
+
+[node name="SwingsTurn" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-54.2378, 1.5, -48.0574)
+rotation = Vector3(0, 1.0472, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/SwingsTurn"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/SwingsTurn"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/SwingsTurn"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/SwingsTurn"]
+position = Vector3(0, 0, 1)
+
+[node name="Heal2" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(-54.2868, 1.5, -50.9724)
+
+[node name="Trolley" type="AnimatableBody3D" parent="Swings"]
+position = Vector3(-3.4, 5.6, -44.8)
+script = ExtResource("shuttle")
+Travel = Vector3(7, 5, 0)
+OneWaySeconds = 2.2
+DockPauseSeconds = 1.0
+
+[node name="Ring" parent="Swings/Trolley" instance=ExtResource("hook")]
+
+[node name="Truck" type="MeshInstance3D" parent="Swings/Trolley"]
+position = Vector3(0, 1.4, 0)
+mesh = SubResource("Trolley")
+
+[node name="Rail" type="CSGBox3D" parent="Swings"]
+position = Vector3(0.5, 10.065, -44.8)
+rotation = Vector3(0.6203, -1.5708, 0)
+size = Vector3(0.25, 0.25, 14.5019)
+material = SubResource("Concrete")
+
+[node name="RailLeg1" type="CSGBox3D" parent="Swings"]
+position = Vector3(-5.4, -3.5, -44.8)
+size = Vector3(0.4, 19, 0.4)
+material = SubResource("Concrete")
+
+[node name="RailLeg2" type="CSGBox3D" parent="Swings"]
+position = Vector3(6.4, 0.65, -44.8)
+size = Vector3(0.4, 27.3, 0.4)
+material = SubResource("Concrete")
+
+[node name="Ring5" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(14.5, 9.5, -59.5)
+
+[node name="Ring5Arm" type="CSGBox3D" parent="Swings"]
+position = Vector3(17.5, 10.9, -59.5)
+rotation = Vector3(0, -1.5708, 0)
+size = Vector3(0.3, 0.3, 6)
+material = SubResource("Concrete")
+
+[node name="Ring5Post" type="CSGBox3D" parent="Swings"]
+position = Vector3(20.5, -1, -59.5)
+size = Vector3(0.4, 24, 0.4)
+material = SubResource("Concrete")
+
+[node name="Rest3" type="CSGBox3D" parent="Swings"]
+position = Vector3(14.5, 4.5, -49)
+use_collision = true
+size = Vector3(8, 1, 10)
+material = SubResource("DeckSwings")
+
+[node name="Rest3Edge" type="CSGBox3D" parent="Swings"]
+position = Vector3(14.5, 4.885, -53.935)
+size = Vector3(8.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="Ring6" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(5, 12.2, -50)
+
+[node name="Ring6Arm" type="CSGBox3D" parent="Swings"]
+position = Vector3(5, 13.6, -46.5)
+rotation = Vector3(0, 3.1416, 0)
+size = Vector3(0.3, 0.3, 7)
+material = SubResource("Concrete")
+
+[node name="Ring6Post" type="CSGBox3D" parent="Swings"]
+position = Vector3(5, 0.35, -43)
+size = Vector3(0.4, 26.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="Lift" type="AnimatableBody3D" parent="Swings" groups=["tongue_slick"]]
+position = Vector3(-6.25, 4.7, -50)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 4.5, -2.5)
+OneWaySeconds = 2.4
+DockPauseSeconds = 1.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Swings/Lift"]
+shape = SubResource("SwingsLiftShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Swings/Lift"]
+mesh = SubResource("SwingsLiftMesh")
+
+[node name="Skin176" type="MeshInstance3D" parent="Swings/Lift"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("SwingsLiftMoving176")
+
+[node name="High" type="CSGBox3D" parent="Swings" groups=["tongue_slick"]]
+position = Vector3(-8, 13.9, -63)
+use_collision = true
+size = Vector3(8, 1.2, 8)
+material = SubResource("Slick")
+
+[node name="HighTop" type="CSGBox3D" parent="Swings"]
+position = Vector3(-8, 14.507, -63)
+size = Vector3(8, 0.01, 8)
+material = SubResource("DeckSwings")
+
+[node name="Lip" type="CSGBox3D" parent="Swings"]
+position = Vector3(-8, 14.1525, -58.7)
+use_collision = true
+size = Vector3(5, 0.705, 0.6)
+material = SubResource("Tongue")
+
+[node name="Ring3Rope" type="CSGBox3D" parent="Swings"]
+position = Vector3(-7.5, 10.75, -65.3)
+rotation = Vector3(1.5708, -3.1416, 0)
+size = Vector3(0.1, 0.1, 5.1)
+material = SubResource("Concrete")
+
+[node name="Leg1" type="CSGBox3D" parent="Swings"]
+position = Vector3(-17.5, -7.5, -47.5)
+size = Vector3(0.4, 11, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg2" type="CSGBox3D" parent="Swings"]
+position = Vector3(-10.5, -7.5, -47.5)
+size = Vector3(0.4, 11, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg3" type="CSGBox3D" parent="Swings"]
+position = Vector3(11, -6.25, -73.5)
+size = Vector3(0.4, 13.5, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg4" type="CSGBox3D" parent="Swings"]
+position = Vector3(18, -6.25, -65.5)
+size = Vector3(0.4, 13.5, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg5" type="CSGBox3D" parent="Swings"]
+position = Vector3(18, -4.5, -53.5)
+size = Vector3(0.4, 17, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg6" type="CSGBox3D" parent="Swings"]
+position = Vector3(18, -4.5, -44.5)
+size = Vector3(0.4, 17, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg7" type="CSGBox3D" parent="Swings"]
+position = Vector3(-11.6, 0.15, -66.6)
+size = Vector3(0.4, 26.3, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg8" type="CSGBox3D" parent="Swings"]
+position = Vector3(-4.4, 0.15, -66.6)
+size = Vector3(0.4, 26.3, 0.4)
+material = SubResource("Concrete")
+
+[node name="Swings" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(-59.4256, 15.85, -25.0718)
+
+[node name="Swings" type="CSGBox3D" parent="Beacons"]
+position = Vector3(-59.4256, 24.5, -25.0718)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="SwingsHigh" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-56.2606, 14.5, -25.5538)
+rotation = Vector3(0, 1.0472, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/SwingsHigh"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/SwingsHigh"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/SwingsHigh"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/SwingsHigh"]
+position = Vector3(0, 0, 1)
+
+[node name="Mast" type="CSGBox3D" parent="Swings"]
+position = Vector3(-8, 19.75, -66.5)
+size = Vector3(0.4, 10.5, 0.4)
+material = SubResource("Concrete")
+
+[node name="Home1" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(-8, 21.3, -53)
+
+[node name="Home2" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(-6, 21.3, -43.8)
+
+[node name="Home3" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(-4, 21.3, -34.6)
+
+[node name="Home4" parent="Swings" instance=ExtResource("hook")]
+position = Vector3(-2, 21.3, -25.6)
+
+[node name="Rope1" type="CSGBox3D" parent="Swings"]
+position = Vector3(-8, 23.85, -59.75)
+rotation = Vector3(-0.1688, 3.1416, 0)
+size = Vector3(0.12, 0.12, 13.6945)
+material = SubResource("Gold")
+
+[node name="Rope2" type="CSGBox3D" parent="Swings"]
+position = Vector3(-7, 22.7, -48.4)
+rotation = Vector3(0, -2.9275, 0)
+size = Vector3(0.12, 0.12, 9.4149)
+material = SubResource("Gold")
+
+[node name="Rope3" type="CSGBox3D" parent="Swings"]
+position = Vector3(-5, 22.7, -39.2)
+rotation = Vector3(0, -2.9275, 0)
+size = Vector3(0.12, 0.12, 9.4149)
+material = SubResource("Gold")
+
+[node name="Rope4" type="CSGBox3D" parent="Swings"]
+position = Vector3(-3, 22.7, -30.1)
+rotation = Vector3(0, -2.9229, 0)
+size = Vector3(0.12, 0.12, 9.2195)
+material = SubResource("Gold")
+
+[node name="Rope5" type="CSGBox3D" parent="Swings"]
+position = Vector3(-1.25, 23.1, -15.4)
+rotation = Vector3(0.0391, -3.0682, 0)
+size = Vector3(0.12, 0.12, 20.4707)
+material = SubResource("Gold")
+
+[node name="Fly15" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-32.3628, 3, -7.946)
+
+[node name="Fly16" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-53.0324, 2.5, -15.1453)
+
+[node name="Fly17" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-58.1008, 6.2, -21.7665)
+
+[node name="Fly18" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-46.8766, 5, -43.8074)
+
+[node name="Fly19" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-38.8013, 8, -32.7942)
+
+[node name="Fly20" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-51.2144, 12.5, -22.294)
+
+[node name="Fly21" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-53.3634, 17.6, -21.5718)
+
+[node name="Works" type="Node3D" parent="."]
+rotation = Vector3(0, 0, 0)
+
+[node name="Floor" type="CSGPolygon3D" parent="Works"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-17.3205, 30.0000, 17.3205, 30.0000, 28.8675, 50.0000, -28.8675, 50.0000)
+depth = 13
+material = SubResource("GroundWorks")
+
+[node name="Works" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-9, 0, -24)
+rotation = Vector3(0, 0.0997, 0)
+
+[node name="Works" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-9, 0, -27)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Works"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Works"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Works"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Works"]
+position = Vector3(0, 0, -1)
+
+[node name="Sign" type="Label3D" parent="Works"]
+position = Vector3(-4.5, 3, -30.5)
+billboard = 1
+pixel_size = 0.0093
+text = "Green moves.\nJump while the lift rises"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Lift1" type="AnimatableBody3D" parent="Works"]
+position = Vector3(-10, -0.2, -34.2)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 6, 0)
+OneWaySeconds = 1.5
+DockPauseSeconds = 0.8
+WaitsForRider = true
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Lift1"]
+shape = SubResource("WorksLift1Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Lift1"]
+mesh = SubResource("WorksLift1Mesh")
+
+[node name="Shed" type="CSGBox3D" parent="Works" groups=["tongue_slick"]]
+position = Vector3(-10, 5.2, -40.25)
+use_collision = true
+size = Vector3(8, 10.4, 7.5)
+material = SubResource("Slick")
+
+[node name="ShedTop" type="CSGBox3D" parent="Works"]
+position = Vector3(-10, 10.407, -40.25)
+size = Vector3(8, 0.01, 7.5)
+material = SubResource("DeckWorks")
+
+[node name="ShedEdge" type="CSGBox3D" parent="Works"]
+position = Vector3(-10, 10.285, -36.565)
+size = Vector3(8.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="CarSpokes" type="Node3D" parent="Works"]
+position = Vector3(5.3, 12, -40)
+
+[node name="Spoke1" type="MeshInstance3D" parent="Works/CarSpokes"]
+position = Vector3(4, 0, -1.9)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WorksCarSpoke")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Works/CarSpokes"]
+position = Vector3(2, 3.4641, -1.9)
+rotation = Vector3(0, 0, 1.0472)
+mesh = SubResource("WorksCarSpoke")
+
+[node name="Spoke3" type="MeshInstance3D" parent="Works/CarSpokes"]
+position = Vector3(-2, 3.4641, -1.9)
+rotation = Vector3(0, 0, 2.0944)
+mesh = SubResource("WorksCarSpoke")
+
+[node name="Spoke4" type="MeshInstance3D" parent="Works/CarSpokes"]
+position = Vector3(-4, 0, -1.9)
+rotation = Vector3(0, 0, 3.1416)
+mesh = SubResource("WorksCarSpoke")
+
+[node name="Spoke5" type="MeshInstance3D" parent="Works/CarSpokes"]
+position = Vector3(-2, -3.4641, -1.9)
+rotation = Vector3(0, 0, 4.1888)
+mesh = SubResource("WorksCarSpoke")
+
+[node name="Spoke6" type="MeshInstance3D" parent="Works/CarSpokes"]
+position = Vector3(2, -3.4641, -1.9)
+rotation = Vector3(0, 0, 5.236)
+mesh = SubResource("WorksCarSpoke")
+
+[node name="Car1" type="AnimatableBody3D" parent="Works" node_paths=PackedStringArray("Arm")]
+position = Vector3(13.3, 12, -40)
+script = ExtResource("turning")
+Pivot = Vector3(-8, 0, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 14.0
+Arm = NodePath("../CarSpokes")
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Car1"]
+shape = SubResource("WorksCar1Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Car1"]
+mesh = SubResource("WorksCar1Mesh")
+
+[node name="Skin238" type="MeshInstance3D" parent="Works/Car1"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("WorksCar1Tongue238")
+
+[node name="Car2" type="AnimatableBody3D" parent="Works"]
+position = Vector3(9.3, 18.9282, -40)
+script = ExtResource("turning")
+Pivot = Vector3(-4, -6.9282, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 14.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Car2"]
+shape = SubResource("WorksCar2Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Car2"]
+mesh = SubResource("WorksCar2Mesh")
+
+[node name="Skin242" type="MeshInstance3D" parent="Works/Car2"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("WorksCar2Tongue242")
+
+[node name="Car3" type="AnimatableBody3D" parent="Works"]
+position = Vector3(1.3, 18.9282, -40)
+script = ExtResource("turning")
+Pivot = Vector3(4, -6.9282, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 14.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Car3"]
+shape = SubResource("WorksCar3Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Car3"]
+mesh = SubResource("WorksCar3Mesh")
+
+[node name="Skin246" type="MeshInstance3D" parent="Works/Car3"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("WorksCar3Tongue246")
+
+[node name="Car4" type="AnimatableBody3D" parent="Works"]
+position = Vector3(-2.7, 12, -40)
+script = ExtResource("turning")
+Pivot = Vector3(8, -0, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 14.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Car4"]
+shape = SubResource("WorksCar4Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Car4"]
+mesh = SubResource("WorksCar4Mesh")
+
+[node name="Skin250" type="MeshInstance3D" parent="Works/Car4"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("WorksCar4Tongue250")
+
+[node name="Car5" type="AnimatableBody3D" parent="Works"]
+position = Vector3(1.3, 5.0718, -40)
+script = ExtResource("turning")
+Pivot = Vector3(4, 6.9282, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 14.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Car5"]
+shape = SubResource("WorksCar5Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Car5"]
+mesh = SubResource("WorksCar5Mesh")
+
+[node name="Skin254" type="MeshInstance3D" parent="Works/Car5"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("WorksCar5Tongue254")
+
+[node name="Car6" type="AnimatableBody3D" parent="Works"]
+position = Vector3(9.3, 5.0718, -40)
+script = ExtResource("turning")
+Pivot = Vector3(-4, 6.9282, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 14.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Car6"]
+shape = SubResource("WorksCar6Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Car6"]
+mesh = SubResource("WorksCar6Mesh")
+
+[node name="Skin258" type="MeshInstance3D" parent="Works/Car6"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("WorksCar6Tongue258")
+
+[node name="WheelLeg1" type="CSGBox3D" parent="Works"]
+position = Vector3(3.95, 6, -42.6)
+rotation = Vector3(1.3495, -1.5708, 0)
+size = Vector3(0.4, 0.4, 12.3)
+material = SubResource("Concrete")
+
+[node name="WheelLeg2" type="CSGBox3D" parent="Works"]
+position = Vector3(6.65, 6, -42.6)
+rotation = Vector3(1.3495, 1.5708, 0)
+size = Vector3(0.4, 0.4, 12.3)
+material = SubResource("Concrete")
+
+[node name="Loft" type="CSGBox3D" parent="Works"]
+position = Vector3(18, 16.7, -40)
+use_collision = true
+size = Vector3(7.6, 0.6, 8)
+material = SubResource("DeckWorks")
+
+[node name="WorksLoft" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(18.5, 17, -39.5)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/WorksLoft"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/WorksLoft"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/WorksLoft"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/WorksLoft"]
+position = Vector3(0, 0, -1)
+
+[node name="Heal3" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(20.8, 17, -37)
+
+[node name="Cabinet" type="CSGBox3D" parent="Works" groups=["tongue_slick"]]
+position = Vector3(25, 5.5, -52)
+use_collision = true
+size = Vector3(6, 37, 16)
+material = SubResource("Slick")
+
+[node name="Drawer1" type="AnimatableBody3D" parent="Works" groups=["tongue_slick"]]
+position = Vector3(24.875, 17.5, -47)
+script = ExtResource("shuttle")
+Travel = Vector3(-5.8, 0, 0)
+OneWaySeconds = 0.9
+DockPauseSeconds = 2.4
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Drawer1"]
+shape = SubResource("WorksDrawer1Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Drawer1"]
+mesh = SubResource("WorksDrawer1Mesh")
+
+[node name="Skin272" type="MeshInstance3D" parent="Works/Drawer1"]
+position = Vector3(0, 0.6, 0)
+mesh = SubResource("WorksDrawer1Moving272")
+
+[node name="Drawer2" type="AnimatableBody3D" parent="Works" groups=["tongue_slick"]]
+position = Vector3(24.875, 18.7, -52)
+script = ExtResource("shuttle")
+Travel = Vector3(-5.8, 0, 0)
+OneWaySeconds = 0.9
+DockPauseSeconds = 2.4
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Drawer2"]
+shape = SubResource("WorksDrawer2Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Drawer2"]
+mesh = SubResource("WorksDrawer2Mesh")
+
+[node name="Skin276" type="MeshInstance3D" parent="Works/Drawer2"]
+position = Vector3(0, 0.6, 0)
+mesh = SubResource("WorksDrawer2Moving276")
+
+[node name="Drawer3" type="AnimatableBody3D" parent="Works" groups=["tongue_slick"]]
+position = Vector3(24.875, 19.9, -57)
+script = ExtResource("shuttle")
+Travel = Vector3(-5.8, 0, 0)
+OneWaySeconds = 0.9
+DockPauseSeconds = 2.4
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Drawer3"]
+shape = SubResource("WorksDrawer3Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Drawer3"]
+mesh = SubResource("WorksDrawer3Mesh")
+
+[node name="Skin280" type="MeshInstance3D" parent="Works/Drawer3"]
+position = Vector3(0, 0.6, 0)
+mesh = SubResource("WorksDrawer3Moving280")
+
+[node name="Desk" type="CSGBox3D" parent="Works" groups=["tongue_slick"]]
+position = Vector3(18, 21.3, -64)
+use_collision = true
+size = Vector3(8, 0.6, 8)
+material = SubResource("Slick")
+
+[node name="DeskTop" type="CSGBox3D" parent="Works"]
+position = Vector3(18, 21.607, -64)
+size = Vector3(8, 0.01, 8)
+material = SubResource("DeckWorks")
+
+[node name="DeskEdge" type="CSGBox3D" parent="Works"]
+position = Vector3(18, 21.485, -60.065)
+size = Vector3(8.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="Hand" type="AnimatableBody3D" parent="Works"]
+position = Vector3(3, 21.4, -64)
+script = ExtResource("turning")
+Pivot = Vector3(0, 0, 0)
+Axis = Vector3(0, 1, 0)
+SecondsPerTurn = 13.2
+StaysUpright = false
+Stops = 12
+StopSeconds = 0.55
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Hand"]
+shape = SubResource("WorksHandShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Hand"]
+mesh = SubResource("WorksHandMesh")
+
+[node name="DeckCollisionCross" type="CollisionShape3D" parent="Works/Hand"]
+rotation = Vector3(0, 1.570796, 0)
+shape = SubResource("WorksHandShape")
+
+[node name="DeckMeshCross" type="MeshInstance3D" parent="Works/Hand"]
+rotation = Vector3(0, 1.570796, 0)
+mesh = SubResource("WorksHandMesh")
+
+[node name="HandPost" type="CSGBox3D" parent="Works"]
+position = Vector3(3, 4, -64)
+size = Vector3(0.4, 34, 0.4)
+material = SubResource("Concrete")
+
+[node name="Shelf" type="CSGBox3D" parent="Works"]
+position = Vector3(-12, 21.3, -64)
+use_collision = true
+size = Vector3(8, 0.6, 8)
+material = SubResource("DeckWorks")
+
+[node name="WorksThrow" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-12, 21.6, -65)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/WorksThrow"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/WorksThrow"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/WorksThrow"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/WorksThrow"]
+position = Vector3(0, 0, 1)
+
+[node name="Lift2" type="AnimatableBody3D" parent="Works"]
+position = Vector3(-12, 21.3, -57.8)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 6, 0)
+OneWaySeconds = 1.5
+DockPauseSeconds = 0.8
+WaitsForRider = true
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Lift2"]
+shape = SubResource("WorksLift2Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Lift2"]
+mesh = SubResource("WorksLift2Mesh")
+
+[node name="High" type="CSGBox3D" parent="Works" groups=["tongue_slick"]]
+position = Vector3(-12, 31.4, -51.5)
+use_collision = true
+size = Vector3(8, 1.2, 8)
+material = SubResource("Slick")
+
+[node name="HighTop" type="CSGBox3D" parent="Works"]
+position = Vector3(-12, 32.007, -51.5)
+size = Vector3(8, 0.01, 8)
+material = SubResource("DeckWorks")
+
+[node name="HighEdge" type="CSGBox3D" parent="Works"]
+position = Vector3(-12, 31.885, -55.435)
+size = Vector3(8.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="Works" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(-12, 33.35, -51.5)
+
+[node name="Works" type="CSGBox3D" parent="Beacons"]
+position = Vector3(-12, 42, -51.5)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="Leg1" type="CSGBox3D" parent="Works"]
+position = Vector3(14.8, 8.2, -36.6)
+size = Vector3(0.4, 16.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg2" type="CSGBox3D" parent="Works"]
+position = Vector3(21.2, 8.2, -36.6)
+size = Vector3(0.4, 16.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg3" type="CSGBox3D" parent="Works"]
+position = Vector3(14.6, 4, -67.4)
+size = Vector3(0.4, 34, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg4" type="CSGBox3D" parent="Works"]
+position = Vector3(21.4, 4, -67.4)
+size = Vector3(0.4, 34, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg5" type="CSGBox3D" parent="Works"]
+position = Vector3(-15.4, 4, -67.4)
+size = Vector3(0.4, 34, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg6" type="CSGBox3D" parent="Works"]
+position = Vector3(-8.6, 4, -67.4)
+size = Vector3(0.4, 34, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg7" type="CSGBox3D" parent="Works"]
+position = Vector3(-15.4, 15.4, -48.1)
+size = Vector3(0.4, 30.8, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg8" type="CSGBox3D" parent="Works"]
+position = Vector3(-8.6, 15.4, -48.1)
+size = Vector3(0.4, 30.8, 0.4)
+material = SubResource("Concrete")
+
+[node name="Home" type="AnimatableBody3D" parent="Works"]
+position = Vector3(-12, 31.7, -45.2)
+script = ExtResource("shuttle")
+Travel = Vector3(22.6512, -9.5, 36.0483)
+OneWaySeconds = 6.0
+DockPauseSeconds = 1.0
+WaitsForRider = true
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Works/Home"]
+shape = SubResource("WorksHomeShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Works/Home"]
+mesh = SubResource("WorksHomeMesh")
+
+[node name="Fly22" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-10, 6, -34.2)
+
+[node name="Fly23" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-10, 9, -34.6)
+
+[node name="Fly24" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-10, 12, -36)
+
+[node name="Fly25" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-2.7, 14.5, -40)
+
+[node name="Fly26" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(18.5, 20.4, -47)
+
+[node name="Fly27" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(12.5, 23.6, -64)
+
+[node name="Fly28" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-12, 30.5, -57)
+
+[node name="Fly29" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-11, 33.6, -45)
+
+[node name="Climb" type="Node3D" parent="."]
+rotation = Vector3(0, -1.0472, 0)
+
+[node name="Floor" type="CSGPolygon3D" parent="Climb"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-17.3205, 30.0000, 17.3205, 30.0000, 40.4145, 70.0000, -40.4145, 70.0000)
+depth = 13
+material = SubResource("GroundClimb")
+
+[node name="Climb" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(22.7846, 0, -8.5359)
+rotation = Vector3(0, -1.2446, 0)
+
+[node name="Climb" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(28.2487, 0, -7.0718)
+rotation = Vector3(0, -1.0472, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Climb"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Climb"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Climb"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Climb"]
+position = Vector3(0.3, 0, -1)
+
+[node name="Sign" type="Label3D" parent="Climb"]
+position = Vector3(3, 3, -32)
+billboard = 1
+pixel_size = 0.0093
+text = "Round the trunk, or behind it\nkick up the wet chimney"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Trunk" type="CSGCylinder3D" parent="Climb" groups=["tongue_slick"]]
+position = Vector3(0, 14.5, -50)
+use_collision = true
+radius = 9.5
+height = 29.0
+sides = 24
+material = SubResource("Slick")
+
+[node name="Hollow" type="CSGCylinder3D" parent="Climb/Trunk"]
+position = Vector3(0, 11, 0)
+operation = 2
+radius = 6.0
+height = 36.0
+sides = 24
+material = SubResource("Bark")
+
+[node name="Door" type="CSGBox3D" parent="Climb/Trunk"]
+position = Vector3(0, -4.5, -8)
+operation = 2
+size = Vector3(4, 5, 6)
+material = SubResource("Bark")
+
+[node name="Window" type="CSGBox3D" parent="Climb/Trunk"]
+position = Vector3(-8, 3.8, 0)
+operation = 2
+size = Vector3(6, 6, 5)
+material = SubResource("Bark")
+
+[node name="Look" type="CSGBox3D" parent="Climb/Trunk"]
+position = Vector3(0, 7, 8)
+operation = 2
+size = Vector3(4, 7, 6)
+material = SubResource("Bark")
+
+[node name="Look2" type="CSGBox3D" parent="Climb/Trunk"]
+position = Vector3(8, 9.5, 0)
+operation = 2
+size = Vector3(6, 5, 4)
+material = SubResource("Bark")
+
+[node name="Shelf1" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(0.743145, 0, 0.669131, 0, 1, 0, -0.669131, 0, 0.743145, 7.62809, 1.3, -41.5281)
+use_collision = true
+size = Vector3(3.2, 0.6, 4.4)
+material = SubResource("DeckClimb")
+
+[node name="Shelf2" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(0.292372, 0, 0.956305, 0, 1, 0, -0.956305, 0, 0.292372, 10.9019, 2.9, -46.667)
+use_collision = true
+size = Vector3(3.2, 0.6, 4.4)
+material = SubResource("DeckClimb")
+
+[node name="Shelf3" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(-0.241922, 0, 0.970296, 0, 1, 0, -0.970296, 0, -0.241922, 11.0614, 4.5, -52.7579)
+use_collision = true
+size = Vector3(3.2, 0.6, 4.4)
+material = SubResource("DeckClimb")
+
+[node name="Shelf4" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 8.06102, 6.1, -58.061)
+use_collision = true
+size = Vector3(3.2, 0.6, 4.4)
+material = SubResource("DeckClimb")
+
+[node name="Root" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+position = Vector3(-0.25, 3.75, -62.45)
+use_collision = true
+size = Vector3(6.5, 7.5, 7.1)
+material = SubResource("Slick")
+
+[node name="RootTop" type="CSGBox3D" parent="Climb"]
+position = Vector3(-0.25, 7.507, -62.45)
+size = Vector3(6.5, 0.01, 7.1)
+material = SubResource("DeckClimb")
+
+[node name="RootEdge" type="CSGBox3D" parent="Climb"]
+position = Vector3(-3.435, 7.385, -62.45)
+size = Vector3(0.17, 0.27, 7.14)
+material = SubResource("Gold")
+
+[node name="RootEdge2" type="CSGBox3D" parent="Climb"]
+position = Vector3(2.935, 7.385, -62.45)
+size = Vector3(0.17, 0.27, 7.14)
+material = SubResource("Gold")
+
+[node name="Stump" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+position = Vector3(-9, 6.5, -63)
+use_collision = true
+size = Vector3(1, 13, 6)
+material = SubResource("Slick")
+
+[node name="ClimbDoor" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(54.5596, 7.5, -31.5)
+rotation = Vector3(0, -1.0472, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/ClimbDoor"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/ClimbDoor"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/ClimbDoor"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/ClimbDoor"]
+position = Vector3(0, 0, 1)
+
+[node name="Heal4" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(55.2917, 7.5, -34.2321)
+
+[node name="Pink1" type="CSGBox3D" parent="Climb"]
+position = Vector3(0, 12.7, -44.15)
+use_collision = true
+size = Vector3(2.6, 2.6, 0.3)
+material = SubResource("Tongue")
+
+[node name="Pink2" type="CSGBox3D" parent="Climb"]
+position = Vector3(5.85, 17.3, -50)
+use_collision = true
+size = Vector3(0.3, 2.6, 2.6)
+material = SubResource("Tongue")
+
+[node name="Sill" type="CSGBox3D" parent="Climb"]
+position = Vector3(-4.2, 15, -50)
+use_collision = true
+size = Vector3(3.4, 0.6, 8)
+material = SubResource("DeckClimb")
+
+[node name="Balcony" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+position = Vector3(-9.95, 15, -50)
+use_collision = true
+size = Vector3(8.1, 0.6, 4.6)
+material = SubResource("Slick")
+
+[node name="BalconyTop" type="CSGBox3D" parent="Climb"]
+position = Vector3(-9.95, 15.307, -50)
+size = Vector3(8.1, 0.01, 4.6)
+material = SubResource("DeckClimb")
+
+[node name="SillEdge" type="CSGBox3D" parent="Climb"]
+position = Vector3(-2.565, 15.185, -50)
+size = Vector3(0.17, 0.27, 8.04)
+material = SubResource("Gold")
+
+[node name="ClimbTrees" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(37.5513, 15.3, -34.9593)
+rotation = Vector3(0, -1.0472, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/ClimbTrees"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/ClimbTrees"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/ClimbTrees"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/ClimbTrees"]
+position = Vector3(-0.9, 0, 0.55)
+
+[node name="Tree1" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+transform = Transform3D(0.406737, 0, -0.913545, 0, 1, 0, 0.913545, 0, 0.406737, -17.6314, 15.5, -42.15)
+use_collision = true
+size = Vector3(3, 31, 3)
+material = SubResource("Slick")
+
+[node name="Leaves1" type="CSGSphere3D" parent="Climb"]
+position = Vector3(-17.6314, 34, -42.15)
+radius = 4.6
+radial_segments = 12
+rings = 6
+smooth_faces = false
+material = SubResource("Lawn")
+
+[node name="TreePink1" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(0.406737, 0, -0.913545, 0, 1, 0, 0.913545, 0, 0.406737, -16.2611, 20.3, -42.7601)
+use_collision = true
+size = Vector3(2.6, 3, 0.4)
+material = SubResource("Tongue")
+
+[node name="Tree2" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+transform = Transform3D(0.93358, 0, -0.358368, 0, 1, 0, 0.358368, 0, 0.93358, -6.84483, 15.5, -32.1686)
+use_collision = true
+size = Vector3(3, 31, 3)
+material = SubResource("Slick")
+
+[node name="Leaves2" type="CSGSphere3D" parent="Climb"]
+position = Vector3(-6.8448, 34, -32.1686)
+radius = 4.6
+radial_segments = 12
+rings = 6
+smooth_faces = false
+material = SubResource("Lawn")
+
+[node name="TreePink2" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(0.93358, 0, -0.358368, 0, 1, 0, 0.358368, 0, 0.93358, -6.30728, 26.3, -33.569)
+use_collision = true
+size = Vector3(2.6, 3, 0.4)
+material = SubResource("Tongue")
+
+[node name="High1" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+transform = Transform3D(0.438371, 0, -0.898794, 0, 1, 0, 0.898794, 0, 0.438371, -10.5608, 20.6, -44.8491)
+use_collision = true
+size = Vector3(4, 0.6, 5.1)
+material = SubResource("Slick")
+
+[node name="High1Top" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(0.438371, 0, -0.898794, 0, 1, 0, 0.898794, 0, 0.438371, -10.5608, 20.905, -44.8491)
+size = Vector3(4, 0.02, 5.1)
+material = SubResource("DeckClimb")
+
+[node name="High2" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+transform = Transform3D(0.743145, 0, -0.669131, 0, 1, 0, 0.669131, 0, 0.743145, -7.86228, 21.9, -41.268)
+use_collision = true
+size = Vector3(3.4, 0.6, 5.1)
+material = SubResource("Slick")
+
+[node name="High2Top" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(0.743145, 0, -0.669131, 0, 1, 0, 0.669131, 0, 0.743145, -7.86228, 22.205, -41.268)
+size = Vector3(3.4, 0.02, 5.1)
+material = SubResource("DeckClimb")
+
+[node name="High3" type="CSGBox3D" parent="Climb" groups=["tongue_slick"]]
+transform = Transform3D(0.93358, 0, -0.358368, 0, 1, 0, 0.358368, 0, 0.93358, -4.21082, 27.1, -39.0304)
+use_collision = true
+size = Vector3(5, 0.6, 5.1)
+material = SubResource("Slick")
+
+[node name="High3Top" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(0.93358, 0, -0.358368, 0, 1, 0, 0.358368, 0, 0.93358, -4.21082, 27.405, -39.0304)
+size = Vector3(5, 0.02, 5.1)
+material = SubResource("DeckClimb")
+
+[node name="Crown" type="CSGBox3D" parent="Climb"]
+position = Vector3(0, 28.8, -50)
+use_collision = true
+size = Vector3(12.4, 0.8, 12.4)
+material = SubResource("Goal")
+
+[node name="Climb" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(43.3013, 30.55, -25)
+
+[node name="Climb" type="CSGBox3D" parent="Beacons"]
+position = Vector3(43.3013, 39.2, -25)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="Slide" type="CSGBox3D" parent="Climb"]
+transform = Transform3D(-0.999126, -0.0104886, 0.0404673, 0, 0.968014, 0.250897, -0.0418044, 0.250678, -0.967168, 2.50315, 25.6096, -29.5252)
+use_collision = true
+size = Vector3(5, 0.6, 24.7113)
+material = SubResource("DeckClimb")
+
+[node name="SlideLeg" type="CSGBox3D" parent="Climb"]
+position = Vector3(2.4, 12.3, -27)
+size = Vector3(0.4, 24.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="Fly30" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(39.7785, 3, -14.158)
+
+[node name="Fly31" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(49.3634, 9, -28.5)
+
+[node name="Fly32" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(42.4352, 10.5, -24.5)
+
+[node name="Fly33" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(42.8013, 15.4, -25.866)
+
+[node name="Fly34" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(33.5202, 18, -34.9413)
+
+[node name="Fly35" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(27.4269, 24.8, -24.4952)
+
+[node name="Fly36" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(32.4769, 28.3, -15.7483)
+
+[node name="Robots" type="Node3D" parent="."]
+rotation = Vector3(0, -2.0944, 0)
+
+[node name="Floor" type="CSGPolygon3D" parent="Robots"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-17.3205, 30.0000, 17.3205, 30.0000, 38.1051, 66.0000, -38.1051, 66.0000)
+depth = 13
+material = SubResource("GroundRobots")
+
+[node name="Pit" type="CSGBox3D" parent="Robots/Floor"]
+position = Vector3(0, 48, -0.75)
+operation = 2
+size = Vector3(26, 24, 3.5)
+material = SubResource("Concrete")
+
+[node name="Robots" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(28.5167, 0, 2.6077)
+rotation = Vector3(0, -1.7577, 0)
+
+[node name="Robots" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(34.7798, 0, 2.7596)
+rotation = Vector3(0, -2.0944, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Robots"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Robots"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Robots"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Robots"]
+position = Vector3(-0.2, 0, -1)
+
+[node name="Sign" type="Label3D" parent="Robots"]
+position = Vector3(-13.4, 3.6, -36)
+billboard = 1
+pixel_size = 0.0093
+text = "Lead one to the wall.\nLand on him, press Space"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="Arena" type="Marker3D" parent="Robots" groups=["enemy_arena"]]
+position = Vector3(0, -2.5, -48)
+
+[node name="WayOut1" type="CSGBox3D" parent="Robots"]
+transform = Transform3D(-1, 0, -0, 0, 0.897921, -0.440157, 0, -0.440157, -0.897921, -12, -1.51938, -38.318)
+use_collision = true
+size = Vector3(2, 0.6, 5.6798)
+material = SubResource("DeckRobots")
+
+[node name="WayOut2" type="CSGBox3D" parent="Robots"]
+transform = Transform3D(-1, 0, -0, 0, 0.975133, -0.221621, 0, -0.221621, -0.975133, 12, -1.54254, -41.4335)
+use_collision = true
+size = Vector3(2, 0.6, 11.2805)
+material = SubResource("DeckRobots")
+
+[node name="Clockers" type="Node3D" parent="Robots"]
+script = ExtResource("respawn")
+Robot = ExtResource("clocker")
+Delay = 2.0
+
+[node name="Clocker1" parent="Robots/Clockers" instance=ExtResource("clocker")]
+position = Vector3(-18.5, 0.05, -42)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Clocker2" parent="Robots/Clockers" instance=ExtResource("clocker")]
+position = Vector3(-21, 0.05, -46)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Wall" type="CSGBox3D" parent="Robots" groups=["tongue_slick"]]
+position = Vector3(-20, 2.8, -54.75)
+use_collision = true
+size = Vector3(12, 5.6, 8.5)
+material = SubResource("Slick")
+
+[node name="WallTop" type="CSGBox3D" parent="Robots"]
+position = Vector3(-20, 5.607, -54.75)
+size = Vector3(12, 0.01, 8.5)
+material = SubResource("DeckRobots")
+
+[node name="WallEdge" type="CSGBox3D" parent="Robots"]
+position = Vector3(-20, 5.485, -50.565)
+size = Vector3(12.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="RobotsStairs" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(57.1314, 5.6, 11.0455)
+rotation = Vector3(0, -2.0944, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/RobotsStairs"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/RobotsStairs"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/RobotsStairs"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/RobotsStairs"]
+position = Vector3(1, 0, 0)
+
+[node name="Stairs" type="Node3D" parent="Robots"]
+script = ExtResource("respawn")
+Robot = ExtResource("lookout")
+Delay = 2.0
+
+[node name="Lookout1" parent="Robots/Stairs" instance=ExtResource("lookout")]
+position = Vector3(-9.5, 5.8, -55)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Lookout2" parent="Robots/Stairs" instance=ExtResource("lookout")]
+position = Vector3(-5, 7.4, -55)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Lookout3" parent="Robots/Stairs" instance=ExtResource("lookout")]
+position = Vector3(-0.5, 9, -55)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Lookout4" parent="Robots/Stairs" instance=ExtResource("lookout")]
+position = Vector3(4, 10.6, -55)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Deck" type="CSGBox3D" parent="Robots"]
+position = Vector3(13, 11.2, -54.75)
+use_collision = true
+size = Vector3(8, 0.6, 9.5)
+material = SubResource("DeckRobots")
+
+[node name="RobotsRing" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(40.6654, 11.5, 37.5655)
+rotation = Vector3(0, -2.0944, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/RobotsRing"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/RobotsRing"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/RobotsRing"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/RobotsRing"]
+position = Vector3(0, 0, -1)
+
+[node name="Heal5" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(36.4405, 11.5, 39.2832)
+
+[node name="Ladder" type="Node3D" parent="Robots"]
+script = ExtResource("respawn")
+Robot = ExtResource("lookout")
+Delay = 2.0
+
+[node name="Lookout1" parent="Robots/Ladder" instance=ExtResource("lookout")]
+position = Vector3(9.6, 12.4, -46.2)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Lookout2" parent="Robots/Ladder" instance=ExtResource("lookout")]
+position = Vector3(7.4, 15, -42.6)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Stump" type="CSGBox3D" parent="Robots"]
+position = Vector3(12.25, 12.2, -65)
+use_collision = true
+size = Vector3(4.5, 0.6, 4.8)
+material = SubResource("DeckRobots")
+
+[node name="Stamper" type="Node3D" parent="Robots"]
+script = ExtResource("respawn")
+Robot = ExtResource("stamper")
+Delay = 2.0
+
+[node name="Stamper1" parent="Robots/Stamper" instance=ExtResource("stamper")]
+position = Vector3(12.2, 12.55, -65)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Top" type="CSGBox3D" parent="Robots" groups=["tongue_slick"]]
+position = Vector3(22.25, 14.6, -66)
+use_collision = true
+size = Vector3(9.5, 7.2, 10)
+material = SubResource("Slick")
+
+[node name="TopTop" type="CSGBox3D" parent="Robots"]
+position = Vector3(22.25, 18.207, -66)
+size = Vector3(9.5, 0.01, 10)
+material = SubResource("DeckRobots")
+
+[node name="TopEdge" type="CSGBox3D" parent="Robots"]
+position = Vector3(17.565, 18.085, -66)
+size = Vector3(0.17, 0.27, 10.04)
+material = SubResource("Gold")
+
+[node name="RobotsZips" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(45.7247, 18.2, 51.8026)
+rotation = Vector3(0, -2.0944, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/RobotsZips"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/RobotsZips"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/RobotsZips"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/RobotsZips"]
+position = Vector3(-0.1, 0, 1)
+
+[node name="Zips" type="Node3D" parent="Robots"]
+script = ExtResource("respawn")
+Robot = ExtResource("lookout")
+Delay = 2.0
+
+[node name="Lookout1" parent="Robots/Zips" instance=ExtResource("lookout")]
+position = Vector3(20.5, 19.3, -56.5)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Lookout2" parent="Robots/Zips" instance=ExtResource("lookout")]
+position = Vector3(16.5, 19.8, -52)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Lookout3" parent="Robots/Zips" instance=ExtResource("lookout")]
+position = Vector3(18.6, 20.3, -46.6)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Lookout4" parent="Robots/Zips" instance=ExtResource("lookout")]
+position = Vector3(13.4, 20.8, -42.8)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="High" type="CSGBox3D" parent="Robots" groups=["tongue_slick"]]
+position = Vector3(9, 19.4, -34.65)
+use_collision = true
+size = Vector3(10, 1.2, 8.3)
+material = SubResource("Slick")
+
+[node name="HighTop" type="CSGBox3D" parent="Robots"]
+position = Vector3(9, 20.007, -34.65)
+size = Vector3(10, 0.01, 8.3)
+material = SubResource("DeckRobots")
+
+[node name="HighEdge" type="CSGBox3D" parent="Robots"]
+position = Vector3(9, 19.885, -38.735)
+size = Vector3(10.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="Robots" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(25.3779, 21.35, 25.0442)
+
+[node name="Robots" type="CSGBox3D" parent="Beacons"]
+position = Vector3(25.3779, 30, 25.0442)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="Leg1" type="CSGBox3D" parent="Robots"]
+position = Vector3(9.6, 4.2, -50.6)
+size = Vector3(0.4, 13.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg2" type="CSGBox3D" parent="Robots"]
+position = Vector3(16.4, 5.45, -50.6)
+size = Vector3(0.4, 10.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg3" type="CSGBox3D" parent="Robots"]
+position = Vector3(9.6, 4.2, -59)
+size = Vector3(0.4, 13.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg4" type="CSGBox3D" parent="Robots"]
+position = Vector3(12.2, -0.55, -65)
+size = Vector3(0.4, 24.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg5" type="CSGBox3D" parent="Robots"]
+position = Vector3(4.6, 9.4, -31)
+size = Vector3(0.4, 18.8, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg6" type="CSGBox3D" parent="Robots"]
+position = Vector3(13.4, 9.4, -31)
+size = Vector3(0.4, 18.8, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg7" type="CSGBox3D" parent="Robots"]
+position = Vector3(13.4, 8.15, -38.2)
+size = Vector3(0.4, 21.3, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg8" type="CSGBox3D" parent="Robots"]
+position = Vector3(18, 5.5, -61.6)
+size = Vector3(0.4, 11, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg9" type="CSGBox3D" parent="Robots"]
+position = Vector3(26.4, 5.5, -61.6)
+size = Vector3(0.4, 11, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg10" type="CSGBox3D" parent="Robots"]
+position = Vector3(22, -1, -70)
+size = Vector3(0.4, 24, 0.4)
+material = SubResource("Concrete")
+
+[node name="DiveMark" type="CSGBox3D" parent="Robots"]
+position = Vector3(9, 20.0215, -31.1)
+size = Vector3(1.6, 0.017, 1)
+material = SubResource("Gold")
+
+[node name="DiveSpot" type="CSGBox3D" parent="Robots"]
+position = Vector3(1.5, 8.01, -8.9)
+size = Vector3(3, 0.02, 3)
+material = SubResource("Gold")
+
+[node name="Fly37" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(51.9352, 3.4, 8.0455)
+
+[node name="Fly38" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(52.6281, 6, 8.4455)
+
+[node name="Fly39" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(51.2314, 9.2, 21.2646)
+
+[node name="Fly40" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(47.1606, 15.6, 41.3155)
+
+[node name="Fly41" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(49.6577, 17.6, 45.9904)
+
+[node name="Fly42" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(37.7752, 22, 43.1715)
+
+[node name="Fly43" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(19.8827, 21, 19.5622)
+
+[node name="Tower" type="Node3D" parent="."]
+rotation = Vector3(0, 0, 0)
+
+[node name="Foot" type="CSGCylinder3D" parent="Tower"]
+position = Vector3(0, 4, 0)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+radius = 12.702
+height = 8
+sides = 6
+smooth_faces = false
+material = SubResource("GroundTower")
+
+[node name="Shaft" type="CSGCylinder3D" parent="Tower" groups=["tongue_slick"]]
+position = Vector3(0, 21.8, 0)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+radius = 5.7735
+height = 27.6
+sides = 6
+smooth_faces = false
+material = SubResource("Slick")
+
+[node name="Roof" type="CSGCylinder3D" parent="Tower" groups=["tongue_slick"]]
+position = Vector3(0, 36.3, 0)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+radius = 8.0829
+height = 1.4
+sides = 6
+smooth_faces = false
+material = SubResource("Slick")
+
+[node name="RoofTop" type="CSGCylinder3D" parent="Tower"]
+position = Vector3(0, 36.956, 0)
+rotation = Vector3(0, 0, 0)
+radius = 7.852
+height = 0.112
+sides = 6
+smooth_faces = false
+material = SubResource("DeckTower")
+
+[node name="Ramp" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(1, -0, -0, 0, 0.894984, -0.446098, 0, 0.446098, 0.894984, 0, 3.7315, 18.8412)
+use_collision = true
+size = Vector3(6, 0.6, 17.9333)
+material = SubResource("GroundTower")
+
+[node name="Tower" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(0, 8, 9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Tower" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(0, 8, 9)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Tower"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Tower"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Tower"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Tower"]
+position = Vector3(-1, 0, 0.1)
+
+[node name="Sign" type="Label3D" parent="Tower"]
+position = Vector3(-5.5, 11.2, 9.5)
+billboard = 1
+pixel_size = 0.0055
+text = "Three ways up.\nPink wall: left\nLift: round the back\nRobots: right"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="West" type="CSGBox3D" parent="Tower" groups=["tongue_slick"]]
+transform = Transform3D(-0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, -0.848048, -4.08038, 22.1, 6.52997)
+use_collision = true
+size = Vector3(6, 0.8, 5.6)
+material = SubResource("Slick")
+
+[node name="WestTop" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(-0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, -0.848048, -4.08038, 22.506, 6.52997)
+size = Vector3(5.7, 0.02, 5.3)
+material = SubResource("DeckTower")
+
+[node name="TowerWest" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-3.9214, 22.5, 6.2756)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/TowerWest"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/TowerWest"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/TowerWest"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/TowerWest"]
+position = Vector3(-1, 0, 0.1)
+
+[node name="Heal6" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(-6.6899, 22.5, 6.4603)
+
+[node name="East" type="CSGBox3D" parent="Tower" groups=["tongue_slick"]]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 6.6684, 22.1, -3.85)
+use_collision = true
+size = Vector3(9, 0.8, 5.6)
+material = SubResource("Slick")
+
+[node name="EastTop" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 6.6684, 22.506, -3.85)
+size = Vector3(8.7, 0.02, 5.3)
+material = SubResource("DeckTower")
+
+[node name="TowerEast" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(6.4086, 22.5, -3.7)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/TowerEast"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/TowerEast"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/TowerEast"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/TowerEast"]
+position = Vector3(0.5, 0, 1)
+
+[node name="Heal7" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(6.596, 22.5, 0.2303)
+
+[node name="South" type="CSGBox3D" parent="Tower" groups=["tongue_slick"]]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, 3.85, 22.1, 6.6684)
+use_collision = true
+size = Vector3(6, 0.8, 5.6)
+material = SubResource("Slick")
+
+[node name="SouthTop" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, 3.85, 22.506, 6.6684)
+size = Vector3(5.7, 0.02, 5.3)
+material = SubResource("DeckTower")
+
+[node name="TowerSouth" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(3.7, 22.5, 6.4086)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/TowerSouth"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/TowerSouth"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/TowerSouth"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/TowerSouth"]
+position = Vector3(-0.87, 0, 0.6)
+
+[node name="Heal8" parent="Heals" instance=ExtResource("heal")]
+position = Vector3(2.5634, 22.5, 8.9397)
+
+[node name="WestLip" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(-0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, -0.848048, -5.72313, 22.155, 9.15892)
+use_collision = true
+size = Vector3(4, 0.71, 0.6)
+material = SubResource("Tongue")
+
+[node name="SouthLip" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, 5.4, 22.155, 9.35307)
+use_collision = true
+size = Vector3(4, 0.71, 0.6)
+material = SubResource("Tongue")
+
+[node name="Pink1" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -4.37343, 13.5, -2.525)
+use_collision = true
+size = Vector3(2.8, 2.6, 0.3)
+material = SubResource("Tongue")
+
+[node name="West1" type="CSGBox3D" parent="Tower" groups=["tongue_slick"]]
+transform = Transform3D(0.469472, 0, 0.882948, 0, 1, 0, -0.882948, 0, 0.469472, -12.6262, 13.6, -6.71344)
+use_collision = true
+size = Vector3(5, 0.8, 4.6)
+material = SubResource("Slick")
+
+[node name="West1Top" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(0.469472, 0, 0.882948, 0, 1, 0, -0.882948, 0, 0.469472, -12.6262, 14.006, -6.71344)
+size = Vector3(4.7, 0.02, 4.3)
+material = SubResource("DeckTower")
+
+[node name="Ring1" parent="Tower" instance=ExtResource("hook")]
+position = Vector3(-13.4986, 22, 1.6574)
+
+[node name="West2" type="CSGBox3D" parent="Tower" groups=["tongue_slick"]]
+transform = Transform3D(-0.642788, 0, 0.766044, 0, 1, 0, -0.766044, 0, -0.642788, -12.2567, 17.1, 10.2846)
+use_collision = true
+size = Vector3(5.5, 0.8, 4.6)
+material = SubResource("Slick")
+
+[node name="West2Top" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(-0.642788, 0, 0.766044, 0, 1, 0, -0.766044, 0, -0.642788, -12.2567, 17.506, 10.2846)
+size = Vector3(5.2, 0.02, 4.3)
+material = SubResource("DeckTower")
+
+[node name="High1" parent="Tower" instance=ExtResource("hook")]
+position = Vector3(-14.2267, 29.6, 4.0794)
+
+[node name="High2" parent="Tower" instance=ExtResource("hook")]
+position = Vector3(-13.9075, 31, -5.0619)
+
+[node name="High3" parent="Tower" instance=ExtResource("hook")]
+position = Vector3(-8.2761, 32.4, -12.2698)
+
+[node name="Ring1Arm" type="CSGBox3D" parent="Tower"]
+position = Vector3(-8.9825, 23.4, 1.1029)
+rotation = Vector3(0, 1.693, 0)
+size = Vector3(0.3, 0.3, 9.1)
+material = SubResource("Concrete")
+
+[node name="High1Arm" type="CSGBox3D" parent="Tower"]
+position = Vector3(-9.2762, 31, 2.6599)
+rotation = Vector3(0, 1.85, 0)
+size = Vector3(0.3, 0.3, 10.3)
+material = SubResource("Concrete")
+
+[node name="High2Arm" type="CSGBox3D" parent="Tower"]
+position = Vector3(-9.068, 32.4, -3.3005)
+rotation = Vector3(0, 1.2217, 0)
+size = Vector3(0.3, 0.3, 10.3)
+material = SubResource("Concrete")
+
+[node name="High3Arm" type="CSGBox3D" parent="Tower"]
+position = Vector3(-5.3962, 33.8, -8.0002)
+rotation = Vector3(0, 0.5934, 0)
+size = Vector3(0.3, 0.3, 10.3)
+material = SubResource("Concrete")
+
+[node name="Thrower" type="AnimatableBody3D" parent="Tower" groups=["tongue_slick"]]
+position = Vector3(0, 26.3, -9.65)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 6, 0)
+OneWaySeconds = 1.5
+DockPauseSeconds = 0.8
+WaitsForRider = true
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Tower/Thrower"]
+shape = SubResource("TowerThrowerShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Tower/Thrower"]
+mesh = SubResource("TowerThrowerMesh")
+
+[node name="Skin522" type="MeshInstance3D" parent="Tower/Thrower"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("TowerThrowerMoving522")
+
+[node name="RoofEdge" type="CSGBox3D" parent="Tower"]
+position = Vector3(0, 36.885, -6.935)
+size = Vector3(8.04, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="TowerLift" type="Node3D" parent="."]
+rotation = Vector3(0, 0.5236, 0)
+
+[node name="Lift" type="AnimatableBody3D" parent="TowerLift"]
+position = Vector3(0, 7.8, -8.6)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 6, 0)
+OneWaySeconds = 1.5
+DockPauseSeconds = 0.8
+WaitsForRider = true
+
+[node name="DeckCollision" type="CollisionShape3D" parent="TowerLift/Lift"]
+shape = SubResource("TowerLiftLiftShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="TowerLift/Lift"]
+mesh = SubResource("TowerLiftLiftMesh")
+
+[node name="Shelf" type="CSGBox3D" parent="TowerLift" groups=["tongue_slick"]]
+position = Vector3(5.45, 18, -9.75)
+use_collision = true
+size = Vector3(6.3, 0.8, 5.5)
+material = SubResource("Slick")
+
+[node name="ShelfTop" type="CSGBox3D" parent="TowerLift"]
+position = Vector3(5.45, 18.407, -9.75)
+size = Vector3(6.3, 0.01, 5.5)
+material = SubResource("DeckTower")
+
+[node name="ShelfEdge" type="CSGBox3D" parent="TowerLift"]
+position = Vector3(2.365, 18.285, -9.75)
+size = Vector3(0.17, 0.27, 5.54)
+material = SubResource("Gold")
+
+[node name="Sway" type="AnimatableBody3D" parent="Tower" groups=["tongue_slick"]]
+position = Vector3(7.5712, 19.8, -10.8128)
+rotation = Vector3(0, -0.6109, 0)
+script = ExtResource("turning")
+Pivot = Vector3(-7.5712, 0, 10.8128)
+Axis = Vector3(0, 1, 0)
+SecondsPerTurn = 6.0
+SwingDegrees = 16
+StaysUpright = false
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Tower/Sway"]
+shape = SubResource("TowerSwayShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Tower/Sway"]
+mesh = SubResource("TowerSwayMesh")
+
+[node name="Skin534" type="MeshInstance3D" parent="Tower/Sway"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("TowerSwayMoving534")
+
+[node name="TowerWheel" type="Node3D" parent="."]
+rotation = Vector3(0, -2.0944, 0)
+
+[node name="CarSpokes" type="Node3D" parent="TowerWheel"]
+position = Vector3(0, 29.4, -13.2)
+
+[node name="Spoke1" type="MeshInstance3D" parent="TowerWheel/CarSpokes"]
+position = Vector3(3.25, 0, -1.9)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("TowerWheelCarSpoke")
+
+[node name="Spoke2" type="MeshInstance3D" parent="TowerWheel/CarSpokes"]
+position = Vector3(1.0043, 3.0909, -1.9)
+rotation = Vector3(0, 0, 1.2566)
+mesh = SubResource("TowerWheelCarSpoke")
+
+[node name="Spoke3" type="MeshInstance3D" parent="TowerWheel/CarSpokes"]
+position = Vector3(-2.6293, 1.9103, -1.9)
+rotation = Vector3(0, 0, 2.5133)
+mesh = SubResource("TowerWheelCarSpoke")
+
+[node name="Spoke4" type="MeshInstance3D" parent="TowerWheel/CarSpokes"]
+position = Vector3(-2.6293, -1.9103, -1.9)
+rotation = Vector3(0, 0, 3.7699)
+mesh = SubResource("TowerWheelCarSpoke")
+
+[node name="Spoke5" type="MeshInstance3D" parent="TowerWheel/CarSpokes"]
+position = Vector3(1.0043, -3.0909, -1.9)
+rotation = Vector3(0, 0, 5.0265)
+mesh = SubResource("TowerWheelCarSpoke")
+
+[node name="Car1" type="AnimatableBody3D" parent="TowerWheel" node_paths=PackedStringArray("Arm")]
+position = Vector3(6.5, 29.4, -13.2)
+script = ExtResource("turning")
+Pivot = Vector3(-6.5, 0, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 12.0
+Arm = NodePath("../CarSpokes")
+
+[node name="DeckCollision" type="CollisionShape3D" parent="TowerWheel/Car1"]
+shape = SubResource("TowerWheelCar1Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="TowerWheel/Car1"]
+mesh = SubResource("TowerWheelCar1Mesh")
+
+[node name="Skin545" type="MeshInstance3D" parent="TowerWheel/Car1"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("TowerWheelCar1Tongue545")
+
+[node name="Car2" type="AnimatableBody3D" parent="TowerWheel"]
+position = Vector3(2.0086, 35.5819, -13.2)
+script = ExtResource("turning")
+Pivot = Vector3(-2.0086, -6.1819, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 12.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="TowerWheel/Car2"]
+shape = SubResource("TowerWheelCar2Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="TowerWheel/Car2"]
+mesh = SubResource("TowerWheelCar2Mesh")
+
+[node name="Skin549" type="MeshInstance3D" parent="TowerWheel/Car2"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("TowerWheelCar2Tongue549")
+
+[node name="Car3" type="AnimatableBody3D" parent="TowerWheel"]
+position = Vector3(-5.2586, 33.2206, -13.2)
+script = ExtResource("turning")
+Pivot = Vector3(5.2586, -3.8206, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 12.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="TowerWheel/Car3"]
+shape = SubResource("TowerWheelCar3Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="TowerWheel/Car3"]
+mesh = SubResource("TowerWheelCar3Mesh")
+
+[node name="Skin553" type="MeshInstance3D" parent="TowerWheel/Car3"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("TowerWheelCar3Tongue553")
+
+[node name="Car4" type="AnimatableBody3D" parent="TowerWheel"]
+position = Vector3(-5.2586, 25.5794, -13.2)
+script = ExtResource("turning")
+Pivot = Vector3(5.2586, 3.8206, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 12.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="TowerWheel/Car4"]
+shape = SubResource("TowerWheelCar4Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="TowerWheel/Car4"]
+mesh = SubResource("TowerWheelCar4Mesh")
+
+[node name="Skin557" type="MeshInstance3D" parent="TowerWheel/Car4"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("TowerWheelCar4Tongue557")
+
+[node name="Car5" type="AnimatableBody3D" parent="TowerWheel"]
+position = Vector3(2.0086, 23.2181, -13.2)
+script = ExtResource("turning")
+Pivot = Vector3(-2.0086, 6.1819, 0)
+Axis = Vector3(0, 0, -1)
+SecondsPerTurn = 12.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="TowerWheel/Car5"]
+shape = SubResource("TowerWheelCar5Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="TowerWheel/Car5"]
+mesh = SubResource("TowerWheelCar5Mesh")
+
+[node name="Skin561" type="MeshInstance3D" parent="TowerWheel/Car5"]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("TowerWheelCar5Tongue561")
+
+[node name="Axle" type="CSGBox3D" parent="TowerWheel"]
+position = Vector3(0, 29.4, -9.6)
+rotation = Vector3(0, 0, 0)
+size = Vector3(0.5, 0.5, 11.2)
+material = SubResource("Concrete")
+
+[node name="Stamper" type="Node3D" parent="Tower"]
+script = ExtResource("respawn")
+Robot = ExtResource("stamper")
+Delay = 2.0
+
+[node name="Stamper1" parent="Tower/Stamper" instance=ExtResource("stamper")]
+position = Vector3(7.9738, 8.05, -3.2216)
+rotation = Vector3(0, -0.1396, 0)
+SightRange = 6
+
+[node name="South1" type="CSGBox3D" parent="Tower" groups=["tongue_slick"]]
+transform = Transform3D(-0.121869, 0, -0.992546, 0, 1, 0, 0.992546, 0, -0.121869, 14.0942, 13.3, 1.73054)
+use_collision = true
+size = Vector3(5, 0.8, 5)
+material = SubResource("Slick")
+
+[node name="South1Top" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(-0.121869, 0, -0.992546, 0, 1, 0, 0.992546, 0, -0.121869, 14.0942, 13.706, 1.73054)
+size = Vector3(4.7, 0.02, 4.7)
+material = SubResource("DeckTower")
+
+[node name="Stairs" type="Node3D" parent="Tower"]
+script = ExtResource("respawn")
+Robot = ExtResource("lookout")
+Delay = 2.0
+
+[node name="Lookout1" parent="Tower/Stairs" instance=ExtResource("lookout")]
+position = Vector3(15.1471, 15, 7.7178)
+rotation = Vector3(0, -2.4435, 0)
+
+[node name="Lookout2" parent="Tower/Stairs" instance=ExtResource("lookout")]
+position = Vector3(13.1319, 16.8, 11.4154)
+rotation = Vector3(0, -2.4435, 0)
+
+[node name="Lookout3" parent="Tower/Stairs" instance=ExtResource("lookout")]
+position = Vector3(9.7508, 18.6, 13.9256)
+rotation = Vector3(0, -2.4435, 0)
+
+[node name="Lookout4" parent="Tower/Stairs" instance=ExtResource("lookout")]
+position = Vector3(5.861, 20.4, 13.8076)
+rotation = Vector3(0, -2.4435, 0)
+
+[node name="Ladder" type="Node3D" parent="Tower"]
+script = ExtResource("respawn")
+Robot = ExtResource("lookout")
+Delay = 2.0
+
+[node name="Lookout1" parent="Tower/Ladder" instance=ExtResource("lookout")]
+position = Vector3(2.5989, 24.4, 12.2268)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Lookout2" parent="Tower/Ladder" instance=ExtResource("lookout")]
+position = Vector3(0, 27.2, 13.4)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Lookout3" parent="Tower/Ladder" instance=ExtResource("lookout")]
+position = Vector3(2.5989, 30, 12.2268)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="RoofLip" type="CSGBox3D" parent="Tower"]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -8.93992e-16, 36.655, 7.3)
+use_collision = true
+size = Vector3(4.5, 0.71, 0.6)
+material = SubResource("Tongue")
+
+[node name="Leg1" type="CSGBox3D" parent="Tower"]
+position = Vector3(-11.7307, 6.6, -8.5229)
+size = Vector3(0.4, 13.2, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg2" type="CSGBox3D" parent="Tower"]
+position = Vector3(-13.6255, 6.6, -4.9593)
+size = Vector3(0.4, 13.2, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg3" type="CSGBox3D" parent="Tower"]
+position = Vector3(-13.7384, 8.35, 8.5847)
+size = Vector3(0.4, 16.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg4" type="CSGBox3D" parent="Tower"]
+position = Vector3(-10.8399, 8.35, 12.0389)
+size = Vector3(0.4, 16.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg5" type="CSGBox3D" parent="Tower"]
+position = Vector3(14.3978, 6.45, -0.2513)
+size = Vector3(0.4, 12.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg6" type="CSGBox3D" parent="Tower"]
+position = Vector3(13.9093, 6.45, 3.727)
+size = Vector3(0.4, 12.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg7" type="CSGBox3D" parent="Tower"]
+position = Vector3(-1.4934, 12.8, -8.4693)
+size = Vector3(0.4, 9.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg8" type="CSGBox3D" parent="Tower"]
+position = Vector3(1.0035, 12.8, -9.5474)
+size = Vector3(0.4, 9.6, 0.4)
+material = SubResource("Concrete")
+
+[node name="Tower" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(0, 38.35, 0)
+
+[node name="Tower" type="CSGBox3D" parent="Beacons"]
+position = Vector3(0, 47, 0)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="DiveSign" type="Label3D" parent="Tower"]
+position = Vector3(-5.4, 38.6, 0)
+billboard = 1
+pixel_size = 0.0093
+text = "Dive!"
+font_size = 54
+outline_size = 14
+visibility_range_begin = 6.0
+visibility_range_end = 45.0
+
+[node name="DiveSpot" type="CSGBox3D" parent="Tower"]
+position = Vector3(-24, 0.01, 0)
+size = Vector3(4, 0.02, 4)
+material = SubResource("Goal")
+
+[node name="Fly44" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-7.3612, 11.4, -4.25)
+
+[node name="Fly45" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-9.0933, 15.6, -5.25)
+
+[node name="Fly46" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-4.2252, 13.5, -7.9465)
+
+[node name="Fly47" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-4.0375, 17, -7.5933)
+
+[node name="Fly48" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(10.1422, 13, -2.7176)
+
+[node name="Fly49" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(11.9708, 15.5, -0.8371)
+
+[node name="Fly50" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-9.9593, 25.5, 5.75)
+
+[node name="Fly51" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-13.9915, 26.5, -0.4886)
+
+[node name="Fly52" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(11.9343, 24.4, -1.2543)
+
+[node name="Fly53" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(2.0838, 27, 11.8177)
+
+[node name="PlaygroundMenu" parent="." instance=ExtResource("menu")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 0.04, 58)
+
+[node name="CameraPivot" parent="Player"]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 0, 1.26, 0)
+
+[node name="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3"]
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
+text = "Checkpoint: Start | R / falls return here"
+
+[node name="Rewards" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 44.0
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
+text = "Flies: 0"
+
+[editable path="Player"]

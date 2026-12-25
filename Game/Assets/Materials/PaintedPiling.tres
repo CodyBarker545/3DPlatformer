@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bqbncs2h2w72t"]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedDeck.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/HandMask.png" id="t_mask"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/mask = ExtResource("t_mask")
+shader_parameter/color_a = Color(0.361, 0.314, 0.353, 1)
+shader_parameter/color_b = Color(0.306, 0.267, 0.322, 1)
+shader_parameter/color_c = Color(0.424, 0.361, 0.369, 1)
+shader_parameter/under = Color(0.518, 0.424, 0.392, 1)
+shader_parameter/board_width = 0.7
+shader_parameter/board_length = 9.0
+shader_parameter/metres = 5.0
+shader_parameter/upright = true
+shader_parameter/gap = 0.025

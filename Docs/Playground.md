@@ -15,7 +15,7 @@ The 64 x 68 metre playground uses a central teal hub with visible north, east an
 | Middle terrace | Two moving gates with a safe edge bypass, plus the existing slow ferry connecting the western islands and dock. |
 | Western courtyard and meadow | Hidden exploration pocket, stairs, landing recovery and ramps back to upper routes. |
 
-Nine gold dream motes mark optional exploration locations. They use a small session-only Area3D pickup because no collectible system existed. Collection updates the HUD once; there is no inventory or persistent progression. Four existing checkpoints preserve recovery progress. A broad floor at Y=-2 catches missed jumps; only falls below Y=-6 reset automatically.
+Nine glowing flies mark optional exploration locations. They use a small session-only Area3D pickup because no collectible system existed. Collection updates the HUD once; there is no inventory or persistent progression. Four existing checkpoints preserve recovery progress. A broad floor at Y=-2 catches missed jumps; only falls below Y=-6 reset automatically.
 
 ## Movement budgets
 
@@ -23,7 +23,8 @@ These are the current controller values, not new tuning. No player, camera scrip
 
 - Run speed 10 m/s; acceleration 55, braking 65 and air acceleration 55 m/s².
 - Ordinary jump: initial vertical speed 10 m/s, gravity 24 m/s². Ideal rise 2.08 m; same-height flight 0.833 s and full-speed travel 7.08 m.
-- Wall jump: 9 m/s upward and 6 m/s horizontally away from the contacted wall. Steering back to the same wall is weak since 22 December, so the advanced plinth now needs a jump and ledge grab; its sign still says to steer back.
+- Wall jump: 12.5 m/s upward and 9 m/s horizontally away from the contacted wall. Steering back to the same wall is weak since 22 December, so the advanced plinth now needs a jump and ledge grab; its sign still says to steer back.
+- Tongue: 8.5 m. The Sluice Crossing route still needs 12 m; see the known failure in the [roadmap](Roadmap.md).
 - Long jump: 17 m/s horizontally and 5.8 m/s upward. Ideal rise is 0.93 m and level travel is 10.1 m. The raised advanced landing allows about 9.3 m of travel before descending through its top.
 - Slide entry requires 4 m/s, friction is 12 and steering is 60 degrees/second. Long-jump steering is 60 degrees/second within 35 degrees of launch.
 - Crouch and slide retain the 1.8 m capsule. The slide arch deliberately has 2.25 m clearance; it exercises timing/momentum without pretending that crouching enables low tunnels.

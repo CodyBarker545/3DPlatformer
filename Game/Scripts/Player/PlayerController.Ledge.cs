@@ -413,11 +413,13 @@ public partial class PlayerController
     private void UpdateLedgePose(Ledge ledge, float delta)
     {
         _lastLedgePosition = GlobalPosition;
+        _fall.Reset();
+        ShowFall();
         ResetTurnaroundVisual();
         FaceDirection(-ledge.Wall.Direction, GameplayState == LedgeHang ? 1f : Mathf.Min(TurnSpeed * delta, 1f));
         if (_animationState != PlayerAnimationState.Falling)
         {
-            _animationTree.Set("parameters/Movement/Falling/blend_position", 0f);
+            _animationTree.Set("parameters/Movement/Falling/Reach/blend_position", 0f);
             _animationTree.Set("parameters/MovementClock/scale", 1f);
             _animationPlayback.Travel("Falling");
             _animationState = PlayerAnimationState.Falling;

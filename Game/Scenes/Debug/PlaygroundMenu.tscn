@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Debug/PlaygroundMenu.cs" id="menu"]
+[ext_resource type="Script" path="res://Scripts/Levels/HealDrops.cs" id="drops"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/HealPickup.tscn" id="jar"]
+
+[node name="PlaygroundMenu" type="CanvasLayer"]
+layer = 100
+visible = false
+script = ExtResource("menu")
+
+[node name="Robots" type="Node3D" parent="."]
+
+[node name="HealDrops" type="Node3D" parent="."]
+script = ExtResource("drops")
+Drop = ExtResource("jar")

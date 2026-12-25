@@ -17,7 +17,7 @@ var failures: Array[String] = []
 var checks := 0
 
 func tongue_range() -> float:
- return 7.0
+ return 8.5
 
 func _initialize() -> void:
  run.call_deferred()
@@ -73,6 +73,8 @@ func settle(at: Vector3) -> void:
  player.ResetTongueGrapple()
  player.global_position = at + Vector3.UP * 0.04
  player.velocity = Vector3.ZERO
+ # A fall leaves the camera facing the way on. These runs steer as if W is north.
+ player.get_node("CameraPivot/SpringArm3D").rotation_degrees = Vector3(-15, 0, 0)
  await frames(8)
 
 func node(path: String) -> Node3D:
@@ -501,7 +503,7 @@ func beat7() -> void:
  await cannot_skip(Vector3(36.8, 16.5, -22.7), Vector3(49, 17.2, -7), "7 moving target")
 
 func beat7_hard() -> void:
- var top := 28.1
+ var top := 29.6
  var lip := Vector3(35, top - 0.35, -27.5)
  # From a jump right below, even the lip's underside is too far.
  await settle(Vector3(35, 16.5, -28.2))
@@ -645,7 +647,7 @@ func beat9_hard() -> void:
  await land(func(): return Vector3(minf(34.2, on_ride(path).x), 27.4, 32.4), 27.4, "9 hard low gate", 2.2)
  press("jump")
  await wait_until(func(): return player.velocity.y < 1.0 and not player.is_on_floor(), "9 hard jump", 60)
- check(38.2 - mouth.global_position.y > tongue.Range, "9 hard hanger needs more than a jump (%.1f m)" % (38.2 - mouth.global_position.y))
+ check(39.7 - mouth.global_position.y > tongue.Range, "9 hard hanger needs more than a jump (%.1f m)" % (39.7 - mouth.global_position.y))
  if not await to_wall(Vector2(0, 1), "9 hard", Vector3(33.3, 0, 0)):
   return
  await frames(3)
@@ -653,7 +655,7 @@ func beat9_hard() -> void:
   return
  stick(Vector2.ZERO)
  await wait_until(func(): return player.velocity.y < 4.0, "9 hard apex", 60)
- if await shoot(Vector3(33.3, 38.2, 30.8), "9 hard hanger after one kick"):
+ if await shoot(Vector3(33.3, 39.7, 30.8), "9 hard hanger after one kick"):
   await wait_until(func(): return not tongue.IsAttached, "9 hard pull", 60)
   await collected("GateMote", "9 hard")
   await land(func(): return Vector3(minf(28.6, on_ride(path).x), 27.4, 32.0), 27.4, "9 hard comes down past the high gate, on the ride", 4.0)

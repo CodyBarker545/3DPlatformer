@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d4f57qyvja643"]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedModel.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Wharf/MooringPost_MooringPost_Color.png" id="t_parts"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/TinMask.png" id="t_mask"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Wharf/MooringPost_Shade.png" id="t_shade"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+
+[resource]
+next_pass = ExtResource("ink")
+shader = ExtResource("1")
+shader_parameter/parts = ExtResource("t_parts")
+shader_parameter/mask = ExtResource("t_mask")
+shader_parameter/shade = ExtResource("t_shade")
+shader_parameter/keys = PackedColorArray(0.369, 0.282, 0.259, 1, 0.455, 0.392, 0.408, 1, 0.478, 0.384, 0.220, 1, 0.361, 0.282, 0.165, 1, 0.486, 0.259, 0.141, 1, 0.259, 0.196, 0.196, 1)
+shader_parameter/paints = PackedColorArray(0.361, 0.329, 0.392, 1, 0.486, 0.471, 0.533, 1, 0.690, 0.557, 0.345, 1, 0.502, 0.384, 0.259, 1, 0.627, 0.345, 0.220, 1, 0.259, 0.227, 0.298, 1)
+shader_parameter/under = Color(0.588, 0.322, 0.220, 1)
+shader_parameter/metres = 2.5
+shader_parameter/under_amount = 0.5
+shader_parameter/keep = 0.7
+shader_parameter/worn_amount = 0.75
+shader_parameter/worn = Color(0.667, 0.643, 0.675, 1)

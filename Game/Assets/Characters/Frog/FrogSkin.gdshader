@@ -10,6 +10,12 @@ uniform sampler2D surface_map : hint_default_white, filter_linear_mipmap_anisotr
 
 uniform float bump_depth : hint_range(0.0, 2.0) = 1.0;
 uniform float roughness_scale : hint_range(0.0, 2.0) = 1.0;
+group_uniforms calm_color;
+// Heroes in other platformers are under a tenth pure color. See Docs/Art/Techniques.md.
+uniform float color_strength : hint_range(0.0, 1.0) = 0.68;
+uniform float feet_shade : hint_range(0.0, 1.0) = 0.68; // The feet are this much of the head's brightness.
+uniform float feet_to_chest = 0.8; // Metres.
+varying float up;
 group_uniforms wet_film;
 uniform float film : hint_range(0.0, 1.0) = 1.0;
 uniform float film_roughness : hint_range(0.02, 0.6) = 0.14;
@@ -23,11 +29,18 @@ group_uniforms light_through_skin;
 // Thin skin lets a little light through from behind.
 uniform vec3 through_color : source_color = vec3(0.16, 0.22, 0.03);
 
+void vertex() {
+	up = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y - MODEL_MATRIX[3].y;
+}
+
 void fragment() {
 	vec3 surface = texture(surface_map, UV).rgb;
 	vec3 bumps = texture(normal_map, UV).xyz * 2.0 - 1.0;
 	bumps.z = sqrt(max(0.0, 1.0 - dot(bumps.xy, bumps.xy)));
-	ALBEDO = texture(color_map, UV).rgb;
+	vec3 skin = texture(color_map, UV).rgb;
+	float low = 1.0 - smoothstep(0.0, feet_to_chest, up);
+	skin = mix(vec3(dot(skin, vec3(0.3, 0.59, 0.11))), skin, color_strength * (1.0 - 0.2 * low));
+	ALBEDO = skin * mix(1.0, feet_shade, low);
 	AO = surface.r;
 	AO_LIGHT_AFFECT = 0.35;
 	ROUGHNESS = clamp(surface.g * roughness_scale, 0.05, 1.0);

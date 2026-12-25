@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/CompanyEnamel.gdshader" id="1"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+
+[resource]
+next_pass = ExtResource("ink")
+shader = ExtResource("1")

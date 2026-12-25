@@ -1,120 +1,59 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c0553aexkiss7"]
 
-[ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
-[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
-[ext_resource type="Script" path="res://Scripts/Levels/ShakenLoose.cs" id="loose"]
-[ext_resource type="Script" path="res://Scripts/Levels/RobotRespawner.cs" id="respawn"]
-[ext_resource type="Script" path="res://Scripts/Levels/Gulls.cs" id="gulls"]
-[ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
-[ext_resource type="Environment" path="res://Scenes/Levels/WharfStorm.tres" id="storm"]
-[ext_resource type="Material" path="res://Assets/Materials/HarbourWater.tres" id="water"]
-[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/WharfBoards.scn" id="boards"]
+[ext_resource type="Environment" uid="uid://bgxhq20i0ibbb" path="res://Scenes/Levels/WharfClear.tres" id="clear"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
+[ext_resource type="Script" uid="uid://ca2q3nbmb70qk" path="res://Scripts/Styles/CrookedShapes.cs" id="crooked"]
+[ext_resource type="Script" uid="uid://daaevttdph06p" path="res://Scripts/Levels/Gulls.cs" id="gulls"]
+[ext_resource type="Material" path="res://Assets/Materials/InkEdge.tres" id="InkEdge"]
+[ext_resource type="Material" path="res://Assets/Materials/InkLid.tres" id="InkLid"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/LanternReward.tscn" id="lantern"]
+[ext_resource type="Script" uid="uid://s28lswed8ann" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
+[ext_resource type="Script" uid="uid://b1g52w31ggi5y" path="res://Scripts/Levels/ShakenLoose.cs" id="loose"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+[ext_resource type="PackedScene" uid="uid://csy2y4rlwjrfq" path="res://Assets/Props/Wharf/Anchor.glb" id="m_Anchor"]
+[ext_resource type="PackedScene" uid="uid://d8rjptp7f53p" path="res://Assets/Props/Wharf/Barrel.glb" id="m_Barrel"]
+[ext_resource type="PackedScene" uid="uid://dvnj0f7otvoju" path="res://Assets/Props/Wharf/BigShed.glb" id="m_BigShed"]
+[ext_resource type="PackedScene" uid="uid://dunt60j4wwypg" path="res://Assets/Props/Wharf/BigShedPanes.glb" id="m_BigShedPanes"]
+[ext_resource type="PackedScene" uid="uid://bfm3schfv7vjj" path="res://Assets/Props/Wharf/BigShedSkin.glb" id="m_BigShedSkin"]
+[ext_resource type="PackedScene" uid="uid://d0j3h5ucg5y68" path="res://Assets/Props/Wharf/Boat.glb" id="m_Boat"]
+[ext_resource type="PackedScene" uid="uid://q2vd6jnpcucg" path="res://Assets/Props/Wharf/BoatPanes.glb" id="m_BoatPanes"]
+[ext_resource type="PackedScene" uid="uid://dbjrp865nbmid" path="res://Assets/Props/Wharf/Boot.glb" id="m_Boot"]
+[ext_resource type="PackedScene" uid="uid://mm7gw5mqfq2g" path="res://Assets/Props/Wharf/Buoy.glb" id="m_Buoy"]
+[ext_resource type="PackedScene" uid="uid://d0110daxslxm3" path="res://Assets/Props/Shore/CliffA.glb" id="m_CliffA"]
+[ext_resource type="PackedScene" uid="uid://ctfsduc07hnfa" path="res://Assets/Props/Shore/CliffB.glb" id="m_CliffB"]
+[ext_resource type="PackedScene" uid="uid://com25g7aqn88r" path="res://Assets/Props/Shore/CliffC.glb" id="m_CliffC"]
+[ext_resource type="PackedScene" uid="uid://c85eif1jgp4ph" path="res://Assets/Props/Wharf/Cod.glb" id="m_Cod"]
+[ext_resource type="PackedScene" uid="uid://c8gslk201kjv" path="res://Assets/Props/Wharf/DressingFlags.glb" id="m_DressingFlags"]
+[ext_resource type="PackedScene" uid="uid://bju5fungckgh4" path="res://Assets/Props/Wharf/DressingNets.glb" id="m_DressingNets"]
+[ext_resource type="PackedScene" uid="uid://o0cs1oksmqgj" path="res://Assets/Props/Wharf/DressingRopes.glb" id="m_DressingRopes"]
+[ext_resource type="PackedScene" uid="uid://jv1o4iwclldu" path="res://Assets/Props/Wharf/FishBox.glb" id="m_FishBox"]
+[ext_resource type="PackedScene" uid="uid://v2sln3vck4jb" path="res://Assets/Props/Wharf/Lantern.glb" id="m_Lantern"]
+[ext_resource type="PackedScene" uid="uid://cx0fenkr4pk1b" path="res://Assets/Props/Wharf/LobsterPot.glb" id="m_LobsterPot"]
+[ext_resource type="PackedScene" uid="uid://cyvogpa3343is" path="res://Assets/Props/Wharf/LongShed.glb" id="m_LongShed"]
+[ext_resource type="PackedScene" uid="uid://cinudj4yqdbrl" path="res://Assets/Props/Wharf/LongShedPanes.glb" id="m_LongShedPanes"]
+[ext_resource type="PackedScene" uid="uid://c1g54q38m71ed" path="res://Assets/Props/Wharf/MooringPost.glb" id="m_MooringPost"]
+[ext_resource type="PackedScene" uid="uid://kttygwgkkj81" path="res://Assets/Props/Wharf/Pulley.glb" id="m_Pulley"]
+[ext_resource type="PackedScene" uid="uid://d2qjcila2i2sm" path="res://Assets/Props/Wharf/RedShed.glb" id="m_RedShed"]
+[ext_resource type="PackedScene" uid="uid://bjsdvbsqcr5c3" path="res://Assets/Props/Wharf/RedShedPanes.glb" id="m_RedShedPanes"]
+[ext_resource type="PackedScene" uid="uid://df2w0q25n7bhc" path="res://Assets/Props/Wharf/RedShedSkin.glb" id="m_RedShedSkin"]
+[ext_resource type="PackedScene" uid="uid://1qrnj86tavqq" path="res://Assets/Props/Wharf/RopeCoil.glb" id="m_RopeCoil"]
+[ext_resource type="PackedScene" uid="uid://5q6ftlwguivn" path="res://Assets/Props/Shore/SeaRock.glb" id="m_SeaRock"]
+[ext_resource type="PackedScene" uid="uid://ba16017od2o6" path="res://Assets/Props/Wharf/TealShed.glb" id="m_TealShed"]
+[ext_resource type="PackedScene" uid="uid://jkrct6oc2lsu" path="res://Assets/Props/Wharf/TealShedPanes.glb" id="m_TealShedPanes"]
+[ext_resource type="PackedScene" uid="uid://dqagscyj71uv1" path="res://Assets/Props/Wharf/Tub.glb" id="m_Tub"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/OrcaGirl.tscn" id="orca"]
+[ext_resource type="Material" uid="uid://jael5x3pdga8" path="res://Assets/Materials/PaintedMoving.tres" id="PaintedMoving"]
+[ext_resource type="Material" uid="uid://bqbncs2h2w72t" path="res://Assets/Materials/PaintedPiling.tres" id="PaintedPiling"]
+[ext_resource type="Material" uid="uid://bo2rs7a040gu0" path="res://Assets/Materials/PaintedSlick.tres" id="PaintedSlick"]
+[ext_resource type="Material" uid="uid://bndp6rdoo1knd" path="res://Assets/Materials/PaintedWarmPlanks.tres" id="PaintedWarmPlanks"]
+[ext_resource type="PackedScene" uid="uid://ndw4lrsxea1g" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="Material" path="res://Assets/Materials/Puddle.tres" id="Puddle"]
+[ext_resource type="Script" uid="uid://dqq2cjsyi7epm" path="res://Scripts/Levels/RobotRespawner.cs" id="respawn"]
+[ext_resource type="Script" uid="uid://0rfi3rqw7l0e" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
-
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boat.glb" id="m_Boat"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RedShed.glb" id="m_RedShed"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Cod.glb" id="m_Cod"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boot.glb" id="m_Boot"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Tub.glb" id="m_Tub"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/FishBox.glb" id="m_FishBox"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/LobsterPot.glb" id="m_LobsterPot"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Buoy.glb" id="m_Buoy"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RopeCoil.glb" id="m_RopeCoil"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Barrel.glb" id="m_Barrel"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/MooringPost.glb" id="m_MooringPost"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/LongShed.glb" id="m_LongShed"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/TealShed.glb" id="m_TealShed"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Lantern.glb" id="m_Lantern"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Anchor.glb" id="m_Anchor"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Pulley.glb" id="m_Pulley"]
-[ext_resource type="Texture2D" path="res://Assets/Materials/Planks.png" id="t_Planks"]
-[ext_resource type="Texture2D" path="res://Assets/Materials/WarmPlanks.png" id="t_WarmPlanks"]
-[ext_resource type="Texture2D" path="res://Assets/Materials/WetMetal.png" id="t_WetMetal"]
-[ext_resource type="Texture2D" path="res://Assets/Materials/Rock.png" id="t_Rock"]
-
-[sub_resource type="StandardMaterial3D" id="Planks"]
-albedo_color = Color(1, 1, 1, 1)
-albedo_texture = ExtResource("t_Planks")
-uv1_scale = Vector3(0.2, 0.2, 0.2)
-uv1_triplanar = true
-uv1_world_triplanar = true
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="WarmPlanks"]
-albedo_color = Color(1, 1, 1, 1)
-albedo_texture = ExtResource("t_WarmPlanks")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-roughness = 0.85
-
-
-[sub_resource type="StandardMaterial3D" id="Moving"]
-albedo_color = Color(1.0, 0.95, 0.75, 1)
-albedo_texture = ExtResource("t_WarmPlanks")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-roughness = 0.85
-
-
-[sub_resource type="StandardMaterial3D" id="Piling"]
-albedo_color = Color(0.45, 0.45, 0.5, 1)
-albedo_texture = ExtResource("t_WarmPlanks")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-roughness = 0.85
-
-
-[sub_resource type="StandardMaterial3D" id="Slick"]
-albedo_color = Color(1, 1, 1, 1)
-albedo_texture = ExtResource("t_WetMetal")
-uv1_scale = Vector3(0.2, 0.2, 0.2)
-uv1_triplanar = true
-uv1_world_triplanar = true
-roughness = 0.12
-
-[sub_resource type="StandardMaterial3D" id="Rock"]
-albedo_color = Color(1, 1, 1, 1)
-albedo_texture = ExtResource("t_Rock")
-uv1_scale = Vector3(0.0385, 0.0385, 0.0385)
-uv1_triplanar = true
-uv1_world_triplanar = true
-roughness = 0.85
-
-
-[sub_resource type="StandardMaterial3D" id="Rope"]
-albedo_color = Color(0.62, 0.52, 0.37, 1)
-roughness = 0.85
-
-
-[sub_resource type="StandardMaterial3D" id="Tongue"]
-albedo_color = Color(0.8, 0.25, 0.5, 1)
-roughness = 0.85
-emission_enabled = true
-emission = Color(0.45, 0.05, 0.19, 1)
-emission_energy_multiplier = 0.35
-
-
-[sub_resource type="StandardMaterial3D" id="Gold"]
-albedo_color = Color(0.74, 0.62, 0.29, 1)
-roughness = 0.85
-
-
-[sub_resource type="PlaneMesh" id="WaterMesh"]
-material = ExtResource("water")
-size = Vector2(400, 400)
-subdivide_width = 160
-subdivide_depth = 160
-
-[sub_resource type="SphereMesh" id="HillMesh"]
-material = SubResource("Rock")
-radius = 1.0
-height = 2.0
-radial_segments = 14
-rings = 7
+[ext_resource type="Material" path="res://Assets/Materials/RegularWater.tres" id="water"]
 
 [sub_resource type="Gradient" id="MistDisc"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -128,28 +67,52 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="Gradient" id="MistFade"]
-offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+[sub_resource type="StandardMaterial3D" id="SprayMaterial"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.88, 0.92, 0.88, 0.8)
+albedo_texture = SubResource("MistPicture")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="SprayMesh"]
+material = SubResource("SprayMaterial")
+
+[sub_resource type="Curve" id="SprayShrink"]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="StandardMaterial3D" id="MistMaterial"]
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.62, 0.68, 0.74, 0.3)
+albedo_color = Color(0.58, 0.56, 0.7, 0.22)
 albedo_texture = SubResource("MistPicture")
 billboard_mode = 3
 billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="MistMesh"]
 material = SubResource("MistMaterial")
 size = Vector2(70, 15)
 
-[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
-size = Vector3(2.6, 1.4, 2.6)
+[sub_resource type="Gradient" id="MistFade"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="BoxShape3D" id="ShakeTrigger"]
-size = Vector3(3, 3, 3)
+[sub_resource type="BoxShape3D" id="SouthDeckSolid"]
+size = Vector3(84, 0.8, 28)
+
+[sub_resource type="BoxShape3D" id="NorthDeckSolid"]
+size = Vector3(84, 0.8, 34)
+
+[sub_resource type="BoxShape3D" id="WestDeckSolid"]
+size = Vector3(25, 0.8, 16)
 
 [sub_resource type="CylinderShape3D" id="Mooring1Solid"]
 height = 1.9
@@ -171,6 +134,9 @@ radius = 1.05
 height = 1.9
 radius = 1.05
 
+[sub_resource type="PlaneMesh" id="UnitPlane"]
+size = Vector2(1, 1)
+
 [sub_resource type="BoxShape3D" id="AnchorSolid"]
 size = Vector3(4, 7, 0.8)
 
@@ -178,7 +144,7 @@ size = Vector3(4, 7, 0.8)
 size = Vector3(5, 1.5, 2.8)
 
 [sub_resource type="BoxShape3D" id="BootLegSolid"]
-size = Vector3(2.8, 2.1, 2.8)
+size = Vector3(2.8, 1.8, 2.8)
 
 [sub_resource type="CylinderShape3D" id="RopeCoilSolid"]
 height = 1.8
@@ -198,6 +164,13 @@ size = Vector3(4, 4, 5)
 
 [sub_resource type="BoxShape3D" id="LobsterPot2Solid"]
 size = Vector3(7.5, 8, 6)
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
 
 [sub_resource type="CylinderShape3D" id="Barrel1Solid"]
 height = 2.5
@@ -219,6 +192,8 @@ size = Vector3(6, 17, 4)
 [sub_resource type="BoxShape3D" id="ShaftFloorSolid"]
 size = Vector3(8, 5, 4)
 
+[sub_resource type="BoxMesh" id="UnitBox"]
+
 [sub_resource type="BoxShape3D" id="BackStep2Solid"]
 size = Vector3(3.5, 3.3, 4)
 
@@ -228,9 +203,9 @@ size = Vector3(3.5, 1.6, 4)
 [sub_resource type="BoxShape3D" id="SwingBuoyWoodShape"]
 size = Vector3(3, 0.9, 3)
 
-[sub_resource type="BoxMesh" id="SwingBuoyWoodMesh"]
-material = SubResource("Moving")
-size = Vector3(3, 0.9, 3)
+[sub_resource type="StandardMaterial3D" id="Rope"]
+albedo_color = Color(0.62, 0.52, 0.37, 1)
+roughness = 0.85
 
 [sub_resource type="CylinderShape3D" id="Buoy1Solid"]
 height = 0.9
@@ -244,118 +219,308 @@ radius = 1.6
 size = Vector3(6, 0.6, 4.7)
 
 [sub_resource type="BoxMesh" id="HoistWoodMesh"]
-material = SubResource("Moving")
+material = ExtResource("PaintedMoving")
 size = Vector3(6, 0.6, 4.7)
 
-[node name="WharfLevel" type="Node3D"]
+[sub_resource type="BoxShape3D" id="ShakeTrigger"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.85
+
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+material = ExtResource("water")
+size = Vector2(760, 760)
+subdivide_width = 250
+subdivide_depth = 250
+
+[node name="WharfLevel" type="Node3D" unique_id=1061736723]
 script = ExtResource("level")
 FallHeight = -4.4
 SplashTime = 0.7
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = ExtResource("storm")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=410466403]
+environment = ExtResource("clear")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.4712, -1.0821, 0)
-light_color = Color(1, 0.8, 0.58, 1)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1483790059]
+transform = Transform3D(0.46947518, 0.40081832, -0.78672594, 0, 0.8910242, 0.45395583, 0.88294566, -0.213121, 0.41831374, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
 light_energy = 1.7
 shadow_enabled = true
 directional_shadow_max_distance = 120.0
 
-[node name="Shore" type="Node3D" parent="."]
+[node name="Shore" type="Node3D" parent="." unique_id=1623803268]
 
+[node name="Cliff1" parent="Shore" unique_id=1225491579 instance=ExtResource("m_CliffA")]
+transform = Transform3D(46.9846, 0, 16.417, 0, 50, 0, -17.101, 0, 45.1052, -108, -4, -52)
 
-[node name="Wharf" type="Node3D" parent="."]
+[node name="Cliff2" parent="Shore" unique_id=1882837496 instance=ExtResource("m_CliffB")]
+transform = Transform3D(-58.2609, 0, -19.8372, 0, 56, 0, 21.2052, 0, -54.5022, -22, -4, -132)
 
+[node name="Cliff3" parent="Shore" unique_id=427045553 instance=ExtResource("m_CliffC")]
+transform = Transform3D(56, 0, 0, 0, 40, 0, 0, 0, 54, 86, -4, -150)
 
-[node name="Climb" type="Node3D" parent="."]
+[node name="Cliff4" parent="Shore" unique_id=2084530586 instance=ExtResource("m_CliffA")]
+transform = Transform3D(-32.1394, 0, 38.3022, 0, 54, 0, -38.3022, 0, -32.1394, 180, -4, -84)
 
+[node name="Cliff5" parent="Shore" unique_id=1993816746 instance=ExtResource("m_CliffC")]
+transform = Transform3D(6.9459, 0, 41.3619, 0, 30, 0, -39.3923, 0, 7.2932, 214, -4, 26)
 
-[node name="Boat" type="Node3D" parent="."]
+[node name="Cliff6" parent="Shore" unique_id=1230580143 instance=ExtResource("m_CliffB")]
+transform = Transform3D(23, 0, 39.8372, 0, 40, 0, -39.8372, 0, 23, -138, -4, 66)
 
+[node name="Cliff7" parent="Shore" unique_id=43010336 instance=ExtResource("m_CliffB")]
+transform = Transform3D(80, 0, 0, 0, 78, 0, 0, 0, 70, -170, -4, -190)
 
-[node name="Tubs" type="Node3D" parent="."]
+[node name="Cliff8" parent="Shore" unique_id=721986776 instance=ExtResource("m_CliffA")]
+transform = Transform3D(-42, 0, -51.9615, 0, 84, 0, 72.7461, 0, -30, 40, -4, -240)
 
+[node name="Cliff9" parent="Shore" unique_id=444886685 instance=ExtResource("m_CliffB")]
+transform = Transform3D(0, 0, 70, 0, 70, 0, -80, 0, 0, 190, -4, -210)
 
-[node name="Buoys" type="Node3D" parent="."]
+[node name="SeaRock1" parent="Shore" unique_id=2051735392 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(11, 0, 0, 0, 7, 0, 0, 0, 9.35, 31, -4, -26)
 
+[node name="SeaRock2" parent="Shore" unique_id=879050265 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(4.7883, 0, 11.1823, 0, 9, 0, -13.1557, 0, 4.07, 62, -4, -27)
 
-[node name="Shed" type="Node3D" parent="."]
+[node name="SeaRock3" parent="Shore" unique_id=56554921 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(6.9282, 0, 3.4, 0, 5, 0, -4, 0, 5.889, 80, -4, -25)
 
+[node name="SeaRock4" parent="Shore" unique_id=1374832887 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(-3.0782, 0, 7.1886, 0, 6, 0, -8.4572, 0, -2.6165, -6, -4, 9)
 
-[node name="Flume" type="Node3D" parent="."]
+[node name="SeaRock5" parent="Shore" unique_id=863310888 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(11.8177, 0, 1.7712, 0, 8, 0, -2.0838, 0, 10.045, -7, -4, 24)
 
+[node name="SeaRock6" parent="Shore" unique_id=1292472219 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(-11.2763, 0, -3.4886, 0, 7, 0, 4.1042, 0, -9.5849, 92, -4, 22)
 
-[node name="Shortcut" type="Node3D" parent="."]
+[node name="SeaRock7" parent="Shore" unique_id=1458797995 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(6.1284, 0, 4.371, 0, 5, 0, -5.1423, 0, 5.2091, 97, -4, 33)
 
+[node name="SeaRock8" parent="Shore" unique_id=173627824 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(16, 0, 0, 0, 8, 0, 0, 0, 13.6, -44, -4, -40)
 
-[node name="Lights" type="Node3D" parent="."]
+[node name="SeaRock9" parent="Shore" unique_id=471853950 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(0, 0, 12.75, 0, 9, 0, -15, 0, 0, -22, -4, -62)
 
+[node name="SeaRock10" parent="Shore" unique_id=129933207 instance=ExtResource("m_SeaRock")]
+transform = Transform3D(16.9145, 0, 5.2329, 0, 9, 0, -6.1564, 0, 14.3773, 112, -4, -66)
 
-[node name="Signs" type="Node3D" parent="."]
+[node name="Spray1" type="CPUParticles3D" parent="Shore" unique_id=508952463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.1, -4, -21.38)
+cast_shadow = 0
+amount = 60
+lifetime = 1.5
+speed_scale = 0.62
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
+[node name="Spray2" type="CPUParticles3D" parent="Shore" unique_id=870112739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.4, -4, -21.12)
+cast_shadow = 0
+amount = 60
+lifetime = 1.75
+speed_scale = 0.69
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
-[node name="Robots" type="Node3D" parent="."]
+[node name="Spray3" type="CPUParticles3D" parent="Shore" unique_id=179390990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.8, -4, -21.64)
+cast_shadow = 0
+amount = 60
+lifetime = 2.0
+speed_scale = 0.76
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
+[node name="Spray4" type="CPUParticles3D" parent="Shore" unique_id=710214143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, -4, 12.78)
+cast_shadow = 0
+amount = 60
+lifetime = 1.5
+speed_scale = 0.83
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
-[node name="Checkpoints" type="Node3D" parent="."]
+[node name="Spray5" type="CPUParticles3D" parent="Shore" unique_id=375309868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -4, 29.04)
+cast_shadow = 0
+amount = 60
+lifetime = 1.75
+speed_scale = 0.62
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
+[node name="Spray6" type="CPUParticles3D" parent="Shore" unique_id=1140093822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.2, -4, 27.04)
+cast_shadow = 0
+amount = 60
+lifetime = 2.0
+speed_scale = 0.69
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
-[node name="Motes" type="Node3D" parent="."]
+[node name="Spray7" type="CPUParticles3D" parent="Shore" unique_id=766871967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.8, -4, 36.36)
+cast_shadow = 0
+amount = 60
+lifetime = 1.5
+speed_scale = 0.76
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
+[node name="Spray8" type="CPUParticles3D" parent="Shore" unique_id=1244667904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -4, 31)
+cast_shadow = 0
+amount = 60
+lifetime = 1.75
+speed_scale = 0.83
+explosiveness = 0.82
+randomness = 0.4
+mesh = SubResource("SprayMesh")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0.2, 0.8)
+direction = Vector3(0.1, 1, 0.25)
+spread = 24.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 8.5
+scale_amount_min = 0.6
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("SprayShrink")
 
-[node name="Water" type="MeshInstance3D" parent="."]
-position = Vector3(42, -4, 40)
-mesh = SubResource("WaterMesh")
+[node name="FarShed1" parent="Shore" unique_id=83699273 instance=ExtResource("m_LongShed")]
+transform = Transform3D(24, 0, 0, 0, 18.3, 0, 0, 0, 18.9, -34, -5, -46)
 
-[node name="Hill1" type="MeshInstance3D" parent="Shore"]
-transform = Transform3D(91.0, 0, 0, 0, 52, 0, 0, 0, 70, -95, -10.0, -40)
-mesh = SubResource("HillMesh")
+[node name="FarShed1Panes" parent="Shore" unique_id=1034757302 instance=ExtResource("m_LongShedPanes")]
+transform = Transform3D(24, 0, 0, 0, 18.3, 0, 0, 0, 18.9, -34, -5, -46)
 
-[node name="Hill2" type="MeshInstance3D" parent="Shore"]
-transform = Transform3D(75.0, 0, 0, 0, 62, 0, 0, 0, 75, -20, -10.0, -120)
-mesh = SubResource("HillMesh")
+[node name="FarShed2" parent="Shore" unique_id=1938071011 instance=ExtResource("m_RedShed")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -10, -5, -54)
 
-[node name="Hill3" type="MeshInstance3D" parent="Shore"]
-transform = Transform3D(84.0, 0, 0, 0, 44, 0, 0, 0, 60, 75, -10.0, -135)
-mesh = SubResource("HillMesh")
+[node name="FarShed2Skin" parent="Shore" unique_id=1379371014 instance=ExtResource("m_RedShedSkin")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -10, -5, -54)
 
-[node name="Hill4" type="MeshInstance3D" parent="Shore"]
-transform = Transform3D(70.0, 0, 0, 0, 58, 0, 0, 0, 70, 165, -10.0, -75)
-mesh = SubResource("HillMesh")
+[node name="FarShed2Panes" parent="Shore" unique_id=807573210 instance=ExtResource("m_RedShedPanes")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -10, -5, -54)
 
-[node name="Hill5" type="MeshInstance3D" parent="Shore"]
-transform = Transform3D(72.0, 0, 0, 0, 38, 0, 0, 0, 60, 195, -10.0, 20)
-mesh = SubResource("HillMesh")
+[node name="FarShed3" parent="Shore" unique_id=982084355 instance=ExtResource("m_TealShed")]
+transform = Transform3D(12, 0, 0, 0, 19.5, 0, 0, 0, 12.5, 13, -5, -57)
 
-[node name="Hill6" type="MeshInstance3D" parent="Shore"]
-transform = Transform3D(71.5, 0, 0, 0, 34, 0, 0, 0, 55, -125, -10.0, 60)
-mesh = SubResource("HillMesh")
+[node name="FarShed3Panes" parent="Shore" unique_id=414808631 instance=ExtResource("m_TealShedPanes")]
+transform = Transform3D(12, 0, 0, 0, 19.5, 0, 0, 0, 12.5, 13, -5, -57)
 
-[node name="FarShed1" parent="Shore" instance=ExtResource("m_LongShed")]
-transform = Transform3D(24, 0, 0, 0, 18.3, 0, -0, 0, 18.9, -34, -5, -46)
-
-[node name="FarShed2" parent="Shore" instance=ExtResource("m_RedShed")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, -0, 0, 0.5, -10, -5, -54)
-
-[node name="FarShed3" parent="Shore" instance=ExtResource("m_TealShed")]
-transform = Transform3D(12, 0, 0, 0, 19.5, 0, -0, 0, 12.5, 13, -5, -57)
-
-[node name="FarShed4" parent="Shore" instance=ExtResource("m_RedShed")]
+[node name="FarShed4" parent="Shore" unique_id=1247885431 instance=ExtResource("m_RedShed")]
 transform = Transform3D(0.5168, 0, -0.1881, 0, 0.55, 0, 0.1881, 0, 0.5168, 100, -5, -58)
 
-[node name="FarShed5" parent="Shore" instance=ExtResource("m_LongShed")]
+[node name="FarShed4Skin" parent="Shore" unique_id=1219694419 instance=ExtResource("m_RedShedSkin")]
+transform = Transform3D(0.5168, 0, -0.1881, 0, 0.55, 0, 0.1881, 0, 0.5168, 100, -5, -58)
+
+[node name="FarShed4Panes" parent="Shore" unique_id=1489655707 instance=ExtResource("m_RedShedPanes")]
+transform = Transform3D(0.5168, 0, -0.1881, 0, 0.55, 0, 0.1881, 0, 0.5168, 100, -5, -58)
+
+[node name="FarShed5" parent="Shore" unique_id=587892751 instance=ExtResource("m_LongShed")]
 transform = Transform3D(21.298, 0, -11.7583, 0, 19.8, 0, 14.913, 0, 16.7926, 124, -5, -44)
 
-[node name="FarShed6" parent="Shore" instance=ExtResource("m_TealShed")]
+[node name="FarShed5Panes" parent="Shore" unique_id=1639245755 instance=ExtResource("m_LongShedPanes")]
+transform = Transform3D(21.298, 0, -11.7583, 0, 19.8, 0, 14.913, 0, 16.7926, 124, -5, -44)
+
+[node name="FarShed6" parent="Shore" unique_id=1545530160 instance=ExtResource("m_TealShed")]
 transform = Transform3D(9.9586, 0, 8.6776, 0, 21, 0, -8.3562, 0, 10.3416, -55, -5, -26)
 
-[node name="Gulls" type="Node3D" parent="Shore"]
-position = Vector3(44, 48, 22)
+[node name="FarShed6Panes" parent="Shore" unique_id=1179705345 instance=ExtResource("m_TealShedPanes")]
+transform = Transform3D(9.9586, 0, 8.6776, 0, 21, 0, -8.3562, 0, 10.3416, -55, -5, -26)
+
+[node name="Gulls" type="Node3D" parent="Shore" unique_id=1924698486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 48, 22)
 script = ExtResource("gulls")
 
-[node name="Mist" type="CPUParticles3D" parent="Shore"]
-position = Vector3(42, -1, 20)
+[node name="Mist" type="CPUParticles3D" parent="Shore" unique_id=1485371869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -1, 20)
+cast_shadow = 0
 amount = 26
 lifetime = 26.0
 preprocess = 26.0
@@ -365,6 +530,7 @@ emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 2.0
 emission_ring_radius = 130.0
 emission_ring_inner_radius = 75.0
+emission_ring_cone_angle = 90.0
 direction = Vector3(1, 0, 0.3)
 spread = 10.0
 gravity = Vector3(0, 0, 0)
@@ -373,951 +539,1234 @@ initial_velocity_max = 1.6
 scale_amount_min = 0.7
 scale_amount_max = 1.5
 color_ramp = SubResource("MistFade")
-cast_shadow = 0
 
-[node name="SouthDeck" type="CSGBox3D" parent="Wharf"]
-position = Vector3(42, -0.4, 66)
-use_collision = true
-size = Vector3(84, 0.8, 28)
-material = SubResource("Planks")
+[node name="Wharf" type="Node3D" parent="." unique_id=455873787]
 
-[node name="NorthDeck" type="CSGBox3D" parent="Wharf"]
-position = Vector3(42, -0.4, -3)
-use_collision = true
-size = Vector3(84, 0.8, 34)
-material = SubResource("Planks")
+[node name="SouthDeck" type="StaticBody3D" parent="Wharf" unique_id=2107278054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -0.4, 66)
 
-[node name="WestDeck" type="CSGBox3D" parent="Wharf"]
-position = Vector3(12.5, -0.4, 22)
-use_collision = true
-size = Vector3(25, 0.8, 16)
-material = SubResource("Planks")
+[node name="Shape" type="CollisionShape3D" parent="Wharf/SouthDeck" unique_id=745527922]
+shape = SubResource("SouthDeckSolid")
 
-[node name="Piling1" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(2, -4.9, 53)
+[node name="NorthDeck" type="StaticBody3D" parent="Wharf" unique_id=1254929156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -0.4, -3)
+
+[node name="Shape" type="CollisionShape3D" parent="Wharf/NorthDeck" unique_id=2069032450]
+shape = SubResource("NorthDeckSolid")
+
+[node name="WestDeck" type="StaticBody3D" parent="Wharf" unique_id=533051937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.4, 22)
+
+[node name="Shape" type="CollisionShape3D" parent="Wharf/WestDeck" unique_id=2032934662]
+shape = SubResource("WestDeckSolid")
+
+[node name="Boards" parent="Wharf" unique_id=1517658027 instance=ExtResource("boards")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.033071518, 0.031157494, -0.13072205)
+
+[node name="Piling1" type="CSGCylinder3D" parent="Wharf" unique_id=715653273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -4.9, 53)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling2" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(22, -4.9, 53)
+[node name="Piling2" type="CSGCylinder3D" parent="Wharf" unique_id=1220834232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -4.9, 53)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling3" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(42, -4.9, 53)
+[node name="Piling3" type="CSGCylinder3D" parent="Wharf" unique_id=757987151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -4.9, 53)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling4" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(62, -4.9, 53)
+[node name="Piling4" type="CSGCylinder3D" parent="Wharf" unique_id=245961976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, -4.9, 53)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling5" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(82, -4.9, 53)
+[node name="Piling5" type="CSGCylinder3D" parent="Wharf" unique_id=1944309626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, -4.9, 53)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling6" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(2, -4.9, 79)
+[node name="Piling6" type="CSGCylinder3D" parent="Wharf" unique_id=1409746766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -4.9, 79)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling7" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(22, -4.9, 79)
+[node name="Piling7" type="CSGCylinder3D" parent="Wharf" unique_id=1275533964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -4.9, 79)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling8" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(42, -4.9, 79)
+[node name="Piling8" type="CSGCylinder3D" parent="Wharf" unique_id=827807018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -4.9, 79)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling9" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(62, -4.9, 79)
+[node name="Piling9" type="CSGCylinder3D" parent="Wharf" unique_id=1472661396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, -4.9, 79)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling10" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(82, -4.9, 79)
+[node name="Piling10" type="CSGCylinder3D" parent="Wharf" unique_id=855764748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, -4.9, 79)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling11" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(32, -4.9, 13)
+[node name="Piling11" type="CSGCylinder3D" parent="Wharf" unique_id=1812767345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -4.9, 13)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling12" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(52, -4.9, 13)
+[node name="Piling12" type="CSGCylinder3D" parent="Wharf" unique_id=1715399281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, -4.9, 13)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling13" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(72, -4.9, 13)
+[node name="Piling13" type="CSGCylinder3D" parent="Wharf" unique_id=527391510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, -4.9, 13)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling14" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(82, -4.9, 13)
+[node name="Piling14" type="CSGCylinder3D" parent="Wharf" unique_id=387399220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, -4.9, 13)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling15" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(2, -4.9, 29)
+[node name="Piling15" type="CSGCylinder3D" parent="Wharf" unique_id=1970105344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -4.9, 29)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling16" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(13, -4.9, 29)
+[node name="Piling16" type="CSGCylinder3D" parent="Wharf" unique_id=992851047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -4.9, 29)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Piling17" type="CSGCylinder3D" parent="Wharf"]
-position = Vector3(24, -4.9, 29)
+[node name="Piling17" type="CSGCylinder3D" parent="Wharf" unique_id=1281546579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -4.9, 29)
 radius = 0.8
 height = 8.2
 sides = 24
-material = SubResource("Piling")
+material = ExtResource("PaintedPiling")
 
-[node name="Mooring1" type="StaticBody3D" parent="Wharf"]
-position = Vector3(21, 0.95, 78.6)
+[node name="Mooring1" type="StaticBody3D" parent="Wharf" unique_id=730520686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.95, 78.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring1"]
+[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring1" unique_id=328218168]
 shape = SubResource("Mooring1Solid")
 
-[node name="Mooring1Model" parent="Wharf" instance=ExtResource("m_MooringPost")]
-transform = Transform3D(2.2, 0, 0, 0, 2, 0, -0, 0, 2.8, 21, 0, 78.6)
+[node name="Mooring1Model" parent="Wharf" unique_id=1567773027 instance=ExtResource("m_MooringPost")]
+transform = Transform3D(2.2, 0, 0, 0, 2, 0, 0, 0, 2.8, 21, 0, 78.6)
 
-[node name="Mooring2" type="StaticBody3D" parent="Wharf"]
-position = Vector3(46, 0.95, 78.6)
+[node name="Mooring2" type="StaticBody3D" parent="Wharf" unique_id=668585103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.95, 78.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring2"]
+[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring2" unique_id=1435996195]
 shape = SubResource("Mooring2Solid")
 
-[node name="Mooring2Model" parent="Wharf" instance=ExtResource("m_MooringPost")]
+[node name="Mooring2Model" parent="Wharf" unique_id=2042954945 instance=ExtResource("m_MooringPost")]
 transform = Transform3D(1.6853, 0, 1.7998, 0, 2, 0, -1.4141, 0, 2.1449, 46, 0, 78.6)
 
-[node name="Mooring3" type="StaticBody3D" parent="Wharf"]
-position = Vector3(72, 0.95, 78.6)
+[node name="Mooring3" type="StaticBody3D" parent="Wharf" unique_id=843276543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0.95, 78.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring3"]
+[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring3" unique_id=1165652420]
 shape = SubResource("Mooring3Solid")
 
-[node name="Mooring3Model" parent="Wharf" instance=ExtResource("m_MooringPost")]
-transform = Transform3D(2.2, 0, 0, 0, 2, 0, -0, 0, 2.8, 72, 0, 78.6)
+[node name="Mooring3Model" parent="Wharf" unique_id=1975928436 instance=ExtResource("m_MooringPost")]
+transform = Transform3D(2.2, 0, 0, 0, 2, 0, 0, 0, 2.8, 72, 0, 78.6)
 
-[node name="Mooring4" type="StaticBody3D" parent="Wharf"]
-position = Vector3(3, 0.95, 53.4)
+[node name="Mooring4" type="StaticBody3D" parent="Wharf" unique_id=1282621456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.95, 53.4)
 
-[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring4"]
+[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring4" unique_id=79582831]
 shape = SubResource("Mooring4Solid")
 
-[node name="Mooring4Model" parent="Wharf" instance=ExtResource("m_MooringPost")]
-transform = Transform3D(-2.2, 0, 0, 0, 2, 0, -0, 0, -2.8, 3, 0, 53.4)
+[node name="Mooring4Model" parent="Wharf" unique_id=854351601 instance=ExtResource("m_MooringPost")]
+transform = Transform3D(-2.2, 0, 0, 0, 2, 0, 0, 0, -2.8, 3, 0, 53.4)
 
-[node name="Mooring5" type="StaticBody3D" parent="Wharf"]
-position = Vector3(81, 0.95, 11.5)
+[node name="Mooring5" type="StaticBody3D" parent="Wharf" unique_id=1698777044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0.95, 11.5)
 
-[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring5"]
+[node name="Shape" type="CollisionShape3D" parent="Wharf/Mooring5" unique_id=1334979734]
 shape = SubResource("Mooring5Solid")
 
-[node name="Mooring5Model" parent="Wharf" instance=ExtResource("m_MooringPost")]
+[node name="Mooring5Model" parent="Wharf" unique_id=676788887 instance=ExtResource("m_MooringPost")]
 transform = Transform3D(0, 0, 2.8, 0, 2, 0, -2.2, 0, 0, 81, 0, 11.5)
 
-[node name="Anchor" type="StaticBody3D" parent="Wharf"]
-position = Vector3(75, 3.5, 66)
+[node name="RopePost1" type="CSGCylinder3D" parent="Wharf" unique_id=2046245337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.35, 56)
+use_collision = true
+radius = 0.45
+height = 4.3
+sides = 24
+material = ExtResource("PaintedPiling")
 
-[node name="Shape" type="CollisionShape3D" parent="Wharf/Anchor"]
+[node name="RopePost2" type="CSGCylinder3D" parent="Wharf" unique_id=28771202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 63.5)
+use_collision = true
+radius = 0.45
+height = 4.6
+sides = 24
+material = ExtResource("PaintedPiling")
+
+[node name="RopePost3" type="CSGCylinder3D" parent="Wharf" unique_id=512723510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.65, 71.5)
+use_collision = true
+radius = 0.45
+height = 4.9
+sides = 24
+material = ExtResource("PaintedPiling")
+
+[node name="RopePost4" type="CSGCylinder3D" parent="Wharf" unique_id=640525475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.35, 78.6)
+use_collision = true
+radius = 0.45
+height = 4.3
+sides = 24
+material = ExtResource("PaintedPiling")
+
+[node name="RopePost5" type="CSGCylinder3D" parent="Wharf" unique_id=51233496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 1.5, 56)
+use_collision = true
+radius = 0.45
+height = 4.6
+sides = 24
+material = ExtResource("PaintedPiling")
+
+[node name="RopePost6" type="CSGCylinder3D" parent="Wharf" unique_id=700435579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 1.65, 67)
+use_collision = true
+radius = 0.45
+height = 4.9
+sides = 24
+material = ExtResource("PaintedPiling")
+
+[node name="RopePost7" type="CSGCylinder3D" parent="Wharf" unique_id=1804445988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 1.35, 78.6)
+use_collision = true
+radius = 0.45
+height = 4.3
+sides = 24
+material = ExtResource("PaintedPiling")
+
+[node name="Ropes" parent="Wharf" unique_id=1033264459 instance=ExtResource("m_DressingRopes")]
+
+[node name="Nets" parent="Wharf" unique_id=1260677398 instance=ExtResource("m_DressingNets")]
+
+[node name="Flags" parent="Wharf" unique_id=427474633 instance=ExtResource("m_DressingFlags")]
+
+[node name="Puddle1" type="MeshInstance3D" parent="Wharf" unique_id=1857972460]
+transform = Transform3D(4.698405, 0, 1.1629776, 0, 1, 0, -1.7102611, 0, 3.1949153, 11.5, 0.02, 74.5)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle2" type="MeshInstance3D" parent="Wharf" unique_id=1696417284]
+transform = Transform3D(6.76148, 0, -1.0870425, 0, 1, 0, 1.8117375, 0, 4.0568876, 26, 0.02, 71)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle3" type="MeshInstance3D" parent="Wharf" unique_id=40487269]
+transform = Transform3D(3.4472916, 0, 1.9282899, 0, 1, 0, -2.8924348, 0, 2.2981944, 36, 0.02, 65.5)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle4" type="MeshInstance3D" parent="Wharf" unique_id=736471841]
+transform = Transform3D(7.8785076, 0, 0.79863244, 0, 1, 0, -1.388926, 0, 4.530142, 47, 0.02, 73)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle5" type="MeshInstance3D" parent="Wharf" unique_id=129861602]
+transform = Transform3D(4.330124, 0, -1.8000038, 0, 1, 0, 2.5000052, 0, 3.1176891, 58, 0.02, 66)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle6" type="MeshInstance3D" parent="Wharf" unique_id=1248269209]
+transform = Transform3D(6.34425, 0, 1.6903559, 0, 1, 0, -2.9581227, 0, 3.6252859, 69, 0.02, 72.5)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle7" type="MeshInstance3D" parent="Wharf" unique_id=322540511]
+transform = Transform3D(4.4, 0, 0, 0, 1, 0, 0, 0, 3, 10, 0.02, 57.5)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle8" type="MeshInstance3D" parent="Wharf" unique_id=1921382617]
+transform = Transform3D(2.7499886, 0, 3.1176958, 0, 1, 0, -4.7631464, 0, 1.7999924, 76, 0.02, 58)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle9" type="MeshInstance3D" parent="Wharf" unique_id=1730727572]
+transform = Transform3D(4.3331795, 0, 1.0416945, 0, 1, 0, -0.76390934, 0, 5.9088807, 5.5, 0.02, 20)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle10" type="MeshInstance3D" parent="Wharf" unique_id=796838682]
+transform = Transform3D(5.9088807, 0, -0.6250167, 0, 1, 0, 1.0416945, 0, 3.5453284, 21, 0.02, 10)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle11" type="MeshInstance3D" parent="Wharf" unique_id=1836648225]
+transform = Transform3D(4.7631364, 0, 2.0000043, 0, 1, 0, -2.750006, 0, 3.4640992, 33, 0.02, 3)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle12" type="MeshInstance3D" parent="Wharf" unique_id=1149369264]
+transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 4.6, 65, 0.02, 6)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Puddle13" type="MeshInstance3D" parent="Wharf" unique_id=98585807]
+transform = Transform3D(4.242633, 0, 3.1112757, 0, 1, 0, -4.2426486, 0, 3.1112642, 74, 0.02, -8)
+material_override = ExtResource("Puddle")
+cast_shadow = 0
+mesh = SubResource("UnitPlane")
+
+[node name="Anchor" type="StaticBody3D" parent="Wharf" unique_id=363743541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 3.5, 66)
+
+[node name="Shape" type="CollisionShape3D" parent="Wharf/Anchor" unique_id=1519388300]
 shape = SubResource("AnchorSolid")
 
-[node name="AnchorModel" parent="Wharf" instance=ExtResource("m_Anchor")]
-transform = Transform3D(5.8, 0, 0, 0, 7.4, 0, -0, 0, 2, 75, -0.2, 66)
+[node name="AnchorModel" parent="Wharf" unique_id=203445990 instance=ExtResource("m_Anchor")]
+transform = Transform3D(5.8, 0, 0, 0, 7.4, 0, 0, 0, 2, 75, -0.2, 66)
 
-[node name="BootFoot" type="StaticBody3D" parent="Climb"]
-position = Vector3(16.5, 0.75, 68)
+[node name="Climb" type="Node3D" parent="." unique_id=2025069989]
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/BootFoot"]
+[node name="BootFoot" type="StaticBody3D" parent="Climb" unique_id=1089999666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0.75, 68)
+
+[node name="Shape" type="CollisionShape3D" parent="Climb/BootFoot" unique_id=754689314]
 shape = SubResource("BootFootSolid")
 
-[node name="BootLeg" type="StaticBody3D" parent="Climb"]
-position = Vector3(15.4, 2.55, 68)
+[node name="BootLeg" type="StaticBody3D" parent="Climb" unique_id=333191909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 2.4, 68)
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/BootLeg"]
+[node name="Shape" type="CollisionShape3D" parent="Climb/BootLeg" unique_id=1706933204]
 shape = SubResource("BootLegSolid")
 
-[node name="BootModel" parent="Climb" instance=ExtResource("m_Boot")]
-transform = Transform3D(5, 0, 0, 0, 3.65, 0, -0, 0, 2.8, 16.5, 0, 68)
+[node name="BootModel" parent="Climb" unique_id=1483998813 instance=ExtResource("m_Boot")]
+transform = Transform3D(5, 0, 0, 0, 3.65, 0, 0, 0, 2.8, 16.5, 0, 68)
 
-[node name="RopeCoil" type="StaticBody3D" parent="Climb"]
-position = Vector3(18.4, 0.9, 60)
+[node name="BootLid" type="CSGCylinder3D" parent="Climb" unique_id=1644163177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 3.16, 68.12)
+radius = 1.05
+height = 0.24
+sides = 24
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/RopeCoil"]
+[node name="RopeCoil" type="StaticBody3D" parent="Climb" unique_id=2067606881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.9, 60)
+
+[node name="Shape" type="CollisionShape3D" parent="Climb/RopeCoil" unique_id=1696811631]
 shape = SubResource("RopeCoilSolid")
 
-[node name="RopeCoilModel" parent="Climb" instance=ExtResource("m_RopeCoil")]
-transform = Transform3D(5.3, 0, 0, 0, 1.8, 0, -0, 0, 6.6, 18.4, 0, 60.63)
+[node name="RopeCoilModel" parent="Climb" unique_id=2124842823 instance=ExtResource("m_RopeCoil")]
+transform = Transform3D(5.3, 0, 0, 0, 1.8, 0, 0, 0, 6.6, 18.4, 0, 59.1)
 
-[node name="RopeCoilLid" type="CSGCylinder3D" parent="Climb"]
-position = Vector3(18.4, 1.56, 60)
+[node name="RopeCoilLid" type="CSGCylinder3D" parent="Climb" unique_id=509370325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 1.56, 60)
 radius = 1.9
 height = 0.32
 sides = 24
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="FishBox1" type="StaticBody3D" parent="Climb"]
-position = Vector3(26.25, 1.5, 58.25)
+[node name="FishBox1" type="StaticBody3D" parent="Climb" unique_id=2034519079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.25, 1.5, 58.25)
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/FishBox1"]
+[node name="Shape" type="CollisionShape3D" parent="Climb/FishBox1" unique_id=1204070962]
 shape = SubResource("FishBox1Solid")
 
-[node name="FishBox1Model1" parent="Climb" instance=ExtResource("m_FishBox")]
-transform = Transform3D(7.5, 0, 0, 0, 2.84, 0, -0, 0, 4.5, 26.25, 0, 58.25)
+[node name="FishBox1Model1" parent="Climb" unique_id=1201545477 instance=ExtResource("m_FishBox")]
+transform = Transform3D(9.5178, 0, 0, 0, 2.84, 0, 0, 0, 4.5, 26.25, 0, 58.25)
 
-[node name="FishBox1Lid1" type="CSGBox3D" parent="Climb"]
-position = Vector3(26.25, 2.86, 58.25)
+[node name="FishBox1Lid1" type="CSGBox3D" parent="Climb" unique_id=875716101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.25, 2.86, 58.25)
+material_overlay = ExtResource("InkLid")
 size = Vector3(7.5, 0.28, 4.5)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="FishBox2" type="StaticBody3D" parent="Climb"]
-position = Vector3(37, 1.5, 57.25)
+[node name="FishBox2" type="StaticBody3D" parent="Climb" unique_id=1393227475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 1.5, 57.25)
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/FishBox2"]
+[node name="Shape" type="CollisionShape3D" parent="Climb/FishBox2" unique_id=715540742]
 shape = SubResource("FishBox2Solid")
 
-[node name="FishBox2Model1" parent="Climb" instance=ExtResource("m_FishBox")]
-transform = Transform3D(8, 0, 0, 0, 2.84, 0, -0, 0, 4.5, 37, 0, 57.25)
+[node name="FishBox2Model1" parent="Climb" unique_id=1573943066 instance=ExtResource("m_FishBox")]
+transform = Transform3D(10.1523, 0, 0, 0, 2.84, 0, 0, 0, 4.5, 37, 0, 57.25)
 
-[node name="FishBox2Lid1" type="CSGBox3D" parent="Climb"]
-position = Vector3(37, 2.86, 57.25)
+[node name="FishBox2Lid1" type="CSGBox3D" parent="Climb" unique_id=841534745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 2.86, 57.25)
+material_overlay = ExtResource("InkLid")
 size = Vector3(8, 0.28, 4.5)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="FishBox3" type="StaticBody3D" parent="Climb"]
-position = Vector3(49, 1.5, 59.25)
+[node name="FishBox3" type="StaticBody3D" parent="Climb" unique_id=1667282421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 1.5, 59.25)
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/FishBox3"]
+[node name="Shape" type="CollisionShape3D" parent="Climb/FishBox3" unique_id=35908005]
 shape = SubResource("FishBox3Solid")
 
-[node name="FishBox3Model1" parent="Climb" instance=ExtResource("m_FishBox")]
-transform = Transform3D(8, 0, 0, 0, 2.84, 0, -0, 0, 4.5, 49, 0, 59.25)
+[node name="FishBox3Model1" parent="Climb" unique_id=170957050 instance=ExtResource("m_FishBox")]
+transform = Transform3D(10.1523, 0, 0, 0, 2.84, 0, 0, 0, 4.5, 49, 0, 59.25)
 
-[node name="FishBox3Lid1" type="CSGBox3D" parent="Climb"]
-position = Vector3(49, 2.86, 59.25)
+[node name="FishBox3Lid1" type="CSGBox3D" parent="Climb" unique_id=1305141999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 2.86, 59.25)
+material_overlay = ExtResource("InkLid")
 size = Vector3(8, 0.28, 4.5)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="LobsterPot1" type="StaticBody3D" parent="Climb"]
-position = Vector3(59.5, 2, 56.5)
+[node name="LobsterPot1" type="StaticBody3D" parent="Climb" unique_id=451390419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.5, 2, 56.5)
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/LobsterPot1"]
+[node name="Shape" type="CollisionShape3D" parent="Climb/LobsterPot1" unique_id=218194644]
 shape = SubResource("LobsterPot1Solid")
 
-[node name="LobsterPot1Model1" parent="Climb" instance=ExtResource("m_LobsterPot")]
+[node name="LobsterPot1Model1" parent="Climb" unique_id=994999622 instance=ExtResource("m_LobsterPot")]
 transform = Transform3D(0, 0, 4, 0, 3.84, 0, -5, 0, 0, 59.5, 0, 56.5)
 
-[node name="LobsterPot1Lid1" type="CSGBox3D" parent="Climb"]
-position = Vector3(59.5, 3.86, 56.5)
+[node name="LobsterPot1Lid1" type="CSGBox3D" parent="Climb" unique_id=289921864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.5, 3.86, 56.5)
+material_overlay = ExtResource("InkLid")
 size = Vector3(4, 0.28, 5)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="LobsterPot2" type="StaticBody3D" parent="Climb"]
-position = Vector3(65.25, 4, 56)
+[node name="LobsterPot2" type="StaticBody3D" parent="Climb" unique_id=333683593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.25, 4, 56)
 
-[node name="Shape" type="CollisionShape3D" parent="Climb/LobsterPot2"]
+[node name="Shape" type="CollisionShape3D" parent="Climb/LobsterPot2" unique_id=270378167]
 shape = SubResource("LobsterPot2Solid")
 
-[node name="LobsterPot2Model1" parent="Climb" instance=ExtResource("m_LobsterPot")]
-transform = Transform3D(7.5, 0, 0, 0, 3.92, 0, -0, 0, 6, 65.25, 0, 56)
+[node name="LobsterPot2Model1" parent="Climb" unique_id=1187518277 instance=ExtResource("m_LobsterPot")]
+transform = Transform3D(7.5, 0, 0, 0, 3.92, 0, 0, 0, 6, 65.25, 0, 56)
 
-[node name="LobsterPot2Lid1" type="CSGBox3D" parent="Climb"]
-position = Vector3(65.25, 3.94, 56)
+[node name="LobsterPot2Lid1" type="CSGBox3D" parent="Climb" unique_id=1422846171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.25, 3.94, 56)
+material_overlay = ExtResource("InkLid")
 size = Vector3(7.5, 0.28, 6)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="LobsterPot2Model2" parent="Climb" instance=ExtResource("m_LobsterPot")]
-transform = Transform3D(-7.5, 0, 0, 0, 3.92, 0, -0, 0, -6, 65.25, 3.92, 56)
+[node name="LobsterPot2Model2" parent="Climb" unique_id=1945123190 instance=ExtResource("m_LobsterPot")]
+transform = Transform3D(-7.5, 0, 0, 0, 3.92, 0, 0, 0, -6, 65.25, 3.92, 56)
 
-[node name="LobsterPot2Lid2" type="CSGBox3D" parent="Climb"]
-position = Vector3(65.25, 7.86, 56)
+[node name="LobsterPot2Lid2" type="CSGBox3D" parent="Climb" unique_id=1546299492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.25, 7.86, 56)
+material_overlay = ExtResource("InkLid")
 size = Vector3(7.5, 0.28, 6)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="PotTag" type="CSGBox3D" parent="Climb"]
-position = Vector3(61.76, 7.6575, 56.5)
+[node name="PotTag" type="CSGBox3D" parent="Climb" unique_id=842874369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.76, 7.6575, 56.5)
 use_collision = true
 size = Vector3(0.6, 0.715, 3)
 material = SubResource("Tongue")
 
-[node name="Model" parent="Boat" instance=ExtResource("m_Boat")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 53, -5.35, 27)
+[node name="Boat" type="Node3D" parent="." unique_id=1683414578]
 
-[node name="StaticBody3D" parent="Boat/Model/Wheelhouse" index="0" groups=["tongue_slick"]]
+[node name="Model" parent="Boat" unique_id=324228676 instance=ExtResource("m_Boat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, -5.35, 27)
 
-[node name="Plank" type="CSGBox3D" parent="Boat"]
-position = Vector3(65, 7.58, 43.4042)
-rotation = Vector3(-0.017, 0, 0)
+[node name="Panes" parent="Boat" unique_id=1347353450 instance=ExtResource("m_BoatPanes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, -5.35, 27)
+
+[node name="WheelhouseGlow" type="OmniLight3D" parent="Boat" unique_id=169160104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.6, 12, 27)
+light_color = Color(1, 0.7, 0.36, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="Plank" type="CSGBox3D" parent="Boat" unique_id=1302028989]
+transform = Transform3D(1, 0, 0, 0, 0.9998555, 0.016999181, 0, -0.016999181, 0.9998555, 65, 7.58, 43.4042)
+material_overlay = ExtResource("InkLid")
 use_collision = true
 size = Vector3(2.2, 0.5, 20.0029)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="Barrel1" type="StaticBody3D" parent="Boat"]
-position = Vector3(63.6, 6.25, 21.6)
+[node name="Barrel1" type="StaticBody3D" parent="Boat" unique_id=1096749546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.6, 6.25, 21.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Boat/Barrel1"]
+[node name="Shape" type="CollisionShape3D" parent="Boat/Barrel1" unique_id=1266134943]
 shape = SubResource("Barrel1Solid")
 
-[node name="Barrel1Model" parent="Boat" instance=ExtResource("m_Barrel")]
-transform = Transform3D(2.6, 0, 0, 0, 2.5, 0, -0, 0, 2.6, 63.6, 5, 21.6)
+[node name="Barrel1Model" parent="Boat" unique_id=2120957180 instance=ExtResource("m_Barrel")]
+transform = Transform3D(2.6, 0, 0, 0, 2.5, 0, 0, 0, 2.6, 63.6, 5, 21.6)
 
-[node name="Barrel2" type="StaticBody3D" parent="Boat"]
-position = Vector3(49.5, 5.95, 21.6)
+[node name="Barrel2" type="StaticBody3D" parent="Boat" unique_id=1179415575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.5, 5.95, 21.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Boat/Barrel2"]
+[node name="Shape" type="CollisionShape3D" parent="Boat/Barrel2" unique_id=213609160]
 shape = SubResource("Barrel2Solid")
 
-[node name="Barrel2Model" parent="Boat" instance=ExtResource("m_Barrel")]
+[node name="Barrel2Model" parent="Boat" unique_id=1689441721 instance=ExtResource("m_Barrel")]
 transform = Transform3D(1.9917, 0, 1.6712, 0, 2.5, 0, -1.6712, 0, 1.9917, 49.5, 4.7, 21.6)
 
-[node name="SternBox" type="StaticBody3D" parent="Boat"]
-position = Vector3(30.85, 6.9, 27)
+[node name="SternBox" type="StaticBody3D" parent="Boat" unique_id=1524183352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.85, 6.9, 27)
 
-[node name="Shape" type="CollisionShape3D" parent="Boat/SternBox"]
+[node name="Shape" type="CollisionShape3D" parent="Boat/SternBox" unique_id=727609031]
 shape = SubResource("SternBoxSolid")
 
-[node name="SternBoxModel1" parent="Boat" instance=ExtResource("m_FishBox")]
-transform = Transform3D(0, 0, 1.5, 0, 1.24, 0, -3.4, 0, 0, 30.85, 6.2, 27)
+[node name="SternBoxModel1" parent="Boat" unique_id=1873073354 instance=ExtResource("m_FishBox")]
+transform = Transform3D(0, 0, 1.5, 0, 1.24, 0, -4.3147, 0, 0, 30.85, 6.2, 27)
 
-[node name="SternBoxLid1" type="CSGBox3D" parent="Boat"]
-position = Vector3(30.85, 7.46, 27)
+[node name="SternBoxLid1" type="CSGBox3D" parent="Boat" unique_id=374807900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.85, 7.46, 27)
+material_overlay = ExtResource("InkLid")
 size = Vector3(1.5, 0.28, 3.4)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="BoatClocker1" parent="Robots" instance=ExtResource("clocker")]
-position = Vector3(59, 5.35, 21.5)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Tubs" type="Node3D" parent="." unique_id=846949980]
 
-[node name="BoatClocker2" parent="Robots" instance=ExtResource("clocker")]
-position = Vector3(40, 5.65, 22.4)
-rotation = Vector3(0, 1.5708, 0)
+[node name="TubNorth" type="StaticBody3D" parent="Tubs" unique_id=492834874 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 8.5, 19)
 
-[node name="BoatStamper" parent="Robots" instance=ExtResource("stamper")]
-position = Vector3(56.5, 5.95, 27)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="WharfClocker" parent="Robots" instance=ExtResource("clocker")]
-position = Vector3(38, 0.05, 66)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Chain" type="Node3D" parent="."]
-script = ExtResource("respawn")
-Robot = ExtResource("lookout")
-
-[node name="Lookout1" parent="Chain" instance=ExtResource("lookout")]
-position = Vector3(55, 1.6, 47)
-
-[node name="Lookout2" parent="Chain" instance=ExtResource("lookout")]
-position = Vector3(55, 3.9, 42.3)
-
-[node name="Lookout3" parent="Chain" instance=ExtResource("lookout")]
-position = Vector3(55, 6.2, 37.6)
-
-[node name="TubNorth" type="StaticBody3D" parent="Tubs" groups=["tongue_slick"]]
-position = Vector3(21, 8.5, 19)
-
-[node name="Shape" type="CollisionShape3D" parent="Tubs/TubNorth"]
+[node name="Shape" type="CollisionShape3D" parent="Tubs/TubNorth" unique_id=1958108511]
 shape = SubResource("TubNorthSolid")
 
-[node name="TubNorthModel1" parent="Tubs" instance=ExtResource("m_Tub")]
-transform = Transform3D(6, 0, 0, 0, 8.5, 0, -0, 0, 4, 21, 0, 19)
+[node name="TubNorthModel1" parent="Tubs" unique_id=638927336 instance=ExtResource("m_Tub")]
+transform = Transform3D(6, 0, 0, 0, 8.5, 0, 0, 0, 4, 21, 0, 19)
 
-[node name="TubNorthModel2" parent="Tubs" instance=ExtResource("m_Tub")]
-transform = Transform3D(-6, 0, 0, 0, 8.5, 0, -0, 0, -4, 21, 8.5, 19)
+[node name="TubNorthModel2" parent="Tubs" unique_id=963087215 instance=ExtResource("m_Tub")]
+transform = Transform3D(-6, 0, 0, 0, 8.5, 0, 0, 0, -4, 21, 8.5, 19)
 
-[node name="TubSouth" type="StaticBody3D" parent="Tubs" groups=["tongue_slick"]]
-position = Vector3(21, 8.5, 27)
+[node name="TubSouth" type="StaticBody3D" parent="Tubs" unique_id=1157652776 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 8.5, 27)
 
-[node name="Shape" type="CollisionShape3D" parent="Tubs/TubSouth"]
+[node name="Shape" type="CollisionShape3D" parent="Tubs/TubSouth" unique_id=1219811220]
 shape = SubResource("TubSouthSolid")
 
-[node name="TubSouthModel1" parent="Tubs" instance=ExtResource("m_Tub")]
-transform = Transform3D(6, 0, 0, 0, 8.5, 0, -0, 0, 4, 21, 0, 27)
+[node name="TubSouthModel1" parent="Tubs" unique_id=1076185835 instance=ExtResource("m_Tub")]
+transform = Transform3D(6, 0, 0, 0, 8.5, 0, 0, 0, 4, 21, 0, 27)
 
-[node name="TubSouthModel2" parent="Tubs" instance=ExtResource("m_Tub")]
-transform = Transform3D(-6, 0, 0, 0, 8.5, 0, -0, 0, -4, 21, 8.5, 27)
+[node name="TubSouthModel2" parent="Tubs" unique_id=1192811528 instance=ExtResource("m_Tub")]
+transform = Transform3D(-6, 0, 0, 0, 8.5, 0, 0, 0, -4, 21, 8.5, 27)
 
-[node name="ShaftFloor" type="StaticBody3D" parent="Tubs"]
-position = Vector3(21, 2.5, 23)
+[node name="ShaftFloor" type="StaticBody3D" parent="Tubs" unique_id=1156327896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.5, 23)
 
-[node name="Shape" type="CollisionShape3D" parent="Tubs/ShaftFloor"]
+[node name="Shape" type="CollisionShape3D" parent="Tubs/ShaftFloor" unique_id=423366393]
 shape = SubResource("ShaftFloorSolid")
 
-[node name="ShaftFloorModel1" parent="Tubs" instance=ExtResource("m_FishBox")]
-transform = Transform3D(8, 0, 0, 0, 2.42, 0, -0, 0, 4, 21, 0, 23)
+[node name="ShaftFloorModel1" parent="Tubs" unique_id=1639448096 instance=ExtResource("m_FishBox")]
+transform = Transform3D(10.1523, 0, 0, 0, 2.42, 0, 0, 0, 4, 21, 0, 23)
 
-[node name="ShaftFloorLid1" type="CSGBox3D" parent="Tubs"]
-position = Vector3(21, 2.44, 23)
+[node name="ShaftFloorLid1" type="CSGBox3D" parent="Tubs" unique_id=2036208545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.44, 23)
+material_overlay = ExtResource("InkLid")
 size = Vector3(8, 0.28, 4)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="ShaftFloorModel2" parent="Tubs" instance=ExtResource("m_FishBox")]
-transform = Transform3D(-8, 0, 0, 0, 2.42, 0, -0, 0, -4, 21, 2.42, 23)
+[node name="ShaftFloorModel2" parent="Tubs" unique_id=1071173531 instance=ExtResource("m_FishBox")]
+transform = Transform3D(-10.1523, 0, 0, 0, 2.42, 0, 0, 0, -4, 21, 2.42, 23)
 
-[node name="ShaftFloorLid2" type="CSGBox3D" parent="Tubs"]
-position = Vector3(21, 4.86, 23)
+[node name="ShaftFloorLid2" type="CSGBox3D" parent="Tubs" unique_id=1752847236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 4.86, 23)
+material_overlay = ExtResource("InkLid")
 size = Vector3(8, 0.28, 4)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="Shelf" type="CSGBox3D" parent="Tubs"]
-position = Vector3(18.9, 10.75, 23)
+[node name="Shelf" type="CSGBox3D" parent="Tubs" unique_id=542230683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 10.75, 23)
 use_collision = true
 size = Vector3(1.8, 0.5, 4)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="ShelfEdge" type="CSGBox3D" parent="Tubs"]
-position = Vector3(19.735, 10.905, 23)
-size = Vector3(0.17, 0.21, 4)
-material = SubResource("Gold")
+[node name="ShelfEdge" type="MeshInstance3D" parent="Tubs" unique_id=354820351]
+transform = Transform3D(0.73, 0, 0, 0, 0.5, 0, 0, 0, 4.03, 19.45, 10.765, 23)
+material_override = ExtResource("InkEdge")
+cast_shadow = 0
+mesh = SubResource("UnitBox")
 
-[node name="BackStep2" type="StaticBody3D" parent="Tubs"]
-position = Vector3(15.25, 1.65, 23)
+[node name="BackStep2" type="StaticBody3D" parent="Tubs" unique_id=875283071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.25, 1.65, 23)
 
-[node name="Shape" type="CollisionShape3D" parent="Tubs/BackStep2"]
+[node name="Shape" type="CollisionShape3D" parent="Tubs/BackStep2" unique_id=1479825117]
 shape = SubResource("BackStep2Solid")
 
-[node name="BackStep2Model1" parent="Tubs" instance=ExtResource("m_FishBox")]
-transform = Transform3D(0, 0, 3.5, 0, 3.14, 0, -4, 0, 0, 15.25, 0, 23)
+[node name="BackStep2Model1" parent="Tubs" unique_id=434106567 instance=ExtResource("m_FishBox")]
+transform = Transform3D(0, 0, 3.5, 0, 3.14, 0, -5.0761, 0, 0, 15.25, 0, 23)
 
-[node name="BackStep2Lid1" type="CSGBox3D" parent="Tubs"]
-position = Vector3(15.25, 3.16, 23)
+[node name="BackStep2Lid1" type="CSGBox3D" parent="Tubs" unique_id=2349892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.25, 3.16, 23)
+material_overlay = ExtResource("InkLid")
 size = Vector3(3.5, 0.28, 4)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="BackStep1" type="StaticBody3D" parent="Tubs"]
-position = Vector3(11.75, 0.8, 23)
+[node name="BackStep1" type="StaticBody3D" parent="Tubs" unique_id=1919702242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 0.8, 23)
 
-[node name="Shape" type="CollisionShape3D" parent="Tubs/BackStep1"]
+[node name="Shape" type="CollisionShape3D" parent="Tubs/BackStep1" unique_id=746441210]
 shape = SubResource("BackStep1Solid")
 
-[node name="BackStep1Model1" parent="Tubs" instance=ExtResource("m_FishBox")]
-transform = Transform3D(0, 0, 3.5, 0, 1.44, 0, -4, 0, 0, 11.75, 0, 23)
+[node name="BackStep1Model1" parent="Tubs" unique_id=754717985 instance=ExtResource("m_FishBox")]
+transform = Transform3D(0, 0, 3.5, 0, 1.44, 0, -5.0761, 0, 0, 11.75, 0, 23)
 
-[node name="BackStep1Lid1" type="CSGBox3D" parent="Tubs"]
-position = Vector3(11.75, 1.46, 23)
+[node name="BackStep1Lid1" type="CSGBox3D" parent="Tubs" unique_id=1856409954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 1.46, 23)
+material_overlay = ExtResource("InkLid")
 size = Vector3(3.5, 0.28, 4)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="SwingBuoy" type="AnimatableBody3D" parent="Buoys" groups=["tongue_slick"]]
-position = Vector3(42, 18.55, 11.1)
+[node name="Buoys" type="Node3D" parent="." unique_id=832871994]
+
+[node name="SwingBuoy" type="AnimatableBody3D" parent="Buoys" unique_id=446262694 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 18.55, 11.1)
 script = ExtResource("shuttle")
 Travel = Vector3(0, 0, 5)
 OneWaySeconds = 2.2
 DockPauseSeconds = 0.5
 
-[node name="WoodCollision" type="CollisionShape3D" parent="Buoys/SwingBuoy"]
-position = Vector3(0, 0, 0)
+[node name="WoodCollision" type="CollisionShape3D" parent="Buoys/SwingBuoy" unique_id=1166806829]
 shape = SubResource("SwingBuoyWoodShape")
 
-[node name="Model" parent="Buoys/SwingBuoy" instance=ExtResource("m_Buoy")]
-transform = Transform3D(3.5, 0, 0, 0, 3.3, 0, -0, 0, 3.5, 0, -2.85, 0)
+[node name="Model" parent="Buoys/SwingBuoy" unique_id=372695496 instance=ExtResource("m_Buoy")]
+transform = Transform3D(3.5, 0, 0, 0, 3.3, 0, 0, 0, 3.5, 0, -2.85, 0)
 
-[node name="SwingRope" type="CSGCylinder3D" parent="Buoys/SwingBuoy"]
-position = Vector3(0, 12.2, 0)
+[node name="SwingRope" type="CSGCylinder3D" parent="Buoys/SwingBuoy" unique_id=1918956435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.2, 0)
 radius = 0.12
 height = 23.6
 sides = 24
 material = SubResource("Rope")
 
-[node name="Buoy1" type="StaticBody3D" parent="Buoys" groups=["tongue_slick"]]
-position = Vector3(28.4, 16.55, 19)
+[node name="Buoy1" type="StaticBody3D" parent="Buoys" unique_id=292622509 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.4, 16.55, 19)
 
-[node name="Shape" type="CollisionShape3D" parent="Buoys/Buoy1"]
+[node name="Shape" type="CollisionShape3D" parent="Buoys/Buoy1" unique_id=220971799]
 shape = SubResource("Buoy1Solid")
 
-[node name="Buoy1Model" parent="Buoys" instance=ExtResource("m_Buoy")]
-transform = Transform3D(3.4, 0, 0, 0, 3.2, 0, -0, 0, 3.4, 28.4, 13.8, 19)
+[node name="Buoy1Model" parent="Buoys" unique_id=1777447640 instance=ExtResource("m_Buoy")]
+transform = Transform3D(3.4, 0, 0, 0, 3.2, 0, 0, 0, 3.4, 28.4, 13.8, 19)
 
-[node name="BuoyRope1" type="CSGCylinder3D" parent="Buoys"]
-position = Vector3(28.4, 28.5, 19)
+[node name="BuoyRope1" type="CSGCylinder3D" parent="Buoys" unique_id=1043731734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.4, 28.5, 19)
 radius = 0.12
 height = 23.0
 sides = 24
 material = SubResource("Rope")
 
-[node name="Buoy2" type="StaticBody3D" parent="Buoys" groups=["tongue_slick"]]
-position = Vector3(35, 17.55, 14.4)
+[node name="Buoy2" type="StaticBody3D" parent="Buoys" unique_id=272288169 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 17.55, 14.4)
 
-[node name="Shape" type="CollisionShape3D" parent="Buoys/Buoy2"]
+[node name="Shape" type="CollisionShape3D" parent="Buoys/Buoy2" unique_id=4095318]
 shape = SubResource("Buoy2Solid")
 
-[node name="Buoy2Model" parent="Buoys" instance=ExtResource("m_Buoy")]
-transform = Transform3D(3.4, 0, 0, 0, 3.2, 0, -0, 0, 3.4, 35, 14.8, 14.4)
+[node name="Buoy2Model" parent="Buoys" unique_id=1835417748 instance=ExtResource("m_Buoy")]
+transform = Transform3D(3.4, 0, 0, 0, 3.2, 0, 0, 0, 3.4, 35, 14.8, 14.4)
 
-[node name="BuoyRope2" type="CSGCylinder3D" parent="Buoys"]
-position = Vector3(35, 29, 14.4)
+[node name="BuoyRope2" type="CSGCylinder3D" parent="Buoys" unique_id=509788298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 29, 14.4)
 radius = 0.12
 height = 22.0
 sides = 24
 material = SubResource("Rope")
 
-[node name="Model" parent="Shed" instance=ExtResource("m_RedShed")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 48, 0, -3.9)
+[node name="Shed" type="Node3D" parent="." unique_id=122770961]
 
-[node name="StaticBody3D" parent="Shed/Model/RedShed" index="0" groups=["tongue_slick"]]
+[node name="Model" parent="Shed" unique_id=71498352 instance=ExtResource("m_BigShed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.4, -0.05, -3.07)
 
-[node name="LoftFloor" type="CSGBox3D" parent="Shed" groups=["tongue_slick"]]
-position = Vector3(48, 26.55, -6.4)
+[node name="StaticBody3D" parent="Shed/Model/Legs" parent_id_path=PackedInt32Array(71498352, 1717871042) index="0" unique_id=1124863505 groups=["tongue_slick"]]
+
+[node name="Panes" parent="Shed" unique_id=157100899 instance=ExtResource("m_BigShedPanes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.4, -0.05, -3.07)
+
+[node name="Skin" parent="Shed" unique_id=133087038 instance=ExtResource("m_BigShedSkin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.4, -0.05, -3.07)
+
+[node name="WindowSpillA" type="OmniLight3D" parent="Shed" unique_id=238358613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 17, -3)
+light_color = Color(1, 0.7, 0.36, 1)
+light_energy = 2.2
+omni_range = 7.0
+
+[node name="WindowSpillB" type="OmniLight3D" parent="Shed" unique_id=612526828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 17, 4.6)
+light_color = Color(1, 0.7, 0.36, 1)
+light_energy = 2.2
+omni_range = 7.0
+
+[node name="WindowSpillC" type="OmniLight3D" parent="Shed" unique_id=1215709161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 30.5, -2)
+light_color = Color(1, 0.7, 0.36, 1)
+light_energy = 2.2
+omni_range = 7.0
+
+[node name="LoftFloor" type="CSGBox3D" parent="Shed" unique_id=875868270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.35, 26.55, -3.6)
 use_collision = true
-size = Vector3(19.2, 0.9, 20.2)
-material = SubResource("WarmPlanks")
+size = Vector3(13.3, 0.9, 13)
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="Porch" type="CSGBox3D" parent="Shed" groups=["tongue_slick"]]
-position = Vector3(42.6, 26.7, 6.15)
+[node name="DoorSill" type="CSGBox3D" parent="Shed" unique_id=534122856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4, 26.7, 3.3)
+use_collision = true
+size = Vector3(4.6, 0.6, 0.8)
+material = ExtResource("PaintedWarmPlanks")
+
+[node name="Porch" type="CSGBox3D" parent="Shed" unique_id=515628826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.6, 26.7, 6.15)
 use_collision = true
 size = Vector3(7.2, 0.6, 4.9)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="CodModel" parent="Shed" instance=ExtResource("m_Cod")]
-transform = Transform3D(24, 0, 0, 0, 16.2, 0, -0, 0, 7.5, 48, 38.4, -1.9)
+[node name="PorchEdge" type="MeshInstance3D" parent="Shed" unique_id=1004578375]
+transform = Transform3D(7.23, 0, 0, 0, 0.6, 0, 0, 0, 4.93, 42.6, 26.715, 6.15)
+material_override = ExtResource("InkEdge")
+cast_shadow = 0
+mesh = SubResource("UnitBox")
 
-[node name="PulleyModel" parent="Shed" instance=ExtResource("m_Pulley")]
-transform = Transform3D(2.2, 0, 0, 0, 9, 0, -0, 0, 1.9, 49.4, 30.4, 10.4)
+[node name="DoorEdge" type="MeshInstance3D" parent="Shed" unique_id=2000888568]
+transform = Transform3D(3.53, 0, 0, 0, 0.5, 0, 0, 0, 0.83, 47.95, 26.765, 3.3)
+material_override = ExtResource("InkEdge")
+cast_shadow = 0
+mesh = SubResource("UnitBox")
 
-[node name="Hoist" type="AnimatableBody3D" parent="Shed"]
-position = Vector3(49.4, 18.7, 6.25)
+[node name="CodModel" parent="Shed" unique_id=1715515945 instance=ExtResource("m_Cod")]
+transform = Transform3D(24, 0, 0, 0, 16.2, 0, 0, 0, 7.5, 47.4, 38.1, -2)
+
+[node name="PulleyModel" parent="Shed" unique_id=1875593554 instance=ExtResource("m_Pulley")]
+transform = Transform3D(2.2, 0, 0, 0, 9, 0, 0, 0, 1.9, 47.4, 30.4, 8.9)
+
+[node name="Hoist" type="AnimatableBody3D" parent="Shed" unique_id=942753840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.4, 18.7, 6.25)
 script = ExtResource("shuttle")
 Travel = Vector3(0, 8, 0)
 OneWaySeconds = 3.0
 DockPauseSeconds = 0.8
 WaitsForRider = true
 
-[node name="WoodCollision" type="CollisionShape3D" parent="Shed/Hoist"]
-position = Vector3(0, 0, 0)
+[node name="WoodCollision" type="CollisionShape3D" parent="Shed/Hoist" unique_id=665140670]
 shape = SubResource("HoistWoodShape")
 
-[node name="WoodMesh" type="MeshInstance3D" parent="Shed/Hoist"]
-position = Vector3(0, 0, 0)
+[node name="WoodMesh" type="MeshInstance3D" parent="Shed/Hoist" unique_id=2104872346]
 mesh = SubResource("HoistWoodMesh")
 
-[node name="LoftLamp" type="OmniLight3D" parent="Shed"]
-position = Vector3(48, 33, -3)
-light_color = Color(1, 0.72, 0.42, 1)
+[node name="Edge" type="MeshInstance3D" parent="Shed/Hoist" unique_id=1971133829]
+transform = Transform3D(6.03, 0, 0, 0, 0.6, 0, 0, 0, 4.73, 0, 0.015, 0)
+material_override = ExtResource("InkEdge")
+cast_shadow = 0
+mesh = SubResource("UnitBox")
+
+[node name="LoftLamp" type="OmniLight3D" parent="Shed" unique_id=618581768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 33, -3)
+light_color = Color(1, 0.84, 0.68, 1)
 light_energy = 6.0
 omni_range = 20.0
 
-[node name="Star" parent="Motes" instance=ExtResource("mote")]
-transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 48, 28.6, -9)
+[node name="Flume" type="Node3D" parent="." unique_id=1887773493]
 
-[node name="NorthFloor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(24.6438, 24.1539, 5.5)
-rotation = Vector3(0, 0, 0.1762)
+[node name="NorthFloor" type="CSGBox3D" parent="Flume" unique_id=1635514253 groups=["tongue_slick"]]
+transform = Transform3D(0.9845169, -0.17528969, 0, 0.17528969, 0.9845169, 0, 0, 0, 1, 24.6438, 24.1539, 5.5)
 use_collision = true
 size = Vector3(29.6594, 0.5, 3.4)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="NorthSideA" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(24.5562, 24.6461, 3.8)
-rotation = Vector3(0, 0, 0.1762)
+[node name="NorthSideA" type="CSGBox3D" parent="Flume" unique_id=1276090346 groups=["tongue_slick"]]
+transform = Transform3D(0.9845169, -0.17528969, 0, 0.17528969, 0.9845169, 0, 0, 0, 1, 24.5562, 24.6461, 3.8)
 use_collision = true
 size = Vector3(29.6594, 1.3, 0.4)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="NorthSideB" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(24.5562, 24.6461, 7.2)
-rotation = Vector3(0, 0, 0.1762)
+[node name="NorthSideB" type="CSGBox3D" parent="Flume" unique_id=351403481 groups=["tongue_slick"]]
+transform = Transform3D(0.9845169, -0.17528969, 0, 0.17528969, 0.9845169, 0, 0, 0, 1, 24.5562, 24.6461, 7.2)
 use_collision = true
 size = Vector3(29.6594, 1.3, 0.4)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West1Floor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(6.5, 20.4675, 16.4642)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West1Floor" type="CSGBox3D" parent="Flume" unique_id=1874271341 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 6.5, 20.4675, 16.4642)
 use_collision = true
 size = Vector3(3.4, 0.5, 15.1562)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West1SideA" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(4.8, 20.9623, 16.5358)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West1SideA" type="CSGBox3D" parent="Flume" unique_id=1948515733 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 4.8, 20.9623, 16.5358)
 use_collision = true
 size = Vector3(0.4, 1.3, 15.1562)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West1SideB" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(8.2, 20.9623, 16.5358)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West1SideB" type="CSGBox3D" parent="Flume" unique_id=291366791 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 8.2, 20.9623, 16.5358)
 use_collision = true
 size = Vector3(0.4, 1.3, 15.1562)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West2Floor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(6.5, 18.0079, 33.4642)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West2Floor" type="CSGBox3D" parent="Flume" unique_id=1830462976 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 6.5, 18.0079, 33.4642)
 use_collision = true
 size = Vector3(3.4, 0.5, 9.0937)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West2SideA" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(4.8, 18.5028, 33.5358)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West2SideA" type="CSGBox3D" parent="Flume" unique_id=26967475 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 4.8, 18.5028, 33.5358)
 use_collision = true
 size = Vector3(0.4, 1.3, 9.0937)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West2SideB" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(8.2, 18.5028, 33.5358)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West2SideB" type="CSGBox3D" parent="Flume" unique_id=873728667 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 8.2, 18.5028, 33.5358)
 use_collision = true
 size = Vector3(0.4, 1.3, 9.0937)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West3Floor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(6.5, 15.6207, 49.9642)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West3Floor" type="CSGBox3D" parent="Flume" unique_id=454946371 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 6.5, 15.6207, 49.9642)
 use_collision = true
 size = Vector3(3.4, 0.5, 12.1249)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West3SideA" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(4.8, 16.1155, 50.0358)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West3SideA" type="CSGBox3D" parent="Flume" unique_id=1933816909 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 4.8, 16.1155, 50.0358)
 use_collision = true
 size = Vector3(0.4, 1.3, 12.1249)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="West3SideB" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(8.2, 16.1155, 50.0358)
-rotation = Vector3(0.1437, 0, 0)
+[node name="West3SideB" type="CSGBox3D" parent="Flume" unique_id=661496663 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 0.9896929, -0.14320596, 0, 0.14320596, 0.9896929, 8.2, 16.1155, 50.0358)
 use_collision = true
 size = Vector3(0.4, 1.3, 12.1249)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="TurnFloor" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(7.2, 21.55, 6.3)
+[node name="TurnFloor" type="CSGBox3D" parent="Flume" unique_id=1258613213 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 21.55, 6.3)
 use_collision = true
 size = Vector3(5.6, 0.5, 5.4)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="TurnNorth" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(7.2, 22.4, 3.6)
+[node name="TurnNorth" type="CSGBox3D" parent="Flume" unique_id=42543217 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 22.4, 3.6)
 use_collision = true
 size = Vector3(5.6, 1.2, 0.4)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="TurnWest" type="CSGBox3D" parent="Flume" groups=["tongue_slick"]]
-position = Vector3(4.6, 22.4, 6.4)
+[node name="TurnWest" type="CSGBox3D" parent="Flume" unique_id=1232211472 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 22.4, 6.4)
 use_collision = true
 size = Vector3(0.4, 1.2, 5.2)
-material = SubResource("Slick")
+material = ExtResource("PaintedSlick")
 
-[node name="LoosePlank" type="CSGBox3D" parent="Shortcut"]
-position = Vector3(14.5, -0.2, 41)
+[node name="Shortcut" type="Node3D" parent="." unique_id=622022925]
+
+[node name="LoosePlank" type="CSGBox3D" parent="Shortcut" unique_id=2108460874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, -0.2, 41)
 use_collision = true
 size = Vector3(3, 0.44, 25)
-material = SubResource("WarmPlanks")
+material = ExtResource("PaintedWarmPlanks")
 
-[node name="Shake" type="Area3D" parent="Shortcut" node_paths=PackedStringArray("Piece")]
-position = Vector3(6.5, 16.6, 52)
+[node name="Shake" type="Area3D" parent="Shortcut" unique_id=2099520736 node_paths=PackedStringArray("Piece")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 16.6, 52)
 collision_layer = 0
 script = ExtResource("loose")
 Piece = NodePath("../LoosePlank")
 
-[node name="Trigger" type="CollisionShape3D" parent="Shortcut/Shake"]
+[node name="Trigger" type="CollisionShape3D" parent="Shortcut/Shake" unique_id=1246233333]
 shape = SubResource("ShakeTrigger")
 
-[node name="StartSign" type="Label3D" parent="Signs"]
-position = Vector3(11.5, 3.4, 62)
-billboard = 1
+[node name="Lights" type="Node3D" parent="." unique_id=820177991]
+
+[node name="Lantern1" parent="Lights" unique_id=1596316603 instance=ExtResource("m_Lantern")]
+transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, 0, 0, 0.918, 20.6, 0, 65)
+
+[node name="Lantern1Light" type="OmniLight3D" parent="Lights" unique_id=980990063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 1.02, 65)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Lantern2" parent="Lights" unique_id=877706858 instance=ExtResource("m_Lantern")]
+transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, 0, 0, 0.918, 68.2, 8, 58.2)
+
+[node name="Lantern2Light" type="OmniLight3D" parent="Lights" unique_id=889199710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.2, 9.02, 58.2)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Lantern3" parent="Lights" unique_id=1798464772 instance=ExtResource("m_Lantern")]
+transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, 0, 0, 0.918, 28.4, 7.4, 24.4)
+
+[node name="Lantern3Light" type="OmniLight3D" parent="Lights" unique_id=233510730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.4, 8.42, 24.4)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Lantern4" parent="Lights" unique_id=454960727 instance=ExtResource("m_Lantern")]
+transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, 0, 0, 0.918, 24.2, 0, 32.5)
+
+[node name="Lantern4Light" type="OmniLight3D" parent="Lights" unique_id=1823772503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 1.02, 32.5)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Lantern5" parent="Lights" unique_id=1409670038 instance=ExtResource("m_Lantern")]
+transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, 0, 0, 0.918, 52.6, 27, -5)
+
+[node name="Lantern5Light" type="OmniLight3D" parent="Lights" unique_id=2077746872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.6, 28.02, -5)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Signs" type="Node3D" parent="." unique_id=431599955]
+
+[node name="StartSign" type="Label3D" parent="Signs" unique_id=969275164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 3.4, 62)
+visibility_range_end = 40.0
 pixel_size = 0.0055
+billboard = 1
 text = "Get to the loft under the big cod"
 font_size = 60
 outline_size = 14
-visibility_range_end = 40.0
 
-[node name="PotSign" type="Label3D" parent="Signs"]
-position = Vector3(58.5, 6.6, 53.4)
-billboard = 1
+[node name="PotSign" type="Label3D" parent="Signs" unique_id=859583311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 6.6, 53.4)
+visibility_range_end = 40.0
 pixel_size = 0.0055
+billboard = 1
 text = "Pink tag: shoot it"
 font_size = 48
 outline_size = 14
-visibility_range_end = 40.0
 
-[node name="TubSign" type="Label3D" parent="Signs"]
-position = Vector3(26.5, 8.2, 27.6)
-billboard = 1
+[node name="TubSign" type="Label3D" parent="Signs" unique_id=589316178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 8.2, 27.6)
+visibility_range_end = 40.0
 pixel_size = 0.0055
-text = "Wet tubs: the tongue slips off.\nKick between them"
+billboard = 1
+text = "Wet tubs: the tongue slips off.
+Kick between them"
 font_size = 48
 outline_size = 14
-visibility_range_end = 40.0
 
-[node name="HoistSign" type="Label3D" parent="Signs"]
-position = Vector3(49.4, 21.6, 9.4)
-billboard = 1
+[node name="HoistSign" type="Label3D" parent="Signs" unique_id=2108241171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.4, 21.6, 9.4)
+visibility_range_end = 40.0
 pixel_size = 0.0055
+billboard = 1
 text = "Ride it up"
 font_size = 48
 outline_size = 14
-visibility_range_end = 40.0
 
-[node name="FlumeSign" type="Label3D" parent="Signs"]
-position = Vector3(42.5, 29.6, 6.5)
-billboard = 1
+[node name="FlumeSign" type="Label3D" parent="Signs" unique_id=1650220744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.5, 29.6, 6.5)
+visibility_range_end = 40.0
 pixel_size = 0.0055
+billboard = 1
 text = "Way home. Mind the gaps!"
 font_size = 48
 outline_size = 14
-visibility_range_end = 40.0
 
-[node name="ChainSign" type="Label3D" parent="Signs"]
-position = Vector3(52.5, 5.4, 51.5)
-billboard = 1
+[node name="ChainSign" type="Label3D" parent="Signs" unique_id=1300212429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.5, 5.4, 51.5)
+visibility_range_end = 40.0
 pixel_size = 0.0055
+billboard = 1
 text = "Hard: shoot, bounce, shoot"
 font_size = 48
 outline_size = 14
-visibility_range_end = 40.0
 
-[node name="Start" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
-position = Vector3(7, 0, 70)
+[node name="Robots" type="Node3D" parent="." unique_id=1672517173]
+
+[node name="BoatClocker1" parent="Robots" unique_id=1093637865 instance=ExtResource("clocker")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 59, 5.35, 21.5)
+
+[node name="BoatClocker2" parent="Robots" unique_id=2065817809 instance=ExtResource("clocker")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 40, 5.65, 22.4)
+
+[node name="BoatStamper" parent="Robots" unique_id=781479842 instance=ExtResource("stamper")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 56.5, 5.95, 27)
+
+[node name="WharfClocker" parent="Robots" unique_id=1037137983 instance=ExtResource("clocker")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 38, 0.05, 66)
+
+[node name="WharfClocker2" parent="Robots" unique_id=156254674 instance=ExtResource("clocker")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 33.954628, 0.05, 71.71028)
+
+[node name="WharfClocker3" parent="Robots" unique_id=791203335 instance=ExtResource("clocker")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 56.452606, 0.05, 71.71028)
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=88392415]
+
+[node name="Start" type="Area3D" parent="Checkpoints" unique_id=829040438 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 70)
 collision_layer = 0
 
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start"]
-position = Vector3(0, 0.45, 0)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start" unique_id=1561070131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CheckpointTrigger")
 
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Start"]
-position = Vector3(0, 0.08, 0)
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Start" unique_id=1341090039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start"]
-position = Vector3(0, 0.01, 0)
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Start" unique_id=1439545827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, -10)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start" unique_id=2137207423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 size = Vector3(2.8, 0.03, 2.8)
 material = SubResource("Gold")
 
-[node name="Pots" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
-position = Vector3(66.5, 8, 56)
+[node name="Pots" type="Area3D" parent="Checkpoints" unique_id=91889539 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.5, 8, 56)
 collision_layer = 0
 
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Pots"]
-position = Vector3(0, 0.45, 0)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Pots" unique_id=2115517939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CheckpointTrigger")
 
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Pots"]
-position = Vector3(0, 0.08, 0)
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Pots" unique_id=1432065575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Pots"]
-position = Vector3(0, 0.01, 0)
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Pots" unique_id=1928031093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 size = Vector3(2.8, 0.03, 2.8)
 material = SubResource("Gold")
 
-[node name="Boat" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
-position = Vector3(65, 5.62, 30)
+[node name="Boat" type="Area3D" parent="Checkpoints" unique_id=1079363169 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 5.62, 30)
 collision_layer = 0
 
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Boat"]
-position = Vector3(0, 0.45, 0)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Boat" unique_id=453733230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CheckpointTrigger")
 
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Boat"]
-position = Vector3(0, 0.08, 0)
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Boat" unique_id=851289813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Boat"]
-position = Vector3(0, 0.01, 0)
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Boat" unique_id=1219071754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 size = Vector3(2.8, 0.03, 2.8)
 material = SubResource("Gold")
 
-[node name="Tubs" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
-position = Vector3(24, 5, 23)
+[node name="Tubs" type="Area3D" parent="Checkpoints" unique_id=680526212 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 5, 23)
 collision_layer = 0
 
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Tubs"]
-position = Vector3(0, 0.45, 0)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Tubs" unique_id=133562228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CheckpointTrigger")
 
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Tubs"]
-position = Vector3(0, 0.08, 0)
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Tubs" unique_id=427987624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Tubs"]
-position = Vector3(0, 0.01, 0)
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Tubs" unique_id=1326775129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Tubs" unique_id=1856551310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 size = Vector3(2.8, 0.03, 2.8)
 material = SubResource("Gold")
 
-[node name="Loft" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
-position = Vector3(48, 27, -1)
+[node name="Loft" type="Area3D" parent="Checkpoints" unique_id=1462125308 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 27, -1)
 collision_layer = 0
 
-[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Loft"]
-position = Vector3(0, 0.45, 0)
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Loft" unique_id=458213537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CheckpointTrigger")
 
-[node name="Spawn" type="Marker3D" parent="Checkpoints/Loft"]
-position = Vector3(0, 0.08, 0)
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Loft" unique_id=17525648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 
-[node name="Pad" type="CSGBox3D" parent="Checkpoints/Loft"]
-position = Vector3(0, 0.01, 0)
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Loft" unique_id=173830039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.6)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Loft" unique_id=1727370148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 size = Vector3(2.8, 0.03, 2.8)
 material = SubResource("Gold")
 
-[node name="Lantern1" parent="Lights" instance=ExtResource("m_Lantern")]
-transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, -0, 0, 0.918, 20.6, 0, 65)
+[node name="OrcaGirl" parent="." unique_id=414899678 node_paths=PackedStringArray("Gift") instance=ExtResource("orca")]
+transform = Transform3D(-0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, -0.76604, 50.7, 27, -5.4)
+Gift = NodePath("../Motes/Star")
 
-[node name="Lantern1Light" type="OmniLight3D" parent="Lights"]
-position = Vector3(20.6, 1.02, 65)
-light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 11.0
+[node name="Motes" type="Node3D" parent="." unique_id=2044490167]
 
-[node name="Lantern2" parent="Lights" instance=ExtResource("m_Lantern")]
-transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, -0, 0, 0.918, 68.2, 8, 58.2)
+[node name="Star" parent="Motes" unique_id=227109047 instance=ExtResource("lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 28.5, -8.6)
 
-[node name="Lantern2Light" type="OmniLight3D" parent="Lights"]
-position = Vector3(68.2, 9.02, 58.2)
-light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 11.0
+[node name="Mote01" parent="Motes" unique_id=1556198677 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 1.9, 62.2)
 
-[node name="Lantern3" parent="Lights" instance=ExtResource("m_Lantern")]
-transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, -0, 0, 0.918, 28.4, 7.4, 24.4)
+[node name="Mote02" parent="Motes" unique_id=313630599 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 2.7, 61.5)
 
-[node name="Lantern3Light" type="OmniLight3D" parent="Lights"]
-position = Vector3(28.4, 8.42, 24.4)
-light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 11.0
+[node name="Mote03" parent="Motes" unique_id=659881544 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 3.1, 60.8)
 
-[node name="Lantern4" parent="Lights" instance=ExtResource("m_Lantern")]
-transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, -0, 0, 0.918, 24.2, 0, 32.5)
+[node name="Mote04" parent="Motes" unique_id=660858127 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.6, 7.2, 56.5)
 
-[node name="Lantern4Light" type="OmniLight3D" parent="Lights"]
-position = Vector3(24.2, 1.02, 32.5)
-light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 11.0
+[node name="Mote05" parent="Motes" unique_id=596256843 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 9, 49)
 
-[node name="Lantern5" parent="Lights" instance=ExtResource("m_Lantern")]
-transform = Transform3D(1.003, 0, 0, 0, 1.7, 0, -0, 0, 0.918, 55, 27, -4)
+[node name="Mote06" parent="Motes" unique_id=21525545 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 6.2, 31.7)
 
-[node name="Lantern5Light" type="OmniLight3D" parent="Lights"]
-position = Vector3(55, 28.02, -4)
-light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 11.0
+[node name="Mote07" parent="Motes" unique_id=1636085306 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 9.2, 24.9)
 
-[node name="Mote01" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(26, 4, 58.2)
+[node name="Mote08" parent="Motes" unique_id=631075890 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 8.5, 23)
 
-[node name="Mote02" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(31.5, 5.3, 57.8)
+[node name="Mote09" parent="Motes" unique_id=2134743356 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 11, 23)
 
-[node name="Mote03" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(37, 4, 57.2)
+[node name="Mote10" parent="Motes" unique_id=1504213585 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 13.5, 23)
 
-[node name="Mote04" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(43, 5.5, 58.4)
+[node name="Mote11" parent="Motes" unique_id=2033279562 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 19, 19.5)
 
-[node name="Mote05" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(49, 4, 59.2)
+[node name="Mote12" parent="Motes" unique_id=328167682 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.3, 19.6, 19.3)
 
-[node name="Mote06" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(55.2, 5.8, 57.6)
+[node name="Mote13" parent="Motes" unique_id=1525727118 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 19.2, 19.1)
 
-[node name="Mote07" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(65, 9, 46)
+[node name="Mote14" parent="Motes" unique_id=729750117 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 20.2, 13.6)
 
-[node name="Mote08" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(65, 8.8, 39)
+[node name="Mote15" parent="Motes" unique_id=2004229570 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 26.2, 5.5)
 
-[node name="Mote09" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(36, 7.2, 22.7)
+[node name="Mote16" parent="Motes" unique_id=1979538868 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 21.6, 26.5)
 
-[node name="Mote10" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(21.5, 9, 23)
+[node name="Mote17" parent="Motes" unique_id=1660113727 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 6, 44.6)
 
-[node name="Mote11" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(21.5, 13, 23)
+[node name="Mote18" parent="Motes" unique_id=1103110616 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 8.3, 39.9)
 
-[node name="Mote12" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(28.4, 18, 19)
+[node name="Mote19" parent="Motes" unique_id=214978136 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 4.6, 68)
 
-[node name="Mote13" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(35, 19, 14.4)
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1463742905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -4, 40)
+mesh = SubResource("WaterMesh")
 
-[node name="Mote14" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(42, 20.2, 13.6)
+[node name="Chain" type="Node3D" parent="." unique_id=1820583235]
+script = ExtResource("respawn")
+Robot = ExtResource("lookout")
 
-[node name="Mote15" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(28, 26.2, 5.5)
+[node name="Lookout1" parent="Chain" unique_id=1502103263 instance=ExtResource("lookout")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 1.6, 47)
 
-[node name="Mote16" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(6.5, 21.6, 26.5)
+[node name="Lookout3" parent="Chain" unique_id=1378024281 instance=ExtResource("lookout")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 6.2, 37.6)
 
-[node name="Mote17" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(6.5, 19.7, 41)
-
-[node name="Mote18" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(15.4, 4.6, 68)
-
-[node name="Mote19" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(55, 6, 44.6)
-
-[node name="Mote20" parent="Motes" instance=ExtResource("mote")]
-position = Vector3(55, 8.3, 39.9)
-
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=1714041229 instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.04, 70)
 
-[node name="CameraPivot" parent="Player"]
+[node name="CameraPivot" parent="Player" index="2" unique_id=1892844309]
 transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 0, 1.26, 0)
 
-[node name="SpringArm3D" parent="Player/CameraPivot"]
+[node name="SpringArm3D" parent="Player/CameraPivot" index="0" unique_id=1887334176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="VisualRoot" parent="Player" index="3"]
-rotation = Vector3(0, 3.141593, 0)
+[node name="VisualRoot" parent="Player" index="3" unique_id=139791750]
+transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, 0)
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="FrogHero" parent="Player/VisualRoot" index="0"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
 
-[node name="Status" type="Label" parent="HUD"]
+[node name="MouthAttachment" parent="Player/VisualRoot" index="1"]
+transform = Transform3D(1.2499044, 0.0101373615, -0.011676126, -0.011676127, 1.2375739, -0.17542717, 0.010137361, 0.1755228, 1.2375735, 0.0006055832, 1.0104287, -0.043281555)
+bone_idx = 28
+
+[node name="TongueOrigin" parent="Player/VisualRoot/MouthAttachment" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007, 0.1752, 0.2768)
+
+[node name="JawAttachment" parent="Player/VisualRoot" index="2"]
+transform = Transform3D(-1.2499999, -2.3283349e-09, 2.4025212e-07, 2.271554e-07, -0.40748864, 1.1817162, 7.334165e-08, 1.1817158, 0.40748858, 0, 1.0625002, 0.018753052)
+bone_idx = 35
+
+[node name="AnimationTree" parent="Player" index="4"]
+parameters/Movement/Falling/Reach/blend_position = 0.0
+parameters/Movement/Falling/Pace/scale = 1.0
+parameters/Movement/Falling/Paddle/blend_amount = 0.0
+parameters/Movement/Falling/Flail/blend_amount = 0.0
+parameters/Movement/JumpRise/blend_position = 0.0
+parameters/Movement/JumpStart/blend_position = 0.0
+parameters/Movement/Locomotion/1/Pace/scale = 1.0
+parameters/LedgeHangStart/seek_request = -1.0
+parameters/WallSlideStart/seek_request = -1.0
+parameters/SlidePose/blend_amount = 0.0
+
+[node name="Ring" parent="Player/HealthHUD" index="0"]
+layout_mode = 3
+
+[node name="Center" parent="Player/TongueAimHUD" index="0"]
+anchors_preset = -1
+
+[node name="Reticle" parent="Player/TongueAimHUD/Center" index="0"]
+layout_mode = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=752351678]
+
+[node name="Status" type="Label" parent="HUD" unique_id=1036291129]
 offset_left = 18.0
 offset_top = 14.0
 theme_override_font_sizes/font_size = 18
 text = "Checkpoint: Start | R / falls return here"
 
-[node name="Rewards" type="Label" parent="HUD"]
+[node name="Rewards" type="Label" parent="HUD" unique_id=808707778]
 offset_left = 18.0
 offset_top = 40.0
 theme_override_font_sizes/font_size = 18
-text = "Dream motes: 0"
+text = "Flies: 0"
+
+[node name="CrookedShapes" type="Node" parent="." unique_id=1532275318]
+script = ExtResource("crooked")
+
+[editable path="Boat/Model"]
+[editable path="Shed/Model"]
+[editable path="Player"]

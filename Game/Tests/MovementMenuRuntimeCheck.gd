@@ -101,7 +101,7 @@ func run() -> void:
  typed.value = 8.0
  check(is_equal_approx(player.get_node("TongueGrapple").Range, 8.0), "a typed number changes the tongue")
 
- var lengths := {"0.5x": 0.75, "1x": 1.5, "2x": 3.0, "3x": 4.5, "5x": 7.5, "Now 7 m": 7.0}
+ var lengths := {"0.5x": 0.75, "1x": 1.5, "2x": 3.0, "3x": 4.5, "5x": 7.5, "Now 8.5 m": 8.5}
  var pressed := 0
  for button in menu.find_child("TongueLengths", true, false).get_children():
   if lengths.has(button.text):

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://jael5x3pdga8"]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedLid.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/WharfBoards.png" id="t_boards"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/boards = ExtResource("t_boards")
+shader_parameter/bright = 0.225
+shader_parameter/tint = Vector3(1.14, 0.97, 0.80)
+shader_parameter/board_width = 1.3
+shader_parameter/board_length = 8.0
+shader_parameter/gap = 0.018
+shader_parameter/nail = 0.035
+shader_parameter/punch = 1.35
+shader_parameter/rub = 0.8
+shader_parameter/shade_ends = 0.55
+shader_parameter/in_world = false

@@ -120,20 +120,21 @@ func part6() -> void:
  press("jump")
  var shots := 0
  var aim := 0
- var robots := node("Chain").get_children()
+ var robots := node("Chain").get_children() # The developer moves these about; every one there must be usable.
+ var count := robots.size()
  for frame in 400:
   await frames()
-  while aim < 3 and (not is_instance_valid(robots[aim]) or robots[aim].IsDying):
+  while aim < count and (not is_instance_valid(robots[aim]) or robots[aim].IsDying):
    aim += 1
-  steer(robots[aim].global_position if aim < 3 else Vector3(55, 5, 31.4))
-  if aim < 3 and tongue.CanFire and player.velocity.y < 2.0 and mouth.global_position.distance_to(robots[aim].Center) < 6.4:
+  steer(robots[aim].global_position if aim < count else Vector3(55, 5, 31.4))
+  if aim < count and tongue.CanFire and player.velocity.y < 2.0 and mouth.global_position.distance_to(robots[aim].Center) < 6.4:
    tongue.Fire(robots[aim].Center, (robots[aim].Center - mouth.global_position).normalized())
    shots += 1
   if frame > 10 and player.is_on_floor():
    break
  release_all()
  await frames(5)
- check(aim == 3 and shots == 3, "6 three zips in a row (%d robots, %d shots)" % [aim, shots])
+ check(count > 1 and aim == count and shots == count, "6 one zip after another, all %d robots (%d reached, %d shots)" % [count, aim, shots])
  check(player.is_on_floor() and player.global_position.y > 4.9 and player.global_position.z < 35.0, "6 the chain ends on the boat")
 
 # 5. Shortcuts that must stay closed.
@@ -143,10 +144,19 @@ func part5() -> void:
   node("Shortcut/LoosePlank").use_collision = false
  await cannot_skip(Vector3(14.5, 0, 52), Vector3(14.5, -0.4, 30), "5 missing boards")
  await cannot_skip(Vector3(45, 0, 52), Vector3(45, 6.5, 34.8), "5 open water to the boat")
- for shot in [["red shed", Vector3(42, 27, 6.5), Vector3(42, 28.5, 3)], ["flume", Vector3(42, 27, 7.5), Vector3(37, 27.2, 7.4)]]:
-  await settle(shot[1])
-  tongue.Fire(shot[2], (shot[2] - mouth.global_position).normalized())
-  check(not await attached(), "5 the tongue does not hold the %s" % shot[0])
+ await settle(Vector3(42, 27, 7.5))
+ tongue.Fire(Vector3(37, 27.2, 7.4), (Vector3(37, 27.2, 7.4) - mouth.global_position).normalized())
+ check(not await attached(), "5 the tongue does not hold the flume")
+ # Dry wood holds the tongue. Only pale, wet things refuse it.
+ for dry in [["shed wall", Vector3(42, 27, 6.5), Vector3(42, 28.5, 2.9)], ["loft's back wall", Vector3(46, 27, -6), Vector3(46, 29.5, -11)], ["wheelhouse", Vector3(49.5, 5.4, 27), Vector3(44, 8, 27)]]:
+  await settle(dry[1])
+  tongue.Fire(dry[2], (dry[2] - mouth.global_position).normalized())
+  check(await attached(), "5 the tongue holds the %s" % dry[0])
+ # The shed's wet legs, so he can't climb it from the ground.
+ for x in [26.0, 42.5, 55.0]:
+  await settle(Vector3(x, 0, 6))
+  tongue.Fire(Vector3(x, 4, 2), (Vector3(x, 4, 2) - mouth.global_position).normalized())
+  check(not await attached(), "5 the tongue slips off the shed's leg at x %d" % x)
  for buoy in [["buoy", Vector3(22, 17, 19), Vector3(27.2, 16.6, 19)], ["swinging buoy", Vector3(36, 18, 14.4), node("Buoys/SwingBuoy").global_position]]:
   await settle(buoy[1])
   tongue.Fire(buoy[2], (buoy[2] - mouth.global_position).normalized())
@@ -160,6 +170,7 @@ func part5() -> void:
  check(player.global_position.distance_to(spot("Boat")) < 1.5 and player.visible, "5 the water returns him to the checkpoint")
 
 func run() -> void:
+ var only := Array(OS.get_cmdline_user_args())
  level = WHARF.instantiate()
  level.get_node("Robots").free()
  root.add_child(level)
@@ -172,7 +183,6 @@ func run() -> void:
  player.get_node("CameraPivot/SpringArm3D").rotation_degrees = Vector3(-15, 0, 0)
  starts["Buoys/SwingBuoy"] = node("Buoys/SwingBuoy").position
  await frames(10)
- var only := OS.get_cmdline_user_args()
  for part in range(1, 7):
   if only.is_empty() or only.has(str(part)):
    await call("part%d" % part)

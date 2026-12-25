@@ -6,7 +6,7 @@
 
 Start with `Docs/ArtDirection.md`, then open only the page in `Docs/Art/` that fits the job. Items marked decided need the developer's say to change.
 
-**Concepts.** Reuse the prompt style in `Docs/LevelConcepts/Newfoundland.md`: matte painterly, ink silhouettes, the zone's own weather, playful, no text, with the frog included for scale. His final look is **Open** in `Docs/GameDesign.md`. Never name a living artist or another game's characters in a prompt. Keep the prompt with the image.
+**Concepts.** Reuse the prompt style in `Docs/LevelConcepts/Newfoundland.md`: matte painterly, ink silhouettes, the zone's own weather, playful, no text, with the frog included for scale (drop its gold lip line). He is the Newfoundland frog. Never name a living artist or another game's characters in a prompt. Keep the prompt with the image.
 
 **Models.** Characters belong to the [modeler](modeler.md). For scenery, work in Blender with files under `SourceAssets/`. Export GLB into `Game/Assets/`. Use real-world meters, apply transforms, and keep collision simple and separate from decoration.
 
@@ -14,16 +14,22 @@ Start with `Docs/ArtDirection.md`, then open only the page in `Docs/Art/` that f
 
 **Effects.** Follow `Docs/Effects.md`. Get timing right with plain shapes before styling.
 
-Until milestone 6, limit work to concepts, greybox effects and small experiments.
+Paint the wharf and what the developer asks for; elsewhere stay with concepts and greybox.
 
 ## Done when
 
 - You have looked at it in the engine, from the gameplay camera, in motion.
-- Pink targets, gold edges, the frog and his shadow still stand out.
+- Pink targets, landing edges, the frog and his shadow still stand out.
 - New assets are in `AssetCredits.md`.
 
 ## Lessons
 
 Add one dated line when something would have changed how you worked. Keep the 15 most useful.
 
+- 2026-12-23 — After writing materials from a script, check the values in the file and in a picture of the running level. An open Godot editor can save its old copy back over them.
 - 2026-12-21 — When keeping an existing animation library, match the new model to the skeleton’s bind pose before weighting. Review fitted clothing in takeoff and run poses as well as idle.
+- 2026-12-22 — Set fixed cameras and take before pictures first, then compare against the concept after each change. Diff the scene before running its builder; the developer edits it in Godot too.
+- 2026-12-22 — Get one hero prop to match the concept, side by side, before dressing the scene. Four passes on sky, light and nets did not fix surfaces that were wrong.
+- 2026-12-23 — A generated pattern spreads detail evenly and looks computer-made beside painted props. Draw one sheet in the style of an existing prop, cut it into pieces, and give each real board its own piece.
+- 2026-12-23 — Judge a floor by running on it, not from stills. Strong light and dark boards laid across his path strobed ten times a second and hurt the developer's eyes. Lay stripes along the run, keep neighbours close in brightness, fade detail with distance, and compare `Tools/measure_flicker.gd` before and after.
+- 2026-12-23 — Effect colors need to start much darker than they should end up: sun and contrast blew cream dust out to plain white. Lay a burst out by piece number in a particle shader; random points make lopsided rings. The frog hides whatever he faces, so shapes on a wall must be wider than his hat.

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Accordion.gdshader" id="1"]
+[ext_resource type="Shader" path="res://Assets/Materials/AccordionInk.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Rewards/Accordion_Color.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/WoodMask.png" id="4"]
+
+[sub_resource type="ShaderMaterial" id="ink"]
+shader = ExtResource("2")
+
+[resource]
+next_pass = SubResource("ink")
+shader = ExtResource("1")
+shader_parameter/paint = ExtResource("3")
+shader_parameter/mask = ExtResource("4")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LookStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Styles/LookStyle.cs" id="1"]
+[ext_resource type="Environment" path="res://Assets/Styles/CartoonSky.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+Title = "Cartoon"
+Sky = ExtResource("2")
+OwnPaint = "res://Assets/Styles/Cartoon/"
+KeepSea = true
+SunColor = Color(1, 0.94, 0.83, 1)
+SunEnergy = 1.5
+SceneryInk = 0.0
+ActorInk = 1.0
+EdgeLight = 0.45
+RobotMetal = Color(0.5, 0.71, 0.65, 1)

@@ -21,7 +21,7 @@ public partial class Lookout : CharacterBody3D, ITongueTarget
     [Export(PropertyHint.Range, "0.2,10,0.1")] public float BobPeriod { get; set; } = 2.2f;
     [ExportGroup("Hits")]
     /// <summary>The same bounce as the Clocker.</summary>
-    [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounce { get; set; } = 9f;
+    [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounce { get; set; } = 6.5f;
     [Export(PropertyHint.Range, "0,20,0.5")] public float StompBounceHeld { get; set; } = 12.5f;
 
     // The origin is the underside of the body.
@@ -99,7 +99,7 @@ public partial class Lookout : CharacterBody3D, ITongueTarget
 
     private bool CanSeePlayer()
     {
-        var query = PhysicsRayQueryParameters3D.Create(Center, PlayerChest.Value, WorldLayer, [_player.GetRid()]);
+        using var query = PhysicsRayQueryParameters3D.Create(Center, PlayerChest.Value, WorldLayer, [_player.GetRid()]);
         return GetWorld3D().DirectSpaceState.IntersectRay(query).Count == 0;
     }
 
@@ -121,7 +121,7 @@ public partial class Lookout : CharacterBody3D, ITongueTarget
     private void BeStomped()
     {
         WasStomped = true;
-        _player.BounceUp(_player.WantsHighBounce ? StompBounceHeld : StompBounce);
+        _player.BounceOff(StompBounce, StompBounceHeld);
         StartDying(StompDeathDelay);
     }
 
@@ -150,7 +150,7 @@ public partial class Lookout : CharacterBody3D, ITongueTarget
 
     private void BlowUp()
     {
-        RobotTally.Add();
+        RobotTally.Add(this);
         EmitSignal(SignalName.Destroyed);
         QueueFree();
     }

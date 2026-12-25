@@ -1,5 +1,7 @@
 # Level design guide
 
+**What the frog can reach, on one page with pictures:** [LevelCheatSheet](LevelCheatSheet.md). Start there for any height, gap or room size. What each piece means to the player is in [LevelPieces](LevelPieces.md).
+
 **How players move through these levels,** with measured distances, patterns and a proposed wharf route: [LevelResearch](LevelResearch.md).
 
 How to turn our mechanics into 3D levels. **Studied** sections come from the levels and articles listed at the end. **Ours** sections are proposals to test in greybox.
@@ -55,9 +57,9 @@ From articles about the newer six:
 
 ## Designing for the tongue (ours)
 
-The tongue reaches 7 m in any direction (decided 22 December 2026), which changes the usual rules.
+The tongue reaches 8.5 m in any direction (decided 22 December 2026), which changes the usual rules.
 
-- **It can skip things.** Any attachable wall within 7 m is a path. Check every spot a player can stand or kick from. Where a shortcut would ruin a challenge, use distance, a blocker or a slick wall.
+- **It can skip things.** Any attachable wall within 8.5 m is a path. Check every spot a player can stand or kick from. Where a shortcut would ruin a challenge, use distance, a blocker or a slick wall.
 - **One shot per time in the air makes walls valuable.** Place them in pairs: one to kick from, the next to shoot at.
 - **The next target must be findable during the kick.** The kick rises for about half a second. Put the next target near the direction the player is already facing for beginners. Ask for bigger turns later, up to a full turn.
 - **Frame targets.** Put a small target against a plain, contrasting background. Never put two similar targets side by side unless both are correct.
@@ -66,6 +68,8 @@ The tongue reaches 7 m in any direction (decided 22 December 2026), which change
 
 ### Distances to build with
 
+The full, newer table is in the [cheat sheet](LevelCheatSheet.md). If the two ever disagree, the cheat sheet is right.
+
 Measured by driving the real player in Godot on 21 December 2026. Press F1 in the game to see these numbers update as you [change values](Movement.md#tuning-menu). Recheck if any value changes.
 
 | Move | Limit | Comfortable |
@@ -73,9 +77,12 @@ Measured by driving the real player in Godot on 21 December 2026. Press F1 in th
 | Jump height | 2.1 m | 1.5 m |
 | Running jump, same height | 7.9 m; 10 m with an air dash | 5 m |
 | Long jump, same height | 10.4 m; a dash adds nothing | 8 m |
+| Tongue swing, same height: hook 7 m up, 5 m past the edge | 17 m standing, 20 m running, 22 m from a long jump | 14 m |
+| Tongue swing to a higher deck: hook 8 m up, 5.5 m past the edge | checked at 3.5 m up, 11 m away; the limit is not measured | the same |
+| Next hook in a row, same height | checked at 10 m; the limit is not measured | 10 m |
 | Wall kick | 3.4 m up; 9.6 m far, or 12 m with an air dash | 8 m |
-| Tongue shot | 7 m | 5–6 m |
-| Next wall in a chain | About 12 m wall to wall, firing 0.5 s after the kick (worked out from the 8 m figure, not measured) | 8–9 m |
+| Tongue shot | 8.5 m | 6–7 m |
+| Next wall in a chain (he has one shot in the air; the kick gives it back) | About 12 m wall to wall, firing 0.5 s after the kick (worked out from the 8 m figure, not measured) | 8–9 m |
 | Time to kick after a pull | 0.24 s | Test a longer time with new players |
 | Jump from a rising lift | 3.68 m up at 3 m/s; 5.57 m at 6 m/s (2.17 m standing) | About 3 m at 3 m/s |
 
@@ -93,7 +100,7 @@ The tongue is added to a jump or kick, so judge the whole move. A gap only needs
 
 These are level shots. A target higher or lower than the mouth is a little closer. At 10 m the Tongue Gauntlet needs changes at slalom wall 2, the hidden lip and shaft panel 1. At 8 m most of it does.
 
-**Decided:** 7 m. At that length the tongue barely out-reaches a kick plus dash on the level, so use it for height, for turning corners, for moving targets and for enemies, not to make wide gaps possible.
+**Decided:** 8.5 m. At that length the tongue only a little out-reaches a kick plus dash on the level, so use it for height, for turning corners, for moving targets and for enemies, not to make wide gaps possible.
 
 ### Teaching the chain across a level
 
@@ -163,7 +170,7 @@ Ideas taken from the levels above, resized for the tongue. All sizes are unteste
 | Pattern (from) | What it is | How the tongue changes it | Rough sizes |
 | --- | --- | --- | --- |
 | **Shaft with rest floors** (Tick Tock Clock) | Climb up facing walls, with a safe floor every few links | Kick, turn around, shoot across. A miss costs only the links since the last floor | Walls 10–11 m apart: a kick alone crosses 9.6 m, and kick plus shot about 12 m. An air dash also crosses, so test this; 3–4 m gained per link; a floor every 3 links |
-| **Wrapped climb** (Tall, Tall Mountain) | A path spirals up the landmark | The tongue can jump a turn of the spiral. Offer that as a marked skip; elsewhere use a slick overhang | 4–5 m wide path; where no skip is wanted, use a slick overhang or keep turns at least 12 m apart in height (jump 2.1 m + mouth height 1.3 m + 7 m of tongue = 10.4 m) |
+| **Wrapped climb** (Tall, Tall Mountain) | A path spirals up the landmark | The tongue can jump a turn of the spiral. Offer that as a marked skip; elsewhere use a slick overhang | 4–5 m wide path; where no skip is wanted, use a slick overhang or keep turns at least 12 m apart in height (jump 2.1 m + mouth height 1.3 m + 8.5 m of tongue = 11.9 m) |
 | **Drop, then die** (Tall, Tall Mountain) | A new jump is first met over ground, then again over a drop | The first one also teaches the save shot: put a wall under it | Long jump 8 m both times; save wall within 5–6 m |
 | **One new shape per island** (Hillside Cave) | A straight course over a void, one idea per section | A long jump plus a shot covers a lot of ground, so check every island for skips | Islands 6 × 6 m; gaps 8–10 m to targets; checkpoint every 2 sections |
 | **Speed you choose** (Tick Tock Clock) | A lever at the entrance sets how fast the moving parts run | Slow is safe aiming practice, fast is a skill star, stopped opens a secret | Moving targets at least 2 × 2 m; try 0, 2 and 4 m/s |
@@ -206,65 +213,7 @@ Rules for all of them: every cycle is steady and returns, the player can watch a
 
 ## Tutorial level brief (ours)
 
-**Built.** [TutorialLevel](TutorialLevel.md) describes the real level and wins where the two differ. Main changes from this brief:
-
-- Every beat has a checkpoint, not five of them. Beats 1 and 2 sit 4.2 m above the floor.
-- Beat 5: the ledge became a hanging mote, because the tongue reaches any ledge a jump can. The lift is faster and shorter (6 m, peak 5.3 m/s).
-- Beat 7: the panel is a sail you ride, moving diagonally, because a fixed ledge could be shot directly.
-- Beats 8 and 9 move faster (peak about 4 and 3 m/s) so waits stay near 15 s. The gate ride is 7 m long and gate 2 is 4 m high.
-- Beat 10: the ferries needed no start offset. Ferry 2 simply starts from its far end.
-
-A plain greybox course for the next build. Sizes are our estimates, taken from [Distances to build with](#distances-to-build-with) at no more than about 85% of a maximum on the easy path: running jump up to 6.5 m, long jump 8.5 m, jump height 1.7 m, kick 8 m far and 2.9 m up, tongue 8.5 m (so it works at 10 m). Agree a top-down sketch with the developer first, as the [playbook](Studio/level-designer.md) asks.
-
-**Shared rules.** A checkpoint pad before beats 3, 4, 6, 8 and 10. Beats 1-4 sit over a floor 3 m down with a walk back; later beats are over the void (reset below y = -6). Pink marks targets, a gold stripe marks ledges. Hard routes end in an optional mote in plain sight and rejoin the path. Each beat says whether it is **new** or based on something already built; 5 of 10 are new.
-
-1. **Jump** (based on the playground's precision climb). Teaches run, jump and ledge grab.
-   - Layout: wide yard, three steps of 1, 1.5 and 1.7 m, then gaps of 3, 4 and 5 m.
-   - Easy: 6 x 6 m decks. Hard: a side deck 8.5 m away, long jump only.
-   - Miss: trench floor and ramp. Camera: along the path to the goal tower.
-2. **Tongue pull** (based on the Tongue Gauntlet's first shots). Teaches aim, shoot, arrive.
-   - Layout: a 9 m gap (over jump range) with a 3 x 3 m pink panel 8 m from the takeoff, ledge under it.
-   - Easy: shoot from standing. Hard: a small high target to the side, shot at the top of a jump.
-   - Miss: floor below. Camera: panel centred against empty sky.
-3. **Shaft** (based on the playground's wall kicks). Teaches kicking between inner walls.
-   - Layout: two facing walls 4 m apart and 5 m long, 8 m climb (about three kicks) to a gold lip.
-   - Easy: a rest ledge halfway. Hard: a second shaft 6 m apart with no ledge.
-   - Miss: the shaft floor. Camera: from the open side, both walls visible without turning.
-4. **Ride and leave** (based on the playground ferry). Teaches that platforms carry you.
-   - Layout: one 4 x 4 m shuttle, 10 m travel, peak 3 m/s.
-   - Easy: step off at the far dock. Hard: jump 5 m to a side ledge as it passes.
-   - Miss: floor with a ramp to the near dock. Camera: whole track and both docks.
-5. **Lift jump** (new). Teaches that a jump keeps the platform's motion.
-   - Layout: a 4 x 4 m lift rising 8 m at peak 3 m/s. A side ledge sits 3 m above the lift's mid-travel height.
-   - Easy: ride to the top and walk off. Hard: jump from the lift as it rises to the ledge and its mote.
-   - Miss: back onto the lift. Camera: far enough back to show the ledge before boarding.
-   - Check that the ledge cannot be reached by a standing jump plus ledge grab.
-6. **Tiny pads, tongue save** (new). Teaches precision, and that the tongue rescues a miss.
-   - Layout: five 1.5 x 1.5 m pads, 3-4 m apart, rises up to 1 m. A tall pink post within 8 m of every pad.
-   - Easy: hop the pads. Hard: a branch of 1 x 1 m pads, 5 m apart, with no post.
-   - Miss: void, but the post catches it. Camera: behind and above, ground shadow visible on each pad.
-7. **Moving target** (based on Lily Hops' drifting pad and Grapple Works' tongue shuttle). Teaches leading a shot.
-   - Layout: a 10 m gap; a 3 x 3 m pink panel crosses 6 m sideways at peak 1.5 m/s, never more than 8.5 m from the takeoff. A ledge under it leads on.
-   - Easy: it pauses 1.5 s at each end. Hard: a 2 x 2 m panel higher up, shot after a kick.
-   - Miss: void, checkpoint right behind. Camera: square on to the panel's travel.
-8. **Kick to the passing ride** (new). Combines side wall and platform.
-   - Layout: a side wall beside the path; a 4 x 4 m shuttle crosses 5 m out and 1.5 m up, peak 2 m/s.
-   - Easy: its end pause is directly across from the wall. Hard: a 3 x 3 m one, caught mid-travel.
-   - Miss: a catch ledge under the lane leads back. Camera: wall and lane in one view from behind the takeoff.
-9. **Wall gates** (new). Combines ride and kick.
-   - Layout: a 4 x 6 m platform, peak 1.5 m/s, carries you along a side wall past two walls that cross its deck.
-   - Easy: gate 1 is 1.5 m high (jump it); gate 2 is 3 m, kick off the side wall, clear it and land back on.
-   - Hard: a mote high between them, needing two kicks. Miss: void; the platform returns. Camera: side on, slightly ahead.
-10. **Finale** (new combination). Shaft, rest ledge, kick onto a crossing platform, jump or pull to a second ferry, three tiny pads with one save post, goal tower.
-    - Easy: the ferries pause together at their closest, 5 m apart; checkpoint after them. Hard: leave early and pull to a pink face on the second as it approaches, or a small-target line past the pads.
-    - Miss: the last checkpoint. Camera: goal tower in view throughout.
-
-**Check before and during the build.**
-
-- `ShuttlePlatform` has no start offset, so the finale's two ferries (and any beat that should start in step) need a phase value added. Straight-line motion is enough here.
-- Not yet tested: kick then land back on the same moving platform (beat 9), and whether the lift ledge in beat 5 is blocked without the lift. Prove both in a test room first.
-- One tongue shot per air time is not built; design and playtest as if it were.
-- Nothing stops the tongue except distance, so check beats 5-10 for pulls that skip a section.
+**Built.** [TutorialLevel](TutorialLevel.md) describes the real level: its beats, sizes and playtest questions. The original brief is in Git history.
 
 ## Hub and level entrances (options, not decided)
 

@@ -122,8 +122,8 @@ func run() -> void:
 				peak = maxf(peak, player.position.y)
 		check(destroyed == 1, "one stomp destroys him")
 		peaks.append(peak)
-	check(peaks[0] > 3.4, "the stomp bounces the frog up (%.1f m)" % peaks[0])
-	check(peaks[1] > peaks[0] + 0.8, "holding jump bounces higher (%.1f m)" % peaks[1])
+	check(peaks[0] > 2.8, "the stomp bounces the frog up (%.1f m)" % peaks[0])
+	check(peaks[1] > peaks[0] + 1.8, "holding jump bounces higher (%.1f m)" % peaks[1])
 
 	# Tongue: from level, above, below and the ground he is zipped to, then bounced off. A tap of jump on the way in bounces higher.
 	peaks.clear()
@@ -143,10 +143,10 @@ func run() -> void:
 				peak = maxf(peak, player.position.y)
 				if ready_after < 0 and tongue.CanFire:
 					ready_after = i + 1
-		check(destroyed == 1 and peak > 5.4, "a shot from %s zips to him and bounces off (%.1f m)" % [from[0], peak])
+		check(destroyed == 1 and peak > 4.7, "a shot from %s zips to him and bounces off (%.1f m)" % [from[0], peak])
 		check(ready_after > 0, "and the shot comes back (%d ticks after firing)" % ready_after)
 		peaks.append(peak)
-	check(peaks[1] > peaks[0] + 0.8, "tapping jump on the way in bounces higher (%.1f over %.1f m)" % [peaks[1], peaks[0]])
+	check(peaks[1] > peaks[0] + 1.8, "tapping jump on the way in bounces higher (%.1f over %.1f m)" % [peaks[1], peaks[0]])
 
 	# Losing him half way must not leave him stuck.
 	lookout = await setup(Vector3(0, 3, 6), Vector3(0, 3.4, 0))

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Effects/EffectBurst.cs" id="burst"]
+[ext_resource type="Shader" path="res://Assets/Effects/Pieces.gdshader" id="pieces"]
+[ext_resource type="Shader" path="res://Assets/Effects/Shapes.gdshader" id="shapes"]
+
+[sub_resource type="ShaderMaterial" id="Layout"]
+shader = ExtResource("pieces")
+shader_parameter/count = 1.0
+shader_parameter/flat_ring = true
+shader_parameter/middle = 0.85
+
+[sub_resource type="ShaderMaterial" id="Look"]
+render_priority = 1
+shader = ExtResource("shapes")
+shader_parameter/middle_shape = 1
+shader_parameter/faces_camera = false
+shader_parameter/toward_camera = 0.3
+shader_parameter/fade_from = 0.35
+
+[sub_resource type="QuadMesh" id="Card"]
+size = Vector2(2, 2)
+material = SubResource("Look")
+
+[node name="TongueSplat" type="GPUParticles3D"]
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.32
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+interpolate = false
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("Layout")
+draw_pass_1 = SubResource("Card")
+script = ExtResource("burst")

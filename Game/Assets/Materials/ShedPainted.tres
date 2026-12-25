@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dqip511diqe72"]
+
+[ext_resource type="Shader" uid="uid://cs8v4uww0dw6f" path="res://Assets/Materials/PaintedProp.gdshader" id="1"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+[ext_resource type="Texture2D" uid="uid://c2sotco6q7na1" path="res://Assets/Props/Wharf/RedShed_RedShed_Color.png" id="t0"]
+[ext_resource type="Texture2D" uid="uid://xmfhh6fkrrmc" path="res://Assets/Materials/HandMask.png" id="t1"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("ink")
+shader = ExtResource("1")
+shader_parameter/ink_color = Color(0.07, 0.055, 0.11, 1)
+shader_parameter/shade_tint = Color(0.6, 0.5, 0.74, 1)
+shader_parameter/parts = ExtResource("t0")
+shader_parameter/mask = ExtResource("t1")
+shader_parameter/timber = Color(0.42, 0.33, 0.35, 1)
+shader_parameter/timber_worn = Color(0.6, 0.46, 0.41, 1)
+shader_parameter/trim = Color(0.86, 0.82, 0.72, 1)
+shader_parameter/trim_worn = Color(0.55, 0.47, 0.45, 1)
+shader_parameter/wall = Color(0.55, 0.14, 0.13, 1)
+shader_parameter/metres = 5.0

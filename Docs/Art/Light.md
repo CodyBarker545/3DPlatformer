@@ -1,6 +1,6 @@
 # Light and readability
 
-Part of the [art direction](../ArtDirection.md). **Decided:** ink on key things only, and light and weather change by zone. The settings are **proposed** until the [wharf style test](StyleTest.md).
+Part of the [art direction](../ArtDirection.md). **Decided:** ink lines, on scenery too, and light and weather change by zone. The settings are **proposed** until the [wharf style test](StyleTest.md).
 
 ## Order of importance
 
@@ -14,15 +14,14 @@ When things compete, the higher one wins:
 
 ## Ink lines
 
-| Gets ink | Stays soft |
-| --- | --- |
-| The frog | Sheds, cliffs, water, sky |
-| Enemies | Props he can't use |
-| Edges he can land on or grab | Small detail inside a texture |
+| Strongest ink | Thin ink | No ink |
+| --- | --- | --- |
+| The frog and enemies | Scenery, props, landing edges | Water, sky, small detail inside a texture |
 
 - Ink is dark blue-black, thicker on the outside of a shape than inside it.
-- The renderer can't draw outlines from screen normals. Use a slightly larger dark copy of the mesh for the frog and enemies, and paint edge ink into prop textures. See [Technology](../Technology.md).
-- Gold still marks a lip he must catch. Ink alone means "solid edge".
+- The renderer can't draw outlines from screen normals. **Built:** `Ink.gdshader` draws a slightly larger dark copy of the frog and the robots, about two pixels thick at any distance. A new robot calls `Ink.Outline(this)` in its view script. See [Technology](../Technology.md).
+- Landing edges get the same thin ink line as everything else, with no gold or straw rim. They are painted by `EdgePaint.gdshader`, through `edged()` in the wharf builder, and are look only.
+- Never run ink across a flat join between two floors. It reads as a drop.
 
 ## Light
 
@@ -42,9 +41,9 @@ When things compete, the higher one wins:
 | Color | Means |
 | --- | --- |
 | Pink | Shoot this with the tongue |
-| Gold | Ledge to grab, checkpoint or reward |
+| Gold | Checkpoint or reward; ledge stripes in greybox courses only |
 | Green | Moves (greybox levels only, for now) |
-| Shiny and wet, pale | Refuses the tongue (proposed; build with slick walls) |
+| Shiny and wet, pale | Refuses the tongue (decided and built) |
 
 Give each meaning its own shape as well, so nobody depends on color alone.
 

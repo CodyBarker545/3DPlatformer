@@ -44,10 +44,6 @@ public sealed class TonguePose
         ShotWeight = PullTime = PullWeight = _pullEnvelope = 0f;
     }
 
-    /// <summary>Radians to tip an upright body toward a target at this pitch (up is positive).</summary>
-    public static float Lean(float targetPitch, float amount, float maximum) =>
-        Mathf.Clamp((Mathf.Pi * 0.5f - targetPitch) * amount, 0f, maximum);
-
     /// <summary>Radians the body must turn so the head is left with no more than its own limit. Zero when aiming almost straight up or down.</summary>
     /// <param name="aim">Unit direction to the target, seen by a frog facing +Z.</param>
     public static float BodyYaw(Vector3 aim, float headLimit)

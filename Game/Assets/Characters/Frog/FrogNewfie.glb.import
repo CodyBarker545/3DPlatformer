@@ -41,10 +41,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"NewfieOilskin": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Characters/Frog/FrogHatMaterial.tres",
+"use_external/path": "res://Assets/Characters/Frog/FrogHatMaterial.tres"
+},
 "NewfieSkin": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Assets/Characters/Frog/FrogSkinMaterial.tres",
 "use_external/path": "res://Assets/Characters/Frog/FrogSkinMaterial.tres"
+},
+"NewfieWool": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Characters/Frog/FrogSweaterMaterial.tres",
+"use_external/path": "res://Assets/Characters/Frog/FrogSweaterMaterial.tres"
 }
 }
 }

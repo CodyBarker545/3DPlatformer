@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/LobsterPreview.cs" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/LobsterModel.tscn" id="lobster"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/Frog/FrogNewfie.glb" id="frog"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.28, 0.43, 0.6, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 1
+
+[sub_resource type="StandardMaterial3D" id="Floor"]
+albedo_color = Color(0.36, 0.41, 0.47, 1)
+roughness = 0.82
+
+[sub_resource type="CylinderMesh" id="Dock"]
+material = SubResource("Floor")
+top_radius = 23.0
+bottom_radius = 23.0
+height = 1.0
+
+[node name="LobsterPreview" type="Node3D"]
+script = ExtResource("script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 110.0
+
+[node name="Dock" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.5, 0)
+mesh = SubResource("Dock")
+
+[node name="Lobster" parent="." instance=ExtResource("lobster")]
+
+[node name="Frog" parent="." instance=ExtResource("frog")]
+position = Vector3(3, 0, 10)
+
+[node name="Camera" type="Camera3D" parent="."]
+fov = 60.0

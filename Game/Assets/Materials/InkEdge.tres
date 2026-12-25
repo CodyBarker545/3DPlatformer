@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/EdgePaint.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/across = 0.03
+shader_parameter/drop = 0.02

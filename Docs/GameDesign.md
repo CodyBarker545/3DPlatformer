@@ -12,7 +12,7 @@ Use these to settle arguments and cut ideas.
 
 1. **The tongue does everything.** A new mechanic should use the tongue or change how you use it.
 2. **Aim while moving.** The best moments chain a shot, a kick and another shot in the air.
-3. **Dark look, fun game.** The style is moody and inked. The play, story and characters are energetic and fun, never scary.
+3. **Bright, fun world; eerie robots.** The world is painted, colorful and crooked under a regular blue sky, and the play is energetic. The robots are cute with something a little wrong about them, and that is the only eerie part.
 4. **You can always read the jump.** Mood never hides where to land or what to shoot.
 
 ## Decided
@@ -26,20 +26,20 @@ Use these to settle arguments and cut ideas.
 | First level | The [wharf](WharfLevel.md) |
 | Water | For now, falling in returns him to the checkpoint. Swimming comes later. |
 | Walls that refuse the tongue | Some walls cannot be attached to. |
-| Tongue length | 7 m, about 4.7 times his body length. |
-| Swing hooks | Rope play in the spirit of Donkey Kong. |
+| Tongue length | 8.5 m, about 5.7 times his body length. |
+| Swing hooks | His tongue sticks overhead and he swings on it, like a grapple beam. |
 | Progress | Stars, as in Super Mario 64. Several per level; more stars open more places. |
 | Health | Three hits. There are ways to get health back. |
 | Defeat | The frog returns to the last checkpoint. No lives and no game over. |
 | World structure | A simple overworld. Entering or using something in it loads a level, like the paintings in Super Mario 64 or the statues in Sunshine. |
-| Zones | Each zone has its own theme (a fun zone or a Christmas zone, for example), all in the same visual style. The look is dark and stormy; the game is not scary or creepy. |
+| Zones | Each zone has its own theme (a fun zone or a Christmas zone, for example), all in the same visual style. The look is bright, painted and crooked, with an ink outline on the characters; the game is not scary or creepy. |
 | Hero look | A Newfoundland frog: yellow sou'wester and red hand-knit sweater, as separate pieces over a bare body |
 | Look | GameCube-style shapes and painted surfaces with the concept art's ink accents, set in a playful, larger-than-life Newfoundland. See [ArtDirection](ArtDirection.md). |
 | Order of work | All mechanics in greybox first. |
 
 ## What the frog can do now
 
-Run, jump with variable height, crouch, slide, long jump, turnaround skid into a side somersault, air dash, wall slide and wall kick, ledge grab and climb, and tongue pull. [Movement](Movement.md) covers part of this and is out of date in places; the values in `PlayerController.cs` and the player scene are the truth.
+Run, jump (every press is a full jump, decided 24 December 2026), crouch, slide, long jump, turnaround skid into a side somersault, air dash, wall slide and wall kick, ledge grab and climb, and tongue pull. [Movement](Movement.md) covers part of this and is out of date in places; the values in `PlayerController.cs` and the player scene are the truth.
 
 ## Mechanics to build
 
@@ -50,16 +50,28 @@ What the tongue does depends on what it hits.
 | Target | Result | Status |
 | --- | --- | --- |
 | Ordinary wall or object | Pulls the frog to it | Built |
-| Slick wall | The tongue slips off. Put the solid shape in the group `tongue_slick` | Built; still needs its own sound, look and reticle |
-| Swing hook | Attaches as a rope | To build |
-| Small enemy | Pulls him to it; it is destroyed and he bounces off. Jump on the way in bounces higher | Built |
+| Slick wall | The tongue slips off. Put the solid shape in the group `tongue_slick` | Built. **Decided look:** pale, shiny metal panels the company bolted on ([LevelPieces](LevelPieces.md)). Still needs the model and its own sound |
+| Swing hook | Attaches as a rope | Built, not approved |
+| Small enemy | Pulls him to it; it is destroyed and he bounces off, high only if he jumps | Built |
 | Large enemy | Stun, opening it to a zip or finisher | To build |
 
-Proposed: ordinary geometry stays attachable by default, so existing levels keep working and only slick surfaces need marking. The aim reticle should show which result the player will get before firing.
+Proposed: ordinary geometry stays attachable by default, so existing levels keep working and only slick surfaces need marking. The crosshair stays one plain shape. A version that changed color and shape for sticks, enemy and out of reach was tried on 24 December 2026 and dropped by the developer as distracting: players should learn the range instead.
 
 ### Swing hooks
 
-Proposed starting rules: hold the tongue button to stay on the rope; movement input pumps the swing; jump or release lets go and keeps the momentum; the air dash refreshes, as it does after a pull. Test rope length changes only after the basic swing feels good.
+**Built 24 December 2026, not approved.** Try it in `SwingYard.tscn`. Tuned values are in [Movement](Movement.md#tongue-swing).
+
+**Decided 24 December 2026:** a plain swinging move that uses the tongue, like a grapple beam. The tongue is the rope. Feel references from the developer: [2D clip](https://www.youtube.com/shorts/JcBFIsp4LM4) (from 26 s), [3D clip](https://www.youtube.com/shorts/dVfgRBXflRM) (from 8 s).
+
+**First version, keep it this simple:**
+
+1. Aim at a hook overhead and fire. If it hits, the tongue sticks. **No holding the button** (developer).
+2. He swings under it, carrying the speed he came in with. A shot from close by lets the tongue out to 6.5 m, so every swing is a big one (24 December 2026, after the developer found close swings stubby).
+3. **Space (jump) lets go** (developer) and he flies off with the speed he has. The dash and tongue are ready again.
+
+Play that before adding anything. The swing should cross by itself without pumping, and the camera stays level.
+
+**Ideas for later, only if the simple version needs them:** steering the swing, longer or shorter tongue, more things to swing from (beams, crane hooks, buoys, flying robots).
 
 ### Combat
 
@@ -69,20 +81,23 @@ Proposed starting rules for the first test:
 - Small enemy: one or two hits.
 - Large enemy: a hit stuns it for about two seconds. During the stun, shooting it again zips the frog in, and landing on it does damage.
 - Enemies clearly signal an attack before it lands.
-- Stomping hurts weak enemies and bounces the frog up (decided).
+- Stomping hurts weak enemies and bounces the frog up (decided). **Jump as he lands and he goes high; do not, and it is only a short bounce** (developer, 24 December 2026). The same goes for enemies his tongue pulled him to.
 
 The lineup of robots and animals is in [Enemies](Enemies.md).
 
 ### Health and defeat
 
-Decided, not built yet:
+Decided. All built; healing is built to try and not approved:
 
 - The frog has three health. Each hit takes one, and he is then safe for about 1.5 seconds.
-- Falling out of the level costs one health and returns him to the last checkpoint. Today it costs nothing.
+- Falling out of the level costs one health and returns him to the last checkpoint.
 - At zero health he returns to the last checkpoint with full health, and nearby enemies reset. Collected stars are kept.
-- Two ways to heal will be tried: a pickup, and drops from defeated enemies.
+- On screen it is one simple circle in the top right corner, split in three. A hit takes a third away.
+- Two ways to heal are being tried: a pickup, and drops from defeated enemies. Each gives back one third. Both are **built to try, not approved**, and only the big playground has them ([details](BigPlayground.md#healing)).
 
-Proposed: flicker the frog while he is safe, without fast flashing, and show health through the frog as well as on screen, so it reads without color.
+Built: a hit flashes him, then he blinks for exactly as long as he is safe, under three times a second (`HitBlink.cs`). Only the robot that landed the hit shows off about it.
+
+Proposed: show health through the frog as well as on screen.
 
 ### Overworld and level entrances
 
@@ -96,21 +111,21 @@ Decided: the most fun so far, from the greybox tests, is the chain **shoot a sma
 
 Decided: the tongue is also a safety net. A player who misses a jump can save himself with a good shot.
 
-Leading choice, to confirm in greybox: **one tongue shot per time in the air.** A wall kick gives it back, because the frog has pushed off something. This stops spamming and makes each shot matter. The level still controls how forgiving a save is by what it leaves within reach.
-
-Proposed details:
+Decided: **one tongue shot each time he is in the air.** A wall kick gives it back, because the frog has pushed off something. This stops spamming and rewards the shot and the timing of the jump. The level still controls how forgiving a save is by what it leaves within reach.
 
 | Event in the air | Tongue shot |
 | --- | --- |
 | Shot misses, or bounces off a slick wall | Used |
-| Shot pulls the frog to a wall | Used until he kicks off |
-| Wall kick, landing or ledge grab | Given back |
-| Letting go of a swing hook | Given back |
+| Shot pulls the frog to a wall, even if fired from the ground | Used until he kicks off |
+| Wall kick, landing, ledge grab, or being set down on top of something | Given back |
+| Catching a swing hook | Given back |
 | Shot hits an enemy | Given back, so hits can be chained (decided) |
 
-The frog should show whether his shot is ready, on his body as well as on the reticle. Also decide whether a tongue pull should keep refreshing the air dash, as it does today.
+With no shot left, a click gives a small hop of his hat and a dry pop; the crosshair never changes. **Open:** whether his body should show it before he tries. Also decide whether a tongue pull should keep refreshing the air dash, as it does today.
 
 ### Stars and places
+
+Decided: **the small one is a glowing fly and the big one is a squeezebox** whose bellows light up ("coin" and "star" were working names). **Flies are hints, never a line to the end.** They lead players toward the objective, or a secret, without telling them: about three point at the next platform, one marks where to turn or look up, and there are none where the way is plain. He takes one by touch or by snapping it up with his tongue. The squeezebox needs a touch. It hangs shut and dark with flies circling it, they fly in, its bellows light up and open wide, and it stays lit and keeps breathing. **Later:** he pulls out his ugly stick and they play a short jingle together. What flies are worth is **Open**.
 
 Decided: every star is the reward for beating a challenge, and harder sections should feel more rewarding. Challenge types so far: beat an enemy, find a secret, beat a platforming section. More can be added.
 
@@ -134,7 +149,6 @@ Decided: every star is the reward for beating a challenge, and harder sections s
 | Which Newfoundland places come after the wharf. Ideas are in [Zones](Art/Zones.md) | Before the style test |
 | What the level entrances are | Before the style test; a greybox entrance is enough until then |
 | Stars per level, and whether the player leaves after each | Star loop milestone |
-| Whether the gold motes stay, and what they are for | After the star loop is playable |
 | Upgrades and shops | Only if the game feels like it needs them |
 
 ## What remains of the old specification

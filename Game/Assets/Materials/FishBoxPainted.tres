@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://1p2dmr5n5ujd"]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedPicture.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Wharf/FishBox_Hand.png" id="t_picture"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+
+[resource]
+next_pass = ExtResource("ink")
+shader = ExtResource("1")
+shader_parameter/picture = ExtResource("t_picture")

@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/TestCourse.cs" id="level"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="Environment" path="res://Scenes/Levels/WharfStorm.tres" id="sky"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Dory.glb" id="Dory"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Woodpile.glb" id="Woodpile"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Chimney.glb" id="Chimney"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Mattress.glb" id="Mattress"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Crate.glb" id="Crate"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Pallet.glb" id="Pallet"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CableSpool.glb" id="CableSpool"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/LobsterPot.glb" id="LobsterPot"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/RailTrack.glb" id="RailTrack"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/NetTrampoline.glb" id="NetTrampoline"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Tire.glb" id="Tire"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CrackedCrate.glb" id="CrackedCrate"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/CargoPlatform.tscn" id="CargoPlatform"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/BarrelRaft.tscn" id="BarrelRaft"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/RailCart.tscn" id="RailCart"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/PlankSwing.tscn" id="PlankSwing"]
+
+[sub_resource type="StandardMaterial3D" id="Floor"]
+albedo_color = Color(0.36, 0.40, 0.42, 1)
+
+[node name="PropYard" type="Node3D"]
+script = ExtResource("level")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.5, -29)
+use_collision = true
+size = Vector3(60, 1, 80)
+material = SubResource("Floor")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Dory" parent="Props" instance=ExtResource("Dory")]
+position = Vector3(-6, 0, -9)
+
+[node name="Mattress" parent="Props" instance=ExtResource("Mattress")]
+position = Vector3(5, 0, -8)
+
+[node name="Woodpile1" parent="Props" instance=ExtResource("Woodpile")]
+position = Vector3(-9, 0, -20)
+
+[node name="Woodpile2" parent="Props" instance=ExtResource("Woodpile")]
+position = Vector3(-1.5, 0, -20)
+
+[node name="Chimney1" parent="Props" instance=ExtResource("Chimney")]
+position = Vector3(6, 0, -20)
+
+[node name="Chimney2" parent="Props" instance=ExtResource("Chimney")]
+position = Vector3(13, 0, -20)
+
+[node name="Crate" parent="Props" instance=ExtResource("Crate")]
+position = Vector3(-15, 0, -31)
+
+[node name="Pallet" parent="Props" instance=ExtResource("Pallet")]
+position = Vector3(-10, 0, -31)
+
+[node name="CableSpool" parent="Props" instance=ExtResource("CableSpool")]
+position = Vector3(-5, 0, -31)
+
+[node name="LobsterPot" parent="Props" instance=ExtResource("LobsterPot")]
+position = Vector3(0, 0, -31)
+
+[node name="Tire" parent="Props" instance=ExtResource("Tire")]
+position = Vector3(4.5, 0, -31)
+
+[node name="NetTrampoline" parent="Props" instance=ExtResource("NetTrampoline")]
+position = Vector3(10, 0, -31)
+
+[node name="CrackedCrate" parent="Props" instance=ExtResource("CrackedCrate")]
+position = Vector3(15.5, 0, -31)
+
+[node name="Track0" parent="Props" instance=ExtResource("RailTrack")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -42)
+
+[node name="Track1" parent="Props" instance=ExtResource("RailTrack")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -46)
+
+[node name="Track2" parent="Props" instance=ExtResource("RailTrack")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -50)
+
+[node name="Track3" parent="Props" instance=ExtResource("RailTrack")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -54)
+
+[node name="CargoPlatform" parent="Props" instance=ExtResource("CargoPlatform")]
+position = Vector3(-15, 1, -42)
+
+[node name="BarrelRaft" parent="Props" instance=ExtResource("BarrelRaft")]
+position = Vector3(-6, 0, -42)
+
+[node name="RailCart" parent="Props" instance=ExtResource("RailCart")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0.345, -43)
+
+[node name="PlankSwing" parent="Props" instance=ExtResource("PlankSwing")]
+position = Vector3(12, 0.9, -46)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 0.05, 0)
+
+[node name="HUD" type="CanvasLayer" parent="."]

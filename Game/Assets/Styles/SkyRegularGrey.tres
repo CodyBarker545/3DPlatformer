@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LookSky" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Styles/LookSky.cs" id="1"]
+[ext_resource type="Shader" path="res://Scenes/Levels/RegularSky.gdshader" id="2"]
+
+[resource]
+script = ExtResource("1")
+Title = "7  Regular cloudy sky"
+Paint = ExtResource("2")
+Cloudy = 0.95
+Dark = Color(0.4, 0.49, 0.59, 1)
+Middle = Color(0.52, 0.6, 0.67, 1)
+Light = Color(0.52, 0.57, 0.63, 1)
+Crest = Color(0.84, 0.86, 0.87, 1)
+Horizon = Color(0.7, 0.74, 0.78, 1)
+NearSun = Color(1, 0.93, 0.78, 1)
+SunColor = Color(0.95, 0.95, 0.95, 1)
+Shade = Color(0.54, 0.59, 0.74, 1)
+Fog = Color(0.66, 0.71, 0.77, 1)
+WaterDeep = Color(0.05, 0.15, 0.19, 1)
+WaterShallow = Color(0.13, 0.29, 0.31, 1)
+WaterCrest = Color(0.32, 0.57, 0.6, 1)
+WaterFoam = Color(0.93, 0.96, 0.96, 1)
+SunEnergy = 1.25
+ShadeAmount = 1.35
+LampEnergy = 1
+FogAmount = 1.1

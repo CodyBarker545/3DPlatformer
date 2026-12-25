@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cofxtxldcyt3t"]
+
+[ext_resource type="Shader" uid="uid://c7i684inwt6sf" path="res://Assets/Materials/PaintedBoards.gdshader" id="1"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+[ext_resource type="Texture2D" uid="uid://xmfhh6fkrrmc" path="res://Assets/Materials/HandMask.png" id="t0"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("ink")
+shader = ExtResource("1")
+shader_parameter/ink_color = Color(0.07, 0.055, 0.11, 1)
+shader_parameter/shade_tint = Color(0.6, 0.5, 0.74, 1)
+shader_parameter/mask = ExtResource("t0")
+shader_parameter/color_a = Color(0.61, 0.16, 0.13, 1)
+shader_parameter/color_b = Color(0.52, 0.12, 0.12, 1)
+shader_parameter/color_c = Color(0.7, 0.23, 0.17, 1)
+shader_parameter/under = Color(0.5, 0.33, 0.31, 1)
+shader_parameter/under_amount = 1.0
+shader_parameter/metres = 5.0
+shader_parameter/edge_ink = 0.055

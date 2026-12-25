@@ -114,7 +114,7 @@ func run() -> void:
 		check(not player.IsSafeFromHits, "a stomp does not hurt the frog")
 		peaks.append(peak)
 	check(peaks[0] > 1.8, "the stomp bounces the frog up (%.1f m)" % peaks[0])
-	check(peaks[1] > peaks[0] + 0.8, "holding jump bounces higher (%.1f m)" % peaks[1])
+	check(peaks[1] > peaks[0] + 1.8, "holding jump bounces much higher (%.1f m)" % peaks[1])
 
 	# Tongue: in range zips the frog onto him and bounces him off, out of range does nothing.
 	await setup(Vector3(0, 0.05, 6.5))
@@ -125,7 +125,7 @@ func run() -> void:
 	var ready_in_air := false
 	for i in 60:
 		await physics_frame
-		bounced = bounced or (player.velocity.y > 8.0 and player.position.distance_to(stood) > 4.0)
+		bounced = bounced or (player.velocity.y > 5.0 and player.position.distance_to(stood) > 4.0)
 		ready_in_air = ready_in_air or (bounced and not player.is_on_floor() and player.get_node("TongueGrapple").CanFire)
 	check(destroyed == 1 and bounced, "one tongue shot zips the frog to him, destroys him and bounces off")
 	check(not player.IsSafeFromHits, "zipping in never counts as a bump")

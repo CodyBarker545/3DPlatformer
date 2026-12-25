@@ -1,0 +1,539 @@
+[gd_scene format=3 uid="uid://bvk80qlhq45u0"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/SwingHook.tscn" id="hook"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/LanternReward.tscn" id="lantern"]
+[ext_resource type="Script" uid="uid://s28lswed8ann" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
+[ext_resource type="PackedScene" uid="uid://ndw4lrsxea1g" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dqq2cjsyi7epm" path="res://Scripts/Levels/RobotRespawner.cs" id="respawn"]
+[ext_resource type="Script" uid="uid://sacn2xywu8ra" path="res://Scripts/Levels/ReturnPad.cs" id="return"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.28, 0.43, 0.6, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 1
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Goal"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Beacon"]
+emission_enabled = true
+emission = Color(0.9, 0.95, 1, 1)
+
+[sub_resource type="BoxShape3D" id="ReturnTrigger"]
+size = Vector3(1.4, 1, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.33, 0.37, 0.43, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.4, 0.46, 0.42, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Slick"]
+albedo_color = Color(0.8, 0.9, 0.95, 1)
+metallic_specular = 0.9
+roughness = 0.08
+
+[node name="SwingYard" type="Node3D" unique_id=1871238526]
+script = ExtResource("level")
+FallHeight = -2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1608017893]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1763090507]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 110.0
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=1349327581]
+
+[node name="Start" type="Area3D" parent="Checkpoints" unique_id=479207498 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start" unique_id=1453877120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Start" unique_id=1390517749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start" unique_id=495399262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Gap" type="Area3D" parent="Checkpoints" unique_id=596031460 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Gap" unique_id=522647375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Gap" unique_id=1918007087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Gap" unique_id=868628805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Row" type="Area3D" parent="Checkpoints" unique_id=155156167 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -46)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Row" unique_id=421532247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Row" unique_id=131495195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Row" unique_id=200479047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Ledge" type="Area3D" parent="Checkpoints" unique_id=1316349124 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -105)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Ledge" unique_id=695609873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Ledge" unique_id=1582651237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Ledge" unique_id=2004903094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Robot" type="Area3D" parent="Checkpoints" unique_id=1236445882 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -131)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Robot" unique_id=288606524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Robot" unique_id=1534290344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Robot" unique_id=1667854117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Motes" type="Node3D" parent="." unique_id=694688408]
+
+[node name="Star" parent="Motes" unique_id=243984385 instance=ExtResource("lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.85, -166)
+
+[node name="Goal" type="Node3D" parent="." unique_id=1341726968]
+
+[node name="Deck" type="CSGBox3D" parent="Goal" unique_id=1763265404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -166)
+use_collision = true
+size = Vector3(12, 1.2, 12)
+material = SubResource("Goal")
+
+[node name="Beacon" type="CSGBox3D" parent="Goal" unique_id=1295713676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.25, -166)
+size = Vector3(1, 16.5, 1)
+material = SubResource("Beacon")
+
+[node name="Again" type="Area3D" parent="Goal" unique_id=1612379284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 3.5, -161.3)
+collision_layer = 0
+script = ExtResource("return")
+Destination = NodePath("../../Checkpoints/Start/Spawn")
+
+[node name="Trigger" type="CollisionShape3D" parent="Goal/Again" unique_id=1661483797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("ReturnTrigger")
+
+[node name="Pad" type="CSGBox3D" parent="Goal/Again" unique_id=1897989632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+size = Vector3(1.8, 0.06, 1.8)
+material = SubResource("Beacon")
+
+[node name="AgainSign" type="Label3D" parent="Goal" unique_id=486640135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 5.1, -161.3)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "Again"
+font_size = 40
+outline_size = 14
+
+[node name="Decks" type="Node3D" parent="." unique_id=966404747]
+
+[node name="Pit" type="CSGBox3D" parent="Decks" unique_id=1632530127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -85)
+use_collision = true
+size = Vector3(80, 1, 210)
+material = SubResource("Concrete")
+
+[node name="Ground" type="CSGBox3D" parent="Decks" unique_id=1068112791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -9)
+use_collision = true
+size = Vector3(12, 3, 30)
+material = SubResource("Deck")
+
+[node name="Landing" type="CSGBox3D" parent="Decks" unique_id=1314181600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -45)
+use_collision = true
+size = Vector3(12, 3, 14)
+material = SubResource("Deck")
+
+[node name="RowEnd" type="CSGBox3D" parent="Decks" unique_id=2070396675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -104)
+use_collision = true
+size = Vector3(12, 3, 14)
+material = SubResource("Deck")
+
+[node name="High" type="CSGBox3D" parent="Decks" unique_id=1688076559 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -129.5)
+use_collision = true
+size = Vector3(12, 6.5, 15)
+material = SubResource("Slick")
+
+[node name="HighTop" type="CSGBox3D" parent="Decks" unique_id=700346333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.507, -129.5)
+size = Vector3(12, 0.01, 15)
+material = SubResource("Deck")
+
+[node name="HighEdge" type="CSGBox3D" parent="Decks" unique_id=1339223147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.385, -122.065)
+size = Vector3(12, 0.27, 0.17)
+material = SubResource("Gold")
+
+[node name="Hooks" type="Node3D" parent="." unique_id=1684046334]
+
+[node name="One" parent="Hooks" unique_id=1973899505 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -8)
+
+[node name="Two" parent="Hooks" unique_id=240743132 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -29.5)
+
+[node name="Row1" parent="Hooks" unique_id=797877101 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -58)
+
+[node name="Row2" parent="Hooks" unique_id=174235376 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -68)
+
+[node name="Row3" parent="Hooks" unique_id=219059901 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -78)
+
+[node name="Row4" parent="Hooks" unique_id=906125326 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -88)
+
+[node name="Up" parent="Hooks" unique_id=1892158591 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -116.5)
+
+[node name="Last" parent="Hooks" unique_id=776998192 instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, -142.5)
+
+[node name="Beams" type="Node3D" parent="." unique_id=1428530324]
+
+[node name="One" type="CSGBox3D" parent="Beams" unique_id=2134808233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -8)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="OneBar" type="CSGBox3D" parent="Beams" unique_id=42081112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.4, -8)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="OnePostW" type="CSGBox3D" parent="Beams" unique_id=2035532317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.8, -8)
+size = Vector3(0.5, 11.6, 0.5)
+material = SubResource("Concrete")
+
+[node name="OnePostE" type="CSGBox3D" parent="Beams" unique_id=1000414513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.8, -8)
+size = Vector3(0.5, 11.6, 0.5)
+material = SubResource("Concrete")
+
+[node name="Two" type="CSGBox3D" parent="Beams" unique_id=163193518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -29.5)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="TwoBar" type="CSGBox3D" parent="Beams" unique_id=1506520063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.9, -29.5)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="TwoPostW" type="CSGBox3D" parent="Beams" unique_id=1843069493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.05, -29.5)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="TwoPostE" type="CSGBox3D" parent="Beams" unique_id=2109497974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.05, -29.5)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row1" type="CSGBox3D" parent="Beams" unique_id=258704098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -58)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row1Bar" type="CSGBox3D" parent="Beams" unique_id=1739348837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.9, -58)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row1PostW" type="CSGBox3D" parent="Beams" unique_id=1096873479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.05, -58)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row1PostE" type="CSGBox3D" parent="Beams" unique_id=154926172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.05, -58)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row2" type="CSGBox3D" parent="Beams" unique_id=482900100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -68)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row2Bar" type="CSGBox3D" parent="Beams" unique_id=1293150549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.9, -68)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row2PostW" type="CSGBox3D" parent="Beams" unique_id=948625827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.05, -68)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row2PostE" type="CSGBox3D" parent="Beams" unique_id=1896119914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.05, -68)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row3" type="CSGBox3D" parent="Beams" unique_id=1470655483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -78)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row3Bar" type="CSGBox3D" parent="Beams" unique_id=245268853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.9, -78)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row3PostW" type="CSGBox3D" parent="Beams" unique_id=26628749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.05, -78)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row3PostE" type="CSGBox3D" parent="Beams" unique_id=392400911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.05, -78)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row4" type="CSGBox3D" parent="Beams" unique_id=811157357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -88)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row4Bar" type="CSGBox3D" parent="Beams" unique_id=306684766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.9, -88)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Row4PostW" type="CSGBox3D" parent="Beams" unique_id=1381674376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.05, -88)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Row4PostE" type="CSGBox3D" parent="Beams" unique_id=1638054969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.05, -88)
+size = Vector3(0.5, 12.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Up" type="CSGBox3D" parent="Beams" unique_id=1244909517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -116.5)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="UpBar" type="CSGBox3D" parent="Beams" unique_id=1218727882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.9, -116.5)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="UpPostW" type="CSGBox3D" parent="Beams" unique_id=1562590124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.55, -116.5)
+size = Vector3(0.5, 13.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="UpPostE" type="CSGBox3D" parent="Beams" unique_id=1405029550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.55, -116.5)
+size = Vector3(0.5, 13.1, 0.5)
+material = SubResource("Concrete")
+
+[node name="Last" type="CSGBox3D" parent="Beams" unique_id=1229364825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -142.5)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="LastBar" type="CSGBox3D" parent="Beams" unique_id=1098858335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4, -142.5)
+size = Vector3(16, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="LastPostW" type="CSGBox3D" parent="Beams" unique_id=429657449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.8, -142.5)
+size = Vector3(0.5, 15.6, 0.5)
+material = SubResource("Concrete")
+
+[node name="LastPostE" type="CSGBox3D" parent="Beams" unique_id=937010659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.8, -142.5)
+size = Vector3(0.5, 15.6, 0.5)
+material = SubResource("Concrete")
+
+[node name="Signs" type="Node3D" parent="." unique_id=1814034834]
+
+[node name="One" type="Label3D" parent="Signs" unique_id=1994712380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.2, -3)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "Shoot the pink ring. Space lets go."
+font_size = 60
+outline_size = 14
+
+[node name="Two" type="Label3D" parent="Signs" unique_id=581654130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.2, -23)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "Let go on the way up"
+font_size = 60
+outline_size = 14
+
+[node name="Row" type="Label3D" parent="Signs" unique_id=1668458909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.2, -51)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "Let go, look up, shoot the next"
+font_size = 60
+outline_size = 14
+
+[node name="Up" type="Label3D" parent="Signs" unique_id=631223126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.2, -110)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "Higher: let go later"
+font_size = 60
+outline_size = 14
+
+[node name="Robot" type="Label3D" parent="Signs" unique_id=1244111083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5.7, -136)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "Swing, let go, shoot the robot"
+font_size = 60
+outline_size = 14
+
+[node name="Robots" type="Node3D" parent="." unique_id=773826283]
+script = ExtResource("respawn")
+Robot = ExtResource("lookout")
+Delay = 2.0
+
+[node name="Lookout1" parent="Robots" unique_id=2065955577 instance=ExtResource("lookout")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -154)
+
+[node name="Player" parent="." unique_id=2088477060 instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 2)
+
+[node name="SpringArm3D" parent="Player/CameraPivot" parent_id_path=PackedInt32Array(2088477060, 1892844309) index="0" unique_id=1887334176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3" unique_id=139791750]
+transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, 0)
+
+[node name="FrogHero" parent="Player/VisualRoot" index="0"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+
+[node name="MouthAttachment" parent="Player/VisualRoot" index="1"]
+transform = Transform3D(1.2499044, 0.0101373615, -0.011676126, -0.011676127, 1.2375739, -0.17542717, 0.010137361, 0.1755228, 1.2375735, 0.00060562266, 1.0104287, -0.043281555)
+bone_idx = 28
+
+[node name="TongueOrigin" parent="Player/VisualRoot/MouthAttachment" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007, 0.1752, 0.2768)
+
+[node name="JawAttachment" parent="Player/VisualRoot" index="2"]
+transform = Transform3D(-1.2499999, -2.3283349e-09, 2.4025212e-07, 2.271554e-07, -0.40748864, 1.1817162, 7.334165e-08, 1.1817158, 0.40748858, -3.1286618e-09, 1.0625002, 0.018750072)
+bone_idx = 35
+
+[node name="AnimationTree" parent="Player" index="4"]
+parameters/Movement/Falling/Reach/blend_position = 0.0
+parameters/Movement/Falling/Pace/scale = 1.0
+parameters/Movement/Falling/Paddle/blend_amount = 0.0
+parameters/Movement/Falling/Flail/blend_amount = 0.0
+parameters/Movement/JumpRise/blend_position = 0.0
+parameters/Movement/JumpStart/blend_position = 0.0
+parameters/Movement/Locomotion/1/Pace/scale = 1.0
+parameters/LedgeHangStart/seek_request = -1.0
+parameters/WallSlideStart/seek_request = -1.0
+parameters/SlidePose/blend_amount = 0.0
+
+[node name="Ring" parent="Player/HealthHUD" index="0"]
+layout_mode = 3
+
+[node name="Center" parent="Player/TongueAimHUD" index="0"]
+anchors_preset = -1
+
+[node name="Reticle" parent="Player/TongueAimHUD/Center" index="0"]
+layout_mode = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1234801191]
+
+[node name="Help" type="Label" parent="HUD" unique_id=871431612]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_font_sizes/font_size = 18
+text = "SWING YARD  (pink = shoot, gold = land or grab, pale and shiny = the tongue slips, green = moves)
+Aim at a ring and click once: he swings. Space: let go
+WASD: run | Space: jump / wall kick | Click / E: tongue
+Shift: crouch, slide | Tab: air dash | R: checkpoint | Esc: mouse"
+
+[node name="Status" type="Label" parent="HUD" unique_id=1548709641]
+offset_left = 18.0
+offset_top = 122.0
+theme_override_font_sizes/font_size = 18
+text = "Checkpoint: Start | R / falls return here"
+
+[node name="Rewards" type="Label" parent="HUD" unique_id=617178388]
+offset_left = 18.0
+offset_top = 148.0
+theme_override_font_sizes/font_size = 18
+text = "Flies: 0"
+
+[editable path="Player"]

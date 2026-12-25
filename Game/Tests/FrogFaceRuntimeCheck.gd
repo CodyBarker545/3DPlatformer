@@ -96,11 +96,13 @@ func run() -> void:
 	check(lids > 60.0 and not seen.has("Worried"), "an ordinary jump lands with a blink (lids %.0f degrees) and no worry" % lids)
 
 	setup(Vector3(0, 40, 2))
-	await steps(60)
+	await steps(45)
 	check(face.CurrentName == "Worried", "long drop: " + face.CurrentName)
+	await steps(20)
+	check(face.CurrentName == "Panic", "longer drop: " + face.CurrentName)
 
 	var with_faces := await hop_and_shoot(1.0)
-	check(seen.has("Determined") and seen.has("Strain") and seen.has("Gulp"), "run, shot and pull: %s" % seen)
+	check(seen.has("Determined") and seen.has("Whoa") and seen.has("Ouch") and seen.has("Gulp"), "run, shot and pull: %s" % seen)
 	var without := await hop_and_shoot(0.0)
 	var gap := 0.0
 	for i in with_faces.size():

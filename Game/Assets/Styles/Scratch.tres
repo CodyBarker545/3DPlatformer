@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="LookStyle" format=3 uid="uid://8c0lgqi03tkq"]
+
+[ext_resource type="Script" uid="uid://cshbn8phv2uak" path="res://Scripts/Styles/LookStyle.cs" id="1"]
+[ext_resource type="Environment" uid="uid://dqcvirkc7fy3e" path="res://Assets/Styles/ScratchSky.tres" id="2"]
+[ext_resource type="ShaderInclude" uid="uid://cm5hngal383cb" path="res://Assets/Styles/Scratch.gdshaderinc" id="3"]
+[ext_resource type="Shader" uid="uid://df14i7cocwf6f" path="res://Assets/Styles/InkOver.gdshader" id="4"]
+
+[sub_resource type="ShaderMaterial" id="over"]
+shader = ExtResource("4")
+shader_parameter/ink = Color(0.055, 0.03, 0.09, 1)
+shader_parameter/clean = 8.0
+shader_parameter/width = 2.0
+shader_parameter/bite = 0.3
+shader_parameter/black = 0.17
+shader_parameter/levels = 5.0
+shader_parameter/loud = 1.2
+
+[resource]
+script = ExtResource("1")
+Title = "D  Bold ink"
+Sky = ExtResource("2")
+Light = ExtResource("3")
+Over = SubResource("over")
+SunColor = Color(1, 0.86, 0.62, 1)
+SunEnergy = 1.55
+LampReach = 1.1
+ActorBumps = 1.2
+ActorLight = 0.5
+RobotMetal = Color(0.5, 0.66, 0.74, 1)
+QuietFloor = true
+SceneryInk = 2.6
+InkWild = 1.2
+ActorInk = 3.2
+EdgeLight = 0.45
+ShoreLean = 8.0
+ShoreStretch = 1.2
+WaterDeep = Color(0.01, 0.13, 0.2, 1)
+WaterShallow = Color(0.03, 0.36, 0.4, 1)
+WaterCrest = Color(0.22, 0.62, 0.55, 1)
+WaterFoam = Color(1, 0.96, 0.84, 1)

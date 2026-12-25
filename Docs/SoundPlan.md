@@ -4,18 +4,49 @@
 
 ## What is built
 
-Checked by `Game/Tests/AudioRuntimeCheck.gd`; nobody has judged it by ear yet. Gameplay only raises signals; these listeners play the sounds.
+Checked by `Game/Tests/AudioRuntimeCheck.gd` and `SwingSoundCheck.gd` (swinging); nobody has judged it by ear yet. Gameplay only raises signals; these listeners play the sounds.
 
 | Listener (`Game/Scripts/Audio/`) | Lives in | Plays, and when |
 | --- | --- | --- |
 | `FrogSounds` | player scene | Steps when a toe comes down while running; taps for step-dance feet; ugly-stick thump when the stick lands and clack when the beater falls; jump, long jump, flip, wall kick (`Jumped` signal); soft or hard landing (split at 17 m/s); skid, air dash, ledge catch and climb; slide and wall-slide loops; tongue shot, stick, rising pull loop, miss, slip, swallow, zip to an enemy; stomp bounce and hit |
+| `FrogSounds` (`FrogSounds.Swing.cs`) | player scene | Swinging: see [below](#swinging) |
 | `RobotSounds` | each robot scene, 3D | Clocker: notice, a tick per waddle step. Lookout: propeller hum that rises with fright, startle. Stamper: heave, smack, shock wave, clonk on a blocked hit. All three: springs-and-bolts burst |
 | `MoteSound` | mote scene, 3D | Spoon tick, climbing in pitch within 4 s of the last |
 | `LevelSounds` | player scene | Squeeze-box when the checkpoint changes; water and wind loops in scenes named in `AmbienceLevels` (`WharfLevel`) |
 
 - **Files:** `Game/Assets/Audio/Sfx/`, `<name>_<take>.wav` or `<name>_loop.wav`. `python Tools/make_sfx.py` rewrites all of them. To use a recording instead, replace the file and remove that sound from the script.
-- **Mix:** `Game/default_bus_layout.tres` has `Sfx` and `Ambience` under `Master`. Volumes and pitch ranges are exports on each listener; loudness between sounds is set by the peaks in the script. Each one-shot has at most two voices.
-- **Not yet:** music, surfaces (everything is wood), release from a pull, ledge drop, crouch squeak, moving-platform creak, respawn, gulls, star, ducking, volume settings.
+- **Mix:** `Game/default_bus_layout.tres` has `Sfx` and `Ambience` under `Master`. Volumes and pitch ranges are exports on each listener; loudness between sounds is set by the peaks in the script. Each one-shot has at most two voices. `Master` ends in a hard limiter at -0.5 dB.
+- **Not yet:** music, surfaces (everything is wood), release from a pull (the swing has its own release), ledge drop, crouch squeak, moving-platform creak, respawn, gulls, star, ducking, volume settings.
+
+### Swinging
+
+Built 24 December 2026; nobody has listened yet. Levels and pitches are under **Swing** on `FrogSounds`. A recorded run (a hang, then four rings in a chain, then a landing) is `SourceAssets/Audio/swing_demo.wav`.
+
+| Sound | When | Level and pitch |
+| --- | --- | --- |
+| `swing_catch` (wet slap) and `swing_twang` (rubber band, G) | The tongue sticks to a ring | `CatchDb` -3, `TwangDb` -4 |
+| Chain | Each new ring caught without coming down raises the twang: G, A, B, D, E, then G an octave up, where it holds. The same ring again keeps its note. A floor, a ledge or a respawn starts over | Not random |
+| `swing_stretch` loop | While the tongue lets out by more than 0.2 m | `StretchDb` -4; 0.8, rising 0.12 a metre |
+| `swing_whoosh` loop | While he swings; follows his speed | Silent at 2 m/s, `WhooshDb` -8 at 16 m/s; pitch 0.75 to 1.3. After 6 s on one ring, 7 dB quieter |
+| `swing_creak` | Each turn-around past 15 degrees | `CreakDb` -5, softer for small swings and after a long hang |
+| `swing_release` (boing) and `swing_fly` (air) | Space lets go | From 8 to 20 m/s: boing -10 to -5 dB and pitch 1.15 to 0.92; air -21 to -5 dB |
+
+The loops also stop, with no release sound, on a hit, a respawn, a landing or a ring that disappears. `Master` has a hard limiter at -0.5 dB, because a stomp on top of the swing sounds can pass full scale.
+
+### For later: his moves play a tune
+
+**Asked for by the developer, 24 December 2026. Not built.** They like that the hit sound goes up a note with each link in a chain.
+
+1. **One chain for everything.** Wall kicks, tongue grabs, enemy bounces and rings all raise the same note. Today only the rings climb (G, A, B, D, E, G); landing, a ledge or a respawn starts over.
+2. **Then try the notes of "I'se the B'y"** in place of the plain climb: each link plays the next note, so a long chain plays the song.
+
+To work out when building it:
+
+- Give each move its own sound but the same note, so a kick and a grab still sound different.
+- A tune does not always go up, and the climb is what feels good. Try the real melody against a version that moves up a step each time it comes round.
+- The player sets the rhythm, so test whether people recognize it. The first notes matter most, since most chains are short.
+- The band music must share its key.
+- The song is traditional. Play the tune ourselves, never from a recording, and check the [copyright notes](#copyright) for this song before release.
 
 ## Direction
 
@@ -112,7 +143,7 @@ Variations (Var) means separate takes, plus slight random pitch. Priority: **1**
 
 ### Tongue
 
-Flight is very short (12 m at 70 m/s is under 0.2 s), so shot and flight share one sound.
+Flight is very short (8.5 m at 70 m/s is about 0.12 s), so shot and flight share one sound.
 
 | Sound | Moment (code) | Character | Make it free | Var | Pri |
 | --- | --- | --- | --- | --- | --- |
@@ -121,6 +152,7 @@ Flight is very short (12 m at 70 m/s is under 0.2 s), so shot and flight share o
 | Pull | While attached | Creaking stretched rubber, rising pitch | Balloon stretched and rubbed | 1 loop | 1 |
 | Miss | Retracts without attaching | Floppy, descending "fwub" | Loose lips, wet strap flick | 3 | 1 |
 | Return and swallow | Tongue back in the mouth | Tiny slurp and lip smack | Slurp through a straw | 3 | 1 |
+| No shot left | `EmptyCount` rises | Small dry lip pop (`tongue_empty`) | Lip pop | 2 | 1 |
 | Release | Lets go after a pull | Soft unstick | Peel wet fingers off glass | 2 | 2 |
 
 A reset (R or a fall) clears the tongue silently.
@@ -134,12 +166,12 @@ A reset (R or a fall) clears the tongue silently.
 | Moving platform (`ShuttlePlatform`) | Yes | Rope and timber creak loop, knock at the dock | 1 loop, 3 knocks | 2 |
 | Checkpoint | Yes | Bright accordion two-note; play only when it changes | 1 | 2 |
 | Respawn and return pad | Yes | Quick squeeze-box "wheeze-pop" | 2 | 2 |
-| Mote pickup (placeholder; motes are **Open**) | Yes | Spoon tick, rising in a chain | 3 | 2 |
+| Fly pickup | Yes | Spoon tick, rising in a chain | 3 | 2 |
 | Star | No | Short full-band flourish, music dips | 1 | 2 |
 | Hurt, low health, heal | No | Squawk-ribbit; comic, never painful | 4, 1, 2 | 2 |
 | Enemy hit, stun, defeat, attack warning | No | Ugly-stick clonk; dizzy jew's harp; pop; a distinct call per enemy | 3 each | 2 |
 | Tongue bounce off slick wall | No | Squeaky "boing-skid", unmistakable | 3 | 1 when built |
-| Swing hook attach and creak | No | Rope clink and rhythmic creak | 3 and 1 loop | 1 when built |
+| Swing ring catch, swing and release | Yes, [above](#swinging) | Wet slap, rubber twang, whoosh, boing | 3 to 4 | 1 |
 | Wharf ambience, gulls, water | No scenery yet | Cheerful harbour | 1 bed, 6 gulls | 3 |
 
 ## Building it in Godot 4.7

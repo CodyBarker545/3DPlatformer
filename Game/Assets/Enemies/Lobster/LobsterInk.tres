@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Ink.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/pixels = 2.4
+shader_parameter/thinnest = 0.008
+shader_parameter/thickest = 0.11

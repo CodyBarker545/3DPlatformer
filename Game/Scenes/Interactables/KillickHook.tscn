@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/SwingHook.cs" id="hook"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/Killick.glb" id="model"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/HookRope.glb" id="rope"]
+
+[sub_resource type="SphereShape3D" id="Target"]
+radius = 0.5
+
+[node name="KillickHook" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("hook")
+
+[node name="Target" type="CollisionShape3D" parent="."]
+shape = SubResource("Target")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Rope" parent="." instance=ExtResource("rope")]
+transform = Transform3D(1, 0, 0, 0, 0.820, 0, 0, 0, 1, 0, 0.62, 0)

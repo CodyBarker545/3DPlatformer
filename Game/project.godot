@@ -19,6 +19,11 @@ run/main_scene="uid://svqt8mbklnom"
 config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameWindow="*res://Scripts/Debug/GameWindow.cs"
+FrameRate="*res://Scripts/Debug/FrameRate.cs"
+
 [display]
 
 window/stretch/mode="canvas_items"

@@ -21,6 +21,10 @@ Energetic, rowdy and fun: a Newfoundland kitchen party. Fiddle, button accordion
 4. Leave space. A short drop in the music makes the next big moment hit harder.
 5. Anything important that is heard is also shown on screen.
 
+## Later
+
+- **His moves play a tune:** every chained move raises one shared note, and a long chain could play "I'se the B'y". Developer's idea, 24 December 2026; [details](SoundPlan.md#for-later-his-moves-play-a-tune).
+
 ## Build notes
 
 - Buses: Master, with Music, Effects, Ambience and Interface under it. Music and Effects get separate volume settings.
@@ -33,6 +37,6 @@ Energetic, rowdy and fun: a Newfoundland kitchen party. Fiddle, button accordion
 
 Record your own first: mouth sounds, rubber bands and wet cloth suit this frog. Edit in Audacity, and use LMMS for music. For libraries, prefer CC0 (public domain) sounds. Licenses on Freesound differ per file, so check each one and avoid anything marked non-commercial. Log every file in [AssetCredits](AssetCredits.md) when you add it.
 
-## First list, for milestone 7
+## First list (most effects are now built, see the sound plan)
 
-Tongue shoot, attach, bounce and hit; jump; landing on two surfaces; footsteps on two surfaces; wall kick; air dash; swing creak; mote; star; one enemy; one ambience loop; one zone theme.
+Tongue shoot, attach, bounce and hit; jump; landing on two surfaces; footsteps on two surfaces; wall kick; air dash; swing creak; fly; squeezebox; one enemy; one ambience loop; one zone theme.

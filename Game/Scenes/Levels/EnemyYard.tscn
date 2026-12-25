@@ -340,5 +340,5 @@ rotation = Vector3(0, 3.1415927, 0)
 offset_left = 18.0
 offset_top = 14.0
 theme_override_font_sizes/font_size = 18
-text = "ENEMY YARD  Stomp them or shoot them. The tongue starts at 7 m here; change it with F1.
+text = "ENEMY YARD  Stomp them or shoot them. The tongue starts at 8.5 m here; change it with F1.
 Click / E: tongue | Space: jump (hold on a stomp to bounce higher) | Tab: air dash | R: restart | Esc: mouse"

@@ -17,15 +17,15 @@ Copy this for each zone. One weather per zone, so each is easy to remember.
 
 | Line | Wharf (proposed) |
 | --- | --- |
-| Weather | Rain just gone, wind still up |
-| Time and light | Low sun from one side, under dark cloud |
+| Weather | Clear blue sky ([picked 23 December](../Decisions.md#23-december-2026-regular-sky-regular-water-crooked-wharf)) |
+| Time and light | Bright sun from one side |
 | Shadow color | Violet slate |
 | Main color | Deep teal |
 | Light color | Warm apricot |
 | Fog | Pale sea mist that hides the far shore |
 | Moving in the wind | Rope ends, a net, laundry, gulls |
 | Landmark | A red fishing shed with a big wooden cod on the roof |
-| Sound | Leave until milestone 7 |
+| Sound | Wind and water built; music waits |
 
 Two zones shouldn't share both a weather and a main color. Shadow, main and light colors must stay clear of gameplay pink and gold.
 

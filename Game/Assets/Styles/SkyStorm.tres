@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LookSky" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Styles/LookSky.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Title = "1  Green storm"
+Dark = Color(0.29, 0.4, 0.38, 1)
+Middle = Color(0.4, 0.52, 0.48, 1)
+Light = Color(0.53, 0.63, 0.58, 1)
+Crest = Color(0.77, 0.81, 0.74, 1)
+Horizon = Color(0.55, 0.56, 0.67, 1)
+NearSun = Color(1, 0.72, 0.42, 1)
+SunColor = Color(1, 0.86, 0.66, 1)
+SunEnergy = 1.6
+Shade = Color(0.5, 0.42, 0.85, 1)
+ShadeAmount = 1.0
+LampEnergy = 1.0
+Fog = Color(0.47, 0.48, 0.6, 1)
+FogAmount = 1.0
+WaterDeep = Color(0.05, 0.2, 0.23, 1)
+WaterShallow = Color(0.12, 0.39, 0.36, 1)
+WaterCrest = Color(0.32, 0.57, 0.48, 1)
+WaterFoam = Color(0.88, 0.92, 0.86, 1)

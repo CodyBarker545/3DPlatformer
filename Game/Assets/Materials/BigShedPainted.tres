@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://br2uk35a7teqc"]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedModel.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Wharf/BigShed_BigShed_Color.png" id="t_parts"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/HandMask.png" id="t_mask"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Wharf/BigShed_Shade.png" id="t_shade"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+
+[resource]
+next_pass = ExtResource("ink")
+shader = ExtResource("1")
+shader_parameter/parts = ExtResource("t_parts")
+shader_parameter/mask = ExtResource("t_mask")
+shader_parameter/shade = ExtResource("t_shade")
+shader_parameter/keys = PackedColorArray(0.675, 0.282, 0.282, 1, 0.800, 0.745, 0.643, 1, 0.384, 0.329, 0.259, 1, 0.227, 0.180, 0.149, 1, 0.384, 0.486, 0.580, 1, 0.478, 0.282, 0.196, 1)
+shader_parameter/paints = PackedColorArray(0.557, 0.165, 0.141, 1, 0.847, 0.792, 0.675, 1, 0.416, 0.345, 0.345, 1, 0.259, 0.212, 0.251, 1, 0.408, 0.525, 0.565, 1, 0.620, 0.345, 0.227, 1)
+shader_parameter/under = Color(0.588, 0.463, 0.408, 1)
+shader_parameter/metres = 5.0
+shader_parameter/roof_above = 18.0
+shader_parameter/under_amount = 0.4
+shader_parameter/groove_at = 0.012
+shader_parameter/keep = 0.7
+shader_parameter/worn_amount = 0.12

@@ -1,0 +1,682 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/LobsterBoss.cs" id="boss"]
+[ext_resource type="Script" path="res://Scripts/Enemies/LobsterWeakSpot.cs" id="spot"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/ShockWave.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/LobsterPotPlatform.tscn" id="pot"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/LooseClaw.tscn" id="claw"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
+
+[sub_resource type="StandardMaterial3D" id="Shell"]
+albedo_color = Color(0.78, 0.81, 0.85, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="ShellDark"]
+albedo_color = Color(0.6, 0.64, 0.7, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Pink"]
+albedo_color = Color(1, 0.3, 0.6, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.2, 0.5, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.72, 0.5, 0.28, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Slat"]
+albedo_color = Color(0.45, 0.3, 0.17, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="PotBox"]
+size = Vector3(2.1, 1.3, 2.1)
+
+[sub_resource type="BoxMesh" id="PotSlat"]
+size = Vector3(2.2, 0.2, 2.2)
+
+[sub_resource type="BoxMesh" id="Palm"]
+size = Vector3(2.9, 1.3, 2.2)
+
+[sub_resource type="BoxMesh" id="Pincer"]
+size = Vector3(1.25, 1.1, 2.6)
+
+[sub_resource type="BoxMesh" id="ClawTooth"]
+size = Vector3(0.5, 0.7, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="White"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Follow"]
+albedo_color = Color(1, 0.75, 0.1, 0.75)
+roughness = 0.7
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Set"]
+albedo_color = Color(1, 0.12, 0.08, 0.6)
+roughness = 0.7
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+
+[sub_resource type="SphereMesh" id="Eye"]
+radius = 0.55
+height = 1.1
+
+[sub_resource type="BoxMesh" id="Carapace"]
+size = Vector3(4, 3.2, 5.6)
+
+[sub_resource type="BoxMesh" id="Plate"]
+size = Vector3(4.3, 0.5, 1.4)
+
+[sub_resource type="BoxMesh" id="Head"]
+size = Vector3(3, 2.6, 1.6)
+
+[sub_resource type="BoxMesh" id="Mouth"]
+size = Vector3(2, 1.1, 0.2)
+
+[sub_resource type="BoxMesh" id="Tooth"]
+size = Vector3(0.35, 0.4, 0.25)
+
+[sub_resource type="BoxMesh" id="Feeler"]
+size = Vector3(0.16, 3, 0.16)
+
+[sub_resource type="BoxMesh" id="Hip"]
+size = Vector3(2, 0.8, 0.8)
+
+[sub_resource type="BoxMesh" id="Leg"]
+size = Vector3(0.9, 3.2, 0.9)
+
+[sub_resource type="BoxMesh" id="LegsCore"]
+size = Vector3(2.4, 2.6, 4)
+
+[sub_resource type="StandardMaterial3D" id="Orange"]
+albedo_color = Color(1, 0.55, 0.1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="StackBig"]
+top_radius = 0.9
+bottom_radius = 0.9
+height = 4.4
+
+[sub_resource type="CylinderMesh" id="StackSmall"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 2.6
+
+[sub_resource type="CylinderMesh" id="Clock"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.15
+
+[sub_resource type="BoxMesh" id="Tail0"]
+size = Vector3(3.6, 2, 2.3)
+
+[sub_resource type="BoxMesh" id="Tail1"]
+size = Vector3(3.2, 1.7, 2.3)
+
+[sub_resource type="BoxMesh" id="Tail2"]
+size = Vector3(2.7, 1.4, 2.2)
+
+[sub_resource type="BoxMesh" id="Tail3"]
+size = Vector3(2.2, 1.1, 1.6)
+
+[sub_resource type="BoxMesh" id="Fan"]
+size = Vector3(1.7, 0.3, 3)
+
+[sub_resource type="BoxMesh" id="Bone"]
+size = Vector3(1.1, 1.1, 1)
+
+[sub_resource type="BoxShape3D" id="CarapaceShape"]
+size = Vector3(4, 3.2, 5.6)
+
+[sub_resource type="BoxShape3D" id="HeadShape"]
+size = Vector3(3, 2.6, 1.6)
+
+[sub_resource type="BoxShape3D" id="LegsShape"]
+size = Vector3(2.4, 2.6, 4)
+
+[sub_resource type="BoxShape3D" id="BoneShape"]
+size = Vector3(1.1, 1.1, 1)
+
+[sub_resource type="BoxShape3D" id="ClawShape"]
+size = Vector3(2.9, 1.3, 4.5)
+
+[sub_resource type="SphereShape3D" id="JointShape"]
+radius = 1.0
+
+[sub_resource type="SphereMesh" id="JointMesh"]
+radius = 1.05
+height = 2.1
+
+[sub_resource type="TorusMesh" id="RingMesh"]
+inner_radius = 0.9
+outer_radius = 1.0
+
+[sub_resource type="CylinderMesh" id="FillMesh"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.02
+
+[node name="LobsterBoss" type="Node3D"]
+script = ExtResource("boss")
+Wave = ExtResource("wave")
+Pot = ExtResource("pot")
+PotRobot = ExtResource("clocker")
+Claw = ExtResource("claw")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Shell" type="AnimatableBody3D" parent="Body" groups=["tongue_slick"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Body/Shell"]
+position = Vector3(0, 4.6, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("CarapaceShape")
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Shell"]
+position = Vector3(0, 4.9, 3.1)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("HeadShape")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body/Shell"]
+position = Vector3(0, 1.8, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("LegsShape")
+
+[node name="Carapace" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 4.6, 0)
+material_override = SubResource("Shell")
+mesh = SubResource("Carapace")
+
+[node name="Belly" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.8, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("LegsCore")
+
+[node name="Plate0" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 6.1, -1.9)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Plate")
+
+[node name="Plate1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 6.1, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Plate")
+
+[node name="Plate2" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 6.1, 1.9)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Plate")
+
+[node name="Head" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 4.9, 3.1)
+material_override = SubResource("Shell")
+mesh = SubResource("Head")
+
+[node name="Mouth" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 4.4, 3.85)
+material_override = SubResource("Dark")
+mesh = SubResource("Mouth")
+
+[node name="Eye" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.7, 5.6, 3.8)
+material_override = SubResource("Orange")
+mesh = SubResource("Eye")
+
+[node name="Tooth0" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.6, 4.75, 3.95)
+material_override = SubResource("White")
+mesh = SubResource("Tooth")
+
+[node name="Tooth1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 4.75, 3.95)
+material_override = SubResource("White")
+mesh = SubResource("Tooth")
+
+[node name="Tooth2" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.6, 4.75, 3.95)
+material_override = SubResource("White")
+mesh = SubResource("Tooth")
+
+[node name="StackBig" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 8.8, -0.8)
+material_override = SubResource("Shell")
+mesh = SubResource("StackBig")
+
+[node name="StackSmall" type="MeshInstance3D" parent="Body"]
+position = Vector3(-1.3, 7.4, -1.6)
+material_override = SubResource("ShellDark")
+mesh = SubResource("StackSmall")
+
+[node name="Clock" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 9.4, 0.12)
+rotation = Vector3(1.5708, 0, 0)
+material_override = SubResource("White")
+mesh = SubResource("Clock")
+
+[node name="FeelerL" type="MeshInstance3D" parent="Body"]
+position = Vector3(-1.1, 7.4, 3.2)
+rotation = Vector3(0.2, 0, 0.35)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Feeler")
+
+[node name="HipL0" type="MeshInstance3D" parent="Body"]
+position = Vector3(-2.5, 3.1, 1.8)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Hip")
+
+[node name="LegL0" type="MeshInstance3D" parent="Body"]
+position = Vector3(-3.4, 1.6, 1.8)
+material_override = SubResource("Shell")
+mesh = SubResource("Leg")
+
+[node name="HipL1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-2.5, 3.1, -0.2)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Hip")
+
+[node name="LegL1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-3.4, 1.6, -0.2)
+material_override = SubResource("Shell")
+mesh = SubResource("Leg")
+
+[node name="HipL2" type="MeshInstance3D" parent="Body"]
+position = Vector3(-2.5, 3.1, -2.2)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Hip")
+
+[node name="LegL2" type="MeshInstance3D" parent="Body"]
+position = Vector3(-3.4, 1.6, -2.2)
+material_override = SubResource("Shell")
+mesh = SubResource("Leg")
+
+[node name="FeelerR" type="MeshInstance3D" parent="Body"]
+position = Vector3(1.1, 7.4, 3.2)
+rotation = Vector3(0.2, 0, -0.35)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Feeler")
+
+[node name="HipR0" type="MeshInstance3D" parent="Body"]
+position = Vector3(2.5, 3.1, 1.8)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Hip")
+
+[node name="LegR0" type="MeshInstance3D" parent="Body"]
+position = Vector3(3.4, 1.6, 1.8)
+material_override = SubResource("Shell")
+mesh = SubResource("Leg")
+
+[node name="HipR1" type="MeshInstance3D" parent="Body"]
+position = Vector3(2.5, 3.1, -0.2)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Hip")
+
+[node name="LegR1" type="MeshInstance3D" parent="Body"]
+position = Vector3(3.4, 1.6, -0.2)
+material_override = SubResource("Shell")
+mesh = SubResource("Leg")
+
+[node name="HipR2" type="MeshInstance3D" parent="Body"]
+position = Vector3(2.5, 3.1, -2.2)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Hip")
+
+[node name="LegR2" type="MeshInstance3D" parent="Body"]
+position = Vector3(3.4, 1.6, -2.2)
+material_override = SubResource("Shell")
+mesh = SubResource("Leg")
+
+[node name="Tail" type="Node3D" parent="Body"]
+position = Vector3(0, 4.2, -2.6)
+
+[node name="Piece" type="MeshInstance3D" parent="Body/Tail"]
+position = Vector3(0, 0, -1.1)
+material_override = SubResource("Shell")
+mesh = SubResource("Tail0")
+
+[node name="Tail" type="Node3D" parent="Body/Tail"]
+position = Vector3(0, 0, -2.2)
+
+[node name="Piece" type="MeshInstance3D" parent="Body/Tail/Tail"]
+position = Vector3(0, 0, -1.1)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Tail1")
+
+[node name="Tail" type="Node3D" parent="Body/Tail/Tail"]
+position = Vector3(0, 0, -2.2)
+
+[node name="Piece" type="MeshInstance3D" parent="Body/Tail/Tail/Tail"]
+position = Vector3(0, 0, -1.05)
+material_override = SubResource("Shell")
+mesh = SubResource("Tail2")
+
+[node name="Tail" type="Node3D" parent="Body/Tail/Tail/Tail"]
+position = Vector3(0, 0, -2.1)
+
+[node name="Piece" type="MeshInstance3D" parent="Body/Tail/Tail/Tail/Tail"]
+position = Vector3(0, 0, -0.75)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Tail3")
+
+[node name="Fan0" type="MeshInstance3D" parent="Body/Tail/Tail/Tail/Tail"]
+position = Vector3(-1.6, 0, -2.6)
+rotation = Vector3(0, 0.5, 0)
+material_override = SubResource("Shell")
+mesh = SubResource("Fan")
+
+[node name="Fan1" type="MeshInstance3D" parent="Body/Tail/Tail/Tail/Tail"]
+position = Vector3(0.0, 0, -2.6)
+rotation = Vector3(0, 0.0, 0)
+material_override = SubResource("Shell")
+mesh = SubResource("Fan")
+
+[node name="Fan2" type="MeshInstance3D" parent="Body/Tail/Tail/Tail/Tail"]
+position = Vector3(1.6, 0, -2.6)
+rotation = Vector3(0, -0.5, 0)
+material_override = SubResource("Shell")
+mesh = SubResource("Fan")
+
+[node name="ArmLeft" type="Node3D" parent="."]
+
+[node name="Upper" type="AnimatableBody3D" parent="ArmLeft" groups=["tongue_slick"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="ArmLeft/Upper"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("BoneShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="ArmLeft/Upper"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Bone")
+
+[node name="Fore" type="AnimatableBody3D" parent="ArmLeft" groups=["tongue_slick"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="ArmLeft/Fore"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("BoneShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="ArmLeft/Fore"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Bone")
+
+[node name="Claw" type="AnimatableBody3D" parent="ArmLeft" groups=["tongue_slick"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="ArmLeft/Claw"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("ClawShape")
+
+[node name="Palm" type="MeshInstance3D" parent="ArmLeft/Claw"]
+position = Vector3(0, 0, 0.9)
+material_override = SubResource("Shell")
+mesh = SubResource("Palm")
+
+[node name="PincerA" type="MeshInstance3D" parent="ArmLeft/Claw"]
+position = Vector3(-0.85, 0, -1.2)
+rotation = Vector3(0, -0.12, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Pincer")
+
+[node name="PincerB" type="MeshInstance3D" parent="ArmLeft/Claw"]
+position = Vector3(0.85, 0, -1.2)
+rotation = Vector3(0, 0.12, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Pincer")
+
+[node name="Tooth0" type="MeshInstance3D" parent="ArmLeft/Claw"]
+position = Vector3(-0.2, 0, -1.0)
+material_override = SubResource("Shell")
+mesh = SubResource("ClawTooth")
+
+[node name="Tooth1" type="MeshInstance3D" parent="ArmLeft/Claw"]
+position = Vector3(0.2, 0, -1.6)
+material_override = SubResource("Shell")
+mesh = SubResource("ClawTooth")
+
+[node name="Tooth2" type="MeshInstance3D" parent="ArmLeft/Claw"]
+position = Vector3(-0.15, 0, -2.1)
+material_override = SubResource("Shell")
+mesh = SubResource("ClawTooth")
+
+[node name="ArmRight" type="Node3D" parent="."]
+
+[node name="Upper" type="AnimatableBody3D" parent="ArmRight" groups=["tongue_slick"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="ArmRight/Upper"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("BoneShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="ArmRight/Upper"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Bone")
+
+[node name="Fore" type="AnimatableBody3D" parent="ArmRight" groups=["tongue_slick"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="ArmRight/Fore"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("BoneShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="ArmRight/Fore"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Bone")
+
+[node name="Claw" type="AnimatableBody3D" parent="ArmRight" groups=["tongue_slick"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="ArmRight/Claw"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("ClawShape")
+
+[node name="Palm" type="MeshInstance3D" parent="ArmRight/Claw"]
+position = Vector3(0, 0, 0.9)
+material_override = SubResource("Shell")
+mesh = SubResource("Palm")
+
+[node name="PincerA" type="MeshInstance3D" parent="ArmRight/Claw"]
+position = Vector3(-0.85, 0, -1.2)
+rotation = Vector3(0, -0.12, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Pincer")
+
+[node name="PincerB" type="MeshInstance3D" parent="ArmRight/Claw"]
+position = Vector3(0.85, 0, -1.2)
+rotation = Vector3(0, 0.12, 0)
+material_override = SubResource("ShellDark")
+mesh = SubResource("Pincer")
+
+[node name="Tooth0" type="MeshInstance3D" parent="ArmRight/Claw"]
+position = Vector3(-0.2, 0, -1.0)
+material_override = SubResource("Shell")
+mesh = SubResource("ClawTooth")
+
+[node name="Tooth1" type="MeshInstance3D" parent="ArmRight/Claw"]
+position = Vector3(0.2, 0, -1.6)
+material_override = SubResource("Shell")
+mesh = SubResource("ClawTooth")
+
+[node name="Tooth2" type="MeshInstance3D" parent="ArmRight/Claw"]
+position = Vector3(-0.15, 0, -2.1)
+material_override = SubResource("Shell")
+mesh = SubResource("ClawTooth")
+
+[node name="Joint" type="StaticBody3D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("spot")
+
+[node name="Shape" type="CollisionShape3D" parent="Joint"]
+shape = SubResource("JointShape")
+disabled = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Joint"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Pink")
+mesh = SubResource("JointMesh")
+
+[node name="SlamMark" type="Node3D" parent="."]
+visible = false
+
+[node name="Ring" type="MeshInstance3D" parent="SlamMark"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("RingMesh")
+cast_shadow = 0
+
+[node name="Fill" type="MeshInstance3D" parent="SlamMark"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("FillMesh")
+cast_shadow = 0
+
+[node name="Mark1" type="Node3D" parent="."]
+visible = false
+
+[node name="Ring" type="MeshInstance3D" parent="Mark1"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("RingMesh")
+cast_shadow = 0
+
+[node name="Fill" type="MeshInstance3D" parent="Mark1"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("FillMesh")
+cast_shadow = 0
+
+[node name="FlyingPot1" type="Node3D" parent="."]
+visible = false
+
+[node name="Box" type="MeshInstance3D" parent="FlyingPot1"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Wood")
+mesh = SubResource("PotBox")
+
+[node name="SlatTop" type="MeshInstance3D" parent="FlyingPot1"]
+position = Vector3(0, 0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+
+[node name="SlatLow" type="MeshInstance3D" parent="FlyingPot1"]
+position = Vector3(0, -0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+
+[node name="Mark2" type="Node3D" parent="."]
+visible = false
+
+[node name="Ring" type="MeshInstance3D" parent="Mark2"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("RingMesh")
+cast_shadow = 0
+
+[node name="Fill" type="MeshInstance3D" parent="Mark2"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("FillMesh")
+cast_shadow = 0
+
+[node name="FlyingPot2" type="Node3D" parent="."]
+visible = false
+
+[node name="Box" type="MeshInstance3D" parent="FlyingPot2"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Wood")
+mesh = SubResource("PotBox")
+
+[node name="SlatTop" type="MeshInstance3D" parent="FlyingPot2"]
+position = Vector3(0, 0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+
+[node name="SlatLow" type="MeshInstance3D" parent="FlyingPot2"]
+position = Vector3(0, -0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+
+[node name="Mark3" type="Node3D" parent="."]
+visible = false
+
+[node name="Ring" type="MeshInstance3D" parent="Mark3"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("RingMesh")
+cast_shadow = 0
+
+[node name="Fill" type="MeshInstance3D" parent="Mark3"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Follow")
+mesh = SubResource("FillMesh")
+cast_shadow = 0
+
+[node name="FlyingPot3" type="Node3D" parent="."]
+visible = false
+
+[node name="Box" type="MeshInstance3D" parent="FlyingPot3"]
+position = Vector3(0, 0, 0)
+material_override = SubResource("Wood")
+mesh = SubResource("PotBox")
+
+[node name="SlatTop" type="MeshInstance3D" parent="FlyingPot3"]
+position = Vector3(0, 0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+
+[node name="SlatLow" type="MeshInstance3D" parent="FlyingPot3"]
+position = Vector3(0, -0.6, 0)
+material_override = SubResource("Slat")
+mesh = SubResource("PotSlat")
+
+[node name="SweepMark" type="MeshInstance3D" parent="."]
+visible = false
+material_override = SubResource("Set")
+cast_shadow = 0
+
+[node name="Label" type="Label3D" parent="."]
+position = Vector3(0, 9, 0)
+pixel_size = 0.018
+billboard = 1
+font_size = 80
+outline_size = 24
+
+[node name="Litter" type="Node3D" parent="."]

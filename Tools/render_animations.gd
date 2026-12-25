@@ -2,7 +2,7 @@ extends SceneTree
 ## Renders every frog clip to image strips for Tools/build_animation_viewer.py. Needs a window.
 const OUT := "../Temp/FrogAnimations"
 const LIBRARIES := {"turnaround": "TurnaroundAnimations", "air_dash": "AirDashAnimations", "idle": "RunIdleAnimations",
-	"action": "ActionAnimations", "ground": "GroundAnimations"}
+	"action": "ActionAnimations", "ground": "GroundAnimations", "swing": "SwingAnimations"}
 const CELL := Vector2i(220, 260)
 const FPS := 15.0
 

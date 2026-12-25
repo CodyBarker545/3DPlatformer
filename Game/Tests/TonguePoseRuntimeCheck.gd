@@ -140,13 +140,125 @@ func shot_and_pull_shape() -> void:
 	while not tongue.IsAttached:
 		await frames()
 	await frames(8)
-	# He faces -Z here, so trailing feet have a larger Z than the head.
-	var head := joint("Head")
+	# He faces -Z here and digs his heels in, so his feet are ahead of his hips and his back leans away from the wall.
+	var hips := joint("Hips")
+	check(joint("Neck").z - hips.z > 0.05, "he leans back from where he is going (%.2f m)" % (joint("Neck").z - hips.z))
 	for side in ["Left", "Right"]:
 		var foot := joint(side + "Foot")
-		check(foot.z - head.z > 0.4 and foot.y < head.y, "%s foot trails behind the head (%.2f m)" % [side, foot.z - head.z])
+		check(hips.z - foot.z > 0.15 and foot.y < joint("Head").y, "%s heel is out in front of his hips (%.2f m)" % [side, hips.z - foot.z])
 	var mouth: Node3D = player.get_node("VisualRoot/JawAttachment/TongueRoot")
 	check(tongue.get_node("TongueView").DrawnRoot.distance_to(mouth.global_position) < 0.03, "the drawn tongue still starts at the mouth")
+
+# Pull after pull into a wall: he fights each one another way, in every direction, with sane joints, and the same every run.
+func fights_the_pull() -> void:
+	var takes := []
+	for take in 2:
+		setup(Vector3(0, 6, 3), 20.0, 1.0)
+		await frames(3)
+		var ways := {}
+		var track := []
+		var pop := 0.0
+		var popped := ""
+		var knee := 180.0
+		var frantic := 999.0
+		var flat := 0.0
+		for shot in 9:
+			var aim: Vector3 = [Vector3(0, 7, -7), Vector3(4, 9, -7), Vector3(-5, 4, -7), Vector3(1, 11, -7), Vector3(3, 0, -4)][shot % 5]
+			place(Vector3(0, 6, 3))
+			await frames(4)
+			fire(aim)
+			var last := {}
+			var pulled := 0
+			var moved := 0.0
+			for frame in 100:
+				await frames()
+				if tongue.IsAttached:
+					pulled += 1
+					ways[pose.PullName] = true
+				flat = maxf(flat, pose.Squash)
+				for side in ["Left", "Right"]:
+					var hip := joint(side + "UpLeg")
+					var bend := joint(side + "Leg")
+					var foot := joint(side + "Foot")
+					knee = minf(knee, 180.0 - rad_to_deg((bend - hip).angle_to(foot - bend)))
+				for bone in skeleton.get_bone_count():
+					if not skeleton.get_bone_name(bone).begins_with("mixamorig"):
+						continue
+					var now := skeleton.get_bone_pose_rotation(bone).normalized()
+					# The yank itself is meant to snap.
+					if last.has(bone) and (pulled == 0 or pulled > 4):
+						var step := rad_to_deg(now.angle_to(last[bone]))
+						if step > pop:
+							pop = step
+							popped = "%s, shot %d, tick %d of the pull, %s" % [skeleton.get_bone_name(bone), shot, pulled, pose.PullName]
+					if last.has(bone) and pulled > 0 and pulled <= 10 and skeleton.get_bone_name(bone).ends_with("Leg"):
+						moved += rad_to_deg(now.angle_to(last[bone]))
+					last[bone] = now
+				track.append(skeleton.get_bone_pose_rotation(skeleton.find_bone("mixamorig_LeftArm")))
+				track.append(skeleton.get_bone_pose_rotation(skeleton.find_bone("mixamorig_RightLeg")))
+			frantic = minf(frantic, moved)
+			check(pose.PullWeight == 0.0 and settled(), "pull %d: nothing of it is left afterwards" % shot)
+		takes.append(track)
+		if take > 0:
+			continue
+		check(ways.size() == 3, "he fights in three ways (%s)" % [ways.keys()])
+		check(pop < 60.0, "no joint jumps in one tick (%.0f degrees, %s)" % [pop, popped])
+		check(knee > 25.0, "knees fold no tighter than %.0f degrees" % knee)
+		check(frantic > 500.0, "his legs are frantic within the first ten ticks (%.0f degrees altogether)" % frantic)
+		check(flat > 0.3 and flat < 0.9, "the wall flattens him for a moment (%.2f)" % flat)
+	var same := true
+	for i in takes[0].size():
+		same = same and takes[0][i].is_equal_approx(takes[1][i])
+	check(same, "the same pulls look the same twice")
+
+func place(at: Vector3) -> void:
+	player.global_position = at
+	player.velocity = Vector3.ZERO
+	tongue.Recharge()
+
+func settled() -> bool:
+	for bone in skeleton.get_bone_count():
+		if not skeleton.get_bone_pose_scale(bone).is_equal_approx(Vector3.ONE):
+			return false
+	return pose.Squash == 0.0 and model.transform.is_equal_approx(Transform3D(Basis.from_scale(Vector3.ONE * 1.25), Vector3.ZERO))
+
+func cut_short() -> void:
+	for how in ["the wall vanishes", "a hit", "a respawn"]:
+		setup(Vector3(0, 6, 3), 20.0, 1.0)
+		await frames(3)
+		fire(Vector3(0, 7, -7))
+		while not tongue.IsAttached:
+			await frames()
+		await frames(8)
+		check(pose.PullWeight == 1.0 and not settled(), "%s: he is in the middle of a pull" % how)
+		match how:
+			"the wall vanishes": world.get_child(1).free()
+			"a hit": player.KnockBack(Vector3(3, 6, 6))
+			"a respawn": player.ResetTongueGrapple()
+		if how != "a respawn":
+			await frames(30)
+		check(pose.PullWeight == 0.0 and settled(), "%s: nothing of it is left" % how)
+
+# Dragged along the floor, the lowest part of him skids on it: not through it, not above it.
+func skids() -> void:
+	setup(Vector3(0, 0.05, 3), 20.0, 1.0)
+	await frames(12)
+	fire(Vector3(0, 0.45, -7))
+	var ticks := 0
+	var low := INF
+	var high := -INF
+	for frame in 60:
+		await frames()
+		if not tongue.IsAttached or not player.is_on_floor() or pose.PullWeight < 1.0:
+			continue
+		ticks += 1
+		var least := INF
+		for label in ["LeftFoot", "RightFoot", "LeftToe_End", "RightToe_End"]:
+			least = minf(least, joint(label).y)
+		least = minf(least, joint("Hips").y - 0.15)
+		low = minf(low, least)
+		high = maxf(high, least)
+	check(ticks > 5 and low > 0.03 and high < 0.07, "dragged over the floor, he skids on it (%d ticks, %.2f to %.2f m)" % [ticks, low, high])
 
 func wall_and_ledge() -> void:
 	setup(Vector3(0, 6, -6.3), 20.0, 1.0)
@@ -205,6 +317,9 @@ func run() -> void:
 	root.add_child(observer)
 	await same_results()
 	await shot_and_pull_shape()
+	await fights_the_pull()
+	await cut_short()
+	await skids()
 	await wall_and_ledge()
 	print("TONGUE POSE RUNTIME CHECK ", "PASSED" if failures == 0 else "FAILED")
 	quit(0 if failures == 0 else 1)

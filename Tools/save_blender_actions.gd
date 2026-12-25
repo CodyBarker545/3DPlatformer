@@ -35,8 +35,8 @@ func build() -> void:
 		push_error("Conversion does not match the model. Nothing saved.")
 		quit(1)
 		return
-	if data.get("ground", false):
-		quit(ResourceSaver.save(library, "res://Assets/Characters/Frog/GroundAnimations.tres"))
+	if data.library != "":
+		quit(ResourceSaver.save(library, "res://Assets/Characters/Frog/%s.tres" % data.library))
 		return
 	var faces := AnimationLibrary.new()
 	for face in data.faces:

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/BarrelRaft.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="Deck"]
+size = Vector3(4.4, 1.27, 3.4)
+
+[node name="BarrelRaft" type="AnimatableBody3D"]
+script = ExtResource("1")
+Travel = Vector3(0, 0, -9)
+OneWaySeconds = 5.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.635, 0)
+shape = SubResource("Deck")
+
+[node name="Model" parent="." instance=ExtResource("2")]

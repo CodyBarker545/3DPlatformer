@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://72obfs6r1hdd"]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedPlank.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/WharfBoards.png" id="t_boards"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+
+[resource]
+next_pass = ExtResource("ink")
+shader = ExtResource("1")
+shader_parameter/boards = ExtResource("t_boards")
+shader_parameter/wet = 0.0
+shader_parameter/calm = 0.05
+shader_parameter/fade_from = 900.0
+shader_parameter/fade_to = 1000.0

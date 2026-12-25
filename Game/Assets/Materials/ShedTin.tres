@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/PaintedBoards.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/TinMask.png" id="t0"]
+[ext_resource type="Material" path="res://Assets/Materials/InkScenery.tres" id="ink"]
+
+[resource]
+next_pass = ExtResource("ink")
+shader = ExtResource("1")
+shader_parameter/mask = ExtResource("t0")
+shader_parameter/color_a = Color(0.43, 0.54, 0.55, 1)
+shader_parameter/color_b = Color(0.54, 0.35, 0.28, 1)
+shader_parameter/color_c = Color(0.52, 0.60, 0.62, 1)
+shader_parameter/under = Color(0.66, 0.36, 0.22, 1)
+shader_parameter/metres = 5.0
+shader_parameter/under_amount = 0.65
+shader_parameter/edge_ink = 0.05

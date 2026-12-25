@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/SwingHook.cs" id="hook"]
+
+[sub_resource type="SphereShape3D" id="Target"]
+radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Pink"]
+albedo_color = Color(0.95, 0.27, 0.58, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.55, 0.06, 0.24, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.13, 0.15, 0.19, 1)
+roughness = 0.82
+
+[sub_resource type="TorusMesh" id="Ring"]
+material = SubResource("Pink")
+inner_radius = 0.24
+outer_radius = 0.46
+
+[sub_resource type="SphereMesh" id="Knob"]
+material = SubResource("Pink")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="Stem"]
+material = SubResource("Iron")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.9
+
+[node name="SwingHook" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("hook")
+
+[node name="Target" type="CollisionShape3D" parent="."]
+shape = SubResource("Target")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("Ring")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+mesh = SubResource("Knob")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("Stem")

@@ -28,6 +28,7 @@ public partial class LookoutView : Node3D
     public override void _Ready()
     {
         _lookout = GetParent<Lookout>();
+        Ink.Outline(this);
         _head = GetNode<Node3D>("Head");
         _lid = _head.GetNode<Node3D>("Model/Lid");
         _eye = _head.GetNode<Node3D>("Model/Eye");

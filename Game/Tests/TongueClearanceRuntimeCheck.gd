@@ -2,6 +2,7 @@ extends SceneTree
 ## The drawn tongue must leave through the mouth: past the lips it may not pass through the head, body or hat.
 
 const PLAYER := preload("res://Scenes/Player/PlayerController.tscn")
+const HOOK := preload("res://Scenes/Interactables/SwingHook.tscn")
 const HANG := 5 # Value of GameplayState while hanging.
 const LIPS := 2 # Bone between the lips. Everything before it is inside the mouth.
 const PITCHES := [-80, -50, -20, 0, 30, 60, 85]
@@ -22,6 +23,7 @@ var world: Node3D
 var player: CharacterBody3D
 var skeleton: Skeleton3D
 var solids := {}
+var hat_faces := PackedVector3Array() # The hat bends, so its solid is made again each tick.
 var failures := 0
 
 func _initialize() -> void:
@@ -40,7 +42,8 @@ func floor_box() -> void:
 	body.position.y = -0.5
 	world.add_child(body)
 
-## One solid shape for each bone in SOLID, made of the triangles that mostly follow it.
+## One solid shape for each bone in SOLID, made of the triangles that mostly follow it. The hat is its own, because it
+## flips back on its hinge. Keys are [bone, mesh].
 func build_solids() -> void:
 	solids.clear()
 	skeleton = player.get_node("VisualRoot/FrogHero/SmartRigArmature/Skeleton3D")
@@ -70,28 +73,37 @@ func build_solids() -> void:
 				var solid: String = SOLID.get(owner_name, "")
 				if solid == "" or owners[index[corner + 1]] != owner_name or owners[index[corner + 2]] != owner_name:
 					continue
-				if not faces.has(solid):
-					faces[solid] = PackedVector3Array()
+				var key := [skeleton.find_bone(solid), mesh if mesh.name == "NewfieHat" else null]
+				if not faces.has(key):
+					faces[key] = PackedVector3Array()
 				for step in 3:
-					faces[solid].append(points[index[corner + step]])
-	for solid in faces:
+					faces[key].append(points[index[corner + step]])
+	for key in faces:
 		var shape := TriangleMesh.new()
-		shape.create_from_faces(faces[solid])
-		solids[skeleton.find_bone(solid)] = shape
+		shape.create_from_faces(faces[key])
+		solids[key] = shape
+		if key[1]:
+			hat_faces = faces[key]
 
 ## How many pieces of the drawn tongue pass through the frog, along its middle and both edges.
 func buried(tongue: Skeleton3D) -> int:
 	var hits := 0
-	for bone in solids:
-		var moved := skeleton.global_transform * skeleton.get_bone_global_pose(bone) * skeleton.get_bone_global_rest(bone).affine_inverse()
+	for key in solids:
+		var bone: int = key[0]
+		var flipped: Transform3D = key[1].transform if key[1] else Transform3D.IDENTITY
+		var moved := skeleton.global_transform * flipped * skeleton.get_bone_global_pose(bone) * skeleton.get_bone_global_rest(bone).affine_inverse()
 		var inside: Transform3D = moved.affine_inverse() * tongue.global_transform
+		var solid: TriangleMesh = solids[key]
+		if key[1]:
+			solid = TriangleMesh.new()
+			solid.create_from_faces(player.get_node("TongueBodyPose").BendHatPoints(hat_faces))
 		for edge in [-0.035, 0.0, 0.035]:
 			for link in range(LIPS, 12):
 				var a := tongue.get_bone_global_pose(link)
 				var b := tongue.get_bone_global_pose(link + 1)
 				var from: Vector3 = inside * (a.origin + a.basis.x.normalized() * edge)
 				var to: Vector3 = inside * (b.origin + b.basis.x.normalized() * edge)
-				hits += int(not solids[bone].intersect_segment(from, to).is_empty())
+				hits += int(not solid.intersect_segment(from, to).is_empty())
 	return hits
 
 func sweep(label: String, start: Vector3, running: bool) -> void:
@@ -182,6 +194,98 @@ func ledge() -> void:
 				hits += int(buried(tongue) > 0)
 		check(hits == 0 and slip < 0.06, "ledge, aim %s: clipped on %d ticks, hand moved %.3f m" % [aim, hits, slip])
 
+## Swinging, from every height he can catch a hook at, for two crosses, then letting go.
+func swing() -> void:
+	player.free()
+	player = PLAYER.instantiate()
+	world.add_child(player)
+	build_solids()
+	var grapple := player.get_node("TongueGrapple")
+	var view := grapple.get_node("TongueView")
+	var tongue: Skeleton3D = view.find_children("*", "Skeleton3D", true, false)[0]
+	for speed in [0.0, 10.0, 19.0]:
+		var ring: Node3D = HOOK.instantiate()
+		ring.position = Vector3(0, 67, -5)
+		world.add_child(ring)
+		player.ResetTongueGrapple()
+		player.global_position = Vector3(0, 60, 0)
+		player.FaceDirection(Vector3.FORWARD, 1.0)
+		player.velocity = Vector3(0, 0, -speed)
+		await observer.stepped
+		grapple.Fire(ring.global_position, Vector3(0, 0.6, -0.8))
+		var ticks := 0
+		var bad := []
+		for frame in 150:
+			await observer.stepped
+			if view.TongueVisible:
+				ticks += 1
+				if buried(tongue) > 0:
+					bad.append("%d at %.0f" % [frame, player.SwingAhead])
+		check(player.IsSwinging and bad.is_empty(), "swinging from %.0f m/s: tongue clear on %d of %d ticks. Clips: %s" % [speed, ticks - bad.size(), ticks, bad])
+		ring.queue_free()
+		await observer.stepped
+
+## Closest his legs and arms come to the tongue, in metres. His hands may hold it, so they do not count.
+func limbs_apart(tongue: Skeleton3D) -> Array:
+	var least := [INF, ""]
+	for side in ["Left", "Right"]:
+		for part in [["UpLeg", "Leg"], ["Leg", "Foot"], ["Foot", "Toe_End"], ["Arm", "ForeArm"]]:
+			var ends := []
+			for name in part:
+				ends.append(skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("mixamorig_" + side + name)).origin))
+			for link in range(LIPS, 12):
+				var from := tongue.to_global(tongue.get_bone_global_pose(link).origin)
+				var to := tongue.to_global(tongue.get_bone_global_pose(link + 1).origin)
+				var near := Geometry3D.get_closest_points_between_segments(ends[0], ends[1], from, to)
+				if near[0].distance_to(near[1]) < least[0]:
+					least = [near[0].distance_to(near[1]), side + part[0]]
+	return least
+
+## Hauled at walls in every direction, three times each so he fights it all three ways.
+func pulls() -> void:
+	player.free()
+	player = PLAYER.instantiate()
+	world.add_child(player)
+	build_solids()
+	var grapple := player.get_node("TongueGrapple")
+	grapple.Range = 12.0 # Longer than in play, so there is more of each pull to look at.
+	var view := grapple.get_node("TongueView")
+	var tongue: Skeleton3D = view.find_children("*", "Skeleton3D", true, false)[0]
+	for aim in [Vector3(0, 0, -1), Vector3(0, 0.8, -1), Vector3(0, 1, -0.15), Vector3(0, -0.7, -1), Vector3(0, -1, -0.6), Vector3(1, 0.2, -0.2), Vector3(-0.6, 0.4, 1)]:
+		var way: Vector3 = aim.normalized()
+		var wall := StaticBody3D.new()
+		var shape := CollisionShape3D.new()
+		shape.shape = SphereShape3D.new()
+		shape.shape.radius = 3.0
+		wall.add_child(shape)
+		wall.position = Vector3(0, 61, 0) + way * 13.0
+		world.add_child(wall)
+		var ticks := 0
+		var bad := []
+		var least := [INF, ""]
+		for shot in 3:
+			player.global_position = Vector3(0, 60, 0)
+			player.velocity = Vector3.ZERO
+			player.FaceDirection(Vector3.FORWARD, 1.0)
+			grapple.Recharge()
+			await observer.stepped
+			grapple.Fire(wall.position, way)
+			for frame in 70:
+				await observer.stepped
+				if not grapple.IsAttached or not view.TongueVisible or grapple.PullRemaining < 1.0:
+					continue
+				ticks += 1
+				if buried(tongue) > 0:
+					bad.append("%s, tick %d" % [player.get_node("TongueBodyPose").PullName, frame])
+				var near := limbs_apart(tongue)
+				if near[0] < least[0]:
+					least = near + [player.get_node("TongueBodyPose").PullName, frame]
+			while not grapple.CanFire:
+				await observer.stepped
+		check(ticks > 30 and bad.is_empty(), "pulled along %s: tongue clear on %d of %d ticks. Clips: %s" % [aim, ticks - bad.size(), ticks, bad])
+		check(least[0] > 0.06, "pulled along %s: arms and legs stay off the tongue %s" % [aim, least])
+		wall.free()
+
 func run() -> void:
 	observer = PhysicsObserver.new()
 	observer.process_physics_priority = 100
@@ -196,5 +300,7 @@ func run() -> void:
 	await sweep("falling", Vector3(0, 60, 0), false)
 	await sweep("running", Vector3(0, 0.05, 0), true)
 	await ledge()
+	await swing()
+	await pulls()
 	print("TONGUE CLEARANCE RUNTIME CHECK ", "PASSED" if failures == 0 else "FAILED")
 	quit(0 if failures == 0 else 1)

@@ -6,7 +6,9 @@ public sealed class FaceChoice
 {
     public enum Face
     {
-        Neutral, LookAround, Yawn, Sleepy, BigGrin, Determined, Wheee, Worried, Blink, Surprised, Strain, Gulp
+        Neutral, LookAround, Yawn, Sleepy, BigGrin, Determined, Wheee, Worried, Blink, Surprised, Strain, Gulp, Ouch, Dizzy, Whoa,
+        /// <summary>The wide-eyed middle of Surprised, held for as long as he keeps falling.</summary>
+        Panic
     }
 
     /// <param name="Shooting">Tongue on its way out.</param>
@@ -15,9 +17,18 @@ public sealed class FaceChoice
     /// <param name="Resting">Standing still with no input.</param>
     /// <param name="Dancing">The idle flourish is playing.</param>
     /// <param name="LongJump">In the air from a long jump.</param>
+    /// <param name="Panicking">Has fallen a very long way.</param>
+    /// <param name="Swinging">Hanging from a hook. Counts before Pulling.</param>
+    /// <param name="Beat">What he is doing about hanging there. Null when he hangs calm, and enjoys it.</param>
+    /// <param name="Tugging">Hauling back on his own tongue in a pull.</param>
+    /// <param name="Fighting">Struggling against a pull.</param>
+    /// <param name="Squashed">Flat against the wall he was pulled into.</param>
+    /// <param name="Leaping">Flying off a hook he let go of.</param>
     public readonly record struct Situation(PlayerController.PlayerAnimationState Body,
         bool Shooting, bool Pulling, bool TongueHome, bool OnLedge, bool WallSliding,
-        bool Resting, bool Dancing, bool LongJump);
+        bool Resting, bool Dancing, bool LongJump, bool Panicking = false,
+        bool Swinging = false, bool Leaping = false,
+        SwingStruggle.Beat? Beat = null, bool Fighting = false, bool Tugging = false, bool Squashed = false);
 
     /// <param name="LongDrop">Seconds of falling before he worries.</param>
     /// <param name="SleepyDelay">Seconds of rest before he yawns and dozes. Zero turns it off.</param>
@@ -48,7 +59,7 @@ public sealed class FaceChoice
     public void Advance(in Situation now, float delta, in Settings settings)
     {
         bool falling = now.Body == PlayerController.PlayerAnimationState.Falling
-            && !now.OnLedge && !now.WallSliding && !now.Pulling;
+            && !now.OnLedge && !now.WallSliding && !now.Pulling && !now.Swinging;
         _fallen = falling ? _fallen + delta : 0f;
         _rested = now.Resting ? _rested + delta : 0f;
         _reactionLeft -= delta;
@@ -66,7 +77,7 @@ public sealed class FaceChoice
         }
         _body = now.Body;
 
-        _pulled |= now.Pulling;
+        _pulled |= now.Pulling && !now.Swinging;
         if (_pulled && now.TongueHome)
         {
             _pulled = false;
@@ -85,17 +96,30 @@ public sealed class FaceChoice
 
         if (now.Shooting || now.Pulling)
             _reactionLeft = 0f;
-        Show(_reactionLeft > 0f ? _reaction : Steady(now, settings), delta);
+        Show(now.Squashed ? Face.Ouch : _reactionLeft > 0f ? _reaction : Steady(now, settings), delta);
     }
 
     private Face Steady(in Situation now, in Settings settings)
     {
+        if (now.Swinging)
+            return now.Beat switch
+            {
+                null => Face.Wheee,
+                SwingStruggle.Beat.Kick => Face.Whoa,
+                SwingStruggle.Beat.Look => Face.Gulp,
+                SwingStruggle.Beat.Limp => Face.Dizzy,
+                _ => Face.Strain
+            };
+        if (now.Pulling && now.Fighting && !now.OnLedge)
+            return now.Tugging ? Face.Strain : Face.Whoa;
         if (now.Pulling || now.OnLedge)
             return Face.Strain;
         if (now.Shooting)
             return Face.Determined;
         if (now.WallSliding)
             return Face.Worried;
+        if (now.Leaping && !now.Panicking && _fallen < settings.LongDrop)
+            return Face.BigGrin;
         switch (now.Body)
         {
             case PlayerController.PlayerAnimationState.Flourish:
@@ -104,7 +128,7 @@ public sealed class FaceChoice
             case PlayerController.PlayerAnimationState.SideSomersault:
                 return Face.Wheee;
             case PlayerController.PlayerAnimationState.Falling:
-                return _fallen >= settings.LongDrop ? Face.Worried : now.LongJump ? Face.BigGrin : Face.Neutral;
+                return now.Panicking ? Face.Panic : _fallen >= settings.LongDrop ? Face.Worried : now.LongJump ? Face.BigGrin : Face.Neutral;
             case PlayerController.PlayerAnimationState.Landing:
                 return Face.Neutral;
             case PlayerController.PlayerAnimationState.Locomotion when now.Resting:
@@ -138,7 +162,7 @@ public sealed class FaceChoice
         Time += delta;
         if (Time < to)
             return;
-        bool once = face is Face.Blink or Face.Surprised or Face.Gulp or Face.Yawn;
+        bool once = face is Face.Blink or Face.Surprised or Face.Gulp or Face.Yawn or Face.Ouch;
         Time = once || to <= from ? to : from + (Time - from) % (to - from);
     }
 
@@ -155,8 +179,12 @@ public sealed class FaceChoice
             Face.Worried => (0, 22),
             Face.Blink => (0, 8),
             Face.Surprised => (5, 36),
+            Face.Panic => (9, 21),
             Face.Strain => (0, 24),
             Face.Gulp => (0, 30),
+            Face.Ouch => (2, 14),
+            Face.Dizzy => (0, 40),
+            Face.Whoa => (0, 12),
             _ => (0, 0)
         };
         return (from * Frame, to * Frame);

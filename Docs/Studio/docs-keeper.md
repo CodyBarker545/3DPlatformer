@@ -21,4 +21,4 @@ Write in short, plain sentences. Record what was tested, not what should work.
 
 Add one dated line when something would have changed how you worked. Keep the 15 most useful.
 
-- None yet.
+- 2026-12-23: After a look or tuning decision, search every doc for the old value (sky, ink, gold, tongue length); one decision left stale lines in six pages.

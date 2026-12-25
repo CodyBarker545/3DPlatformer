@@ -34,7 +34,19 @@ public class FaceChoiceTests
         var choice = new FaceChoice();
         Assert.Equal(Face.Neutral, Run(choice, Running with { Body = Body.Falling }, 0.5f));
         Assert.Equal(Face.Worried, Run(choice, Running with { Body = Body.Falling }, 0.2f));
+        Assert.Equal(Face.Panic, Run(choice, Running with { Body = Body.Falling, Panicking = true }, 2f));
         Assert.Equal(Face.BigGrin, Run(new FaceChoice(), Running with { Body = Body.Falling, LongJump = true }, 0.3f));
+    }
+
+    [Fact]
+    public void EnjoysTheSwingAndTheLeapWithoutAGulp()
+    {
+        var choice = new FaceChoice();
+        Situation swinging = Running with { Body = Body.Falling, Swinging = true, TongueHome = false };
+        Assert.Equal(Face.Wheee, Run(choice, swinging, 2f));
+        Situation leaping = Running with { Body = Body.Falling, Leaping = true };
+        Assert.Equal(Face.BigGrin, Run(choice, leaping, 0.1f));
+        Assert.Equal(Face.Panic, Run(choice, leaping with { Panicking = true }, 2f));
     }
 
     [Fact]
@@ -104,5 +116,28 @@ public class FaceChoiceTests
             Assert.Equal(face, choice.Current);
             Assert.InRange(choice.Time, from, to);
         }
+    }
+
+    [Theory]
+    [InlineData(SwingStruggle.Beat.Kick, Face.Whoa)]
+    [InlineData(SwingStruggle.Beat.Grab, Face.Strain)]
+    [InlineData(SwingStruggle.Beat.GrabLeft, Face.Strain)]
+    [InlineData(SwingStruggle.Beat.GrabRight, Face.Strain)]
+    [InlineData(SwingStruggle.Beat.Look, Face.Gulp)]
+    [InlineData(SwingStruggle.Beat.Limp, Face.Dizzy)]
+    public void HisFaceFollowsTheFightOnAHook(SwingStruggle.Beat beat, Face expected)
+    {
+        Situation hanging = Running with { Body = Body.Falling, Swinging = true, TongueHome = false, Beat = beat };
+        Assert.Equal(expected, Run(new FaceChoice(), hanging, 1f));
+    }
+
+    [Fact]
+    public void APullIsWhoaThenOuch()
+    {
+        var choice = new FaceChoice();
+        Situation pulled = Running with { Body = Body.Falling, Pulling = true, Fighting = true, TongueHome = false };
+        Assert.Equal(Face.Whoa, Run(choice, pulled, 0.2f));
+        Assert.Equal(Face.Strain, Run(choice, pulled with { Tugging = true }, 0.2f));
+        Assert.Equal(Face.Ouch, Run(choice, Running with { WallSliding = true, Squashed = true }, 0.05f));
     }
 }

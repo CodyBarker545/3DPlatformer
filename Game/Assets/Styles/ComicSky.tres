@@ -1,0 +1,38 @@
+[gd_resource type="Environment" format=3 uid="uid://ca6ctl70v1gci"]
+
+[ext_resource type="Shader" uid="uid://bero4nmc1hii3" path="res://Scenes/Levels/StormSky.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="SkyLook"]
+shader = ExtResource("1")
+shader_parameter/dark = Color(0.12, 0.19, 0.22, 1)
+shader_parameter/middle = Color(0.25, 0.38, 0.38, 1)
+shader_parameter/light = Color(0.6, 0.69, 0.58, 1)
+shader_parameter/cream = Color(0.95, 0.92, 0.78, 1)
+shader_parameter/far = Color(0.5, 0.52, 0.62, 1)
+shader_parameter/warm = Color(0.98, 0.72, 0.3, 1)
+shader_parameter/drift = 0.006
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyLook")
+process_mode = 1
+radiance_size = 1
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.4, 0.34, 0.75, 1)
+ambient_light_sky_contribution = 0.3
+ambient_light_energy = 0.22
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.2
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.45, 0.46, 0.58, 1)
+fog_density = 0.0014
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_brightness = 0.98
+adjustment_contrast = 1.05
+adjustment_saturation = 1.12

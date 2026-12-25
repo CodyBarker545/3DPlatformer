@@ -4,22 +4,24 @@
 
 These rules apply to every AI tool working here. Keep this file under 100 lines: it loads into every session. Detail belongs in the linked docs.
 
-**Tone:** the dark, inked, stormy look is a visual style only. The game is a fun, energetic platformer, not a scary or creepy one. Do not add horror, scares or dread to gameplay, story, enemies or sound. One decided exception: eerie-looking robots and the story twist in `Docs/Enemies.md`.
+**Tone:** a bright, painted, crooked world and a fun, energetic platformer, not a dark, scary or creepy one. Do not add horror, scares or dread to gameplay, story, enemies or sound. Two decided exceptions: eerie-looking but cute robots with the story twist in `Docs/Enemies.md`, and the eerie lobster boss in `Docs/BossLobster.md`.
 
 ## Read only what the task needs
 
 | Task | Read |
 | --- | --- |
 | Rules, mechanics, collectibles | `Docs/GameDesign.md` |
-| Enemies | `Docs/Enemies.md`, then "Combat" in `Docs/GameDesign.md` |
+| Enemies | `Docs/Enemies.md` (boss: `Docs/BossLobster.md`), then "Combat" in `Docs/GameDesign.md` |
 | Code | `Docs/Technology.md`, then the mechanic's own doc such as `Docs/Movement.md` |
-| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelResearch.md` (how players move), `Docs/Playground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md`, `Docs/WharfLevel.md` |
+| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelResearch.md` (how players move), `Docs/Playground.md`, `Docs/BigPlayground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md`, `Docs/ChallengeCourses.md`, `Docs/RetroChallenges.md`, `Docs/WharfLevel.md` |
 | Planning, handing out work, switching tools | `Docs/Studio/orchestrator.md`, `Docs/Handoff.md` |
 | Models, textures, light, zones | `Docs/ArtDirection.md`, then the one page in `Docs/Art/` it points to |
+| Choosing or testing the art style | `Docs/ArtPlan.md`, `Docs/Studio/art-director.md` |
 | Character models | `Docs/Studio/modeler.md`, `Docs/FrogHero.md` |
 | Character animation | `Docs/Studio/animator.md`, `Docs/FrogHero.md` |
 | Particles, shake, impact feedback | `Docs/Effects.md` |
 | Audio | `Docs/SoundDirection.md` |
+| Assets still needed | `Docs/AssetList.md` |
 | What to do next | `Docs/Roadmap.md` |
 
 Each role has a playbook in `Docs/Studio/`. When working in a role, read its playbook first. The main session is the orchestrator; read its playbook for anything bigger than a small fix.

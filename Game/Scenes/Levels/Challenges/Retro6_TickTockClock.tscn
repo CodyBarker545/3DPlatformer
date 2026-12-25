@@ -1,0 +1,842 @@
+[gd_scene format=3 uid="uid://c7c7brveu586m"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/LanternReward.tscn" id="lantern"]
+[ext_resource type="Script" uid="uid://s28lswed8ann" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+[ext_resource type="PackedScene" uid="uid://ndw4lrsxea1g" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="Script" uid="uid://sacn2xywu8ra" path="res://Scripts/Levels/ReturnPad.cs" id="return"]
+[ext_resource type="Script" uid="uid://0rfi3rqw7l0e" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="Script" uid="uid://coiso8leqpi5f" path="res://Scripts/Levels/TurningPlatform.cs" id="turning"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.28, 0.43, 0.6, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 1
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Slick"]
+albedo_color = Color(0.8, 0.9, 0.95, 1)
+metallic_specular = 0.9
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Beacon"]
+emission_enabled = true
+emission = Color(0.9, 0.95, 1, 1)
+
+[sub_resource type="BoxShape3D" id="ReturnTrigger"]
+size = Vector3(1.4, 1, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Void"]
+albedo_color = Color(0.07, 0.09, 0.16, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.33, 0.37, 0.43, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.36, 0.34, 0.42, 1)
+roughness = 0.82
+
+[sub_resource type="BoxShape3D" id="B1HandShape"]
+size = Vector3(17, 0.6, 2.4)
+
+[sub_resource type="BoxMesh" id="B1HandMesh"]
+material = SubResource("Slick")
+size = Vector3(17, 0.6, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="Moving"]
+albedo_color = Color(0.5, 0.78, 0.2, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="B1HandMoving23"]
+material = SubResource("Moving")
+size = Vector3(16.7, 0.63, 2.1)
+
+[sub_resource type="BoxMesh" id="B1HandMoving26"]
+material = SubResource("Moving")
+size = Vector3(2.1, 0.63, 16.7)
+
+[sub_resource type="BoxShape3D" id="B1BobShape"]
+size = Vector3(3.2, 0.8, 3.2)
+
+[sub_resource type="BoxMesh" id="B1BobMesh"]
+material = SubResource("Slick")
+size = Vector3(3.2, 0.8, 3.2)
+
+[sub_resource type="BoxMesh" id="B1BobMoving32"]
+material = SubResource("Moving")
+size = Vector3(2.9, 0.83, 2.9)
+
+[sub_resource type="BoxMesh" id="Rod"]
+material = SubResource("Gold")
+size = Vector3(0.2, 7, 0.2)
+
+[sub_resource type="BoxShape3D" id="B1Flip1Shape"]
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B1Flip1Mesh"]
+material = SubResource("Slick")
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B1Flip1Moving40"]
+material = SubResource("Moving")
+size = Vector3(2.9, 0.43, 2.9)
+
+[sub_resource type="BoxShape3D" id="B1Flip2Shape"]
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B1Flip2Mesh"]
+material = SubResource("Slick")
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B1Flip2Moving44"]
+material = SubResource("Moving")
+size = Vector3(2.9, 0.43, 2.9)
+
+[sub_resource type="BoxShape3D" id="B2WeightShape"]
+size = Vector3(1, 3.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B2WeightMesh"]
+material = SubResource("Moving")
+size = Vector3(1, 3.4, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="BoxMesh" id="B2WeightTongue55"]
+material = SubResource("Tongue")
+size = Vector3(0.16, 3, 2.8)
+
+[sub_resource type="BoxShape3D" id="B2HandShape"]
+size = Vector3(15, 0.6, 2.4)
+
+[sub_resource type="BoxMesh" id="B2HandMesh"]
+material = SubResource("Slick")
+size = Vector3(15, 0.6, 2.4)
+
+[sub_resource type="BoxMesh" id="B2HandMoving61"]
+material = SubResource("Moving")
+size = Vector3(14.7, 0.63, 2.1)
+
+[sub_resource type="BoxMesh" id="B2HandMoving64"]
+material = SubResource("Moving")
+size = Vector3(2.1, 0.63, 14.7)
+
+[sub_resource type="BoxShape3D" id="B2Flip1Shape"]
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B2Flip1Mesh"]
+material = SubResource("Slick")
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B2Flip1Moving70"]
+material = SubResource("Moving")
+size = Vector3(2.9, 0.43, 2.9)
+
+[sub_resource type="BoxShape3D" id="B2Flip2Shape"]
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B2Flip2Mesh"]
+material = SubResource("Slick")
+size = Vector3(3.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B2Flip2Moving74"]
+material = SubResource("Moving")
+size = Vector3(2.9, 0.43, 2.9)
+
+[sub_resource type="BoxShape3D" id="B3WeightShape"]
+size = Vector3(1, 3.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B3WeightMesh"]
+material = SubResource("Moving")
+size = Vector3(1, 3.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B3WeightTongue85"]
+material = SubResource("Tongue")
+size = Vector3(0.16, 3, 2.8)
+
+[sub_resource type="BoxShape3D" id="B3DrawerShape"]
+size = Vector3(5, 0.6, 5)
+
+[sub_resource type="BoxMesh" id="B3DrawerMesh"]
+material = SubResource("Slick")
+size = Vector3(5, 0.6, 5)
+
+[sub_resource type="BoxMesh" id="B3DrawerMoving89"]
+material = SubResource("Moving")
+size = Vector3(5.02, 0.24, 5.02)
+
+[sub_resource type="BoxShape3D" id="B3BobShape"]
+size = Vector3(3.2, 0.8, 3.2)
+
+[sub_resource type="BoxMesh" id="B3BobMesh"]
+material = SubResource("Slick")
+size = Vector3(3.2, 0.8, 3.2)
+
+[sub_resource type="BoxMesh" id="B3BobMoving95"]
+material = SubResource("Moving")
+size = Vector3(2.9, 0.83, 2.9)
+
+[sub_resource type="BoxShape3D" id="B4WeightShape"]
+size = Vector3(1, 3.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B4WeightMesh"]
+material = SubResource("Moving")
+size = Vector3(1, 3.4, 3.2)
+
+[sub_resource type="BoxMesh" id="B4WeightTongue103"]
+material = SubResource("Tongue")
+size = Vector3(0.16, 3, 2.8)
+
+[node name="Retro6_TickTockClock" type="Node3D" unique_id=361866037]
+script = ExtResource("level")
+FallHeight = -7.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=81793231]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1785657736]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 110.0
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=1880285939]
+
+[node name="Start" type="Area3D" parent="Checkpoints" unique_id=1761297807 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start" unique_id=1876183088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Start" unique_id=1383332286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start" unique_id=268596318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Weights" type="Area3D" parent="Checkpoints" unique_id=329776789 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 13, -10.5)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Weights" unique_id=228332586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Weights" unique_id=672771558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Weights" unique_id=109711163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Last" type="Area3D" parent="Checkpoints" unique_id=728839886 groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 27, -8)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Last" unique_id=1591508639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Last" unique_id=1122092758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Last" unique_id=1940687369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="Motes" type="Node3D" parent="." unique_id=1589607114]
+
+[node name="Star" parent="Motes" unique_id=1443133002 instance=ExtResource("lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 42.85, -10.75)
+
+[node name="Fly01" parent="Motes" unique_id=1321191616 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.22, 2.27, -4.37)
+
+[node name="Fly02" parent="Motes" unique_id=1605134374 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 2.88, -5.19)
+
+[node name="Fly03" parent="Motes" unique_id=772898205 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.35, 3.07, -6.09)
+
+[node name="Fly04" parent="Motes" unique_id=193318455 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.83, 5.3, -17.98)
+
+[node name="Fly05" parent="Motes" unique_id=891568022 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 10.15, -16.47)
+
+[node name="Fly06" parent="Motes" unique_id=1613639644 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.07, 13.55, -10.75)
+
+[node name="Fly07" parent="Motes" unique_id=88325502 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 15.87, -7.44)
+
+[node name="Fly08" parent="Motes" unique_id=2132600015 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.03, 16.41, -6.61)
+
+[node name="Fly09" parent="Motes" unique_id=522744367 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.02, 17.19, -5.66)
+
+[node name="Fly10" parent="Motes" unique_id=1554060455 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 21.42, -4.99)
+
+[node name="Fly11" parent="Motes" unique_id=2115374570 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 21.33, -8.03)
+
+[node name="Fly12" parent="Motes" unique_id=1084883581 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.57, 22.3, -24.73)
+
+[node name="Fly13" parent="Motes" unique_id=1787515727 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 27.37, -14.78)
+
+[node name="Fly14" parent="Motes" unique_id=322709406 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.92, 29.84, -8.01)
+
+[node name="Fly15" parent="Motes" unique_id=699496583 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.12, 30.61, -8)
+
+[node name="Fly16" parent="Motes" unique_id=421576893 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.92, 31.46, -8)
+
+[node name="Fly17" parent="Motes" unique_id=1151015174 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 35.34, -8)
+
+[node name="Fly18" parent="Motes" unique_id=413329996 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.54, 34.5, -15.87)
+
+[node name="Fly19" parent="Motes" unique_id=1996296883 instance=ExtResource("mote")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.33, 42.09, -12.35)
+
+[node name="Goal" type="Node3D" parent="." unique_id=428125059]
+
+[node name="Deck" type="CSGBox3D" parent="Goal" unique_id=363925965 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 40.9, -10.75)
+use_collision = true
+size = Vector3(10, 1.2, 9.5)
+material = SubResource("Slick")
+
+[node name="DeckEdge" type="CSGBox3D" parent="Goal" unique_id=1265032336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.935, 41.385, -10.75)
+size = Vector3(0.17, 0.27, 9.5)
+material = SubResource("Gold")
+
+[node name="Beacon" type="CSGBox3D" parent="Goal" unique_id=1943804252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 53.25, -10.75)
+size = Vector3(1, 16.5, 1)
+material = SubResource("Beacon")
+
+[node name="Again" type="Area3D" parent="Goal" unique_id=939362303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 41.5, -7.3)
+collision_layer = 0
+script = ExtResource("return")
+Destination = NodePath("../../Checkpoints/Start/Spawn")
+
+[node name="Trigger" type="CollisionShape3D" parent="Goal/Again" unique_id=904697613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("ReturnTrigger")
+
+[node name="Pad" type="CSGBox3D" parent="Goal/Again" unique_id=11309717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+size = Vector3(1.8, 0.06, 1.8)
+material = SubResource("Beacon")
+
+[node name="AgainSign" type="Label3D" parent="Goal" unique_id=1848211549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 43.1, -7.3)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "Again"
+font_size = 40
+outline_size = 14
+
+[node name="Abyss" type="CSGBox3D" parent="." unique_id=836624963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.780174, -13.1044, -55.51214)
+size = Vector3(200, 0.1, 230)
+material = SubResource("Void")
+
+[node name="B1" type="Node3D" parent="." unique_id=78687256]
+
+[node name="StartDeck" type="CSGBox3D" parent="B1" unique_id=566043848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -10)
+use_collision = true
+size = Vector3(24, 1, 32)
+material = SubResource("Concrete")
+
+[node name="Sign" type="Label3D" parent="B1" unique_id=185723340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -2)
+visibility_range_end = 32.0
+pixel_size = 0.0055
+billboard = 1
+text = "6  TICK TOCK CLOCK
+Floor, hand, weight, floor"
+font_size = 60
+outline_size = 14
+
+[node name="Shelf1" type="CSGBox3D" parent="B1" unique_id=1010226088 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 1.3, -7.25)
+use_collision = true
+size = Vector3(3.4, 0.8, 5.5)
+material = SubResource("Slick")
+
+[node name="Shelf1Top" type="CSGBox3D" parent="B1" unique_id=1872321383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 1.707, -7.25)
+size = Vector3(3.4, 0.01, 5.5)
+material = SubResource("Deck")
+
+[node name="Hand" type="AnimatableBody3D" parent="B1" unique_id=1156948230 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -13)
+script = ExtResource("turning")
+SecondsPerTurn = 14.4
+StaysUpright = false
+Stops = 12
+StopSeconds = 0.6
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B1/Hand" unique_id=52928715]
+shape = SubResource("B1HandShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B1/Hand" unique_id=412085129]
+mesh = SubResource("B1HandMesh")
+
+[node name="Skin23" type="MeshInstance3D" parent="B1/Hand" unique_id=1818557497]
+mesh = SubResource("B1HandMoving23")
+
+[node name="DeckCollisionCross" type="CollisionShape3D" parent="B1/Hand" unique_id=1387617931]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0, 0, 0)
+shape = SubResource("B1HandShape")
+
+[node name="DeckMeshCross" type="MeshInstance3D" parent="B1/Hand" unique_id=168540892]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0, 0, 0)
+mesh = SubResource("B1HandMesh")
+
+[node name="Skin26" type="MeshInstance3D" parent="B1/Hand" unique_id=961662085]
+mesh = SubResource("B1HandMoving26")
+
+[node name="Shelf2" type="CSGBox3D" parent="B1" unique_id=454527953 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 4, -16)
+use_collision = true
+size = Vector3(3.2, 0.8, 12)
+material = SubResource("Slick")
+
+[node name="Shelf2Top" type="CSGBox3D" parent="B1" unique_id=594225276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 4.407, -16)
+size = Vector3(3.2, 0.01, 12)
+material = SubResource("Deck")
+
+[node name="Bob" type="AnimatableBody3D" parent="B1" unique_id=1473761980 node_paths=PackedStringArray("Arm") groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9, -20.5)
+script = ExtResource("turning")
+Pivot = Vector3(0, 7.1, 0)
+Axis = Vector3(0, 0, 1)
+SecondsPerTurn = 5.6
+Arm = NodePath("../Rod")
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B1/Bob" unique_id=843345172]
+shape = SubResource("B1BobShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B1/Bob" unique_id=2144536051]
+mesh = SubResource("B1BobMesh")
+
+[node name="Skin32" type="MeshInstance3D" parent="B1/Bob" unique_id=153032531]
+mesh = SubResource("B1BobMoving32")
+
+[node name="Rod" type="Node3D" parent="B1" unique_id=1543861124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -20.5)
+
+[node name="Line" type="MeshInstance3D" parent="B1/Rod" unique_id=1112070492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+mesh = SubResource("Rod")
+
+[node name="Shelf3" type="CSGBox3D" parent="B1" unique_id=1928188847 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9, 7.2, -21)
+use_collision = true
+size = Vector3(4.2, 0.8, 5)
+material = SubResource("Slick")
+
+[node name="Shelf3Top" type="CSGBox3D" parent="B1" unique_id=1508159563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9, 7.607, -21)
+size = Vector3(4.2, 0.01, 5)
+material = SubResource("Deck")
+
+[node name="Flip1" type="AnimatableBody3D" parent="B1" unique_id=1262521592 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 9.1, -14.4)
+script = ExtResource("turning")
+Axis = Vector3(0, 0, 1)
+SecondsPerTurn = 7.0
+StaysUpright = false
+Stops = 2
+StopSeconds = 2.7
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B1/Flip1" unique_id=869752474]
+shape = SubResource("B1Flip1Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B1/Flip1" unique_id=1820502475]
+mesh = SubResource("B1Flip1Mesh")
+
+[node name="Skin40" type="MeshInstance3D" parent="B1/Flip1" unique_id=1294257941]
+mesh = SubResource("B1Flip1Moving40")
+
+[node name="Flip2" type="AnimatableBody3D" parent="B1" unique_id=1567408326 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 10.8, -9.6)
+script = ExtResource("turning")
+Axis = Vector3(0, 0, 1)
+SecondsPerTurn = 7.0
+Phase = 0.25
+StaysUpright = false
+Stops = 2
+StopSeconds = 2.7
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B1/Flip2" unique_id=840205816]
+shape = SubResource("B1Flip2Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B1/Flip2" unique_id=132728979]
+mesh = SubResource("B1Flip2Mesh")
+
+[node name="Skin44" type="MeshInstance3D" parent="B1/Flip2" unique_id=929619753]
+mesh = SubResource("B1Flip2Moving44")
+
+[node name="Floor2" type="CSGBox3D" parent="B1" unique_id=221751247 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 12.6, -16.5)
+use_collision = true
+size = Vector3(17.5, 0.8, 19)
+material = SubResource("Slick")
+
+[node name="Floor2Top" type="CSGBox3D" parent="B1" unique_id=289406149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 13.007, -16.5)
+size = Vector3(17.5, 0.01, 19)
+material = SubResource("Deck")
+
+[node name="Floor2Edge" type="CSGBox3D" parent="B1" unique_id=1206386968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.435, 12.885, -16.5)
+size = Vector3(0.17, 0.27, 19)
+material = SubResource("Gold")
+
+[node name="B2" type="Node3D" parent="." unique_id=323133368]
+
+[node name="Weight" type="AnimatableBody3D" parent="B2" unique_id=321393465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 16.9, -5)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 3.2, 0)
+OneWaySeconds = 1.8
+DockPauseSeconds = 0.4
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B2/Weight" unique_id=854696420]
+shape = SubResource("B2WeightShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B2/Weight" unique_id=845775893]
+mesh = SubResource("B2WeightMesh")
+
+[node name="Skin55" type="MeshInstance3D" parent="B2/Weight" unique_id=2051169699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0)
+mesh = SubResource("B2WeightTongue55")
+
+[node name="Shelf1" type="CSGBox3D" parent="B2" unique_id=853859236 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 18.3, -5)
+use_collision = true
+size = Vector3(6.4, 0.8, 5)
+material = SubResource("Slick")
+
+[node name="Shelf1Top" type="CSGBox3D" parent="B2" unique_id=1903317296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 18.707, -5)
+size = Vector3(6.4, 0.01, 5)
+material = SubResource("Deck")
+
+[node name="Hand" type="AnimatableBody3D" parent="B2" unique_id=1341516760 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.9, -15.6)
+script = ExtResource("turning")
+SecondsPerTurn = -16.8
+StaysUpright = false
+Stops = 12
+StopSeconds = 0.7
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B2/Hand" unique_id=1359662543]
+shape = SubResource("B2HandShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B2/Hand" unique_id=16665135]
+mesh = SubResource("B2HandMesh")
+
+[node name="Skin61" type="MeshInstance3D" parent="B2/Hand" unique_id=1329263751]
+mesh = SubResource("B2HandMoving61")
+
+[node name="DeckCollisionCross" type="CollisionShape3D" parent="B2/Hand" unique_id=263837030]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0, 0, 0)
+shape = SubResource("B2HandShape")
+
+[node name="DeckMeshCross" type="MeshInstance3D" parent="B2/Hand" unique_id=1917436537]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0, 0, 0)
+mesh = SubResource("B2HandMesh")
+
+[node name="Skin64" type="MeshInstance3D" parent="B2/Hand" unique_id=1714467537]
+mesh = SubResource("B2HandMoving64")
+
+[node name="Shelf2" type="CSGBox3D" parent="B2" unique_id=1041941276 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 21, -24.7)
+use_collision = true
+size = Vector3(10, 0.8, 2.6)
+material = SubResource("Slick")
+
+[node name="Shelf2Top" type="CSGBox3D" parent="B2" unique_id=1853686347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 21.407, -24.7)
+size = Vector3(10, 0.01, 2.6)
+material = SubResource("Deck")
+
+[node name="Flip1" type="AnimatableBody3D" parent="B2" unique_id=1899125211 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 22.8, -21.6)
+script = ExtResource("turning")
+Axis = Vector3(0, 0, 1)
+SecondsPerTurn = 7.0
+StaysUpright = false
+Stops = 2
+StopSeconds = 2.7
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B2/Flip1" unique_id=1195157461]
+shape = SubResource("B2Flip1Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B2/Flip1" unique_id=632470167]
+mesh = SubResource("B2Flip1Mesh")
+
+[node name="Skin70" type="MeshInstance3D" parent="B2/Flip1" unique_id=1708410710]
+mesh = SubResource("B2Flip1Moving70")
+
+[node name="Flip2" type="AnimatableBody3D" parent="B2" unique_id=1615179431 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 24.5, -16.6)
+script = ExtResource("turning")
+Axis = Vector3(0, 0, 1)
+SecondsPerTurn = 7.0
+Phase = 0.25
+StaysUpright = false
+Stops = 2
+StopSeconds = 2.7
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B2/Flip2" unique_id=1906315004]
+shape = SubResource("B2Flip2Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B2/Flip2" unique_id=90831313]
+mesh = SubResource("B2Flip2Mesh")
+
+[node name="Skin74" type="MeshInstance3D" parent="B2/Flip2" unique_id=1577462449]
+mesh = SubResource("B2Flip2Moving74")
+
+[node name="Floor3" type="CSGBox3D" parent="B2" unique_id=492582165 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 26.6, -12)
+use_collision = true
+size = Vector3(18, 0.8, 16)
+material = SubResource("Slick")
+
+[node name="Floor3Top" type="CSGBox3D" parent="B2" unique_id=1252986108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 27.007, -12)
+size = Vector3(18, 0.01, 16)
+material = SubResource("Deck")
+
+[node name="Floor3Edge" type="CSGBox3D" parent="B2" unique_id=1375383461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.935, 26.885, -12)
+size = Vector3(0.17, 0.27, 16)
+material = SubResource("Gold")
+
+[node name="B3" type="Node3D" parent="." unique_id=418202623]
+
+[node name="Weight" type="AnimatableBody3D" parent="B3" unique_id=1846088165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 30.8, -8)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 3, 0)
+OneWaySeconds = 1.7
+DockPauseSeconds = 0.3
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B3/Weight" unique_id=1863539666]
+shape = SubResource("B3WeightShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B3/Weight" unique_id=1027295633]
+mesh = SubResource("B3WeightMesh")
+
+[node name="Skin85" type="MeshInstance3D" parent="B3/Weight" unique_id=550213929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0)
+mesh = SubResource("B3WeightTongue85")
+
+[node name="Drawer" type="AnimatableBody3D" parent="B3" unique_id=813873247 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 32.3, -8)
+script = ExtResource("shuttle")
+Travel = Vector3(-6, 0, 0)
+OneWaySeconds = 1.6
+DockPauseSeconds = 0.4
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B3/Drawer" unique_id=1562363363]
+shape = SubResource("B3DrawerShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B3/Drawer" unique_id=399944336]
+mesh = SubResource("B3DrawerMesh")
+
+[node name="Skin89" type="MeshInstance3D" parent="B3/Drawer" unique_id=281086648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("B3DrawerMoving89")
+
+[node name="Shelf1" type="CSGBox3D" parent="B3" unique_id=2015279466 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 33.2, -14)
+use_collision = true
+size = Vector3(3.4, 0.8, 12)
+material = SubResource("Slick")
+
+[node name="Shelf1Top" type="CSGBox3D" parent="B3" unique_id=604308090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 33.607, -14)
+size = Vector3(3.4, 0.01, 12)
+material = SubResource("Deck")
+
+[node name="Bob" type="AnimatableBody3D" parent="B3" unique_id=54156289 node_paths=PackedStringArray("Arm") groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 34, -18)
+script = ExtResource("turning")
+Pivot = Vector3(0, 7, 0)
+Axis = Vector3(0, 0, 1)
+SecondsPerTurn = 5.2
+Arm = NodePath("../Rod")
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B3/Bob" unique_id=930974348]
+shape = SubResource("B3BobShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B3/Bob" unique_id=1640508307]
+mesh = SubResource("B3BobMesh")
+
+[node name="Skin95" type="MeshInstance3D" parent="B3/Bob" unique_id=1885019800]
+mesh = SubResource("B3BobMoving95")
+
+[node name="Rod" type="Node3D" parent="B3" unique_id=800474944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 41, -18)
+
+[node name="Line" type="MeshInstance3D" parent="B3/Rod" unique_id=477392905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+mesh = SubResource("Rod")
+
+[node name="Shelf2" type="CSGBox3D" parent="B3" unique_id=1242143151 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 35.4, -18.7)
+use_collision = true
+size = Vector3(8.4, 0.8, 4.6)
+material = SubResource("Slick")
+
+[node name="Shelf2Top" type="CSGBox3D" parent="B3" unique_id=1477428820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 35.807, -18.7)
+size = Vector3(8.4, 0.01, 4.6)
+material = SubResource("Deck")
+
+[node name="B4" type="Node3D" parent="." unique_id=301319591]
+
+[node name="Weight" type="AnimatableBody3D" parent="B4" unique_id=1581672753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 38.5, -12.6)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 2.6, 0)
+OneWaySeconds = 1.6
+DockPauseSeconds = 0.3
+
+[node name="DeckCollision" type="CollisionShape3D" parent="B4/Weight" unique_id=1461921513]
+shape = SubResource("B4WeightShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="B4/Weight" unique_id=1922096685]
+mesh = SubResource("B4WeightMesh")
+
+[node name="Skin103" type="MeshInstance3D" parent="B4/Weight" unique_id=1860639991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0)
+mesh = SubResource("B4WeightTongue103")
+
+[node name="Case" type="Node3D" parent="." unique_id=624042660]
+
+[node name="North" type="CSGBox3D" parent="Case" unique_id=308194887 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.5, -26.5)
+use_collision = true
+size = Vector3(26, 47, 1)
+material = SubResource("Slick")
+
+[node name="East" type="CSGBox3D" parent="Case" unique_id=1870954765 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 22.5, -15)
+use_collision = true
+size = Vector3(1, 47, 22)
+material = SubResource("Slick")
+
+[node name="West" type="CSGBox3D" parent="Case" unique_id=1635381398 groups=["tongue_slick"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 22.5, -15)
+use_collision = true
+size = Vector3(1, 47, 22)
+material = SubResource("Slick")
+
+[node name="Player" parent="." unique_id=1015940315 instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 2.5)
+
+[node name="SpringArm3D" parent="Player/CameraPivot" parent_id_path=PackedInt32Array(1015940315, 1892844309) index="0" unique_id=1887334176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3" unique_id=139791750]
+transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, 0)
+
+[node name="FrogHero" parent="Player/VisualRoot" index="0"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+
+[node name="MouthAttachment" parent="Player/VisualRoot" index="1"]
+transform = Transform3D(1.2499044, 0.0101373615, -0.011676126, -0.011676127, 1.2375739, -0.17542717, 0.010137361, 0.1755228, 1.2375735, 0.00060562266, 1.0104287, -0.043281555)
+bone_idx = 28
+
+[node name="TongueOrigin" parent="Player/VisualRoot/MouthAttachment" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007, 0.1752, 0.2768)
+
+[node name="JawAttachment" parent="Player/VisualRoot" index="2"]
+transform = Transform3D(-1.2499999, -2.3283349e-09, 2.4025212e-07, 2.271554e-07, -0.40748864, 1.1817162, 7.334165e-08, 1.1817158, 0.40748858, -3.1286618e-09, 1.0625002, 0.018749952)
+bone_idx = 35
+
+[node name="AnimationTree" parent="Player" index="4"]
+parameters/Movement/Falling/blend_position = 0.0
+parameters/Movement/JumpRise/blend_position = 0.0
+parameters/Movement/JumpStart/blend_position = 0.0
+parameters/Movement/Locomotion/1/Pace/scale = 1.0
+parameters/LedgeHangStart/seek_request = -1.0
+parameters/WallSlideStart/seek_request = -1.0
+parameters/SlidePose/blend_amount = 0.0
+
+[node name="Ring" parent="Player/HealthHUD" index="0"]
+layout_mode = 3
+offset_left = -84.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 84.0
+
+[node name="Center" parent="Player/TongueAimHUD" index="0"]
+anchors_preset = -1
+
+[node name="Reticle" parent="Player/TongueAimHUD/Center" index="0"]
+layout_mode = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1795198984]
+
+[node name="Help" type="Label" parent="HUD" unique_id=962901424]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_font_sizes/font_size = 18
+text = "TICK TOCK CLOCK  (pink = shoot, gold = land or grab, pale and shiny = the tongue slips, green = moves)
+WASD: run | Space: jump / wall kick | Click / E: tongue
+Shift: crouch, slide | Tab: air dash | R: checkpoint | Esc: mouse"
+
+[node name="Status" type="Label" parent="HUD" unique_id=659180377]
+offset_left = 18.0
+offset_top = 95.0
+theme_override_font_sizes/font_size = 18
+text = "Checkpoint: Start | R / falls return here"
+
+[node name="Rewards" type="Label" parent="HUD" unique_id=1601184959]
+offset_left = 18.0
+offset_top = 121.0
+theme_override_font_sizes/font_size = 18
+text = "Flies: 0"
+
+[editable path="Player"]

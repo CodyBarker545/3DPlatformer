@@ -80,6 +80,27 @@ func hang(travel: Vector3) -> bool:
 	Input.action_release("move_forward")
 	return int(player.get("GameplayState")) == HANG
 
+# Pulls him to a wall that slides sideways. Returns the ticks he hung on the tongue after he got there.
+func pull(travel: Vector3) -> int:
+	setup(Vector3(0, 6, -6), travel, Vector3(0, 3, 0), Vector3(12, 8, 1))
+	ride.OneWaySeconds = 1.6
+	await ticks(60)
+	player.global_position = Vector3(ride.global_position.x, 5, 0)
+	player.velocity = Vector3.ZERO
+	await ticks(1)
+	var tongue: Node3D = player.get_node("TongueGrapple")
+	tongue.Fire(ride.global_position + Vector3(0, 0, 0.5), Vector3(0, 0, -1))
+	var caught := false
+	var waited := 0
+	for i in 150:
+		await physics_frame
+		caught = caught or tongue.IsAttached
+		if caught and not tongue.IsAttached:
+			return waited
+		if tongue.IsAttached and player.global_position.z < ride.global_position.z + 1.0:
+			waited += 1
+	return 999
+
 func run() -> void:
 	var still: Array = await hop(Vector3.ZERO)
 	check(still[0] < 0.05, "still platform: lands where he left (%.2f m)" % still[0])
@@ -117,6 +138,9 @@ func run() -> void:
 	jump()
 	await ticks(6)
 	check(ready and player.velocity.x > 3.0 and player.velocity.z > 3.0, "kicking off a moving ledge keeps its speed %s" % player.velocity)
+	for travel in [Vector3.ZERO, Vector3(6, 0, 0), Vector3(0, 4, 0)]:
+		var waited := await pull(travel)
+		check(waited < 15, "a tongue pull to a wall moving %s lets go on arrival (%d ticks)" % [travel.normalized(), waited])
 	Input.action_release("jump")
 	print("PLATFORM: %d failures" % failures)
 	world.free()

@@ -1,0 +1,522 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="Script" path="res://Scripts/Levels/ReturnPad.cs" id="return"]
+[ext_resource type="Script" path="res://Scripts/Levels/RobotRespawner.cs" id="respawn"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/LanternReward.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
+
+[ext_resource type="Environment" path="res://Scenes/Levels/WharfClear.tres" id="sky"]
+[ext_resource type="Material" path="res://Assets/Materials/PaintedWarmPlanks.tres" id="boards"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/CraneArm.tscn" id="p_CraneArm"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/JiggerHook.tscn" id="p_JiggerHook"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/PoleBracket.tscn" id="p_PoleBracket"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/PulleyHook.tscn" id="p_PulleyHook"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/LinePosts.tscn" id="p_LinePosts"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/KillickHook.tscn" id="p_KillickHook"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/BeamBracket.tscn" id="p_BeamBracket"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/SwingHook.tscn" id="p_SwingHook"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/CompanyMetal4x4.tscn" id="p_CompanyMetal4x4"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/CompanyMetal2x4.tscn" id="p_CompanyMetal2x4"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/CompanyMetal1x4.tscn" id="p_CompanyMetal1x4"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/CompanyMetal4x4B.tscn" id="p_CompanyMetal4x4B"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/Pieces/CompanyMetal2x2.tscn" id="p_CompanyMetal2x2"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/CellarRound.glb" id="p_CellarRound"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/CellarSteps.glb" id="p_CellarSteps"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/Wheelbarrow.glb" id="p_Wheelbarrow"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/HouseRed.glb" id="p_HouseRed"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/HouseYellow.glb" id="p_HouseYellow"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/HouseTeal.glb" id="p_HouseTeal"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/IcebergArch.glb" id="p_IcebergArch"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/IcebergSlide.glb" id="p_IcebergSlide"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/Lighthouse.glb" id="p_Lighthouse"]
+
+[sub_resource type="StandardMaterial3D" id="Yard"]
+albedo_color = Color(0.42, 0.50, 0.30, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Sea"]
+albedo_color = Color(0.10, 0.42, 0.50, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.33, 0.37, 0.43, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.4, 0.46, 0.42, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Moving"]
+albedo_color = Color(0.5, 0.78, 0.2, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
+
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Slick"]
+albedo_color = Color(0.8, 0.9, 0.95, 1)
+roughness = 0.08
+metallic_specular = 0.9
+
+
+[sub_resource type="StandardMaterial3D" id="Goal"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Beacon"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.95, 1, 1)
+emission_energy_multiplier = 1.0
+
+
+[sub_resource type="StandardMaterial3D" id="Void"]
+albedo_color = Color(0.07, 0.09, 0.16, 1)
+roughness = 0.82
+
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="BoxShape3D" id="ReturnTrigger"]
+size = Vector3(1.4, 1, 1.4)
+
+
+[node name="PieceYard" type="Node3D"]
+script = ExtResource("level")
+FallHeight = -6.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.46947518, 0.40081832, -0.78672594, 0, 0.8910242, 0.45395583, 0.88294566, -0.213121, 0.41831374, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+
+[node name="Motes" type="Node3D" parent="."]
+
+
+[node name="Goal" type="Node3D" parent="."]
+
+
+[node name="Ground" type="Node3D" parent="."]
+
+
+[node name="Hangers" type="Node3D" parent="."]
+
+
+[node name="Hooks" type="Node3D" parent="."]
+
+
+[node name="Metal" type="Node3D" parent="."]
+
+
+[node name="Pieces" type="Node3D" parent="."]
+
+
+[node name="Signs" type="Node3D" parent="."]
+
+
+[node name="Yard" type="CSGBox3D" parent="Ground"]
+position = Vector3(0, -0.5, -59)
+use_collision = true
+size = Vector3(120, 1, 146)
+material = SubResource("Yard")
+
+[node name="Start" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(0, 0, 6)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="CraneArm" parent="Hangers" instance=ExtResource("p_CraneArm")]
+position = Vector3(-16, 0, -12)
+
+[node name="JiggerHook" parent="Hooks" instance=ExtResource("p_JiggerHook")]
+position = Vector3(-16, 7.5, -12)
+
+[node name="PoleBracket" parent="Hangers" instance=ExtResource("p_PoleBracket")]
+position = Vector3(0, 0, -12)
+
+[node name="PulleyHook" parent="Hooks" instance=ExtResource("p_PulleyHook")]
+position = Vector3(0, 7.5, -12)
+
+[node name="LinePosts" parent="Hangers" instance=ExtResource("p_LinePosts")]
+position = Vector3(16, 0, -12)
+
+[node name="KillickHook" parent="Hooks" instance=ExtResource("p_KillickHook")]
+position = Vector3(16, 7.5, -12)
+
+[node name="BeamBracket" parent="Hangers" instance=ExtResource("p_BeamBracket")]
+position = Vector3(32, 9.75, -12)
+
+[node name="SwingHook" parent="Hooks" instance=ExtResource("p_SwingHook")]
+position = Vector3(32, 7.5, -12)
+
+[node name="Frame" type="CSGBox3D" parent="Hangers"]
+position = Vector3(32, 9.95, -12)
+use_collision = true
+size = Vector3(10.4, 0.4, 4)
+material = SubResource("Concrete")
+
+[node name="Frame27" type="CSGBox3D" parent="Hangers"]
+position = Vector3(27, 4.875, -12)
+use_collision = true
+size = Vector3(0.4, 9.75, 0.4)
+material = SubResource("Concrete")
+
+[node name="Frame37" type="CSGBox3D" parent="Hangers"]
+position = Vector3(37, 4.875, -12)
+use_collision = true
+size = Vector3(0.4, 9.75, 0.4)
+material = SubResource("Concrete")
+
+[node name="Jigger" type="Label3D" parent="Signs"]
+position = Vector3(-16, 2.6, -2)
+billboard = 1
+pixel_size = 0.0055
+text = "Cod jigger on a crane arm"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Pulley" type="Label3D" parent="Signs"]
+position = Vector3(0, 2.6, -2)
+billboard = 1
+pixel_size = 0.0055
+text = "Pulley on a pole"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Killick" type="Label3D" parent="Signs"]
+position = Vector3(16, 2.6, -2)
+billboard = 1
+pixel_size = 0.0055
+text = "Killick on a clothesline"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Ring" type="Label3D" parent="Signs"]
+position = Vector3(32, 2.6, -2)
+billboard = 1
+pixel_size = 0.0055
+text = "The ring we have now, on a roof beam"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Metal" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-28, 0, -26)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Metal"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Metal"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Metal"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="OldWall" type="CSGBox3D" parent="Metal"]
+position = Vector3(-33, 4, -36.25)
+use_collision = true
+size = Vector3(38, 8, 0.5)
+material = ExtResource("boards")
+
+[node name="Low1" parent="Metal" instance=ExtResource("p_CompanyMetal4x4")]
+position = Vector3(-41, 0, -36)
+
+[node name="Low2" parent="Metal" instance=ExtResource("p_CompanyMetal2x4")]
+position = Vector3(-38, 0, -36)
+
+[node name="Low3" parent="Metal" instance=ExtResource("p_CompanyMetal1x4")]
+position = Vector3(-36.5, 0, -36)
+
+[node name="Low4" parent="Metal" instance=ExtResource("p_CompanyMetal4x4B")]
+position = Vector3(-34, 0, -36)
+
+[node name="Low5" parent="Metal" instance=ExtResource("p_CompanyMetal2x4")]
+position = Vector3(-31, 0, -36)
+
+[node name="High1" parent="Metal" instance=ExtResource("p_CompanyMetal2x4")]
+position = Vector3(-42, 4, -36)
+
+[node name="High2" parent="Metal" instance=ExtResource("p_CompanyMetal4x4B")]
+position = Vector3(-39, 4, -36)
+
+[node name="High3" parent="Metal" instance=ExtResource("p_CompanyMetal2x2")]
+position = Vector3(-36, 4, -36)
+
+[node name="High4" parent="Metal" instance=ExtResource("p_CompanyMetal2x2")]
+position = Vector3(-34, 4, -36)
+
+[node name="High5" parent="Metal" instance=ExtResource("p_CompanyMetal1x4")]
+position = Vector3(-32.5, 4, -36)
+
+[node name="High6" parent="Metal" instance=ExtResource("p_CompanyMetal2x4")]
+position = Vector3(-31, 4, -36)
+
+[node name="Top1" parent="Metal" instance=ExtResource("p_CompanyMetal2x2")]
+position = Vector3(-36, 6, -36)
+
+[node name="Top2" parent="Metal" instance=ExtResource("p_CompanyMetal2x2")]
+position = Vector3(-34, 6, -36)
+
+[node name="Metal" type="Label3D" parent="Signs"]
+position = Vector3(-36.5, 9.2, -35)
+billboard = 1
+pixel_size = 0.0055
+text = "Company metal: the tongue slips off"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="OldWall" type="Label3D" parent="Signs"]
+position = Vector3(-21, 9.2, -35)
+billboard = 1
+pixel_size = 0.0055
+text = "Old boards: the tongue sticks"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Cellars" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(8, 0, -26)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Cellars"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Cellars"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Cellars"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="CellarRound" parent="Pieces" instance=ExtResource("p_CellarRound")]
+position = Vector3(-2, 0, -38)
+
+[node name="CellarSteps" parent="Pieces" instance=ExtResource("p_CellarSteps")]
+position = Vector3(16, 0, -38)
+
+[node name="Wheelbarrow" parent="Pieces" instance=ExtResource("p_Wheelbarrow")]
+position = Vector3(24, 0, -34)
+rotation_degrees = Vector3(0, -25, 0)
+
+[node name="CellarRound" type="Label3D" parent="Signs"]
+position = Vector3(-2, 6.3, -36)
+billboard = 1
+pixel_size = 0.0055
+text = "Root cellar, round"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="CellarSteps" type="Label3D" parent="Signs"]
+position = Vector3(16, 6, -36)
+billboard = 1
+pixel_size = 0.0055
+text = "Root cellar with steps"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Houses" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(0, 0, -52)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Houses"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Houses"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Houses"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="HouseRed" parent="Pieces" instance=ExtResource("p_HouseRed")]
+position = Vector3(-24, 0, -66)
+
+[node name="HouseYellow" parent="Pieces" instance=ExtResource("p_HouseYellow")]
+position = Vector3(0, 0, -66)
+
+[node name="HouseTeal" parent="Pieces" instance=ExtResource("p_HouseTeal")]
+position = Vector3(25, 0, -66)
+
+[node name="HouseRed" type="Label3D" parent="Signs"]
+position = Vector3(-24, 13.3, -66)
+billboard = 1
+pixel_size = 0.0055
+text = "Red house: run under it"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="HouseYellow" type="Label3D" parent="Signs"]
+position = Vector3(0, 11.2, -66)
+billboard = 1
+pixel_size = 0.0055
+text = "Yellow house: stairs outside"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="HouseTeal" type="Label3D" parent="Signs"]
+position = Vector3(25, 10.3, -66)
+billboard = 1
+pixel_size = 0.0055
+text = "Teal house: run up the back roof"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Far" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(0, 0, -84)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Far"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Far"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Far"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="SeaIcebergArch" type="CSGCylinder3D" parent="Ground"]
+position = Vector3(-32, 0.02, -106)
+radius = 13.5
+height = 0.04
+sides = 40
+material = SubResource("Sea")
+
+[node name="IcebergArch" parent="Pieces" instance=ExtResource("p_IcebergArch")]
+position = Vector3(-32, 0, -106)
+
+[node name="SeaIcebergSlide" type="CSGCylinder3D" parent="Ground"]
+position = Vector3(32, 0.02, -106)
+radius = 14.5
+height = 0.04
+sides = 40
+material = SubResource("Sea")
+
+[node name="IcebergSlide" parent="Pieces" instance=ExtResource("p_IcebergSlide")]
+position = Vector3(32, 0, -106)
+
+[node name="Lighthouse" parent="Pieces" instance=ExtResource("p_Lighthouse")]
+position = Vector3(0, 0, -106)
+
+[node name="IcebergArch" type="Label3D" parent="Signs"]
+position = Vector3(-32, 17, -106)
+billboard = 1
+pixel_size = 0.0055
+text = "Iceberg with an arch"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="IcebergSlide" type="Label3D" parent="Signs"]
+position = Vector3(32, 17, -106)
+billboard = 1
+pixel_size = 0.0055
+text = "Iceberg with a slide"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Lighthouse" type="Label3D" parent="Signs"]
+position = Vector3(0, 5, -92)
+billboard = 1
+pixel_size = 0.0055
+text = "Lighthouse: walk to the top"
+font_size = 60
+outline_size = 14
+visibility_range_end = 32.0
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 0.04, 6)
+
+[node name="CameraPivot" parent="Player"]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 0, 1.26, 0)
+
+[node name="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3"]
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_font_sizes/font_size = 18
+text = "PIECE YARD  (pink = shoot, gold = land or grab, pale and shiny = the tongue slips, green = moves)
+WASD: run | Space: jump / wall kick | Click / E: tongue
+Shift: crouch, slide | Tab: air dash | R: checkpoint | Esc: mouse"
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 95.0
+theme_override_font_sizes/font_size = 18
+text = "Checkpoint: Start | R / falls return here"
+
+[node name="Rewards" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 121.0
+theme_override_font_sizes/font_size = 18
+text = "Flies: 0"
+
+[editable path="Player"]

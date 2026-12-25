@@ -181,9 +181,10 @@ B = "B5_Lift"
 ride("Lift", B, (-7.8, -3.8), (-33, -29), 8.0, (0, 6, 0), 1.7, 1.5)
 slab("TopDeck", B, (-3.6, 4), (-35, -27), 14.0)
 stripe("TopDeckEdge", B, (-3.62, -3.45), (-35, -27), 14.0)
-sign("Sign", B, (-9.2, 11.6, -34.5), "5  LIFT\\nIt throws you: jump WHILE it rises\\nto reach the mote")
+sign("Sign", B, (-9.2, 11.6, -34.5), "5  LIFT\\nIt throws you: jump WHILE it rises\\nto reach the fly")
 checkpoint("Lift", (-11.5, 8, -31))
 mote("LiftMote", (-5.8, 18.85, -31))
+nodes[-1] += "TongueReach = 0.0\n"  # The jump is the lesson here, so the tongue may not skip it.
 
 # ---------------------------------------------------------------- 6. TINY PADS, TONGUE SAVE
 B = "B6_TinyPads"
@@ -209,7 +210,7 @@ ride("Sail", B, (33.25, 36.75), (-23.8, -22.6), SHELF, (9, 0, 12.1), 5.8, 1.5, t
     ("Panel", (33.25, 36.75), (SHELF, SHELF + 3), (-22.6, -22.3), "Tongue")])
 box("KickWall", B, (32, 37), (TOP6, TOP6 + 12), (-36.6, -36), "Concrete")
 # One kick puts the mouth about 6.4 m up. The lip's underside is out of reach of a jump below it.
-HIGH7 = TOP6 + 11.6
+HIGH7 = TOP6 + 13.1
 slab("HighPerch", B, (33.75, 36.25), (-26.9, -24.5), HIGH7)
 lip("HighLip", B, (33.75, 36.25), (-27.5, -26.9), HIGH7)
 sign("Sign", B, (31.4, TOP6 + 3.4, -26.5), "7  MOVING TARGET\\nJump, then shoot the pink sail.\\nRide it, hop off")
@@ -246,8 +247,8 @@ box("SideWall", B, (27.5, 36.5), (TOP8 - 0.6, TOP8 + 11), (34.3, 34.9), "Concret
 slab("EndDeck", B, (11, 19), (28, 36), TOP8)
 sign("Sign", B, (44.5, TOP8 + 3.2, 35.5), "9  WALL GATES\\nJump the low gate.\\nKick off the side wall over the high one")
 # Out of a jump's tongue reach from the ride; easy from the top of a kick. The pull goes through the mote.
-box("Hanger", B, (31.8, 34.8), (TOP8 + 10.8, TOP8 + 11.6), (29, 32.4), "Tongue")
-sign("HardSign", B, (33.3, TOP8 + 12.6, 31), "Kick, then shoot up", 48)
+box("Hanger", B, (31.8, 34.8), (TOP8 + 12.3, TOP8 + 13.1), (29, 32.4), "Tongue")
+sign("HardSign", B, (33.3, TOP8 + 14.1, 31), "Kick, then shoot up", 48)
 checkpoint("WallGates", (48.5, TOP8, 32))
 mote("GateMote", (33.3, TOP8 + 9, 30.8))
 
@@ -382,7 +383,7 @@ text = "Checkpoint: Start | R / falls return here"
 offset_left = 18.0
 offset_top = 92.0
 theme_override_font_sizes/font_size = 18
-text = "Dream motes: 0"
+text = "Flies: 0"
 '''
 OUT.write_text(HEADER + "\n".join(resources) + "\n" + SCENE + "\n".join(nodes) + PLAYER,
                encoding="utf-8", newline="\n")

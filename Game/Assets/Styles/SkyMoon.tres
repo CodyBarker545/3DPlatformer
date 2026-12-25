@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LookSky" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Styles/LookSky.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Title = "2  Moonlit night"
+Dark = Color(0.05, 0.09, 0.17, 1)
+Middle = Color(0.08, 0.14, 0.24, 1)
+Light = Color(0.14, 0.22, 0.33, 1)
+Crest = Color(0.42, 0.5, 0.58, 1)
+Horizon = Color(0.15, 0.17, 0.31, 1)
+NearSun = Color(0.62, 0.7, 0.86, 1)
+SunColor = Color(0.66, 0.76, 0.96, 1)
+SunEnergy = 0.8
+Shade = Color(0.33, 0.36, 0.6, 1)
+ShadeAmount = 1.2
+LampEnergy = 2.5
+Fog = Color(0.12, 0.15, 0.27, 1)
+FogAmount = 1.0
+WaterDeep = Color(0.02, 0.06, 0.13, 1)
+WaterShallow = Color(0.05, 0.15, 0.24, 1)
+WaterCrest = Color(0.16, 0.32, 0.42, 1)
+WaterFoam = Color(0.62, 0.72, 0.84, 1)
