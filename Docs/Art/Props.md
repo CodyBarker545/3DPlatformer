@@ -2,7 +2,9 @@
 
 > **Out of date since 25 December 2026 where it disagrees with the [art direction](../ArtDirection.md#the-look):** soft light, carved surfaces, different shines and rim light replace stepped light, brush strokes, an all-matte finish and outlines. This page describes how the levels look today.
 
-Part of the [art direction](../ArtDirection.md). **Decided:** chunky and slightly bent, painted, mostly matte. New props match the wharf as it is now ([art direction](../ArtDirection.md)). The numbers are **proposed**.
+**To make or improve a prop, use [the prop recipe](PropRecipe.md): its numbers win over the ones here.**
+
+Part of the [art direction](../ArtDirection.md). **Decided:** chunky and very crooked, carved, with materials that clearly differ. New props match the frog and the lobster pot, not the old wharf. The numbers are **proposed**.
 
 ## Shape
 
@@ -26,9 +28,9 @@ Lean the sides, not the top. A tilted landing is a gameplay choice, so it goes t
 
 | Setting | Start with |
 | --- | --- |
-| Sharpness | 100 to 150 texture pixels per metre. The 10 m camera needs about 77; the old sheds have 9 to 16 |
+| Sharpness | 100 to 160 texture pixels per metre. The 10 m camera needs about 77; the old sheds have 9 to 16 |
 | One family of props or buildings | One shared texture |
-| Finish | Matte wood, canvas, rope, stone. Shine only on wet things, glass and enamel |
+| Finish | Dry wood, soft-lit rope, sharp metal, glossy rubber. Pale polished sheet metal is only for the company |
 | Wear | Broad edge wear and one or two story marks, such as a boot scuff or a painted name patch without words |
 | Shade | Paint dark under lips and at the base, so props sit on the ground in any light |
 | Filtering | Linear with mipmaps. Check long planks for shimmer while moving |

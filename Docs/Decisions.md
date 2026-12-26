@@ -2,6 +2,34 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## 26 December 2026: Third batch in, remade houses turned down
+
+The developer saw six pieces old beside new and said: "everything but houses are good. I do not like the way the new houses look".
+
+- **In:** the pallet ([picture](Images/white-house-pallet-review.jpg)), the fish box ([picture](Images/fish-box-review.jpg)), the net trampoline ([picture](Images/trampoline-review.jpg)) and the Stamper with violet ink ([picture](Images/stamper-review.jpg)).
+- **Turned down:** the board-built white house and tall house ([picture](Images/tall-house-review.jpg)). Then the purple one, picked earlier the same day, was taken out again too: "Yes, put it back". The older Meshy houses stay. Remake no more houses until the developer says what they want from them.
+- **No ink line on the Clocker, Lookout and Stamper.** `StyleSwitcherCheck` now tests that they have none; it used to test that robots kept one.
+
+## 26 December 2026: Second batch of remade pieces is in
+
+The developer saw them old beside new and said "Yes, all four": the purple house in the lighter paint ([picture](Images/purple-house-review.jpg)), the cargo platform with teal and red boards and the mooring post ([picture](Images/platform-post-review.jpg)), and the Lookout in worn enamel without an ink line ([picture](Images/lookout-review.jpg)). The Clocker's rust chips lost their pale rim at the same time.
+
+- **Why the colored boards:** the first platform was mostly grey and sank into the wharf. What he uses has to stand out.
+- **Rough iron exists now** (`rough_iron` in `CarvedProp.gdshader`), first worn by the mooring post. The old anchor still stays.
+
+## 26 December 2026: The first props after the pot
+
+The developer saw six first tries, old beside new ([picture](Images/first-props-review.jpg)), and said: "keep the old anchor all others are good for now".
+
+- **In:** the crooked barrel, crate and wheelbarrow, and the Clocker's worn enamel with an amber eye and no ink line.
+- **The old anchor stays.** Its heavy, rough iron is the measure for iron.
+- **Fence and washing line in, sea rock turned down** ([picture](Images/fence-washing-rock-review.jpg)): "like fence and clothe line not rocks maybe we should use rock add on?"
+- **Pulley hook:** the old one is still in. The advice given with the picture was to keep it, so ask before swapping it.
+
+## 26 December 2026: The crooked lobster pot is the example for the other props
+
+The first remake was turned down: "before was way better". The second was made from the developer's photos of real pots ("try to get a crooked 3d stylized lobster pot out of the one we have"). On it: "i kinda like it we lose some of the worn wood feeling"; after the wood was worn in, "start the agents". So other props are remade the same way: keep what names the real thing, exaggerate it, make it crooked, and let bare wood look old. Each agent shows one prop first. [Prop recipe](Art/PropRecipe.md).
+
 ## 25 December 2026: Codex's ground, Claude's props, one village scene
 
 The developer compared both: "i like codex dirt add that and the way you are setting up the props all in the main village scene and remove the others". Codex's turf, dirt and layered sandstone are the ground everywhere in the village. `Village.tscn` is the only village scene; the two test scenes are gone.

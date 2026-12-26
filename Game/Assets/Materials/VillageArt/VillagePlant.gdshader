@@ -14,8 +14,8 @@ render_mode cull_disabled, diffuse_burley;
 // INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-uniform vec3 root : source_color = vec3(0.24, 0.34, 0.18); // Close to the turf, so a clump grows out of it.
-uniform vec3 tip : source_color = vec3(0.52, 0.62, 0.32);
+uniform vec3 root : source_color = vec3(0.205, 0.30, 0.17); // Close to the turf, so a clump grows out of it.
+uniform vec3 tip : source_color = vec3(0.45, 0.545, 0.29);
 uniform vec3 petal_low : source_color = vec3(0.85, 0.65, 0.10);
 uniform vec3 petal_high : source_color = vec3(0.97, 0.82, 0.22);
 uniform vec3 heart : source_color = vec3(0.80, 0.55, 0.10);

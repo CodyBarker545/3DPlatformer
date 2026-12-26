@@ -17,6 +17,7 @@ These rules apply to every AI tool working here. Keep this file under 100 lines:
 | Planning, handing out work, switching tools | `Docs/Studio/orchestrator.md`, `Docs/Handoff.md` |
 | Models, textures, light, zones | `Docs/ArtDirection.md`, then the one page in `Docs/Art/` it points to |
 | Choosing or testing the art style | `Docs/ArtPlan.md`, `Docs/Studio/art-director.md` |
+| Making or improving a prop | `Docs/Art/PropRecipe.md`, `Docs/Art/FrogStandard.md`, `Docs/Studio/modeler.md` |
 | Character models | `Docs/Studio/modeler.md`, `Docs/FrogHero.md` |
 | Character animation | `Docs/Studio/animator.md`, `Docs/FrogHero.md` |
 | Particles, shake, impact feedback | `Docs/Effects.md` |

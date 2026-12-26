@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/RegularWater.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/deep = Color(0.05, 0.215, 0.29, 1)
+shader_parameter/shallow = Color(0.13, 0.40, 0.42, 1)
+shader_parameter/crest = Color(0.33, 0.53, 0.555, 1)
+shader_parameter/foam = Color(0.93, 0.96, 0.96, 1)
+shader_parameter/sky_low = Color(0.70, 0.79, 0.87, 1)
+shader_parameter/sky_high = Color(0.33, 0.54, 0.77, 1)
+shader_parameter/height_scale = 0.55
+shader_parameter/foam_width = 1.5

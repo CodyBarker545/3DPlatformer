@@ -366,6 +366,10 @@ func closed_part() -> void:
   var goal := top("Houses/Yellow")
   var from := top("Houses/" + house) + Vector3.UP * 0.1
   var way := flat(goal - from).normalized()
+  # On the ridge he sees: the finished church is lower than the grey one was.
+  var ridge := player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from + Vector3.UP * 3.0, from + Vector3.DOWN * 8.0, 1, [player.get_rid()]))
+  check(not ridge.is_empty() and ridge.position.y > goal.y, "the %s has a roof above the yellow one" % house.to_lower())
+  from = ridge.position + Vector3.UP * 0.1
   await settle(from)
   for frame in 200: # To the edge, and off it at the last moment.
    var ahead := player.global_position + Vector3(way.x, 0, way.y) * 0.7
@@ -374,6 +378,7 @@ func closed_part() -> void:
     break
    stick(way)
    await frames()
+  print("VILLAGE: dives off the %s at %s" % [house, player.global_position])
   Input.action_press("crouch")
   await frames(2)
   press("jump")

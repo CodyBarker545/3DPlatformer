@@ -1,7 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://Assets/Enemies/Clocker/ClockerPaint.tres" id="paint"]
-[ext_resource type="Material" path="res://Assets/Enemies/RobotEdge.tres" id="edge"]
+[ext_resource type="Material" path="res://Assets/Enemies/Clocker/Worn/ClockerPaint.tres" id="paint"]
+[ext_resource type="Material" path="res://Assets/Enemies/Clocker/Worn/ClockerEdge.tres" id="edge"]
+[ext_resource type="Material" path="res://Assets/Enemies/Clocker/Worn/ClockerInk.tres" id="ink"]
+[ext_resource type="Material" path="res://Assets/Enemies/Clocker/Worn/ClockerRim.tres" id="rim"]
+[ext_resource type="Material" path="res://Assets/Enemies/Clocker/Worn/ClockerDial.tres" id="dial"]
+[ext_resource type="Material" path="res://Assets/Enemies/Clocker/Worn/ClockerEye.tres" id="eye"]
 [ext_resource type="Script" path="res://Scripts/Enemies/Clocker.cs" id="clocker"]
 [ext_resource type="Script" path="res://Scripts/Enemies/ClockerView.cs" id="view"]
 [ext_resource type="Script" path="res://Scripts/Effects/RobotBurst.cs" id="burst"]
@@ -58,6 +62,14 @@ Edge = ExtResource("edge")
 
 [node name="Model" parent="Visual" instance=ExtResource("model")]
 rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Dial" parent="Visual/Model/Hull" index="0"]
+surface_material_override/0 = ExtResource("ink")
+surface_material_override/1 = ExtResource("rim")
+surface_material_override/2 = ExtResource("dial")
+
+[node name="Pupil" parent="Visual/Model/Hull" index="2"]
+surface_material_override/0 = ExtResource("eye")
 
 [node name="Burst" type="Node3D" parent="."]
 position = Vector3(0, 0.6, 0)

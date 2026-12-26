@@ -157,4 +157,5 @@ A concept is an idea, not a decision. It becomes direction when the developer sa
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-26: Show the developer the first piece before starting agents on the rest. I saw two faults in the first lobster pot, sent three agents ahead with a note, and had to stop them.
 - 2026-12-22: Another tool changed the slide pose while the sweater was being fitted to the old one, and the wool crumpled. Check what changed on disk before building on it.

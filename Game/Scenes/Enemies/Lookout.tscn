@@ -1,7 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://Assets/Enemies/Lookout/LookoutPaint.tres" id="paint"]
-[ext_resource type="Material" path="res://Assets/Enemies/RobotEdge.tres" id="edge"]
+[ext_resource type="Material" path="res://Assets/Enemies/Lookout/Worn/LookoutPaint.tres" id="paint"]
+[ext_resource type="Material" path="res://Assets/Enemies/Lookout/Worn/LookoutEdge.tres" id="edge"]
+[ext_resource type="Material" path="res://Assets/Enemies/Lookout/Worn/LookoutEye.tres" id="eye"]
+[ext_resource type="Material" path="res://Assets/Enemies/Lookout/Worn/LookoutInk.tres" id="ink"]
+[ext_resource type="Material" path="res://Assets/Enemies/Lookout/Worn/LookoutIris.tres" id="iris"]
 [ext_resource type="Script" path="res://Scripts/Enemies/Lookout.cs" id="lookout"]
 [ext_resource type="Script" path="res://Scripts/Enemies/LookoutView.cs" id="view"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/RobotBurst.tscn" id="burst"]
@@ -32,6 +35,13 @@ position = Vector3(0, 0.45, 0)
 
 [node name="Model" parent="Visual/Head" instance=ExtResource("model")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Eye" parent="Visual/Head/Model" index="1"]
+surface_material_override/0 = ExtResource("eye")
+
+[node name="Iris" parent="Visual/Head/Model/Eye" index="0"]
+surface_material_override/0 = ExtResource("ink")
+surface_material_override/1 = ExtResource("iris")
 
 [node name="Burst" parent="." instance=ExtResource("burst")]
 position = Vector3(0, 0.45, 0)

@@ -33,3 +33,4 @@ shader_parameter/dirt_depth = 0.36
 shader_parameter/melt_from = 2.4
 shader_parameter/melt_to = 8.5
 shader_parameter/melt = 0.95
+shader_parameter/patches = 0.4

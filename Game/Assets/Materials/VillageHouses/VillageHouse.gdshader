@@ -19,7 +19,7 @@ uniform float faded : hint_range(0.0, 1.0) = 0.25; // How far the sun has bleach
 uniform float seed = 0.0;
 group_uniforms light;
 uniform vec3 lamp : source_color = vec3(1.0, 0.66, 0.27);
-uniform float glow = 0.72;
+uniform float glow = 0.34; // Daylight: a warm pane, not a lamp. Windows must not shout louder than the way on.
 uniform float natural = 0.0; // The C key: greyer, more weathered.
 uniform vec3 corner_shade : source_color = vec3(0.42, 0.36, 0.46);
 uniform float melt_from = 10.0; // Beyond this many metres fine carving fades, so nothing shimmers.

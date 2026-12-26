@@ -44,7 +44,7 @@ Design: the middle robot on `SourceAssets/Enemies/Clocker/clocker_concept_2.png`
 2. **Startled:** when the frog enters its field it jumps, scared to find him there, and the lid flies open. This is the warning.
 3. **Rushes** straight at him, but slowly, like a Goomba.
 
-Built: `Scenes/Enemies/Clocker.tscn`. The model is Meshy's, cut into hull, eyelid, dial, eye and legs and trimmed from 901,000 to 7,748 triangles by `SourceAssets/Enemies/Clocker/scripts/build_clocker.py`. `ClockerView.cs` moves the parts, so he has no skeleton or clips. Try him in `Scenes/Levels/EnemyYard.tscn`. He notices the frog at 6 m, takes 0.6 s of fright, then rushes at 3.2 m/s (the frog runs at 10) and gives up at 11 m. One stomp or tongue hit destroys him. His bump costs the frog a third of his health, and then he stops and laughs at him for 1.2 s (`RecoverTime`), a chance to hit back. `RobotTally` keeps the hidden count for the session; it isn't saved yet.
+Built: `Scenes/Enemies/Clocker.tscn`. Since 26 December 2026 he wears worn green enamel from `Assets/Enemies/Clocker/Worn/` and a soft rim of light instead of an ink line. The model is Meshy's, cut into hull, eyelid, dial, eye and legs and trimmed from 901,000 to 7,748 triangles by `SourceAssets/Enemies/Clocker/scripts/build_clocker.py`. `ClockerView.cs` moves the parts, so he has no skeleton or clips. Try him in `Scenes/Levels/EnemyYard.tscn`. He notices the frog at 6 m, takes 0.6 s of fright, then rushes at 3.2 m/s (the frog runs at 10) and gives up at 11 m. One stomp or tongue hit destroys him. His bump costs the frog a third of his health, and then he stops and laughs at him for 1.2 s (`RecoverTime`), a chance to hit back. `RobotTally` keeps the hidden count for the session; it isn't saved yet.
 
 ### Office objects to pick from
 
@@ -67,7 +67,7 @@ Ideas only. The developer fills in the gameplay. "The joke" is how the company m
 
 ### Stamper: built
 
-`Scenes/Enemies/Stamper.tscn`, rules in `StamperBrain.cs`, movement of the parts in `StamperView.cs`, the ring in `ShockWave.tscn`. Meshy's model from the right-hand design, cut into body, legs and press and trimmed to 10,100 triangles by `SourceAssets/Enemies/Stamper/scripts/build_stamper.py`. No skeleton.
+`Scenes/Enemies/Stamper.tscn`, rules in `StamperBrain.cs`, movement of the parts in `StamperView.cs`, the ring in `ShockWave.tscn`. Meshy's model from the right-hand design, cut into body, legs and press and trimmed to 10,100 triangles by `SourceAssets/Enemies/Stamper/scripts/build_stamper.py`. Since 26 December 2026 he wears worn green enamel with violet stamp ink from `Assets/Enemies/Stamper/Worn/`, and no ink line. No skeleton.
 
 1. **Notices** the frog at 10 m and heaves the stamp up (0.8 s). This is the warning.
 2. **Smacks** the ground. His legs whip up flat behind the blow, his feet dangle, then he drops back (1.7 s in all).
@@ -79,7 +79,7 @@ In the Enemy Yard, to the right of the start: one alone, then two out of step.
 
 ### Lookout: built
 
-`Scenes/Enemies/Lookout.tscn`, rules in `LookoutBrain.cs`, movement of the parts in `LookoutView.cs`. Meshy's model from the left-hand design, cut into hull, lids, eye, propeller and cable (10,578 triangles) by `SourceAssets/Enemies/Lookout/scripts/build_lookout.py`. He hovers in place, dozing with a half-shut lid and sweeping his eye about. When the frog comes within 12 m he wobbles in fright for 0.7 s, then stares at him until he is 16 m away. One tongue hit or one stomp destroys him; the stomp bounce is the Clocker's. Touching him does no harm, only startles him again. He counts in `RobotTally`.
+`Scenes/Enemies/Lookout.tscn`, rules in `LookoutBrain.cs`, movement of the parts in `LookoutView.cs`. Meshy's model from the left-hand design, cut into hull, lids, eye, propeller and cable (10,578 triangles) by `SourceAssets/Enemies/Lookout/scripts/build_lookout.py`. Since 26 December 2026 he wears worn green enamel from `Assets/Enemies/Lookout/Worn/` and a soft rim of light instead of an ink line. He hovers in place, dozing with a half-shut lid and sweeping his eye about. When the frog comes within 12 m he wobbles in fright for 0.7 s, then stares at him until he is 16 m away. One tongue hit or one stomp destroys him; the stomp bounce is the Clocker's. Touching him does no harm, only startles him again. He counts in `RobotTally`.
 
 The tongue pulls the frog onto him and he bounces off, with the shot back in the air, so a line of Lookouts can be crossed with shots alone.
 

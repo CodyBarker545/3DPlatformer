@@ -370,6 +370,7 @@ def RedLong(h):
     for u in (-1.18, .72):
         h.door(front, u, .1, 1.72, 3.1, double=True, steps=False)
     h.run(front, -2.8, 6.2, 4.16, .10, wide=.9)
+    h.put("frame0", (5.88, -2.76, 2.05), (0, 0, 1), (0, -1, 0), TRIM, 4.3, 1.5, .7)  # The corner, where one could see through.
     h.window(Face((0, -1), 2.86), 4.0, 2.1, 1.0, 1.2)
     h.hoist(front, -.23, 4.75, 1.6, 1.5)
     h.leanto(Face((1, 0), 6.02), 2.0, 5.2, 2.6, 2.3, 3.4)

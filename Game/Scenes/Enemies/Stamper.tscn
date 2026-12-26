@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://Assets/Enemies/Stamper/StamperPaint.tres" id="paint"]
-[ext_resource type="Material" path="res://Assets/Enemies/RobotEdge.tres" id="edge"]
+[ext_resource type="Material" path="res://Assets/Enemies/Stamper/Worn/StamperPaint.tres" id="paint"]
+[ext_resource type="Material" path="res://Assets/Enemies/Stamper/Worn/StamperEdge.tres" id="edge"]
 [ext_resource type="Script" path="res://Scripts/Enemies/Stamper.cs" id="stamper"]
 [ext_resource type="Script" path="res://Scripts/Enemies/StamperView.cs" id="view"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/RobotBurst.tscn" id="burst"]

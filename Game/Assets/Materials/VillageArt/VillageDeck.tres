@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Corner/CornerCarved.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Corner/CornerWood_Normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Corner/CornerWood_Surface.png" id="s"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/normal_map = ExtResource("n")
+shader_parameter/surface = ExtResource("s")
+shader_parameter/wood_a = Color(0.535, 0.445, 0.365, 1)
+shader_parameter/wood_b = Color(0.610, 0.520, 0.430, 1)
+shader_parameter/rubbed = Color(0.770, 0.690, 0.575, 1)
+shader_parameter/hollow = Color(0.360, 0.250, 0.225, 1)
+shader_parameter/house = Color(0.640, 0.150, 0.120, 1)
+shader_parameter/trim = Color(0.900, 0.850, 0.740, 1)
+shader_parameter/boat_paint = Color(0.200, 0.520, 0.500, 1)
+shader_parameter/salt = 1.0
+shader_parameter/damp = 0.9

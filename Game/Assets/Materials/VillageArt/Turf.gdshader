@@ -11,10 +11,14 @@ uniform sampler2D mask : filter_linear_mipmap, repeat_disable; // The land from 
 uniform vec2 map_corner = vec2(-74.0, -72.0); // Where the mask's first pixel lies in the world, and what it covers, in metres. As in Tools/art/village_ground.py.
 uniform vec2 map_size = vec2(172.0, 142.0);
 group_uniforms turf;
-uniform vec3 turf_low : source_color = vec3(0.29, 0.415, 0.18);
-uniform vec3 turf_high : source_color = vec3(0.46, 0.56, 0.25);
+uniform vec3 turf_low : source_color = vec3(0.235, 0.345, 0.185);
+uniform vec3 turf_high : source_color = vec3(0.385, 0.475, 0.245);
 uniform vec3 turf_dry : source_color = vec3(0.52, 0.54, 0.31);
-uniform vec3 lip_light : source_color = vec3(0.60, 0.74, 0.275); // Where the turf rolls over an edge.
+uniform vec3 lip_light : source_color = vec3(0.50, 0.60, 0.30); // Where the turf rolls over an edge.
+uniform vec3 patch_cool : source_color = vec3(0.215, 0.375, 0.265); // Broad patches, 8 to 25 m wide, so the grass is not one green.
+uniform vec3 patch_olive : source_color = vec3(0.405, 0.415, 0.205);
+uniform vec3 patch_straw : source_color = vec3(0.565, 0.515, 0.305);
+uniform float patches : hint_range(0.0, 1.0) = 0.75;
 uniform float turf_depth : hint_range(0.0, 3.0) = 0.55;
 group_uniforms earth;
 uniform vec3 dirt_a : source_color = vec3(0.49, 0.36, 0.245);
@@ -40,6 +44,20 @@ group_uniforms shade;
 uniform vec3 corner_shade : source_color = vec3(0.30, 0.31, 0.42); // Dark corners keep a colour.
 varying vec2 on_map; // Not a short name: SeeThrough.cs adds its own code to every shader.
 
+float hash(vec2 p) {
+	uvec2 q = uvec2(ivec2(p)); // Whole numbers: the usual fract() version tears between cells (RegularWater.gdshader).
+	uint n = (q.x * 1597334673u) ^ (q.y * 3812015801u);
+	n = (n ^ (n >> 15u)) * 2246822519u;
+	n ^= n >> 13u;
+	return float(n & 16777215u) / 16777215.0;
+}
+
+float soft_noise(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 void vertex() {
 	on_map = ((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz - map_corner) / map_size;
 }
@@ -57,7 +75,14 @@ void fragment() {
 	// Broad greener and drier swathes, from the map: they are what is left of the turf far away.
 	vec3 turf = mix(turf_low, turf_high, clamp(high + (m.b - 0.45) * mix(0.35, 1.1, far), 0.0, 1.0));
 	turf = mix(turf, turf_dry, clamp(m.b - 0.25, 0.0, 1.0) * mix(0.55, 0.8, far));
-	turf = mix(turf, lip_light, COLOR.g * 0.9);
+	vec2 metre = on_map * map_size;
+	float wide = soft_noise(metre / 17.0 + 3.7) * 0.65 + soft_noise(metre / 6.5) * 0.35;
+	float other = soft_noise(metre / 12.0 + 31.0) * 0.7 + soft_noise(metre / 4.0 + 9.0) * 0.3;
+	float tone = 0.78 + 0.44 * high; // The patches keep the blades' light and dark.
+	turf = mix(turf, patch_cool * tone, smoothstep(0.50, 0.68, wide) * patches);
+	turf = mix(turf, patch_olive * tone, smoothstep(0.52, 0.36, wide) * patches * 0.8);
+	turf = mix(turf, patch_straw * tone, smoothstep(0.60, 0.76, other) * patches * 0.7);
+	turf = mix(turf, lip_light, COLOR.g * 0.8);
 	turf = mix(turf, vec3(.093,.054,.028), COLOR.b * (1.0 - smoothstep(.0,.23,COLOR.g)));
 	vec3 dirt = mix(dirt_a, dirt_b, m.b);
 	dirt = mix(dirt, pressed_stone, s.a * 0.7);

@@ -37,10 +37,28 @@
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageSpruce.tres" id="mSpruce"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageSpruceNatural.tres" id="mSpruceN"]
 
+[ext_resource type="Script" path="res://Scripts/Effects/FrogFill.cs" id="fill"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/GreyTimber.tres" id="timber"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageSea.tres" id="sea"]
+
+[sub_resource type="PlaneMesh" id="NearSea"]
+size = Vector2(300, 300)
+subdivide_width = 120
+subdivide_depth = 120
+
+[sub_resource type="PlaneMesh" id="FarSea"]
+size = Vector2(1600, 1600)
+subdivide_width = 40
+subdivide_depth = 40
+
 [node name="Ground" type="Node3D"]
 script = ExtResource("art")
 OldEdge = ExtResource("oldedge")
 Rim = ExtResource("rim")
+Finished = Dictionary[String, Material]({
+"Concrete": ExtResource("timber"),
+"Wood": ExtResource("timber")
+})
 Calmer = Array[Material]([ExtResource("mLand"), ExtResource("mRock"), ExtResource("mStone"), ExtResource("mGrass"), ExtResource("mLupin"), ExtResource("mButtercup"), ExtResource("mDaisy"), ExtResource("mSpruce")])
 Natural = Array[Material]([ExtResource("mLandN"), ExtResource("mRockN"), ExtResource("mStoneN"), ExtResource("mGrassN"), ExtResource("mLupinN"), ExtResource("mButtercupN"), ExtResource("mDaisyN"), ExtResource("mSpruceN")])
 
@@ -66,6 +84,26 @@ FarClumps = Array[PackedScene]([ExtResource("Clump1F"), ExtResource("Clump2F"), 
 GrassLook = ExtResource("mGrass")
 Flowers = Array[PackedScene]([ExtResource("Lupin"), ExtResource("Buttercup"), ExtResource("Daisy")])
 FlowerLooks = Array[Material]([ExtResource("mLupin"), ExtResource("mButtercup"), ExtResource("mDaisy")])
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 0)
+cast_shadow = 0
+mesh = SubResource("NearSea")
+material_override = ExtResource("sea")
+
+[node name="FarSea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+cast_shadow = 0
+mesh = SubResource("FarSea")
+material_override = ExtResource("sea")
+
+[node name="FrogFill" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.96, 0.9, 1)
+light_specular = 0.3
+omni_range = 7.0
+omni_attenuation = 0.6
+script = ExtResource("fill")
+Unseen = [NodePath("../../Land/EdgeNorth"), NodePath("../../Land/EdgeEast")]
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 GAME = os.path.join(ROOT, "Game")
 LOOKS = "Assets/Materials/VillageArt/"
 ART = "Assets/Props/VillageArt/"
+CARVED, CARVEDLOOKS = "Assets/Props/Carved/", "Assets/Materials/Carved/"  # Props up to the frog, one file each in Tools/art/props. Their looks are written there.
 HOUSES, HOUSELOOKS = "Assets/Props/VillageHouses/", "Assets/Materials/VillageHouses/"
 SCENE = "Scenes/Levels/VillageDressing.tscn"
 ids, ext, nodes = {}, [], []
@@ -51,8 +52,13 @@ def paint(name, wall, roof, door, trim="d2ccba", **numbers):
     return path
 
 
-def put(name, model, x, y, up, turn=0, size=1, wear=None, box=None, tip=0, solid=False, metal=None, copy=None, firm=False):
-    """metal, copy: the look of parts whose name ends so. firm: a house, never turned clear before the camera. box: None if the model is solid by itself, True for its unit box, or (low, size)."""
+def carved(name, thing, x, y, up, turn=0, shade=True, look=None, **more):
+    """A prop from Tools/art/props, at its true size, solid by itself. shade: off for one that stands on another. look: the thing whose look it shares."""
+    put(name, f"{CARVED}{thing}.glb", x, y, up, turn, wear=f"{CARVEDLOOKS}{look or thing}.tres", shade=shade, **more)
+
+
+def put(name, model, x, y, up, turn=0, size=1, wear=None, box=None, tip=0, solid=False, metal=None, copy=None, firm=False, shade=False):
+    """shade: a soft dark patch on a level floor under it. metal, copy: the look of parts whose name ends so. firm: a house, never turned clear before the camera. box: None if the model is solid by itself, True for its unit box, or (low, size)."""
     sx, sy, sz = (size,) * 3 if isinstance(size, (int, float)) else size
     a, t = math.radians(turn), math.radians(tip)
     X, Y, Z = (math.cos(a), 0, -math.sin(a)), (0, 1, 0), (math.sin(a), 0, math.cos(a))
@@ -68,20 +74,23 @@ def put(name, model, x, y, up, turn=0, size=1, wear=None, box=None, tip=0, solid
         lines.append("metadata/firm = true")
     if solid:
         lines.append("metadata/solid = true")
+    if shade:
+        lines.append("metadata/shade = true")
     if box:
         low, big = ((-0.5, 0, -0.5), (1, 1, 1)) if box is True else box
         lines.append(f"metadata/box = AABB({', '.join(f'{v:g}' for v in low + big)})")
     nodes.append("\n".join(lines))
 
 
-P, W, C = "Assets/Props/Pieces/", "Assets/Props/Wharf/", "Assets/Props/Corner/"
+W, C = "Assets/Props/Wharf/", "Assets/Props/Corner/"
 # ---------------------------------------------------------------- LOOKS
 wharf = lambda name, bake=True, **k: look(name, f"{W}{name}_{name}_Color.png", name if bake else None, **k)
-pot, coil, anchor, boat = wharf("LobsterPot"), wharf("RopeCoil"), wharf("Anchor", rough=0.45), wharf("Boat", glow=0.4)
-buoy = wharf("Buoy")
+coil, anchor, boat = wharf("RopeCoil"), wharf("Anchor", rough=0.45), wharf("Boat", glow=0.4)
+buoy = wharf("Buoy", False)  # Its baked shade came out nearly black.
 dory = look("Dory", "Assets/Props/Platforms/Dory_Color.png", "Dory")
-barrow, pile = look("Wheelbarrow", f"{P}Wheelbarrow_Color.png", "Wheelbarrow"), look("Woodpile", "Assets/Props/Platforms/Woodpile_Color.png", "Woodpile")
-timber = paint("Timber", "a8584a", "565d5e", "474c52", "d2ccba", worn=0.3, faded=0.3, seed=14.0)  # Barrels, tables, poles: carved wood, dark iron.
+pile = look("Woodpile", "Assets/Props/Platforms/Woodpile_Color.png", "Woodpile")
+timber = paint("Timber", "a8584a", "565d5e", "474c52", "d2ccba", worn=0.3, faded=0.3, seed=14.0)  # Tables, poles: carved wood, dark iron.
+DECK = LOOKS + "VillageDeck.tres"  # The same carved wood, bleached, salted and damp in broad patches.
 WOOD, IRON, ROPE, RUBBER = (f"Assets/Materials/Corner/Corner{n}.tres" for n in ("Wood", "Iron", "Rope", "Rubber"))
 
 # ---------------------------------------------------------------- HOUSES
@@ -105,26 +114,26 @@ route("Yellow", 25, 1.6, -16, "bf9a52", "94784a", "56707c", worn=0.4, faded=0.3,
 
 # Edited copies of our three house models (house_copies.py). The copy wears its own picture, the parts added to it the carved wood.
 def copied(name, model, x, y, up, turn, *colours, **k):
-    own = look(name + "Copy", f"{HOUSES}{name}_Color.png", model, HOUSELOOKS, glow=0.5)
-    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, wear=paint(name, *colours, **k), copy=own, firm=True)
+    own = look(name + "Copy", f"{HOUSES}{name}_Color.png", model, HOUSELOOKS, glow=0.25)
+    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, wear=paint(name, *colours, **k), copy=own, firm=True, solid=True)  # Its simple solids leave out what was added.
 
 
 copied("YellowSmall", "HouseYellow", 81, 22, 14, 160, "b9914f", "7c6550", "4e6b74", worn=0.45, faded=0.3, seed=10.0)
 copied("RedLong", "HouseTeal", -1, 46, 9, -115, "8a3d33", "564a48", "4b6467", worn=0.55, faded=0.3, seed=11.0)
 
 
-def new_house(name, x, y, up, turn, replaces=(), stands_on="model", size=1, glow=0.6, depth=0.75, **k):
+def new_house(name, x, y, up, turn, replaces=(), stands_on="model", size=1, glow=0.28, depth=0.75, box=None, **k):
     """A house made from a raw Meshy model by bake_depth.py, its front toward local -y. replaces = the grey houses it goes over, such as ["Plum"].
     stands_on = "grey" for a house on the rooftop route: the grey one stays solid under it, and its roof has to match within 10 cm. "model": his feet are on the new one."""
     (hides if stands_on == "model" else hides_look).extend(f"Houses/{n}" for n in replaces)
-    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, size, look(name, f"{HOUSES}{name}_Color.png", name, HOUSELOOKS, glow=glow, depth=depth, **k), firm=True)
+    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, size, look(name, f"{HOUSES}{name}_Color.png", name, HOUSELOOKS, glow=glow, depth=depth, **k), box=box, firm=True)
 
 
 # The houses drawn and modelled with Meshy.
 new_house("HouseTall", -8, 34, 9, -12, ["Plum"])                     # Over the upper lane, where it bends.
 new_house("HouseWhite", 66, 22, 14, 8, ["TealHigh"])                 # The first one after the start.
-new_house("HouseOrange", -10.5, 13, 4.75, 0, ["Shed2"], "grey")      # On the rooftop route, on a stone foot.
-put("StoneFoot", HOUSES + "StoneFoot.glb", -10.5, 13, 0, wear=paint("StoneFoot", "a8a294", "535a66", "4d7468", seed=5.0), firm=True)
+new_house("HouseOrange", -10.5, 12.97, 4.75, 0, ["Shed2"], "grey", box=((-.74, 4.9, -1.12), (.48, 1.7, .56)))  # On the rooftop route, on a stone foot. The box is its stovepipe.
+put("StoneFoot", HOUSES + "StoneFoot.glb", -10.5, 12.97, 0, wear=paint("StoneFoot", "a8a294", "535a66", "4d7468", seed=5.0), firm=True)
 new_house("HousePorch", -44.4, 12.8, 4, 20, ["YellowSmall"])           # On the lower lane, behind the red house.
 new_house("HouseHalves", -52, 40, 9, 72, ["RedLong"])                # Where the upper lane ends.
 new_house("StageRed", -3.8, -17.5, -2.3, -37, ["Stage"])             # Its platform meets the wharf.
@@ -136,27 +145,22 @@ along, side = (0.8, -0.6), (-0.6, -0.8)  # Down the wharf, and across it to the 
 spot = lambda u, v: (-26 + along[0] * u + side[0] * v, -6 + along[1] * u + side[1] * v)
 for i in range(4):
     x, y = spot(-1.2 + i * 7.62, 0)
-    put(f"Deck{i + 1}", C + "CornerDeck.glb", x, y, 0.07, -36.87, (0.945, 1, 0.9), WOOD)
+    put(f"Deck{i + 1}", C + "CornerDeck.glb", x, y, 0.07, -36.87, (0.945, 1, 0.9), DECK)
     put(f"Bolts{i + 1}", C + "CornerDeckBolts.glb", x, y, 0.07, -36.87, (0.945, 1, 0.9), IRON)
 for i, (u, v) in enumerate([(6, 6.9), (20, 6.9), (27.6, 6.6), (13, 0.5)]):
     x, y = spot(u, v)
-    put(f"Post{i + 1}", C + "CornerPost.glb", x, y, 0.07, 40 * i, wear=WOOD, box=((-0.42, 0, -0.42), (0.84, 1.42, 0.84)))
-    put(f"PostIron{i + 1}", C + "CornerPostIron.glb", x, y, 0.07, 40 * i, wear=IRON)
-    if i != 3:
-        put(f"PostRope{i + 1}", C + "CornerRope.glb", x, y, 0.07, 40 * i, wear=ROPE)
-BOX = ((-1.8, 0, -1.15), (3.7, 1.35, 2.3))
+    carved(f"Post{i + 1}", "CarvedPostBare" if i == 3 else "CarvedPost", x, y, 0.07, 40 * i, shade=False, look="CarvedPost")  # No shade: the rope's end would stretch it.
 # He runs down the wharf 4 to 5 m from its northeast edge, and back a little further out: only small things stand there, none longer than 2 m.
 x, y = -17.4, -3.6
-put("FishBox", C + "CornerBox.glb", x, y, 0, 24, wear=WOOD, box=BOX)
-put("FishBoxIron", C + "CornerBoxIron.glb", x, y, 0, 24, wear=IRON)
-POT = (2.2, 0.95, 1.4)
-for i, (u, v, up, turn) in enumerate([(14.6, 6.1, 0.07, -30), (16.9, 6.0, 0.07, -44), (15.8, 6.05, 1.0, -28), (3.2, 6.3, 0.07, 10)]):
-    put(f"Pot{i + 1}", W + "LobsterPot.glb", *spot(u, v), up, turn, POT, pot, True)
+carved("FishBox", "CarvedFishBox", x, y, 0, 24, shade=False)
+for i, (u, v, up, turn) in enumerate([(14.6, 6.1, 0.07, -30), (16.9, 6.0, 0.07, -44), (15.8, 6.05, 1.02, -28), (3.2, 6.3, 0.07, 10)]):
+    carved(f"Pot{i + 1}", "CarvedPot", *spot(u, v), up, turn, shade=i != 2)
 put("Boot", W + "Boot.glb", *spot(11.9, 6.3), 0.07, 200, (0.95, 1.75, 1.9), RUBBER, True)
 put("Coil1", W + "RopeCoil.glb", *spot(21.4, 5.7), 0.07, 0, (1.35, 0.5, 1.6), coil)
 own = lambda name, thing, x, y, up, turn, size=1, wear=timber: put(name, f"{HOUSES}{thing}.glb", x, y, up, turn, size, wear)  # From village_props.py.
-own("Barrel1", "Barrel", *spot(18.7, 6.2), 0.07, 0)
-own("Barrel2", "Barrel", *spot(4.8, 0.9), 0.07, 50)
+carved("Barrel1", "CarvedBarrel", *spot(18.7, 6.2), 0.07, 0)  # Only this one wears the rope.
+carved("Barrel2", "CarvedBarrelHoops", *spot(4.8, 0.9), 0.07, 50, look="CarvedBarrel")
+carved("Crate1", "CarvedCrate", *spot(9.0, 6.0), 0.07, -26)
 put("Buoy1", W + "Buoy.glb", *spot(13, 0.95), 1.0, 40, (0.42, 0.62, 0.42), buoy)  # A float hangs on the mooring post.
 put("Anchor", W + "Anchor.glb", *spot(29.3, 3.0), 0.07, 60, (1.9, 2.4, 0.65), anchor, True, tip=-14)
 put("Skiff1", W + "Boat.glb", -24, -23.5, -1.5, -37, 0.14, boat)
@@ -174,12 +178,16 @@ for i, (x, y, up, turn, size) in enumerate([(-24, 35.5, 9, 30, 1), (11, 26.5, 9,
 
 # ---------------------------------------------------------------- ROUND THE LANE
 # Nothing he can stand on within 5 m of the red house: from the ground a jump and a shot end 0.4 m under its roof, and it is to be reached by the teal one.
-put("Barrow", P + "Wheelbarrow.glb", -40.6, 8.4, 4.02, 205, wear=barrow)
-own("Barrel3", "Barrel", -47.6, 34.6, 9.02, 20)
+carved("Barrow", "CarvedBarrow", -40.6, 8.4, 4.02, 205)
+carved("Barrel3", "CarvedBarrelHoops", -47.6, 34.6, 9.02, 20, look="CarvedBarrel")
 put("Woodpile", "Assets/Props/Platforms/Woodpile.glb", -40.2, 14.6, 4, 110, 0.36, pile)
 for i in range(3):
-    own(f"Fence{i + 1}", "Fence", -41.6 + 0.1 * i, 0.2 + 3.02 * i, 4.0, 88 + 2 * i, wear=timber)
-own("Washing", "Washing", -48.6, 5.2, 4.0, 14)
+    carved(f"Fence{i + 1}", "CarvedFence", -41.6 + 0.1 * i, 0.2 + 3.02 * i, 3.98, (88, 270, 92)[i], shade=False, tip=(-4, -3, 7)[i])  # Leaning, as old ones do.
+# By the teal shed on the shore: pots stacked two high, floats against its wall. The stack stays low, so that it is no way up.
+for i, (u, v, up, turn) in enumerate([(-3.3, -1.0, 0, 8), (-3.3, .75, 0, -6), (-3.25, -.1, .93, 14)]):
+    a = math.radians(62)
+    carved(f"ShedPot{i + 1}", "CarvedPot", -41.5 + u * math.cos(a) - v * math.sin(a), -12.6 + u * math.sin(a) + v * math.cos(a), up + .02, 62 + 90 + turn, shade=i != 2)
+carved("Washing", "CarvedWashing", -48.6, 5.2, 4.0, 14, shade=False)
 # The three tables for drying fish on the beach, and the poles of the road: the grey ones stay solid.
 for i in range(3):
     own(f"Flake{i + 1}", "Flake", -9.5 + i * 6.4, -3, 0, 0)
@@ -188,10 +196,12 @@ for i, (x, y, up, turn) in enumerate([(80, 11, 14, 60), (54, 23, 14, 70), (38, 2
     own(f"Pole{i + 1}", "Pole", x, y, up, turn)
     hides_look.append(f"Poles/Pole{i + 1}")
 for i, (x, y, turn) in enumerate([(-10.6, -4.0, 20), (-13.6, -5.0, -15)]):
-    put(f"BeachPot{i + 1}", W + "LobsterPot.glb", x, y, 0.02, turn, POT, pot, True)
+    carved(f"BeachPot{i + 1}", "CarvedPot", x, y, 0.02, turn)
 
 quote = lambda names: ", ".join(f'"{n}"' for n in names)
+shade = use("Material", LOOKS + "FootShade.tres")
+patch = use("Material", CARVEDLOOKS + "PropShade.tres")
 script = use("Script", ART + "VillageDressing.cs")
-head = f'[node name="Dressing" type="Node3D"]\nscript = {script}\nHides = PackedStringArray({quote(hides)})\nHidesLook = PackedStringArray({quote(hides_look)})'
+head = f'[node name="Dressing" type="Node3D"]\nscript = {script}\nFootShade = {shade}\nPropShade = {patch}\nHides = PackedStringArray({quote(hides)})\nHidesLook = PackedStringArray({quote(hides_look)})'
 open(os.path.join(GAME, SCENE), "w", encoding="utf-8", newline="\n").write("[gd_scene format=3]\n\n" + "\n".join(ext) + "\n\n" + head + "\n\n" + "\n\n".join(nodes) + "\n")
 print(len(nodes), "things,", len(ext), "resources")

@@ -7,6 +7,7 @@
 - **Play:** open `Game/Scenes/Levels/Village.tscn` and press F6. F4 opens the menu; "Go to" jumps to Start, Roofs, Beach, Wharf, Island, Church, Hayfield, and LightDoor, LightWindow, LightGears or LightLamp up the tower. R goes back to the last gold pad.
 - **Change:** edit `Tools/build_village.py`, then run it. It stops if Godot saved the scene since the last build. Places in it are map coordinates. The tower is in `Tools/build_village_lighthouse.py`, which also builds `VillageLighthouse.tscn`, the island alone, to work on it. After a change there run both.
 - **Check:** `python Tools/run_checks.py Village` (about 90 s), or `VillageLevelCheck.gd` with `-- Chain` for one part. `late=20` shoots the last hook 20 ticks later, `release=25` lets go of every hook that early. `VillageLighthouseCheck.gd` drives the tower: `-- Gears` for one part, `-- village` in the whole village.
+- **Finished look:** land, houses, light, sea and what moves lie over the greybox; he still stands on the greybox under the land and the rooftop route. [What each part is and where to change it](Art/FrogStandard.md#what-was-built).
 
 ## The village as built
 

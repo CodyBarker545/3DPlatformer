@@ -35,7 +35,7 @@ func inked(material: Material) -> bool:
 		material = material.next_pass
 	return false
 
-# A look with its own paint: characters keep their outline, scenery has none.
+# A look with its own paint: the frog keeps his outline, robots and scenery have none.
 func outlines(level: Node, look: String) -> void:
 	var lined := []
 	var frog := 0
@@ -47,7 +47,7 @@ func outlines(level: Node, look: String) -> void:
 		elif line: lined.append(str(level.get_path_to(n)))
 	check(frog > 0, "%s: the frog keeps his outline (%d parts)" % [look, frog])
 	var robots := lined.filter(func(path): return path.contains("Clocker") or path.contains("Stamper") or path.contains("Lookout"))
-	check(robots.size() > 3, "%s: %d robot parts keep theirs" % [look, robots.size()])
+	check(robots.is_empty(), "%s: the robots, in worn enamel, have no ink line %s" % [look, robots.slice(0, 8)])
 	var scenery := lined.filter(func(path): return path.begins_with("Wharf/") or path.begins_with("Shore/"))
 	check(scenery.is_empty(), "%s: no scenery is outlined %s" % [look, scenery.slice(0, 8)])
 

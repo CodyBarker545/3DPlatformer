@@ -40,45 +40,54 @@
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Church.glb" id="r38"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageHouses/Church.tres" id="r39"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerDeck.glb" id="r40"]
-[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerWood.tres" id="r41"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageDeck.tres" id="r41"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerDeckBolts.glb" id="r42"]
 [ext_resource type="Material" path="res://Assets/Materials/Corner/CornerIron.tres" id="r43"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerPost.glb" id="r44"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerPostIron.glb" id="r45"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerRope.glb" id="r46"]
-[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRope.tres" id="r47"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerBox.glb" id="r48"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerBoxIron.glb" id="r49"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/LobsterPot.glb" id="r50"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/LobsterPot.tres" id="r51"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boot.glb" id="r52"]
-[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRubber.tres" id="r53"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RopeCoil.glb" id="r54"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/RopeCoil.tres" id="r55"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Barrel.glb" id="r56"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/Timber.tres" id="r57"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Buoy.glb" id="r58"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Buoy.tres" id="r59"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Anchor.glb" id="r60"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Anchor.tres" id="r61"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boat.glb" id="r62"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Boat.tres" id="r63"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Dory.glb" id="r64"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Dory.tres" id="r65"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/SpruceOld.glb" id="r66"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/SpruceOld.tres" id="r67"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/Wheelbarrow.glb" id="r68"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Wheelbarrow.tres" id="r69"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Woodpile.glb" id="r70"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Woodpile.tres" id="r71"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Fence.glb" id="r72"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Washing.glb" id="r73"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Flake.glb" id="r74"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Pole.glb" id="r75"]
-[ext_resource type="Script" path="res://Assets/Props/VillageArt/VillageDressing.cs" id="r76"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedPost.glb" id="r44"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedPost.tres" id="r45"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedPostBare.glb" id="r46"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedFishBox.glb" id="r47"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedFishBox.tres" id="r48"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedPot.glb" id="r49"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedPot.tres" id="r50"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boot.glb" id="r51"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRubber.tres" id="r52"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RopeCoil.glb" id="r53"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/RopeCoil.tres" id="r54"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedBarrel.glb" id="r55"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedBarrel.tres" id="r56"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedBarrelHoops.glb" id="r57"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedCrate.glb" id="r58"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedCrate.tres" id="r59"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Buoy.glb" id="r60"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Buoy.tres" id="r61"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Anchor.glb" id="r62"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Anchor.tres" id="r63"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boat.glb" id="r64"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Boat.tres" id="r65"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Dory.glb" id="r66"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Dory.tres" id="r67"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/SpruceOld.glb" id="r68"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/SpruceOld.tres" id="r69"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedBarrow.glb" id="r70"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedBarrow.tres" id="r71"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Woodpile.glb" id="r72"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Woodpile.tres" id="r73"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedFence.glb" id="r74"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedFence.tres" id="r75"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedWashing.glb" id="r76"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedWashing.tres" id="r77"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Flake.glb" id="r78"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/Timber.tres" id="r79"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Pole.glb" id="r80"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/FootShade.tres" id="r81"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/PropShade.tres" id="r82"]
+[ext_resource type="Script" path="res://Assets/Props/VillageArt/VillageDressing.cs" id="r83"]
 
 [node name="Dressing" type="Node3D"]
-script = ExtResource("r76")
+script = ExtResource("r83")
+FootShade = ExtResource("r81")
+PropShade = ExtResource("r82")
 Hides = PackedStringArray("Houses/Red", "Houses/Store", "Wharf/Boat1", "Wharf/Boat2", "Wharf/Seat1", "Wharf/Seat2", "Wharf/StageLeg1", "Wharf/StageLeg2", "Wharf/StageLeg3", "Houses/Plum", "Houses/TealHigh", "Houses/YellowSmall", "Houses/RedLong", "Houses/Stage", "Houses/Church", "Houses/Tower")
 HidesLook = PackedStringArray("Wharf/Deck", "Steps/TealRamp", "Houses/Shed1", "Houses/Orange", "Houses/Blue", "Houses/TealLong", "Houses/Yellow", "Chain/Porch", "Chain/PorchTop", "Chain/PorchBrace1", "Chain/PorchBrace2", "Steps/Store1", "Steps/Store2", "Steps/StoreLeg1", "Steps/StoreLeg2", "Houses/Shed2", "Steps/Flake1", "Steps/FlakeLeg11", "Steps/FlakeLeg12", "Steps/FlakeLeg13", "Steps/FlakeLeg14", "Steps/Flake2", "Steps/FlakeLeg21", "Steps/FlakeLeg22", "Steps/FlakeLeg23", "Steps/FlakeLeg24", "Steps/Flake3", "Steps/FlakeLeg31", "Steps/FlakeLeg32", "Steps/FlakeLeg33", "Steps/FlakeLeg34", "Poles/Pole1", "Poles/Pole2", "Poles/Pole3", "Poles/Pole4", "Poles/Pole5", "Poles/Pole6")
 
@@ -123,12 +132,14 @@ transform = Transform3D(-0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.93969, 81
 metadata/look = ExtResource("r17")
 metadata/copy = ExtResource("r18")
 metadata/firm = true
+metadata/solid = true
 
 [node name="RedLong" parent="." instance=ExtResource("r19")]
 transform = Transform3D(-0.42262, 0, -0.90631, 0, 1, 0, 0.90631, 0, -0.42262, -1, 9, -46)
 metadata/look = ExtResource("r20")
 metadata/copy = ExtResource("r21")
 metadata/firm = true
+metadata/solid = true
 
 [node name="HouseTall" parent="." instance=ExtResource("r22")]
 transform = Transform3D(0.97815, 0, -0.20791, 0, 1, 0, 0.20791, 0, 0.97815, -8, 9, -34)
@@ -141,12 +152,13 @@ metadata/look = ExtResource("r25")
 metadata/firm = true
 
 [node name="HouseOrange" parent="." instance=ExtResource("r26")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 4.75, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 4.75, -12.97)
 metadata/look = ExtResource("r27")
 metadata/firm = true
+metadata/box = AABB(-0.74, 4.9, -1.12, 0.48, 1.7, 0.56)
 
 [node name="StoneFoot" parent="." instance=ExtResource("r28")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, -12.97)
 metadata/look = ExtResource("r29")
 metadata/firm = true
 
@@ -209,213 +221,198 @@ metadata/look = ExtResource("r43")
 
 [node name="Post1" parent="." instance=ExtResource("r44")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25.34, 0.07, 15.12)
-metadata/look = ExtResource("r41")
-metadata/box = AABB(-0.42, 0, -0.42, 0.84, 1.42, 0.84)
-
-[node name="PostIron1" parent="." instance=ExtResource("r45")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25.34, 0.07, 15.12)
-metadata/look = ExtResource("r43")
-
-[node name="PostRope1" parent="." instance=ExtResource("r46")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25.34, 0.07, 15.12)
-metadata/look = ExtResource("r47")
+metadata/look = ExtResource("r45")
 
 [node name="Post2" parent="." instance=ExtResource("r44")]
 transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -14.14, 0.07, 23.52)
-metadata/look = ExtResource("r41")
-metadata/box = AABB(-0.42, 0, -0.42, 0.84, 1.42, 0.84)
-
-[node name="PostIron2" parent="." instance=ExtResource("r45")]
-transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -14.14, 0.07, 23.52)
-metadata/look = ExtResource("r43")
-
-[node name="PostRope2" parent="." instance=ExtResource("r46")]
-transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -14.14, 0.07, 23.52)
-metadata/look = ExtResource("r47")
+metadata/look = ExtResource("r45")
 
 [node name="Post3" parent="." instance=ExtResource("r44")]
 transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -7.88, 0.07, 27.84)
-metadata/look = ExtResource("r41")
-metadata/box = AABB(-0.42, 0, -0.42, 0.84, 1.42, 0.84)
+metadata/look = ExtResource("r45")
 
-[node name="PostIron3" parent="." instance=ExtResource("r45")]
-transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -7.88, 0.07, 27.84)
-metadata/look = ExtResource("r43")
-
-[node name="PostRope3" parent="." instance=ExtResource("r46")]
-transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -7.88, 0.07, 27.84)
-metadata/look = ExtResource("r47")
-
-[node name="Post4" parent="." instance=ExtResource("r44")]
+[node name="Post4" parent="." instance=ExtResource("r46")]
 transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, -15.9, 0.07, 14.2)
-metadata/look = ExtResource("r41")
-metadata/box = AABB(-0.42, 0, -0.42, 0.84, 1.42, 0.84)
+metadata/look = ExtResource("r45")
 
-[node name="PostIron4" parent="." instance=ExtResource("r45")]
-transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, -15.9, 0.07, 14.2)
-metadata/look = ExtResource("r43")
-
-[node name="FishBox" parent="." instance=ExtResource("r48")]
+[node name="FishBox" parent="." instance=ExtResource("r47")]
 transform = Transform3D(0.91355, 0, 0.40674, 0, 1, 0, -0.40674, 0, 0.91355, -17.4, 0, 3.6)
-metadata/look = ExtResource("r41")
-metadata/box = AABB(-1.8, 0, -1.15, 3.7, 1.35, 2.3)
+metadata/look = ExtResource("r48")
 
-[node name="FishBoxIron" parent="." instance=ExtResource("r49")]
-transform = Transform3D(0.91355, 0, 0.40674, 0, 1, 0, -0.40674, 0, 0.91355, -17.4, 0, 3.6)
-metadata/look = ExtResource("r43")
+[node name="Pot1" parent="." instance=ExtResource("r49")]
+transform = Transform3D(0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86603, -17.98, 0.07, 19.64)
+metadata/look = ExtResource("r50")
+metadata/shade = true
 
-[node name="Pot1" parent="." instance=ExtResource("r50")]
-transform = Transform3D(1.9053, 0, -0.7, 0, 0.95, 0, 1.1, 0, 1.2124, -17.98, 0.07, 19.64)
-metadata/look = ExtResource("r51")
-metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
+[node name="Pot2" parent="." instance=ExtResource("r49")]
+transform = Transform3D(0.71934, 0, -0.69466, 0, 1, 0, 0.69466, 0, 0.71934, -16.08, 0.07, 20.94)
+metadata/look = ExtResource("r50")
+metadata/shade = true
 
-[node name="Pot2" parent="." instance=ExtResource("r50")]
-transform = Transform3D(1.5825, 0, -0.97252, 0, 0.95, 0, 1.5282, 0, 1.0071, -16.08, 0.07, 20.94)
-metadata/look = ExtResource("r51")
-metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
+[node name="Pot3" parent="." instance=ExtResource("r49")]
+transform = Transform3D(0.88295, 0, -0.46947, 0, 1, 0, 0.46947, 0, 0.88295, -16.99, 1.02, 20.32)
+metadata/look = ExtResource("r50")
 
-[node name="Pot3" parent="." instance=ExtResource("r50")]
-transform = Transform3D(1.9425, 0, -0.65726, 0, 0.95, 0, 1.0328, 0, 1.2361, -16.99, 1, 20.32)
-metadata/look = ExtResource("r51")
-metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
+[node name="Pot4" parent="." instance=ExtResource("r49")]
+transform = Transform3D(0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, 0.98481, -27.22, 0.07, 12.96)
+metadata/look = ExtResource("r50")
+metadata/shade = true
 
-[node name="Pot4" parent="." instance=ExtResource("r50")]
-transform = Transform3D(2.1666, 0, 0.24311, 0, 0.95, 0, -0.38203, 0, 1.3787, -27.22, 0.07, 12.96)
-metadata/look = ExtResource("r51")
-metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
-
-[node name="Boot" parent="." instance=ExtResource("r52")]
+[node name="Boot" parent="." instance=ExtResource("r51")]
 transform = Transform3D(-0.89271, 0, -0.64984, 0, 1.75, 0, 0.32492, 0, -1.7854, -20.26, 0.07, 18.18)
-metadata/look = ExtResource("r53")
+metadata/look = ExtResource("r52")
 metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
 
-[node name="Coil1" parent="." instance=ExtResource("r54")]
+[node name="Coil1" parent="." instance=ExtResource("r53")]
 transform = Transform3D(1.35, 0, 0, 0, 0.5, 0, -0, 0, 1.6, -12.3, 0.07, 23.4)
-metadata/look = ExtResource("r55")
+metadata/look = ExtResource("r54")
 
-[node name="Barrel1" parent="." instance=ExtResource("r56")]
+[node name="Barrel1" parent="." instance=ExtResource("r55")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.76, 0.07, 22.18)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r56")
+metadata/shade = true
 
-[node name="Barrel2" parent="." instance=ExtResource("r56")]
+[node name="Barrel2" parent="." instance=ExtResource("r57")]
 transform = Transform3D(0.64279, 0, 0.76604, 0, 1, 0, -0.76604, 0, 0.64279, -22.7, 0.07, 9.6)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r56")
+metadata/shade = true
 
-[node name="Buoy1" parent="." instance=ExtResource("r58")]
-transform = Transform3D(0.32174, 0, 0.26997, 0, 0.62, 0, -0.26997, 0, 0.32174, -16.17, 1, 14.56)
+[node name="Crate1" parent="." instance=ExtResource("r58")]
+transform = Transform3D(0.89879, 0, -0.43837, 0, 1, 0, 0.43837, 0, 0.89879, -22.4, 0.07, 16.2)
 metadata/look = ExtResource("r59")
+metadata/shade = true
 
-[node name="Anchor" parent="." instance=ExtResource("r60")]
-transform = Transform3D(0.95, -0.50283, 0.5462, 0, 2.3287, 0.15725, -1.6454, -0.29031, 0.31535, -4.36, 0.07, 25.98)
+[node name="Buoy1" parent="." instance=ExtResource("r60")]
+transform = Transform3D(0.32174, 0, 0.26997, 0, 0.62, 0, -0.26997, 0, 0.32174, -16.17, 1, 14.56)
 metadata/look = ExtResource("r61")
+
+[node name="Anchor" parent="." instance=ExtResource("r62")]
+transform = Transform3D(0.95, -0.50283, 0.5462, 0, 2.3287, 0.15725, -1.6454, -0.29031, 0.31535, -4.36, 0.07, 25.98)
+metadata/look = ExtResource("r63")
 metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
 
-[node name="Skiff1" parent="." instance=ExtResource("r62")]
+[node name="Skiff1" parent="." instance=ExtResource("r64")]
 transform = Transform3D(0.11181, 0, -0.084254, 0, 0.14, 0, 0.084254, 0, 0.11181, -24, -1.5, 23.5)
-metadata/look = ExtResource("r63")
+metadata/look = ExtResource("r65")
 
-[node name="Skiff2" parent="." instance=ExtResource("r62")]
+[node name="Skiff2" parent="." instance=ExtResource("r64")]
 transform = Transform3D(-0.13156, 0, 0.047883, 0, 0.14, 0, -0.047883, 0, -0.13156, 10, -1.5, 14)
-metadata/look = ExtResource("r63")
+metadata/look = ExtResource("r65")
 
-[node name="Dory1" parent="." instance=ExtResource("r64")]
+[node name="Dory1" parent="." instance=ExtResource("r66")]
 transform = Transform3D(0.82904, 0, 0.55919, 0, 1, 0, -0.55919, 0, 0.82904, -35.2, 0, 13.4)
-metadata/look = ExtResource("r65")
+metadata/look = ExtResource("r67")
 
-[node name="Dory2" parent="." instance=ExtResource("r64")]
+[node name="Dory2" parent="." instance=ExtResource("r66")]
 transform = Transform3D(0.76604, 0, -0.64279, 0, 1, 0, 0.64279, 0, 0.76604, 30.5, 0.03, 11)
+metadata/look = ExtResource("r67")
+
+[node name="Longliner" parent="." instance=ExtResource("r64")]
+transform = Transform3D(0.26488, 0, 0.14084, 0, 0.3, 0, -0.14084, 0, 0.26488, 14, -1.9, 33)
 metadata/look = ExtResource("r65")
 
-[node name="Longliner" parent="." instance=ExtResource("r62")]
-transform = Transform3D(0.26488, 0, 0.14084, 0, 0.3, 0, -0.14084, 0, 0.26488, 14, -1.9, 33)
-metadata/look = ExtResource("r63")
-
-[node name="Spruce1" parent="." instance=ExtResource("r66")]
+[node name="Spruce1" parent="." instance=ExtResource("r68")]
 transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, -24, 9, -35.5)
-metadata/look = ExtResource("r67")
-
-[node name="Spruce2" parent="." instance=ExtResource("r66")]
-transform = Transform3D(-0.84572, 0, -0.30782, 0, 0.9, 0, 0.30782, 0, -0.84572, 11, 9, -26.5)
-metadata/look = ExtResource("r67")
-
-[node name="Spruce3" parent="." instance=ExtResource("r66")]
-transform = Transform3D(-0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, -0.34202, 75.5, 14, -15)
-metadata/look = ExtResource("r67")
-
-[node name="Spruce4" parent="." instance=ExtResource("r66")]
-transform = Transform3D(0.1476, 0, -0.83709, 0, 0.85, 0, 0.83709, 0, 0.1476, -44, 9, -27)
-metadata/look = ExtResource("r67")
-
-[node name="Barrow" parent="." instance=ExtResource("r68")]
-transform = Transform3D(-0.90631, 0, -0.42262, 0, 1, 0, 0.42262, 0, -0.90631, -40.6, 4.02, -8.4)
 metadata/look = ExtResource("r69")
 
-[node name="Barrel3" parent="." instance=ExtResource("r56")]
-transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -47.6, 9.02, -34.6)
-metadata/look = ExtResource("r57")
+[node name="Spruce2" parent="." instance=ExtResource("r68")]
+transform = Transform3D(-0.84572, 0, -0.30782, 0, 0.9, 0, 0.30782, 0, -0.84572, 11, 9, -26.5)
+metadata/look = ExtResource("r69")
 
-[node name="Woodpile" parent="." instance=ExtResource("r70")]
-transform = Transform3D(-0.12313, 0, 0.33829, 0, 0.36, 0, -0.33829, 0, -0.12313, -40.2, 4, -14.6)
+[node name="Spruce3" parent="." instance=ExtResource("r68")]
+transform = Transform3D(-0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, -0.34202, 75.5, 14, -15)
+metadata/look = ExtResource("r69")
+
+[node name="Spruce4" parent="." instance=ExtResource("r68")]
+transform = Transform3D(0.1476, 0, -0.83709, 0, 0.85, 0, 0.83709, 0, 0.1476, -44, 9, -27)
+metadata/look = ExtResource("r69")
+
+[node name="Barrow" parent="." instance=ExtResource("r70")]
+transform = Transform3D(-0.90631, 0, -0.42262, 0, 1, 0, 0.42262, 0, -0.90631, -40.6, 4.02, -8.4)
 metadata/look = ExtResource("r71")
+metadata/shade = true
 
-[node name="Fence1" parent="." instance=ExtResource("r72")]
-transform = Transform3D(0.034899, 0, 0.99939, 0, 1, 0, -0.99939, 0, 0.034899, -41.6, 4, -0.2)
-metadata/look = ExtResource("r57")
+[node name="Barrel3" parent="." instance=ExtResource("r57")]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -47.6, 9.02, -34.6)
+metadata/look = ExtResource("r56")
+metadata/shade = true
 
-[node name="Fence2" parent="." instance=ExtResource("r72")]
-transform = Transform3D(6.1232e-17, 0, 1, 0, 1, 0, -1, 0, 6.1232e-17, -41.5, 4, -3.22)
-metadata/look = ExtResource("r57")
+[node name="Woodpile" parent="." instance=ExtResource("r72")]
+transform = Transform3D(-0.12313, 0, 0.33829, 0, 0.36, 0, -0.33829, 0, -0.12313, -40.2, 4, -14.6)
+metadata/look = ExtResource("r73")
 
-[node name="Fence3" parent="." instance=ExtResource("r72")]
-transform = Transform3D(-0.034899, 0, 0.99939, 0, 1, 0, -0.99939, 0, -0.034899, -41.4, 4, -6.24)
-metadata/look = ExtResource("r57")
+[node name="Fence1" parent="." instance=ExtResource("r74")]
+transform = Transform3D(0.034899, -0.069714, 0.99696, 0, 0.99756, 0.069756, -0.99939, -0.0024345, 0.034814, -41.6, 3.98, -0.2)
+metadata/look = ExtResource("r75")
 
-[node name="Washing" parent="." instance=ExtResource("r73")]
+[node name="Fence2" parent="." instance=ExtResource("r74")]
+transform = Transform3D(-1.837e-16, 0.052336, -0.99863, 0, 0.99863, 0.052336, 1, 9.614e-18, -1.8345e-16, -41.5, 3.98, -3.22)
+metadata/look = ExtResource("r75")
+
+[node name="Fence3" parent="." instance=ExtResource("r74")]
+transform = Transform3D(-0.034899, 0.1218, 0.99194, 0, 0.99255, -0.12187, -0.99939, -0.0042532, -0.034639, -41.4, 3.98, -6.24)
+metadata/look = ExtResource("r75")
+
+[node name="ShedPot1" parent="." instance=ExtResource("r49")]
+transform = Transform3D(-0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.93969, -42.1663, 0.02, 15.9832)
+metadata/look = ExtResource("r50")
+metadata/shade = true
+
+[node name="ShedPot2" parent="." instance=ExtResource("r49")]
+transform = Transform3D(-0.82904, 0, 0.55919, 0, 1, 0, -0.55919, 0, -0.82904, -43.7115, 0.02, 15.1616)
+metadata/look = ExtResource("r50")
+metadata/shade = true
+
+[node name="ShedPot3" parent="." instance=ExtResource("r49")]
+transform = Transform3D(-0.9703, 0, 0.24192, 0, 1, 0, -0.24192, 0, -0.9703, -42.9375, 0.95, 15.5165)
+metadata/look = ExtResource("r50")
+
+[node name="Washing" parent="." instance=ExtResource("r76")]
 transform = Transform3D(0.9703, 0, 0.24192, 0, 1, 0, -0.24192, 0, 0.9703, -48.6, 4, -5.2)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r77")
 
-[node name="Flake1" parent="." instance=ExtResource("r74")]
+[node name="Flake1" parent="." instance=ExtResource("r78")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.5, 0, 3)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Flake2" parent="." instance=ExtResource("r74")]
+[node name="Flake2" parent="." instance=ExtResource("r78")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.1, 0, 3)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Flake3" parent="." instance=ExtResource("r74")]
+[node name="Flake3" parent="." instance=ExtResource("r78")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.3, 0, 3)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Pole1" parent="." instance=ExtResource("r75")]
+[node name="Pole1" parent="." instance=ExtResource("r80")]
 transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, 80, 14, -11)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Pole2" parent="." instance=ExtResource("r75")]
+[node name="Pole2" parent="." instance=ExtResource("r80")]
 transform = Transform3D(0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, 0.34202, 54, 14, -23)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Pole3" parent="." instance=ExtResource("r75")]
+[node name="Pole3" parent="." instance=ExtResource("r80")]
 transform = Transform3D(-0.087156, 0, 0.99619, 0, 1, 0, -0.99619, 0, -0.087156, 38, 9, -20)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Pole4" parent="." instance=ExtResource("r75")]
+[node name="Pole4" parent="." instance=ExtResource("r80")]
 transform = Transform3D(-0.087156, 0, 0.99619, 0, 1, 0, -0.99619, 0, -0.087156, 20, 9, -21)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Pole5" parent="." instance=ExtResource("r75")]
+[node name="Pole5" parent="." instance=ExtResource("r80")]
 transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, 2, 9, -24)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="Pole6" parent="." instance=ExtResource("r75")]
+[node name="Pole6" parent="." instance=ExtResource("r80")]
 transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, -20, 9, -31)
-metadata/look = ExtResource("r57")
+metadata/look = ExtResource("r79")
 
-[node name="BeachPot1" parent="." instance=ExtResource("r50")]
-transform = Transform3D(2.0673, 0, 0.47883, 0, 0.95, 0, -0.75244, 0, 1.3156, -10.6, 0.02, 4)
-metadata/look = ExtResource("r51")
-metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
+[node name="BeachPot1" parent="." instance=ExtResource("r49")]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -10.6, 0.02, 4)
+metadata/look = ExtResource("r50")
+metadata/shade = true
 
-[node name="BeachPot2" parent="." instance=ExtResource("r50")]
-transform = Transform3D(2.125, 0, -0.36235, 0, 0.95, 0, 0.5694, 0, 1.3523, -13.6, 0.02, 5)
-metadata/look = ExtResource("r51")
-metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
+[node name="BeachPot2" parent="." instance=ExtResource("r49")]
+transform = Transform3D(0.96593, 0, -0.25882, 0, 1, 0, 0.25882, 0, 0.96593, -13.6, 0.02, 5)
+metadata/look = ExtResource("r50")
+metadata/shade = true

@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="1"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CargoPlatform.glb" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedCargo.glb" id="2"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedCargo.tres" id="3"]
 
 [sub_resource type="BoxShape3D" id="Deck"]
 size = Vector3(4.0, 0.47, 4.0)
@@ -16,3 +17,6 @@ position = Vector3(0, 0.235, 0)
 shape = SubResource("Deck")
 
 [node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="CarvedCargo" parent="Model" index="0"]
+surface_material_override/0 = ExtResource("3")

@@ -1,12 +1,21 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://kabrfpt804qv"]
 
-[ext_resource type="Shader" path="res://Assets/Materials/VillageArt/VillageProp.gdshader" id="1"]
-[ext_resource type="Texture2D" path="res://Assets/Props/Pieces/Wheelbarrow_Color.png" id="2"]
-[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Wheelbarrow_Normal.png" id="3"]
-[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Wheelbarrow_Dark.png" id="4"]
+[ext_resource type="Shader" uid="uid://di0kojbhu6ivx" path="res://Assets/Materials/VillageArt/VillageProp.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://dx26xmusqhhbq" path="res://Assets/Props/Pieces/Wheelbarrow_Color.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://c6qfpx2c34fq8" path="res://Assets/Props/VillageArt/Wheelbarrow_Normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cqrw0n2hhdwe8" path="res://Assets/Props/VillageArt/Wheelbarrow_Dark.png" id="4"]
 
 [resource]
+render_priority = 0
 shader = ExtResource("1")
 shader_parameter/paint = ExtResource("2")
 shader_parameter/bumps = ExtResource("3")
 shader_parameter/dark = ExtResource("4")
+shader_parameter/depth = 1.0
+shader_parameter/strength = 1.0
+shader_parameter/rough = 0.85
+shader_parameter/glow = 0.0
+shader_parameter/natural = 0.0
+shader_parameter/repaint = 0.0
+shader_parameter/old_paint = Color(0.7, 0.1, 0.1, 1)
+shader_parameter/new_paint = Color(0.1, 0.3, 0.7, 1)

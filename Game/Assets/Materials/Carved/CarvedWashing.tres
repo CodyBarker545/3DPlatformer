@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Carved/CarvedProp.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageHouses/HouseWood_Normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageHouses/HouseWood_Surface.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/normal_map = ExtResource("2")
+shader_parameter/surface = ExtResource("3")
+shader_parameter/weathered = 1.0
+shader_parameter/silver = Color(0.561, 0.537, 0.486, 1)
+shader_parameter/under = Color(0.451, 0.353, 0.267, 1)
+shader_parameter/rust = Color(0.416, 0.251, 0.157, 1)
+shader_parameter/moss = Color(0.420, 0.431, 0.314, 1)
+shader_parameter/grime = Color(0.200, 0.161, 0.122, 1)
+shader_parameter/half_long = 1.25
+shader_parameter/wood = Color(0.412, 0.310, 0.224, 1)
+shader_parameter/grey_wood = Color(0.561, 0.518, 0.447, 1)
+shader_parameter/rope_low = Color(0.420, 0.353, 0.259, 1)
+shader_parameter/rope_high = Color(0.659, 0.584, 0.439, 1)
+shader_parameter/cloth = Color(0.722, 0.671, 0.557, 1)
+shader_parameter/cloth_b = Color(0.588, 0.271, 0.227, 1)
+shader_parameter/cloth_c = Color(0.278, 0.447, 0.494, 1)
+shader_parameter/cloth_d = Color(0.690, 0.510, 0.235, 1)
+shader_parameter/iron_edge = Color(0.427, 0.416, 0.408, 1)
+shader_parameter/worn = 0.5
+shader_parameter/salt = 0.4
+shader_parameter/damp = 0.55
+shader_parameter/damp_height = 0.3
+shader_parameter/corner_shade = Color(0.420, 0.333, 0.376, 1)
+shader_parameter/depth = 1.5

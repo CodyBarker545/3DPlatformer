@@ -130,7 +130,7 @@ func cover_checks(land: Node3D) -> void:
   var place := level.get_node(NodePath(path))
   for node in ([place] if place is CSGShape3D else place.get_children()):
    if (node is CSGPolygon3D or node is CSGCylinder3D) and node.visible: left.append(node.name)
- check(left.is_empty() and level.get_node("Land/Sea").visible, "no greybox land shows, and the sea still does")
+ check(left.is_empty() and not level.get_node("Land/Sea").visible and level.get_node("Ground/Sea").is_visible_in_tree(), "no greybox land or sea shows, and the finished sea does")
  check(level.get_node("Land/Step4").use_collision and level.get_node("Rocks/Boulder1").use_collision, "and he still stands on it")
 
 # Not within a hand of an edge: the finished corners are rounder than the greybox.

@@ -2,34 +2,33 @@
 
 What the next session needs to know. Replace the whole note each time; history lives in Git. How to use it: [orchestrator](Studio/orchestrator.md#switching-between-claude-and-codex).
 
-**Updated:** 26 December 2026, night, by Claude Code
+**Updated:** 26 December 2026, late night, by Claude Code
 
-**Goal right now:** finish the props and terrain of the [outport village](VillageLevel.md), then [bring the world up to the frog](Art/FrogStandard.md#the-plan): light first, on one section by the red house, then more props for the scenes to the same standard.
+**Goal right now:** the developer walks round the [outport village](VillageLevel.md) and says whether the red house section is up to the frog. If yes, [more props to that standard](Art/FrogStandard.md#the-plan).
 
 **Half-finished**
 
-- **The village is one scene now, `Village.tscn`** (25 December): Codex's ground (`VillageGround.tscn`), which the developer picked, and the houses and props (`VillageDressing.tscn`) over the greybox. The two test scenes are removed; copies are in `F:\PlatformerBackup\2026-12-25-village-tests`.
-- **Paused for the night, both parts half done** ([how it looks](Images/village-paused.jpg)). `VillageLevelCheck` fails one step of 336 and `VillageDressingCheck` eight; the other village checks pass. **Next, in this order:**
-  1. Rebake the nine Meshy models and buoy, woodpile, dory, wheelbarrow. They have black blotches, because the game model shaded the original; `Tools/art/bake_depth.py` is fixed since. The list runs from `F:\PlatformerScratch\props\bake.sh`, about 20 minutes.
-  2. Import settings: pictures of Church, HouseOrange, HouseTall, HouseWhite and HousePorch need mipmaps, and the `_Normal` ones must be normal maps.
-  3. The church: "a long dive off the church does not reach the yellow roof" fails since the Meshy church went in. Likely its new solid shape, not confirmed.
-  4. Solid shapes of HouseTall, RedLong and YellowSmall; roof seams of TealLong; the check's own samples for Shed1 and Shed2 and its step count.
-  5. Look at every roof, lane and the wharf from the play camera. None of the Meshy models has been judged in the village yet.
-  6. Terrain: the camera still gets inside the rock in places, such as at `(-32, 4, -14)` turned to 150 degrees. Test it along all walls (`F:\PlatformerScratch\terrain\cam.gd`). Then the flat hilltops, the beach's red ledge, middle-sized rock shapes and grass colors from the frog standard. Rebuild the ground after the houses are final: it reads their places.
-  7. Whole view is 2.4 million triangles; the aim was 1.5. It still runs at about 290 fps. Flicker under the step is 5.8, aim 5.7.
-  8. Unused, to delete with the developer's yes: `Patch1*`, `GreyboxCut.gdshader`, `VillagePatch.cs`. The plum and teal-high houses made in Blender were deleted; `Tools/art/house_copies.py` can rebuild them.
+- **The village is built and every check on it passes** ([the red house section](Images/village-red-house.jpg)). `Village.tscn` is the greybox with this laid over it: `VillageGround.tscn` (land, sea, the frog's own light), `VillageDressing.tscn` (houses and props), `VillageLife.tscn` (washing, smoke, rocking boats, gulls, the land across the bay) and `VillageAir.tres` (light and sky, the village's own). What each does: [frog standard, what was built](Art/FrogStandard.md#what-was-built).
+- **Left on it:**
+  1. The wharf float (`Buoy`) wears no baked shade: its bake comes out nearly black.
+  2. In 5 of 420 tries beside a wall, the drawn rock is between him and the camera, by 0.4 to 9.5 m.
+  3. 1.9 to 2.5 million triangles in view, aim 1.5. It runs at about 250 frames a second at 1080p on the developer's card.
+  4. The crooked lobster pot is the example for the other props ([decision](Decisions.md)). Barrel, crate, wheelbarrow and the Clocker's look followed by [its recipe](Art/PropRecipe.md) and are in ([what the developer chose](Decisions.md)). Fence and washing line are in too. **Next:** sea rocks (the first try was turned down; a Blender rock add-on is the idea), then the cable spool (second try, with Codex). The Lookout, Stamper, mooring posts, cargo platform, pallet, fish box and net trampoline are in. New purple, white and tall houses were turned down (scripts in `F:\PlatformerScratch\frogstd`): remake no houses until the developer says what they want. With Claude: salt tub, tire. Not started: chimney, mattress, barrel raft, rail cart. The wharf level still has the old pots.
+  5. Baked light (LightmapGI) is not tried. It needs the Godot editor and second texture coordinates on every model.
+  6. The lighthouse, hooks and the company's stack still wear greybox shapes, in finished wood or plain white.
+  7. Unused, to delete with the developer's yes: `Patch1*`, `GreyboxCut.gdshader`, `VillagePatch.cs`.
 - The wharf corner in the new look, `CornerTest.tscn`, is built and waits for a color choice.
 - The new red shed's shape is approved (`ShedTest.tscn`); its paint waits.
 - The lobster's model is built but not in the fight. The developer said "Not yet".
 
 **Waiting for the developer,** most useful first
 
-1. Walk round the village once the list above is done.
+1. Walk round the village, starting at the red house.
 2. Play the village: the rooftop chain and the lighthouse climb.
 3. Play `CornerTest.tscn` and pick Calmer or Natural.
 4. The questions in [DocsAudit](DocsAudit.md#questions-for-the-developer) and the open rules in [GameDesign](GameDesign.md#open).
 
-**Saved to Git** on 26 December on `frog-and-studio`, not pushed: the branch has no online copy. `SourceAssets/` is never in Git; the Meshy village models are also in `F:\PlatformerBackup\2026-12-26-village-meshy`.
+**Saved to Git** up to `e7717fc`, which is on GitHub as `frog-and-studio`. The work on the village after it is not committed. `SourceAssets/` is never in Git; the Meshy village models are also in `F:\PlatformerBackup\2026-12-26-village-meshy`.
 
 **Careful with**
 

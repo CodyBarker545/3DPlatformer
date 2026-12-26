@@ -1,12 +1,21 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cq7nuvrs2a5ac"]
 
-[ext_resource type="Shader" path="res://Assets/Materials/VillageArt/VillageProp.gdshader" id="1"]
-[ext_resource type="Texture2D" path="res://Assets/Props/Wharf/LobsterPot_LobsterPot_Color.png" id="2"]
-[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/LobsterPot_Normal.png" id="3"]
-[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/LobsterPot_Dark.png" id="4"]
+[ext_resource type="Shader" uid="uid://di0kojbhu6ivx" path="res://Assets/Materials/VillageArt/VillageProp.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://cvu2j6g5vrchc" path="res://Assets/Props/Wharf/LobsterPot_LobsterPot_Color.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cg68n16sbdcoo" path="res://Assets/Props/VillageArt/LobsterPot_Normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://c7v3vatwjstt4" path="res://Assets/Props/VillageArt/LobsterPot_Dark.png" id="4"]
 
 [resource]
+render_priority = 0
 shader = ExtResource("1")
 shader_parameter/paint = ExtResource("2")
 shader_parameter/bumps = ExtResource("3")
 shader_parameter/dark = ExtResource("4")
+shader_parameter/depth = 1.0
+shader_parameter/strength = 1.0
+shader_parameter/rough = 0.85
+shader_parameter/glow = 0.0
+shader_parameter/natural = 0.0
+shader_parameter/repaint = 0.0
+shader_parameter/old_paint = Color(0.7, 0.1, 0.1, 1)
+shader_parameter/new_paint = Color(0.1, 0.3, 0.7, 1)

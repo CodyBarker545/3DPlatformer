@@ -20,6 +20,9 @@ public partial class VillageArt : Node3D
     /// <summary>The greybox is flat, so this light makes it glare beside the finished ground. This much of its colour stays.</summary>
     [Export(PropertyHint.Range, "0.3,1,0.05")] public float GreyboxStrength { get; set; } = 0.7f;
 
+    /// <summary>Plain greybox colours by name, such as Concrete, and what lies over them instead.</summary>
+    [Export] public Godot.Collections.Dictionary<string, Material> Finished { get; set; } = [];
+
     private readonly List<(GeometryInstance3D Thing, int Surface, int Which)> _worn = [];
     private readonly List<MeshInstance3D> _frog = [];
 
@@ -62,9 +65,10 @@ public partial class VillageArt : Node3D
                     _worn.Add((mesh, i, which));
     }
 
-    // The sea lies under Land too. It is a box, and stays.
+    // The sea lies under Land too: a flat box, which gives way to the finished water.
     private void HideGreybox()
     {
+        GetNode<CsgShape3D>("../Land/Sea").Visible = false;
         foreach (string path in Covered)
         {
             Node place = GetNode("../" + path);
@@ -88,6 +92,12 @@ public partial class VillageArt : Node3D
             var shape = (CsgShape3D)node;
             if (shape.MaterialOverride != null || shape.Get("material").As<Material>() is not StandardMaterial3D { EmissionEnabled: false, Transparency: BaseMaterial3D.TransparencyEnum.Disabled } flat)
                 continue;
+            if (Finished.TryGetValue(flat.ResourceName, out Material finished))
+            {
+                shape.MaterialOverride = finished;
+                if (shape is CsgBox3D box) shape.SetInstanceShaderParameter("grain_way", (int)box.Size.MaxAxisIndex());
+                continue;
+            }
             if (!calmed.TryGetValue(flat, out Material calm))
             {
                 var copy = (StandardMaterial3D)flat.Duplicate();

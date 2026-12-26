@@ -72,7 +72,8 @@ The sources disagree, so ours follows both sides: **bend what he looks at, keep 
 | Big shed | Bows between floors, leans above the loft. Both floors stay put | Top leans 2 m, walls bow 0.4 m |
 | Wheelhouse | Leans back a little; most of its own splay is taken out | 0.25 m. The developer found 1.1 m too much |
 | Far sheds | Lean, wider at the top, windows run downhill | A fifth of their height |
-| Crates, tubs, lobster pots | Narrower and twisted at the foot. The top never moves | 16% and 5 degrees |
+| Crates, tubs | Narrower and twisted at the foot. The top never moves | 16% and 5 degrees |
+| Lobster pots | The hood leans and sags, only the middle of the top stays level. [Prop recipe](PropRecipe.md) | 7 to 15 cm |
 
 **Our guess:** all of these amounts. No source gave numbers. "A little crooked" is half.
 

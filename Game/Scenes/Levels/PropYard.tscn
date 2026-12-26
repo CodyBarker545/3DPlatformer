@@ -8,11 +8,13 @@
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Chimney.glb" id="Chimney"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Mattress.glb" id="Mattress"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Crate.glb" id="Crate"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Pallet.glb" id="Pallet"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedPallet.glb" id="Pallet"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedPallet.tres" id="CarvedPalletLook"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CableSpool.glb" id="CableSpool"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/LobsterPot.glb" id="LobsterPot"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/RailTrack.glb" id="RailTrack"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/NetTrampoline.glb" id="NetTrampoline"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTrampoline.glb" id="NetTrampoline"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedTrampoline.tres" id="CarvedTrampolineLook"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Tire.glb" id="Tire"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CrackedCrate.glb" id="CrackedCrate"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/CargoPlatform.tscn" id="CargoPlatform"]
@@ -67,6 +69,9 @@ position = Vector3(-15, 0, -31)
 [node name="Pallet" parent="Props" instance=ExtResource("Pallet")]
 position = Vector3(-10, 0, -31)
 
+[node name="CarvedPallet" parent="Props/Pallet" index="0"]
+surface_material_override/0 = ExtResource("CarvedPalletLook")
+
 [node name="CableSpool" parent="Props" instance=ExtResource("CableSpool")]
 position = Vector3(-5, 0, -31)
 
@@ -78,6 +83,9 @@ position = Vector3(4.5, 0, -31)
 
 [node name="NetTrampoline" parent="Props" instance=ExtResource("NetTrampoline")]
 position = Vector3(10, 0, -31)
+
+[node name="CarvedTrampoline" parent="Props/NetTrampoline" index="0"]
+surface_material_override/0 = ExtResource("CarvedTrampolineLook")
 
 [node name="CrackedCrate" parent="Props" instance=ExtResource("CrackedCrate")]
 position = Vector3(15.5, 0, -31)

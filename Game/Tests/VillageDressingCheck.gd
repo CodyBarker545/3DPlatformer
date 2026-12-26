@@ -3,14 +3,24 @@ extends "res://Tests/VillageLevelCheck.gd"
 # Godot .NET --headless --fixed-fps 60 --path Game --script res://Tests/VillageDressingCheck.gd
 # Houses and props over the greybox village (Tools/art/build_dressing.py): on every roof his feet are where the roof looks to be,
 # the company's shiny wall is where the tongue slips, and nothing he can bump into or stand on is only a picture.
-const EXPECTED := 47 # A script error skips checks without failing them.
+const EXPECTED := 53 # A script error skips checks without failing them.
 const ROUTE := {"Store": "Store", "Shed1": "Shed1", "Orange": "Orange", "Blue": "Blue", "Shed2": "HouseOrange", "TealLong": "TealLong", "Red": "Red", "Yellow": "Yellow"} # Grey house: what is seen there.
 const OWN := ["YellowSmall", "RedLong", "HouseTall", "HouseWhite", "HousePorch", "HouseHalves", "StageRed", "ShedTeal", "Church", "Spruce1"] # Solid by themselves.
-const PROPS := ["FishBox", "Pot1", "Pot2", "Pot4", "Boot", "Barrel1", "Barrel2", "Barrel3", "Anchor", "Post1", "Dory1", "Dory2", "Barrow", "Woodpile", "Fence1", "Fence2", "Fence3",
+const PROPS := ["FishBox", "Pot1", "Pot2", "Pot4", "Boot", "Barrel1", "Barrel2", "Barrel3", "Crate1", "Anchor", "Post1", "Dory1", "Dory2", "Barrow", "Woodpile", "Fence1", "Fence2", "Fence3",
 	"Flake1", "Flake2", "Flake3", "Pole1", "Pole2", "Pole3", "Pole4", "Pole5", "Pole6"]
 
 func hits(from: Vector3, to: Vector3) -> Dictionary:
 	return player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1, [player.get_rid()]))
+
+# The first place where this one thing is solid. Neighbours in the way do not count for it, nor hide a hole in it.
+func own_hit(from: Vector3, to: Vector3, owner: Node) -> Dictionary:
+	var past: Array[RID] = [player.get_rid()]
+	for tries in 24:
+		var hit := player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1, past))
+		if hit.is_empty() or owner.is_ancestor_of(hit.collider):
+			return hit
+		past.append(hit.rid)
+	return {}
 
 # Everything of one thing that can be seen, as triangles in the world.
 func seen(name: String, part := "") -> TriangleMesh:
@@ -44,6 +54,8 @@ func roof_check(name: String) -> void:
 			var ridge: float = top("Houses/" + name).y
 			if there.is_empty() or there.position.y < ridge - 0.9 or there.position.y > ridge + 0.15 or there.normal.y < 0.7:
 				continue # Beside the roof, or a chimney on it.
+			if not house.is_ancestor_of(there.collider) and not node("Dressing/" + ROUTE[name]).is_ancestor_of(there.collider):
+				continue # The roof of the next house, or a ramp up to this one.
 			asked += 1
 			var off := 9.0 # The nearest board within 10 cm: a ray falls through the thin gaps between them, his feet do not.
 			for beside: Vector3 in [Vector3.ZERO, Vector3(0.1, 0, 0), Vector3(-0.1, 0, 0), Vector3(0, 0, 0.1), Vector3(0, 0, -0.1)]:
@@ -52,6 +64,7 @@ func roof_check(name: String) -> void:
 					off = minf(off, absf(up.position.y - there.position.y))
 			if off > 0.10:
 				bad += 1
+				print("   roof off ", name, " ", house.to_local(there.position).snappedf(0.01), " by ", snappedf(off, 0.01))
 			if off > worst:
 				worst = off
 				place = there.position
@@ -73,7 +86,7 @@ func house_check(name: String) -> void:
 			if there.is_empty():
 				continue
 			asked += 1
-			var solid := hits(from, from - way * 30.0)
+			var solid := own_hit(from, from - way * 30.0, node("Dressing/" + name))
 			if solid.is_empty() or solid.position.distance_to(there.position) > 0.45:
 				bad += 1
 				print("   off ", name, " ", node("Dressing/" + name).to_local(there.position).snappedf(0.1), " solid ", Vector3.INF if solid.is_empty() else node("Dressing/" + name).to_local(solid.position).snappedf(0.1))
@@ -85,9 +98,11 @@ func prop_check(name: String) -> void:
 	var found := 0
 	for i in 8: # Walking up to it from every side, at a third of its height, or a metre for a tall one.
 		var high := box.position.y + minf(box.size.y * 0.4, 1.0) if not name.begins_with("Flake") else box.end.y - 0.15
+		high = maxf(high, node("Dressing/" + name).global_position.y + minf(box.size.y * 0.2, 0.4)) # A mooring post goes on under the deck.
 		var way := heading(i * 45.0 + 10)
 		if not hits(Vector3(c.x, high, c.z) + way * 5.0, Vector3(c.x, high, c.z) - way * 0.4).is_empty():
 			found += 1
+	if found < 5: print("   ", name, " middle ", c, " box ", box)
 	check(found >= 5, "%s is solid (from %d of 8 sides)" % [name, found])
 
 func run() -> void:

@@ -365,7 +365,19 @@ def sandstone(w):
     # Deep cracks lie back. Near the top and the foot the rock keeps to the line he collides with.
     fit = smooth(.18, .65, under) * smooth(.02, .4, over)
     h = .009 + np.clip(h, -.26, .142) * fit - .012 * (1 - fit)
-    h = np.minimum(h * k, .16)
+    h = np.minimum(np.where(h > 0, h * .72, h) * k, .13)          # Outward a little only: the camera slides along the plain wall underneath.
+    # The far hills and the cliff: buttresses, broken bays and overhangs metres across, so that they are not a stack of even layers.
+    # Only from 2.5 m over the ground, out of his reach, and not at the edge above, which is the line he stands on.
+    if k > 1.5:
+        up, down = (z - foot - .3), (top - z)
+        free = smooth(2.2, 4.2, up) * smooth(.5, 2.0, down)
+        big = .62 * field(301 + seed, 96, 64)(at / 17, z / 13) + .38 * field(302 + seed, 128, 64)(at / 6.5, z / 9)
+        big = ring(np.tanh(2.6 * big), at / k, w.closed) if w.closed else np.tanh(2.6 * big)
+        shelf = smooth(.15, .75, field(303 + seed, 96, 64)(at / 11, z / 3.1))
+        more = .62 * big + .34 * shelf
+        h = h + free * (more if w.name.startswith("Hill") else np.minimum(more - .30, 0) * .6)  # He walks right under the cliff: bays there, no bulges.
+        ao = ao * (1 - .38 * free * smooth(.1, -.9, big))
+        wear = wear + .22 * free * smooth(.35, .95, big)
     ao *= (1 - .60 * smooth(.85, .33, under) * np.minimum(full, 1)) * (1 - .41 * smooth(.55, 0, over))
     q = p + h[:, :, None] * out
     P = np.dstack((q, z)).reshape(-1, 3)

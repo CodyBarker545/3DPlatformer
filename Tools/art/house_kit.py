@@ -358,11 +358,14 @@ class House:
                     al = unit(b3 - a3)
                     side = unit(np.cross(al, UPV))
                     s.put(f"frame{s.r.integers(4)}", (a3 + b3) / 2 - UPV * .04, al, np.cross(side, al), code, np.linalg.norm(b3 - a3) + .03, 1.35, tone=.1)
-        g = np.linspace(-1, 1, 9)  # Dark under the gaps.
+        # Dark under the gaps. Right below broad boards, whose gaps are wide enough to see his feet over nothing.
+        deep_gap = .09 if style == "plank" else .28
+        g = np.linspace(-1, 1, 25 if style == "plank" else 9)
+        w = g if style == "plank" else g[::2]
         for a, b in zip(g, g[1:]):
-            for c, d in zip(g[::2], g[2::2]):
+            for c, d in zip(w, w[1:]):
                 q = [(a * X * .99, c * Y * .99), (b * X * .99, c * Y * .99), (b * X * .99, d * Y * .99), (a * X * .99, d * Y * .99)]
-                s.flat([(x, y, float(height(x, y)) - .28) for x, y in q], DARK)
+                s.flat([(x, y, float(height(x, y)) - deep_gap) for x, y in q], DARK)
         if solid:
             s.top = [height, X, Y, solid]
 

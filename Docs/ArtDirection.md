@@ -4,7 +4,7 @@
 
 ## The look
 
-Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their words: "gamecube were modern. Not AAA graphics", with the depth of Mario Galaxy or Odyssey but not their style. **The game does not look like this yet.** The levels still have the older painted look; [one corner of the wharf](ArtPlan.md) comes first.
+Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their words: "gamecube were modern. Not AAA graphics", with the depth of Mario Galaxy or Odyssey but not their style. **Only the village and the wharf corner look like this so far,** and the developer has not approved them. The other levels still have the older painted look.
 
 | Part | What it is | Not |
 | --- | --- | --- |
@@ -23,11 +23,12 @@ Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their w
 | Working on | Read |
 | --- | --- |
 | **The standard every asset must meet, and the plan for it** | [Bring the world up to the frog](Art/FrogStandard.md) |
-| Props, scenery, textures, materials | [Props](Art/Props.md) |
+| **Making or improving a prop,** step by step | [Prop recipe](Art/PropRecipe.md) |
+| Scenery, village ground and houses, collision | [Props](Art/Props.md) |
 | Sky, water, shaders, which effects to use | [Rendering](Art/Rendering.md) |
-| Lighting, fog, ink lines, making jumps readable | [Light and readability](Art/Light.md) |
+| Lighting, fog, making jumps readable | [Light and readability](Art/Light.md) |
 | A zone's theme, colors and weather | [Zones](Art/Zones.md) |
-| Hero color, outlines, crooked shapes, with sources | [Techniques](Art/Techniques.md) |
+| Hero color, crooked shapes, with sources | [Techniques](Art/Techniques.md) |
 | What causes what, and techniques we don't use yet | [Look breakdown](Art/LookBreakdown.md) |
 | What art work comes next | [Art plan](ArtPlan.md) |
 | The frog himself | [Frog hero](FrogHero.md) |
@@ -51,10 +52,12 @@ From the developer. Change these only with their say, recorded in [Decisions](De
 
 **Being tried:** [the little stuff is the level](#the-little-stuff-is-the-level). Keep or drop it after a greybox test.
 
-## Why the game looks flat now
+## Why the older levels look flat
+
+The wharf level and the test courses, not the village.
 
 - Boards are smooth boxes with grooves painted on, so light has nothing to catch.
-- Our light has two steps, which hides roundness and would hide carving too.
+- Their light has two steps, which hides roundness and would hide carving too.
 - Everything is about equally matte.
 - The sheds and boat have blurry pictures: 9 to 22 texture pixels per metre, where the 10 m camera needs about 77.
 

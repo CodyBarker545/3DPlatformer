@@ -1,0 +1,39 @@
+[gd_resource type="Environment" format=3 uid="uid://dunhww2280nvw"]
+
+[ext_resource type="Shader" uid="uid://2h2gb0trhkbi" path="res://Scenes/Levels/RegularSky.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="SkyLook"]
+shader = ExtResource("1")
+shader_parameter/dark = Color(0.15, 0.34, 0.62, 1)
+shader_parameter/middle = Color(0.33, 0.54, 0.77, 1)
+shader_parameter/light = Color(0.66, 0.71, 0.78, 1)
+shader_parameter/cream = Color(0.97, 0.97, 0.95, 1)
+shader_parameter/far = Color(0.71, 0.8, 0.87, 1)
+shader_parameter/warm = Color(1, 0.93, 0.78, 1)
+shader_parameter/drift = 0.006
+shader_parameter/cloudy = 0.42
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyLook")
+process_mode = 1
+radiance_size = 1
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.62, 0.62, 0.8, 1)
+ambient_light_sky_contribution = 0.35
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.25
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.7, 0.79, 0.87, 1)
+fog_density = 0.0021
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_brightness = 0.97
+adjustment_contrast = 1.08
+adjustment_saturation = 1.12

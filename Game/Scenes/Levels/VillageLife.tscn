@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Assets/Props/VillageArt/VillageLife.cs" id="life"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageCloth.tres" id="cloth"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageFar.tres" id="farlook"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageFar.glb" id="far"]
+[ext_resource type="Script" path="res://Scripts/Levels/Gulls.cs" id="gulls"]
+
+[node name="Life" type="Node3D"]
+script = ExtResource("life")
+Cloth = ExtResource("cloth")
+FarLook = ExtResource("farlook")
+Chimneys = PackedVector3Array(-33.05, 17.65, -1.406, 15.37, 10.3, -14.41, -22.27, 15.05, -22.05)
+Boats = [NodePath("../Dressing/Skiff1"), NodePath("../Dressing/Skiff2"), NodePath("../Dressing/Longliner")]
+
+[node name="Far" parent="." instance=ExtResource("far")]
+
+[node name="GullsAtTower" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 34, 53)
+script = ExtResource("gulls")
+Count = 3
+Radius = 26.0
+WingSpan = 2.0
+
+[node name="GullsOffshore" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 15, 45)
+script = ExtResource("gulls")
+Count = 4
+Radius = 20.0
+WingSpan = 2.0

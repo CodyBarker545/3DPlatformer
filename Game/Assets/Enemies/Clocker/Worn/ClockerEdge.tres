@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Corner/CornerRim.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color = Color(0.72, 0.88, 1, 1)
+shader_parameter/strength = 0.32
+shader_parameter/narrow = 3.0

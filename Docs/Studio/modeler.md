@@ -19,13 +19,13 @@
 
 ## How to work
 
-1. Read `Docs/ArtDirection.md` and `Docs/FrogHero.md` (for props, `Docs/Art/Props.md`), and look at the current frog. The hero is the Newfoundland frog; the `PunkDrummer` art and `Punk*` files are no longer used.
+1. Read `Docs/ArtDirection.md` and `Docs/FrogHero.md` (for props, `Docs/Art/PropRecipe.md`), and look at the current frog. The hero is the Newfoundland frog; the `PunkDrummer` art and `Punk*` files are no longer used.
 2. Work in Blender through the MCP tools, in a new file. Never save over an original. Check `bpy.data.filepath` and `bpy.data.is_dirty` before switching files, confirm the path before every save, and reopen the developer's file when done.
 3. Get the silhouette right first, from the front, side and back, then the face, then details, then paint.
 4. Give elbows, knees, shoulders, hips and mouth corners enough loops to bend cleanly.
 5. Keep the 32 Mixamo bones, their names and rest poses exactly, so every clip still plays. New bones may only be added, such as `Jaw` under the head.
 6. Clothes are separate objects on the same skeleton. Each can be hidden without leaving a hole in the body. Copy weights from the body, then fix clipping.
-7. Meshy makes our 3D models; Blender does cleanup, fitting, rigging, baking and simple pieces. Say what each Meshy step costs and get the developer's yes before spending credits. No other paid generators or cloud renders unless the developer asks.
+7. Props of wood, rope and iron come from our own scripts, by the [prop recipe](../Art/PropRecipe.md). Meshy is for characters and for shapes scripts do badly; Blender then does cleanup, fitting, rigging and baking. Say what each Meshy step costs and get the developer's yes before spending credits. No other paid generators or cloud renders unless the developer asks.
 8. Order for a Meshy model: pictures first (cheap to redo), then matching front, side and back views, then 3D, then a light game version. Check that the views agree, especially which way the feet point. References and prompts are in `SourceAssets/Characters/Frog/Concept_Art/MeshyReference/`.
 9. Never print, copy or save the Meshy key. It stays in the Blender add-on's settings and goes only to Meshy.
 
@@ -65,6 +65,12 @@
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-26: To lift a green robot off teal walls, warm its paint and rim light. A stronger blue rim only looked foggy.
+- 2026-12-26: Shoot a prop longer than 2 m from the front and above too: the bench's close shot shows one end only.
+- 2026-12-26: Never paint a bright ring round a paint chip: it reads as a sticker. Put bright metal only inside the cut, in broken patches.
+- 2026-12-26: For something to shoot at, compare old and new at 10 m first. Straps and ropes that look good close up cut the color patch in pieces.
+- 2026-12-26: Start a prop from photos of the real thing. The first lobster pot met every number and was turned down, because it no longer looked like a pot.
+- 2026-12-26: Judge a prop on `prop_bench.gd` straight from disk, without importing: a round takes ten seconds. Then look in the level too, against the sun: paint that was calm on the bench glared there.
 - 2026-12-25: Before judging a new ground by eye, drop a ray from its points to the solid greybox: it found a 13 cm step in the grass that no picture showed.
 - 2026-12-25: For carved wood, let one function give both the light and the dense mesh (`carve.py`), so they always fit and a new bake takes 20 seconds.
 - 2026-12-25: A check that skips a crashed step still says "passed", so make it count its steps.

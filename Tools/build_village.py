@@ -17,6 +17,7 @@ from datetime import datetime
 import json
 import math
 import random
+import re
 import sys
 
 import build_big_playground as big
@@ -235,8 +236,9 @@ def land():
     rng = random.Random(4)
     for i, (x, y, high) in enumerate([(-60, 30, 2), (-36, 30, 3.2), (-40, 23, 1.8), (6, 29, 3), (30, 42, 3.4), (-48, 3, 1.8), (-60, 12, 1.8), (58, 5, 1.6)]):
         rock(f"Boulder{i + 1}", x, y, high, rng)
-    for i, (x, y) in enumerate([(-50, 63.5), (-28, 64), (-6, 60), (14, 58), (28, 57), (44, 55), (58, 50), (72, 43), (84, 35), (66, 54), (36, 62), (4, 64), (-40, 66), (82, 50)]):
-        tree(i, x, y, 24, rng)
+    for i, (x, y) in enumerate([(-50, 63.5), (-28, 64), (-6, 60), (14, 58), (28, 57), (44, 55), (58, 50), (72, 43), (84, 35), (66, 54), (36, 62), (4, 64), (-40, 66), (82, 50),
+                                (-47, 65.5), (-44.5, 63.5), (-31, 62.6), (-25.5, 66), (-9.5, 61.5), (-7.5, 63.5), (11, 60.5), (17, 60), (30.5, 59.5), (47.5, 54), (45.5, 58), (61, 52.5), (75, 44), (73.5, 40.5)]):
+        tree(100 + i if i > 13 else i, x, y, 24, rng if i < 14 else random.Random(70 + i))  # In clumps, not a row.
     for i, (x, y) in enumerate([(64, -40), (72, -46), (66, -50), (80, -52), (88, -56)]):
         tree(20 + i, x, y, 12, rng)
     # The edge of the level, in the air and unseen. Behind it is nothing.
@@ -531,16 +533,19 @@ def save(scene, last, name, title, view, first, extra=(), jars=None):
 
 
 def dress(text):
-    """The finished look: soft light and sky, and the two scenes laid over the greybox. Their own scripts make them."""
-    more = ('[ext_resource type="Environment" path="res://Scenes/Levels/WharfClear.tres" id="sky"]\n'
+    """The finished look: soft light and sky, and the three scenes laid over the greybox: the land, the houses and props, and what moves. Their own scripts make them."""
+    # The colours keep their names, so that VillageArt.cs can lay finished wood and metal over the plain ones.
+    text = re.sub(r'(\[sub_resource type="StandardMaterial3D" id="(\w+)"\]\n)', r'\1resource_name = "\2"\n', text)
+    more = ('[ext_resource type="Environment" path="res://Scenes/Levels/VillageAir.tres" id="sky"]\n'
             '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageGround.tscn" id="ground"]\n'
-            '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageDressing.tscn" id="dressing"]\n')
+            '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageDressing.tscn" id="dressing"]\n'
+            '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageLife.tscn" id="life"]\n')
     start = text.index('[node name="Sun"')
     end = text.index("\n\n", start)
     text = text[:start] + ('[node name="Sun" type="DirectionalLight3D" parent="."]\nrotation_degrees = Vector3(-27, 62, 0)\nlight_color = Color(1, 0.95, 0.86, 1)\n'
-                           "light_energy = 1.7\nshadow_enabled = true\ndirectional_shadow_max_distance = 120.0") + text[end:]
+                           "light_energy = 1.6\nshadow_enabled = true\ndirectional_shadow_max_distance = 120.0") + text[end:]
     for old, new in (('\n[sub_resource type="Environment"', more + '\n[sub_resource type="Environment"'), ('environment = SubResource("Environment")', 'environment = ExtResource("sky")'),
-                     ('[node name="HUD" type', '[node name="Ground" parent="." instance=ExtResource("ground")]\n\n[node name="Dressing" parent="." instance=ExtResource("dressing")]\n\n[node name="HUD" type')):
+                     ('[node name="HUD" type', '[node name="Ground" parent="." instance=ExtResource("ground")]\n\n[node name="Dressing" parent="." instance=ExtResource("dressing")]\n\n[node name="Life" parent="." instance=ExtResource("life")]\n\n[node name="HUD" type')):
         assert text.count(old) == 1, old
         text = text.replace(old, new)
     return text
