@@ -176,8 +176,8 @@ def rock(name, x, y, high, rng, wide=1.0, base=None):
           base - 1, base + high, "RedRock")
 
 
-def model(name, scene, x, y, turn):
-    nodes.append(f'[node name="{name}" parent="Props" instance=ExtResource("{scene}")]\nposition = {vec(at(x, y))}\nrotation = {vec((0, math.radians(turn), 0))}\n')
+def model(name, scene, x, y, turn, high=None):
+    nodes.append(f'[node name="{name}" parent="Props" instance=ExtResource("{scene}")]\nposition = {vec(at(x, y, high))}\nrotation = {vec((0, math.radians(turn), 0))}\n')
 
 
 def rest(name, x, y, way, high=None):
@@ -290,7 +290,7 @@ def village():
          'sides = 4\ncone = true\nsmooth_faces = false\nmaterial = SubResource("Roof")')
     ruin()
     model("Cellar1", "cellar", 20, 40, 0)
-    model("Cellar2", "cellar", -61, 47, 30)
+    model("Cellar2", "cellar", -45.22, 56.17, 30, 8.96)  # Moved here by the developer, 26 December 2026.
     prism("Lanes/Hayfield", [(-26 + 14 * math.cos(k * math.pi / 16), 47 + 8.6 * math.sin(k * math.pi / 16)) for k in range(32)], 8.9, 9.05, "Hay", collide=False)
     poles()
     # Fish flakes on the shore, low tables of sticks.
