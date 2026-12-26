@@ -42,7 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://5q6ftlwguivn" path="res://Assets/Props/Shore/SeaRock.glb" id="m_SeaRock"]
 [ext_resource type="PackedScene" uid="uid://ba16017od2o6" path="res://Assets/Props/Wharf/TealShed.glb" id="m_TealShed"]
 [ext_resource type="PackedScene" uid="uid://jkrct6oc2lsu" path="res://Assets/Props/Wharf/TealShedPanes.glb" id="m_TealShedPanes"]
-[ext_resource type="PackedScene" uid="uid://dqagscyj71uv1" path="res://Assets/Props/Wharf/Tub.glb" id="m_Tub"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTub.glb" id="m_CarvedTub"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/OrcaGirl.tscn" id="orca"]
 [ext_resource type="Material" uid="uid://jael5x3pdga8" path="res://Assets/Materials/PaintedMoving.tres" id="PaintedMoving"]
 [ext_resource type="Material" uid="uid://bqbncs2h2w72t" path="res://Assets/Materials/PaintedPiling.tres" id="PaintedPiling"]
@@ -1068,11 +1068,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 8.5, 19)
 [node name="Shape" type="CollisionShape3D" parent="Tubs/TubNorth" unique_id=1958108511]
 shape = SubResource("TubNorthSolid")
 
-[node name="TubNorthModel1" parent="Tubs" unique_id=638927336 instance=ExtResource("m_Tub")]
-transform = Transform3D(6, 0, 0, 0, 8.5, 0, 0, 0, 4, 21, 0, 19)
+[node name="TubNorthModel1" parent="Tubs" unique_id=638927336 instance=ExtResource("m_CarvedTub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 19)
 
-[node name="TubNorthModel2" parent="Tubs" unique_id=963087215 instance=ExtResource("m_Tub")]
-transform = Transform3D(-6, 0, 0, 0, 8.5, 0, 0, 0, -4, 21, 8.5, 19)
+[node name="TubNorthModel2" parent="Tubs" unique_id=963087215 instance=ExtResource("m_CarvedTub")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 8.5, 19)
 
 [node name="TubSouth" type="StaticBody3D" parent="Tubs" unique_id=1157652776 groups=["tongue_slick"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 8.5, 27)
@@ -1080,11 +1080,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 8.5, 27)
 [node name="Shape" type="CollisionShape3D" parent="Tubs/TubSouth" unique_id=1219811220]
 shape = SubResource("TubSouthSolid")
 
-[node name="TubSouthModel1" parent="Tubs" unique_id=1076185835 instance=ExtResource("m_Tub")]
-transform = Transform3D(6, 0, 0, 0, 8.5, 0, 0, 0, 4, 21, 0, 27)
+[node name="TubSouthModel1" parent="Tubs" unique_id=1076185835 instance=ExtResource("m_CarvedTub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 27)
 
-[node name="TubSouthModel2" parent="Tubs" unique_id=1192811528 instance=ExtResource("m_Tub")]
-transform = Transform3D(-6, 0, 0, 0, 8.5, 0, 0, 0, -4, 21, 8.5, 27)
+[node name="TubSouthModel2" parent="Tubs" unique_id=1192811528 instance=ExtResource("m_CarvedTub")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 8.5, 27)
 
 [node name="ShaftFloor" type="StaticBody3D" parent="Tubs" unique_id=1156327896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.5, 23)

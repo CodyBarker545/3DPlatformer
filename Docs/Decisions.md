@@ -2,6 +2,12 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## 26 December 2026: Salt tubs and tire are in
+
+The developer saw both old beside new and said "Yes, both": the salt tubs in the wharf ([old and new](Images/salt-tub-review.jpg)) and the tire ([old and new](Images/tire-review.jpg)). [In the game](Images/tire-tub-in-game.jpg).
+
+- The tubs are deeper blue than other slick things. Whether they still read as slippery is for a playtest.
+
 ## 26 December 2026: Third batch in, remade houses turned down
 
 The developer saw six pieces old beside new and said: "everything but houses are good. I do not like the way the new houses look".

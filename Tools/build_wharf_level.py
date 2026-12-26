@@ -69,7 +69,7 @@ def box(name, parent, x, y, z, material="WarmPlanks", collide=True, slick=False,
          + f'size = {vec(size)}\nmaterial = {mat(material)}' + ('\nmaterial_overlay = ExtResource("InkLid")' if ink else ''), ' groups=["tongue_slick"]' if slick else "")
 
 
-MODELS = ["Boat", "RedShed", "Cod", "Boot", "Tub", "FishBox", "LobsterPot", "Buoy", "RopeCoil", "Barrel", "MooringPost", "LongShed",
+MODELS = ["Boat", "RedShed", "Cod", "Boot", "FishBox", "LobsterPot", "Buoy", "RopeCoil", "Barrel", "MooringPost", "LongShed",
           "TealShed", "Lantern", "Anchor", "Pulley", "RedShedPanes", "TealShedPanes", "LongShedPanes", "BoatPanes",
           "RedShedSkin", "BigShed", "BigShedPanes", "BigShedSkin", "DressingRopes", "DressingNets", "DressingFlags"]
 WOOD_SHARE = {"FishBox": 0.788}  # How much of a model's width is wood, not rope handles.
@@ -322,8 +322,10 @@ for i, y, z in [(1, 1.6, 47), (3, 6.2, 37.6)]:
 # ---------------------------------------------------------------- 7. between the wet tubs
 T = "Tubs"
 TUBS = 17.0
-dressed("TubNorth", T, "Tub", (18, 24), (0, TUBS), (17, 21), slick=True, layers=2)
-dressed("TubSouth", T, "Tub", (18, 24), (0, TUBS), (25, 29), slick=True, layers=2)
+for side, z in (("North", (17, 21)), ("South", (25, 29))):  # True size, 8.5 m tall, so never scaled.
+    solid(f"Tub{side}", T, (18, 24), (0, TUBS), z, slick=True)
+    for i in range(2):
+        prop(f"Tub{side}Model{i + 1}", T, "CarvedTub", (21, i * TUBS / 2, sum(z) / 2), turn=180 * i)
 dressed("ShaftFloor", T, "FishBox", (17, 25), (0, BOAT), (21, 25), lid="WarmPlanks", layers=2)
 box("Shelf", T, (18, 19.8), (10.5, 11), (21, 25), "WarmPlanks")
 edged("ShelfEdge", T, (19.1, 19.8), (21, 25), 11)
@@ -426,6 +428,7 @@ def material(name, color, extra=""):
 
 GLOW = "emission_enabled = true\nemission = Color({})\nemission_energy_multiplier = {}\n"
 EXTERNAL = "\n".join([f'[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/{m}.glb" id="m_{m}"]' for m in MODELS]
+                     + ['[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTub.glb" id="m_CarvedTub"]']
                      + [f'[ext_resource type="PackedScene" path="res://Assets/Props/Shore/{m}.glb" id="m_{m}"]' for m in SHORE]
                      + [f'[ext_resource type="Material" path="res://Assets/Materials/{p}.tres" id="{p}"]' for p in ["InkLid", "InkEdge", "Puddle"] + [f"Painted{m}" for m in sorted(PAINTED)]])
 HEADER = f'''[gd_scene format=3]

@@ -15,7 +15,8 @@
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/RailTrack.glb" id="RailTrack"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTrampoline.glb" id="NetTrampoline"]
 [ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedTrampoline.tres" id="CarvedTrampolineLook"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Tire.glb" id="Tire"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTire.glb" id="Tire"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedTire.tres" id="CarvedTireLook"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CrackedCrate.glb" id="CrackedCrate"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/CargoPlatform.tscn" id="CargoPlatform"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/BarrelRaft.tscn" id="BarrelRaft"]
@@ -80,6 +81,9 @@ position = Vector3(0, 0, -31)
 
 [node name="Tire" parent="Props" instance=ExtResource("Tire")]
 position = Vector3(4.5, 0, -31)
+
+[node name="CarvedTire" parent="Props/Tire" index="0"]
+surface_material_override/0 = ExtResource("CarvedTireLook")
 
 [node name="NetTrampoline" parent="Props" instance=ExtResource("NetTrampoline")]
 position = Vector3(10, 0, -31)

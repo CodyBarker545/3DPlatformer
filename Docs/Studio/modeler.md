@@ -65,6 +65,8 @@
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-26: Before remaking a prop, photograph it in its level and read its groups. The salt tub was a 17 m slick wall, not a small wooden tub.
+- 2026-12-26: For worn rubber, use paint A with `worn=.8` and a paler rubber as `wood` and `grey_wood`. The kit's `RUBBER` looks like shiny plastic.
 - 2026-12-26: To lift a green robot off teal walls, warm its paint and rim light. A stronger blue rim only looked foggy.
 - 2026-12-26: Shoot a prop longer than 2 m from the front and above too: the bench's close shot shows one end only.
 - 2026-12-26: Never paint a bright ring round a paint chip: it reads as a sticker. Put bright metal only inside the cut, in broken patches.

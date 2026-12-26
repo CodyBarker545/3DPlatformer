@@ -6,6 +6,8 @@ Only the developer can move something out of **Waiting**. Agents add to it, and 
 
 | Added | Try | Look for |
 | --- | --- | --- |
+| 26 Dec | **Salt tubs:** `WharfLevel.tscn`, F6 ([in the game](Images/tire-tub-in-game.jpg)), the two towers beside the boat | Do they still look slippery? He kicks off a square solid: the wood is 25 cm behind it mid-side, about 1 m near the corners. Does that show? |
+| 26 Dec | **Tire:** `PropYard.tscn`, F6. It does not bounce yet | Does it say "jump on me"? Can you stand on air at the edge? |
 | 26 Dec | **The fish box:** `Village.tscn`, F6 ([in the game](Images/third-batch-in-game.jpg)), on the shore by the wharf | Do you see the fish side when you come past? How does standing on the chipped edge of the lid feel? |
 | 26 Dec | **The Stamper with violet ink:** `EnemyYard.tscn`, F6 | Do you see the slam coming in time? Is violet right for the ink? |
 | 26 Dec | **Pallet and net trampoline:** `PropYard.tscn`, F6. The trampoline does not bounce yet | Does it say "jump on me"? Do his feet hang too high over the middle of the net? |
