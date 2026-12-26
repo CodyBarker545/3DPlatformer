@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dlk41ra0o0w1"]
 
 [ext_resource type="Resource" path="res://Assets/Styles/Cartoon.tres" id="cartoon"]
+[ext_resource type="Resource" path="res://Assets/Styles/CartoonDetail.tres" id="cartoondetail"]
+[ext_resource type="Resource" path="res://Assets/Styles/PaintedComic.tres" id="paintedcomic"]
 [ext_resource type="Resource" path="res://Assets/Styles/CelClean.tres" id="celclean"]
 [ext_resource type="Resource" path="res://Assets/Styles/CelPainted.tres" id="celpainted"]
 [ext_resource type="Resource" path="res://Assets/Styles/Crooked.tres" id="colorful"]
@@ -32,7 +34,7 @@ parameters/Movement/Falling/Flail/blend_amount = 0.0
 
 [node name="StyleSwitcher" type="Node" parent="." index="21" unique_id=1186651084]
 script = ExtResource("switcher")
-Styles = [ExtResource("cartoon"), ExtResource("outlined"), ExtResource("noink"), ExtResource("night"), ExtResource("colorful"), ExtResource("comic"), ExtResource("scratch"), ExtResource("neon"), ExtResource("celclean"), ExtResource("celpainted")]
+Styles = [ExtResource("paintedcomic"), ExtResource("cartoon"), ExtResource("cartoondetail"), ExtResource("outlined"), ExtResource("noink"), ExtResource("night"), ExtResource("colorful"), ExtResource("comic"), ExtResource("scratch"), ExtResource("neon"), ExtResource("celclean"), ExtResource("celpainted")]
 Skies = [ExtResource("SkyStorm"), ExtResource("SkyMoon"), ExtResource("SkySunset"), ExtResource("SkyFog"), ExtResource("SkyClear"), ExtResource("SkyRegular"), ExtResource("SkyRegularGrey")]
 
 [node name="FrogEffects" parent="." index="22" unique_id=1236515701 instance=ExtResource("effects")]

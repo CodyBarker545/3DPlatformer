@@ -1,72 +1,55 @@
-# Art plan: find the style, then stop changing it
+# Art plan
 
-**Now:** the developer picked from the art menu on 23 December: [today's look, regular sky and water, very crooked, outline 2 (1 since 24 December)](Decisions.md#23-december-2026-regular-sky-regular-water-crooked-wharf). It is in the real wharf, waiting to be played. The rules behind it are in [Techniques](Art/Techniques.md).
+**Where we are, 25 December 2026:** the [look](ArtDirection.md#the-look) is locked: a modern GameCube game, with depth. The [wharf corner](Images/corner-test.jpg) is built in it and waits for the developer's color choice. The developer then said the village greybox "might be the best place to test my art direction". Greybox level design does not wait for any of this.
 
-**Newest lead, 24 December:** the developer leans to stylised 3D and sent 1990s cartoons. What they share: [the cartoon look](Art/CartoonLook.md). The test is built and waits for him: F2, Look, **Cartoon** ([pictures and numbers](Art/StyleTest.md#newest-cartoon)). The game itself has not changed.
+**Since 26 December the order of work is in [Bring the world up to the frog](Art/FrogStandard.md#the-plan).** The table below is the longer list behind it.
 
-**Read first:** [the style test](Art/StyleTest.md), with the inspiration and what was done for each look.
+## Next, in this order
 
-**Status:** step 3 built on 23 December: open `Game/Scenes/Levels/StyleTest.tscn`, run it (F6) and press **F2** for the art menu, which picks the look ([picture](Images/style-test.jpg)) and the sky ([every pairing](Images/sky-test.jpg)). It is the whole real wharf, not a corner, so every jump can be judged. The developer skipped ahead to see all three; his likes from step 1 are still wanted.
-
-Step 1 was researched on 23 December. Next: the developer's [like or no](Art/LookReport.md#like-or-no-the-developers-part) in the [report](Art/LookReport.md). The [art director](Studio/art-director.md) runs it.
-
-**The problem:** the game plays well, but the look keeps changing one piece at a time: floor, then boxes, then light. No single change can answer "is this the style?"
-
-**The idea:** test whole styles on one small corner of the wharf, by playing them. Pick one, write it down as rules, then build only that.
-
-## Steps
-
-| Step | What the art director does | What the developer does |
+| # | Job | Why |
 | --- | --- | --- |
-| 1. Look | Studies about eight games, films and series near our look, using the same [six dials](Studio/art-director.md#how-to-study-a-game) | Says like or no to each, and which part of it |
-| 2. Choose three | Turns the likes into three clearly different styles for our wharf, on one page | Agrees the three, or swaps one |
-| 3. Build the corner | Builds one small playable corner in all three styles | Plays it, switching style with a key |
-| 4. Mix | Makes one more round from the best parts | Picks the style |
-| 5. Write it down | Turns the pick into rules, with one finished example each of a prop, a building, a floor, a robot and the frog | Approves the examples |
-| 6. Roll out | Hands the rules to the artist and modeler, who repaint the wharf | Plays the wharf |
+| 1 | Developer plays `CornerTest.tscn` and picks **Calmer** or **Natural** | Only they approve a look. Until then new work uses Calmer, which they wanted to try first |
+| 2 | **Village art, patch by patch** (below) | The first place with ground, buildings, plants, sea and a far view together |
+| 3 | The rest of the village, once its layout is settled | Never dress a layout that is still moving |
+| 4 | The first wharf: boards, boxes, pots, then the boat and big shed | It has the most old-look pieces to redo |
+| 5 | Baked soft light, dust and hit stars in real levels | Finish |
 
-**The corner:** a piece of floor, a fish box, a barrel, a lobster pot, a bit of boat, one shed wall, water, sky, the frog and one robot, with a few jumps and something to grab with the tongue.
+More techniques, with costs: [look breakdown](Art/LookBreakdown.md#what-we-are-not-using-best-value-first).
 
-## First list to look at
+## The village art, patch by patch
 
-- **He agreed these feel close:** Borderlands, Arcane, Spider-Verse, Psychonauts 2, Sea of Thieves.
-- **He brought it up:** No More Heroes.
-- **To widen the choice:** two platformers with a strong simple look, picked by the art director.
+Approved 25 December: "I like to use this stage for my art direction now, we need to start small and work our way up". It lives in `Village.tscn` itself: finished ground and houses laid over the greybox, which stays underneath as what he stands on. The developer walks on each patch before the next one starts.
 
-## Likely three styles
-
-Guesses to argue with, not decisions. Step 1 may change them.
-
-| Style | In short | Main cost |
+| Patch | What | How |
 | --- | --- | --- |
-| Full painting | Every prop gets its own painting, as the fish box did | Most work per prop |
-| Clean and chunky | Simple shapes, few flat colors, painted sky and cliffs behind | Least work; plain if shapes are weak |
-| Inked comic | Heavy black shadows, drawn lines, few strong colors | Must not get busy or hard on the eyes |
+| 1, about 14 x 14 m, by the red house. **Built 25 December, not approved** ([pictures](Images/village-art-1.jpg), [how](Art/Props.md#the-village-ground)) | The ground: grass top with a thick rounded lip over red rock, dirt lane, a few pebbles, grass clumps, flowers (lupins, buttercups, daisies), new light | Blender, carved like the corner's boards. Collision stays as flat as the greybox. Clumps scattered by a script, moved by the free wind shader in [Rendering](Art/Rendering.md) |
+| 2, **houses and wharf gear placed 25 December, not approved** ([pictures](Images/village-art-houses.jpg), [how](Art/Props.md#houses-and-props-in-the-village)). Fence and washing line still to do | The red house, a fence, the washing line | Our model, rounded and with depth baked from the detailed original |
+| 3 | Down to the beach edge and the start of the wharf | The corner's boards, post, box and boot, new pebbles and red rocks |
+| 4 | Sea, sky, far hill, spruce, lighthouse | Spruce from Meshy only if ours looks poor. Ask before credits |
 
-## The style test
+**Must hold:** 60 fps with room to spare, calm when running (grass can shimmer, so it is short, thick and thins out far away), ledges readable from 10 m, no grass hiding a landing or an edge, the green frog easy to find on green ground.
 
-| Look | What changes | What it cannot show yet |
-| --- | --- | --- |
-| A Storybook night | Moonlight, warm lamp pools, soft light over the paint, ink on the frog and robots only | Lamps placed to guide the player |
-| B Crooked and colorful | Plain color, thick violet distance, no ink, far sheds and cliffs lean | Fat, bent props. The real ones would need new models |
-| C Inked comic | One hard step to near-black shade, few color levels, ink that swells and thins, quieter floor | Ink drawn into each prop's own picture |
+**Terrain3D: not for the ground he plays on.** Version 1.1.0 is installed and supports our Godot and our renderer ([platforms](https://terrain3d.readthedocs.io/en/stable/docs/platforms.html), [releases](https://github.com/TokisanGames/Terrain3D/releases)). But it is a height map: no overhangs, and upright walls stretch. The village is made of upright steps with thick lips. Its grass painter works on its own ground, not on our models. Worth another look for a big open zone with rolling hills.
 
-**Skies.** The developer asked to try skies with every style, following the Spyro artists: [choose the sky first](Art/LookClassics.md), and keep the ground quiet when the sky is strong. There are five: green storm, moonlit night, fire sunset, foggy morning, clear after rain. Each brings its own sun, shade, fog and water; the style keeps its lines, surfaces and depth of shade. First finding, from pictures only: under the same sky, A looks almost like the game now. Most of A is its night sky. B and C stay different under every sky.
+## Waiting for the developer
 
-Settings are in `Game/Assets/Styles/` (`Night.tres`, `Crooked.tres`, `Comic.tres`, each with its own `...Sky.tres`; the skies are `Sky*.tres`). `Scripts/Styles/StyleSwitcher.cs` dresses the level while it runs and puts it all back; no wharf file changes. `StyleSwitcherCheck` proves that, and that nothing solid moves.
-
-Flicker while running along / across the deck (lower is calmer): now 2.72 / 8.06, A 2.06 / 6.29, B 1.35 / 4.87, C 2.37 / 7.54. In the slower flashing measure C is a little above now across the deck (43.1 against 38.9). Graphics time a frame at 1080p on the developer's PC: 3.4 to 3.6 ms now, A and B 3.4, C 4.7.
+- **Clearing out the test looks** in the F2 menu. Nothing is removed. A copy is in `F:\PlatformerBackup\2026-12-25-looks`; it does not have "Cartoon, detailed".
 
 ## Rules
 
-- No repainting of the real wharf until step 6. Levels can go on in greybox meanwhile, so art never holds up the fun part.
-- Two rounds of testing at most, then pick. A finished good style beats a perfect one never finished.
-- Costs nothing except Meshy pictures, asked for each time.
-- The frog is tested in every style too. His skin and sweater have their own shaders and may need changing to fit.
+- Tests stay out of real levels until the developer approves. Compare pictures, not only settings.
+- Improve one real thing, put it beside the old one, and let the developer choose.
+- Keep flicker near the wharf now: 2.80 along the deck, 8.16 across, measured 25 December without scenery ink (`Tools/measure_flicker.gd`).
+- Meshy costs credits. Ask every time.
 
-## Already tried
+## How we got here
 
-- [Four quick mock-ups](Images/style-options.jpg): hand-painted, clean cartoon, comic print, soft toy.
-- [The painted fish box](Images/fishbox-painted-test.jpg): approved for use.
-- [The wharf repainted with the same method](Images/wharf-repaint.jpg): clear on the boxes, small elsewhere.
-- [Five versions of the light](Images/light-options.jpg): differences are small, which is why the plan changes everything together.
+| When | What happened |
+| --- | --- |
+| 22 December | Painted boards and stepped light brought the wharf near its painting: "I am really liking the art direction now" |
+| 23 December | Three rounds of looks. Pick: the look we had, with a regular sky and water, very crooked |
+| 24 December | The dark mood was dropped. "Stylised 3D Art is where I think we are headed". Outline set to 1 |
+| 24 and 25 December | Cartoon, then Painted comic, between the game, Cartoon and Inked comic |
+| 25 December | "The game now is still the best", then the real problem: "the flatness of everything". Modern GameCube, with depth |
+
+What each look did and what he said: [style test](Art/StyleTest.md). Pictures of older tries: [mock-ups](Images/style-options.jpg), [fish box](Images/fishbox-painted-test.jpg), [repainted wharf](Images/wharf-repaint.jpg), [light](Images/light-options.jpg).

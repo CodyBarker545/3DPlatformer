@@ -1,5 +1,11 @@
-"""Extend the existing explorer layout into the active movement test scene."""
+"""Extend the existing explorer layout into the active movement test scene.
+
+Rebuilds test_level.tscn from an older copy, so every later edit is lost. It stops unless you add --replace,
+which keeps a copy of the current scene in Temp/.
+"""
 from pathlib import Path
+
+from scene_guard import stop_if_edited
 import math, json, re
 BASE = Path(__file__).resolve().parents[1]
 resources, nodes, solids = [], [], []
@@ -100,6 +106,7 @@ source=source[:first]+'[ext_resource type="PackedScene" path="res://Scenes/Colle
 root=source.index('[node name="MovementPlayground"')
 source=source[:root]+"\n".join(resources)+"\n"+source[root:]+"\n"+"\n".join(nodes)
 source+='\n[node name="VisualRoot" parent="Player" index="3"]\nrotation=Vector3(0,3.1415927,0)\n[editable path="Player"]\n'
+stop_if_edited(BASE/"Game/Scenes/Levels/test_level.tscn")  # Never remembered, so it always asks.
 (BASE/"Game/Scenes/Levels/test_level.tscn").write_text(source)
 (BASE/"Docs/MovementPlaygroundLayout.json").write_text(json.dumps({"footprint":[64,68],"added_solids":solids,"normal_jump":{"speed":8.5,"up":10,"gravity":24,"apex":100/48,"range":8.5*20/24},"long_jump":{"speed":17,"up":5.8,"gravity":18,"apex":5.8**2/36,"range":17*(5.8/18+5.8/math.sqrt(18*25.2))},"normal_gap":6,"advanced_gap":6.8,"advanced_rise":.3,"wall_jump_plinth_rise":2.6},indent=2))
 print("Built active movement playground from preserved explorer scene; added",len(solids),"solids and nine rewards.")

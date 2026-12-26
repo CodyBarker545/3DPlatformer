@@ -25,10 +25,16 @@ public partial class LookoutView : Node3D
     /// <summary>The way the eye points, in the world.</summary>
     public Vector3 Gaze => _eye.GlobalBasis.Z.Normalized();
 
+    /// <summary>His painted parts wear this. Its emission is the light he gives his own paint, so he does not vanish in shade.</summary>
+    [Export] public Material Paint { get; set; }
+    /// <summary>The lit rim, with the ink line behind it.</summary>
+    [Export] public Material Edge { get; set; }
+
     public override void _Ready()
     {
         _lookout = GetParent<Lookout>();
-        Ink.Outline(this);
+        Ink.Paint(this, Paint);
+        Ink.Outline(this, Edge);
         _head = GetNode<Node3D>("Head");
         _lid = _head.GetNode<Node3D>("Model/Lid");
         _eye = _head.GetNode<Node3D>("Model/Eye");

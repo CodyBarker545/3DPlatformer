@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/TestCourse.cs" id="level"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="Environment" path="res://Scenes/Levels/WharfClear.tres" id="sky"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/WharfBoards.scn" id="floor"]
+[ext_resource type="Material" path="res://Assets/Materials/RegularWater.tres" id="water"]
+[ext_resource type="Material" path="res://Assets/Materials/PaintedWarmPlanks.tres" id="planks"]
+[ext_resource type="Material" path="res://Assets/Materials/PaintedPiling.tres" id="posts"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RedShed.glb" id="old"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RedShedSkin.glb" id="old_boards"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RedShedPanes.glb" id="old_panes"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/RedShedNew.glb" id="new"]
+
+[sub_resource type="BoxShape3D" id="FloorSolid"]
+size = Vector3(84, 0.8, 34)
+
+[sub_resource type="PlaneMesh" id="Water"]
+material = ExtResource("water")
+size = Vector2(760, 760)
+subdivide_width = 250
+subdivide_depth = 250
+
+[node name="ShedTest" type="Node3D"]
+script = ExtResource("level")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.46947518, 0.40081832, -0.78672594, 0, 0.8910242, 0.45395583, 0.88294566, -0.213121, 0.41831374, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(42, -4, 0)
+mesh = SubResource("Water")
+
+[node name="WharfBoards" parent="." instance=ExtResource("floor")]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(42, -0.4, -3)
+
+[node name="Solid" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("FloorSolid")
+
+[node name="OldShed" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 31, 0, -8)
+
+[node name="Model" parent="OldShed" instance=ExtResource("old")]
+
+[node name="Boards" parent="OldShed" instance=ExtResource("old_boards")]
+
+[node name="Panes" parent="OldShed" instance=ExtResource("old_panes")]
+
+[node name="NewShed" type="Node3D" parent="."]
+position = Vector3(53, 0, -8)
+
+[node name="Model" parent="NewShed" instance=ExtResource("new")]
+
+[node name="OldSolidShape" parent="NewShed" instance=ExtResource("old")]
+visible = false
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Walkway" type="Node3D" parent="."]
+
+[node name="Deck" type="CSGBox3D" parent="Walkway"]
+position = Vector3(42, 7.75, -1.75)
+use_collision = true
+size = Vector3(36, 0.5, 5.3)
+material = ExtResource("planks")
+
+[node name="Ramp" type="CSGBox3D" parent="Walkway"]
+transform = Transform3D(0.91381156, 0.40613848, 0, -0.40613848, 0.91381156, 0, 0, 0, 1, 68.8985, 3.7716, -1.75)
+use_collision = true
+size = Vector3(19.697, 0.5, 5.3)
+material = ExtResource("planks")
+
+[node name="Post1" type="CSGBox3D" parent="Walkway"]
+position = Vector3(24.6, 3.75, 0.3)
+use_collision = true
+size = Vector3(0.7, 7.5, 0.7)
+material = ExtResource("posts")
+
+[node name="Post2" type="CSGBox3D" parent="Walkway"]
+position = Vector3(42, 3.75, 0.3)
+use_collision = true
+size = Vector3(0.7, 7.5, 0.7)
+material = ExtResource("posts")
+
+[node name="Post3" type="CSGBox3D" parent="Walkway"]
+position = Vector3(59.4, 3.75, 0.3)
+use_collision = true
+size = Vector3(0.7, 7.5, 0.7)
+material = ExtResource("posts")
+
+[node name="OldSign" type="Label3D" parent="."]
+position = Vector3(31, 1.6, 1.2)
+text = "OLD"
+font_size = 160
+outline_size = 32
+
+[node name="NewSign" type="Label3D" parent="."]
+position = Vector3(53, 1.6, 1.2)
+text = "NEW (placeholder paint)"
+font_size = 160
+outline_size = 32
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(42, 0.05, 11)
+
+[node name="HUD" type="CanvasLayer" parent="."]

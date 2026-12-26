@@ -1,6 +1,6 @@
 # The style test: looks and skies
 
-Built 23 December 2026. The look picked in [round 3](#round-3) is in the wharf; the cel shading and sunny water tests still wait.
+**The answer, 25 December 2026: "the game now is still the best."** The look in the real wharf stays ([art direction](../ArtDirection.md)). Everything else on this page is a record of tests, kept for what it taught us. Do not build new art to match these looks. Only the [four surfaces](#newest-four-surfaces) still wait to be seen, and sunny water was never answered.
 
 **Round 1, what the developer said:**
 
@@ -16,9 +16,91 @@ It is the real wharf with the same jumps. The looks are put on while the game ru
 
 ---
 
-## Newest: Cartoon
+## Cartoon, detailed
 
-Built 24 December, waiting for his pick. It is the test asked for in [the cartoon look](CartoonLook.md). F2, Look, **Cartoon**; **The game now** flips back.
+25 December. **Not picked:** "Keep the game now". The problem with Cartoon was lost texture detail: it swaps every picture for a simpler copy. This one keeps the game's own pictures and shaders on scenery and changes only the light.
+
+| From the game | From Cartoon | New |
+| --- | --- | --- |
+| All scenery textures, sky and sea, his skin spots and sweater knit | One clean edge between light and shade, the teal robots, a frog who lights his own shade, no scenery ink | Calmer color: scenery at 0.8, the whole picture at 1.05 instead of 1.3 |
+
+Try it: `StyleTest.tscn`, F6, F2, Look **Cartoon, detailed**. The **Color strength** slider turns color up or down in any look. Sharper models in the game will show here too, because it uses the same pictures. Files: `CartoonDetail.tres` and `Game/Assets/Styles/CartoonDetail/`.
+
+## Newest: four surfaces
+
+Built 25 December, waiting for his pick. He asked: is the hand painting bringing us down? F2, Look, **Painted comic**, then the **Surface** row. Only the marks on the scenery change. Light, line, shapes, sky, water, frog and robots stay.
+
+| Surface | What is on it | Floor from 10 m | Flicker, along / across the deck | Drawing time |
+| --- | --- | --- | --- | --- |
+| **Painted** | Painted comic as it is | A little | 2.04 / 5.63 | 2.4 to 2.9 ms |
+| **Flat** | One color per board or part. Only seams stay | Nothing | 1.58 / 4.69 | 2.3 to 2.5 ms |
+| **Graphic** | A few big curves, knots, nails and paint chips | A few big shapes | 1.83 / 5.25 | 2.4 to 2.5 ms |
+| **Natural** | Wood grain, drying cracks, pitted metal, rope fibre, broken stone. Bumps catch the sun; metal shines | The most, all the way out | 2.59 / 5.81 | 2.5 to 2.8 ms |
+
+The game now is 2.88 / 7.92.
+
+![Painted, flat, graphic, natural](../Images/surface-test.jpg)
+
+**Fair test:** in five views the average color of the surfaces is within 6 steps of 255, mostly within 3. The marks are drawn in metres at one sharpness on every prop. The model pictures only say which part has which color, except in Painted.
+
+**So, is the hand painting the problem?** Not by itself.
+
+- **Marks change little from the play camera.** Swapping all of them changes the deck view by 4 to 6 steps of 255. Colored shadows alone changed it by 8, and going from Inked comic to our own colors and light by 22. Close up, at 2 to 3 m, marks matter much more: 16 to 18 on the fish box.
+- **Blur is a problem, and it is in the model pictures.** The big shed has 9 texture pixels per metre, the frog's skin 885 ([the breakdown](LookBreakdown.md)). Even in Flat, the borders between colors on the boat and shed trim are ragged for that reason.
+- **Some pictures have light painted in.** We compared brightness in each picture with where the model faces up and where it is open. 0 means no link, 1 a full one. Rope coil 0.54 and lobster pot 0.46 follow the open parts; boat 0.60 follows up-facing parts, though part of that is simply its cream deck over a red hull. Sheds and tubs are near 0. So it is real on a few props, not on all.
+- **The models are the limit on some props.** The lobster pot looks almost the same in all four. It needs a new model or cleaner parts, not new paint.
+
+**Left out:** rope coil, rope handles, boot and pot frame keep some blur, because their picture is the only thing that says where a part ends. Nets, flags, spruces, signs, small sheds on the far shore and the sea do not change. Paint chips on the fish box sit in the same places in all four.
+
+**For a shared sheet** (the new red shed):
+
+| Surface | What the sheet needs |
+| --- | --- |
+| Painted | About six different painted boards, plus trim, tin and door, or the strokes repeat. The most drawing |
+| Flat | Only a color per strip and clean seams. It needs rounded edges on the model, or it looks unfinished |
+| Graphic | Three or four boards with one or two big shapes each, and one chip. Small, and the shapes must stay whole on a board |
+| Natural | Color, bumps and shine: three pictures. Long strips, so the grain does not repeat |
+
+**How it works:** `surface` in `PaintedComic/Comic.gdshaderinc`. `Tools/paint_surfaces.py` draws `Bold.png`, `Grain.png` and `Rough.png`.
+
+## Before that: Painted comic
+
+Built 25 December. **Not picked.** He asked for something between the game now, Cartoon and Inked comic, with the frog's outline at 1. F2, Look, **Painted comic**; **The game now** flips back and gives the shapes their old bend.
+
+- **From the game:** old wood, chipped teal, red shed and boat, regular sky and water. Shapes start very crooked.
+- **From Cartoon:** the robots, the frog who lights his own shade, the quiet floor.
+- **From Inked comic:** solid shadows with one edge, dark gaps, and a line on near props that swells, tapers and is gone by 26 m.
+- **New:** drawn wood (long strokes, knots, nails, chipped edges), and one color family per material: grey floor, warm boxes, pale lids, blue-grey posts, iron hoops.
+
+**What was missing in Inked comic?** Four parts were built one at a time. The numbers are the average change in the picture, in steps of 255, over three views.
+
+| Part | Menu switch | Change | What it does |
+| --- | --- | --- | --- |
+| Own color for each material, drawn wood | None, it is the paint | 25 (with the light, robots and frog) | Boxes, lids and floor come apart |
+| Shade full of blue and violet | **Colored shadows** | 10 | Nothing goes dead or muddy. The biggest of the three switches |
+| A cool line of light down the shaded side | **Sky light on edges** | 3 | Props look rounder. Mostly seen close up |
+| Tapered strokes where light meets shade | **Brushed shadow edge** | 1 | A small finish. Hard to see from the play camera |
+
+**Comic ink** is one slider, 0 to 1, starting at 0.6. It thickens the line on near props and the dark in cracks, and never touches the floor.
+
+| Look | Flicker along the deck | Flicker across it | Slower flashing, along / across | Drawing time |
+| --- | --- | --- | --- | --- |
+| The game now | 2.88 | 7.92 | 21.8 / 38.6 | 2.0 to 2.1 ms |
+| Inked comic, with its own sky and water | 1.99 | 6.47 | 16.3 / 36.9 | 2.1 to 2.2 ms |
+| Painted comic, ink 0.6 | 2.05 | 5.63 | 16.0 / 31.1 | 2.3 to 2.4 ms |
+| Painted comic, ink 1 | 2.07 | 5.74 | 16.1 / 31.6 | not measured |
+
+Our aim was 2.1 and 6.5 or less.
+
+![The game now, Inked comic, Painted comic; then the parts one by one; then the ink slider](../Images/painted-comic.jpg)
+
+**How it works:** `Game/Assets/Styles/PaintedComic/` stands in for the game's shaders, as Cartoon does, and borrows Cartoon's robots and pictures (`LookStyle.SharedPaint`). `Tools/paint_comic.py` draws `Marks.png`, the strokes, in metres.
+
+**Weak:** the marks are sharp, but the models' own pictures under them are blurry, worst on the sheds and boat. The rope coil and handles, boot and pots still show their old marks. The slider is subtle from the play camera.
+
+## Before that too: Cartoon
+
+Built 24 December. **Not picked.** It is the test asked for in [the cartoon look](CartoonLook.md). F2, Look, **Cartoon**; **The game now** flips back.
 
 - **Lines:** only the frog and robots keep the 1 px outline. Scenery has none, and no thin drawn strokes. Light tops, darker sides and shade carry the shapes.
 - **Scenery:** big soft brush marks instead of grain, nails and scratches. The floor is the quietest thing. Far things are simpler and paler.
@@ -40,7 +122,7 @@ Built 24 December, waiting for his pick. It is the test asked for in [the cartoo
 
 ## Added after round 3: cel shading
 
-Asked for by the developer. Two looks in the F2 menu, waiting for his pick:
+Asked for by the developer. **Not picked.** Two looks in the F2 menu:
 
 - **Cel shaded, clean:** flat colors, no brush strokes on built things, one crisp edge between light and shade, an even black line.
 - **Cel shaded, painted:** the same light, but the painted detail stays, settled into four clean levels.
@@ -59,7 +141,7 @@ The plain cliffs in "Crooked and colorful" were pink by mistake. The same fix ma
 
 ## Added after round 3: sunny water
 
-Water "Clear and sunny" is in the F2 menu, waiting for his pick. Left is the sea in the wharf now, right is the sunny one.
+Water "Clear and sunny" is in the F2 menu, never answered. Left is the sea in the wharf now, right is the sunny one.
 
 ![The sea now on the left, clear and sunny on the right](../Images/sunny-water.jpg)
 

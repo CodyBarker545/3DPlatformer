@@ -18,7 +18,7 @@
 
 ## Lessons
 
-Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
 - 22 December 2026: List sounds from the player scene and code, not the GLB (20 of its 30 clips are unused). Wall kick reuses the jump clip, so hang sounds on gameplay events.
 - 22 December 2026: Read contact times from the posed bones and prop nodes (a probe script printing heights per tick), not from clip lengths; the thresholds then survive blends and pace changes.

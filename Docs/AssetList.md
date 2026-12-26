@@ -1,26 +1,25 @@
 # Asset list
 
-**Newest plan, 24 December 2026:** [LevelPieces](LevelPieces.md) has what every piece means and the next batch to make.
+**Newest plan, 24 December 2026:** [LevelPieces](LevelPieces.md) has what every piece means. Its first batch (hooks, company metal, houses, cellars, lighthouse, icebergs) is built and waits for a playtest.
 
 What the game still needs beyond the wharf, most useful first. Written 22 December 2026 as a **proposal**; the developer picks what gets made. Meshy costs 9 credits for a concept sheet and 35 for a 3D model, and every spend needs the developer's yes. Things marked "own work" cost nothing.
 
 ## 1. Every level needs these
 
-Today these are plain shapes or missing.
-
-| Asset | Why | Made with | Depends on |
-| --- | --- | --- | --- |
-| The squeezebox, the big collectible | The main reward. Its bellows glow once the flies go in. Black and gold, picked by the developer and in the game (`LanternReward.tscn`) | Meshy, 22 December 2026. One piece; a shader squeezes the bellows | Built, waiting for a playtest |
-| Orca Girl, who waves beside the squeezebox in the loft | A friendly face at the reward. See [Orca Girl](OrcaGirl.md) | The developer's own model, readied in Blender, no credits | Built, waiting for the developer to look and to be placed |
-| The fly, the small collectible | A trail that leads players toward the objective without telling them. Built from simple shapes (`Fly.tscn`) | Own work | Nothing |
-| Healing pickup | Nothing refills the life circle except a defeat | Meshy, or own work if simple | Which food or object |
-| Checkpoint | Today a flat gold pad | Meshy | Nothing |
-| Swing hook | Planned move with no object yet | Own work | The swing being coded |
-| Tongue target | Pink patches today. One clear object that means "shoot me" | Own work | Nothing |
-| Moving platform, and its rail or rope | Players must read that it moves, and where to | Own work | Nothing |
-| Bounce object | A springy thing for height | Meshy | Whether bounce pads are wanted |
-| Signs and arrows | Replace the floating text | Own work | Nothing |
-| Star door and level entrance | The overworld loop | Meshy | What entrances are (open) |
+| Asset | Why | State |
+| --- | --- | --- |
+| Squeezebox, the big collectible | The main reward | Built (Meshy, `LanternReward.tscn`), waiting for a playtest |
+| Orca Girl beside it in the wharf loft | A friendly face at the reward ([Orca Girl](OrcaGirl.md)) | Built and placed, waiting for the developer to judge |
+| Fly, the small collectible | Hints the way | Built (`Fly.tscn`) |
+| Healing pickup | Refills the life circle | Plain jam jar built (`HealPickup.tscn`); 3D model set aside |
+| Checkpoint | Today a flat gold pad | Brass bell drawn; 3D model set aside |
+| Swing hook | Shoot it and swing | Built: jigger, pulley, killick. Levels still use the pink ring |
+| Company metal | The wall that refuses the tongue | Built, not yet in the levels |
+| Tongue target | One clear "shoot me" object | Pink patches today. Own work |
+| Moving platform, with its rail or rope | Players must read that it moves | Four riding platforms built; rail or rope look is own work |
+| Bounce and breakable things | Height and smashing | Modeled, not coded |
+| Signs and arrows | Replace the floating text | Own work |
+| Star door and level entrance | The overworld loop | Waits: what entrances are is open |
 
 ## 2. The frog
 
@@ -29,7 +28,7 @@ Today these are plain shapes or missing.
 | Hurt and tumble clips | A hit has a sound and nothing else to see | Animator, own work |
 | Defeat and get-up clips | Same, for the last hit | Animator, own work |
 | Got-a-star dance | The reward moment. The step dance could be reused | Animator, own work |
-| Swing and swim clips | When those moves are coded | Animator, own work |
+| Swim clips | When swimming is coded (swing clips are built) | Animator, own work |
 
 ## 3. Enemies
 
@@ -69,9 +68,9 @@ Mostly own work in Blender. Meshy is better kept for objects with character.
 
 | Effect | Used for |
 | --- | --- |
-| Landing and running dust, skid dust | Weight |
-| Hit star | Bumps and stomps |
-| Tongue splat, and a slip spark on wet things | Shows hold or refuse |
+| Landing and running dust, skid dust (built as a test in `StyleTest.tscn`) | Weight |
+| Hit star (same test) | Bumps and stomps |
+| Tongue splat and slip droplets (same test) | Shows hold or refuse |
 | Star and pickup sparkle | Reward |
 | Better robot explosion: springs, bolts, smoke | Asked for earlier |
 | Waves and spray | A livelier sea |
@@ -80,14 +79,12 @@ All own work.
 
 ## 6. On screen
 
-Done: the life circle. Still to come: fly and squeezebox count in the same inked style, a reticle that shows hold or refuse before he fires, pause menu, title screen, screen fade for a defeat, button pictures for keyboard and gamepad.
+Done: the life circle and a plain white crosshair, which stays plain (decided 24 December). Still to come: fly and squeezebox count in the same inked style, pause menu, title screen, screen fade for a defeat, button pictures for keyboard and gamepad.
 
 ## 7. Sound
 
-Have: frog, tongue, robots, wharf wind and water. Missing: footsteps by surface, last-hit and refill sounds, star fanfare, menu clicks, moving platform creaks, and all music.
+Have: frog, tongue, swinging, robots, wharf wind and water. Missing: footsteps by surface, a company metal sound, last-hit and refill sounds, squeezebox fanfare, menu clicks, moving platform creaks, and all music.
 
 ## Suggested first batch
 
-**Drawn, waiting for a pick (checkpoint and healing; the star became the squeezebox):** three designs each in `SourceAssets/Props/General/`, shown together in `Docs/Images/rewards-concepts.png`.
-
-Star, checkpoint and healing pickup. They appear in every level, and the star loop and the life circle both wait on them. Pictures are 27 credits, then 105 for the three models.
+**Drawn (checkpoint and healing; the star became the squeezebox):** three designs each in `SourceAssets/Props/General/`, shown together in [rewards-concepts.png](Images/rewards-concepts.png). The bell checkpoint and jam jar in 3D are set aside on the [roadmap](Roadmap.md).

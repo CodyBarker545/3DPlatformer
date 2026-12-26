@@ -20,10 +20,16 @@ public partial class ClockerView : Node3D
 
     private float _lidAngle = LidMoping;
 
+    /// <summary>His painted parts wear this. Its emission is the light he gives his own paint, so he does not vanish in shade.</summary>
+    [Export] public Material Paint { get; set; }
+    /// <summary>The lit rim, with the ink line behind it.</summary>
+    [Export] public Material Edge { get; set; }
+
     public override void _Ready()
     {
         _clocker = GetParent<Clocker>();
-        Ink.Outline(this);
+        Ink.Paint(this, Paint);
+        Ink.Outline(this, Edge);
         _clocker.BumpedPlayer += () => _laugh = 0f;
         _hull = GetNode<Node3D>("Model/Hull");
         _lid = _hull.GetNode<Node3D>("Lid");

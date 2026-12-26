@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LookStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Styles/LookStyle.cs" id="1"]
+[ext_resource type="Environment" path="res://Assets/Styles/CartoonDetailSky.tres" id="2"]
+[ext_resource type="ShaderInclude" path="res://Assets/Styles/CartoonDetail/Light.gdshaderinc" id="3"]
+
+[resource]
+script = ExtResource("1")
+Title = "Cartoon, detailed"
+Sky = ExtResource("2")
+Light = ExtResource("3")
+OwnPaint = "res://Assets/Styles/CartoonDetail/"
+SharedPaint = "res://Assets/Styles/Cartoon/"
+KeepPaint = true
+KeepSea = true
+ActorBumps = 0.8
+SunColor = Color(1, 0.95, 0.86, 1)
+SunEnergy = 1.6
+SceneryInk = 0.0
+ActorInk = 1.0
+EdgeLight = 0.35
+RobotMetal = Color(0.5, 0.71, 0.65, 1)

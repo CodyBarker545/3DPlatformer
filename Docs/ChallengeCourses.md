@@ -1,11 +1,9 @@
 # Challenge courses
 
-Six more, inspired by retro levels: [RetroChallenges](RetroChallenges.md).
+Six separate greybox gauntlets, easy to hard. Each has one idea of what makes a section hard, so they can be compared and the good ones reused in real levels. **Built, checked by a driven frog, and played by the developer,** who likes them: "nice quick", "some really cool platforming". Six more are in [RetroChallenges](RetroChallenges.md).
 
-Six separate greybox gauntlets, easy to hard. Each has one idea of what makes a section hard, so they can be compared and the good ones reused in real levels. **Built and checked by a driven frog; nobody has played them yet.**
-
-- **Play:** open a scene in `Game/Scenes/Levels/Challenges/` and press F6. The white light marks the star. The white pad beside it goes back to the start.
-- **Flies:** small hints, not a line. Three point at the first jump of each section, one marks a turn or a high step, and there are none where the way is plain. After moving anything, run `python Tools/record_challenge_trails.py 3`, then rebuild that course. The star is now the squeezebox he lights.
+- **Play:** open a scene in `Game/Scenes/Levels/Challenges/` and press F6. The white light marks the squeezebox. The white pad beside it goes back to the start.
+- **Flies:** small hints, not a line. Three point at the first jump of each section, one marks a turn or a high step, and there are none where the way is plain. After moving anything, run `python Tools/record_challenge_trails.py 3`, then rebuild that course.
 - **Change:** edit `Tools/build_challenges.py`, then run it with the course number. It stops if a scene was saved by anything else since its last build.
 - **Check:** `python Tools/run_checks.py ChallengeCourse`, or run `ChallengeCourseCheck.gd` with `-- 3` for one course (about 5 s each).
 
@@ -39,7 +37,7 @@ A checkpoint follows every beat marked •.
 | 5 | One shot and kick over a floor. Two, with a quarter turn •. Slick chimney, kicks only •. Four pinks round a tower •. A sign that slides past •. Test: round the other way with smaller pinks, then the star's ledge | Tongue, wall kick, turning the camera |
 | 6 | Two skips onto a slider •. Ferry into a slick chimney •. Two lamps, quarter turn, pink, kick •. Pads round a Stamper whose ring rolls over them all •. Test: slope launch, two lamps, pink, kick, star | All of it |
 
-The star is in view from the start in courses 1 and 2. In 3 to 6 it is high overhead, so the start shows the next target, and the star comes into view later.
+The squeezebox ("star" in the tables) is in view from the start in courses 1 and 2. In 3 to 6 it is high overhead, so the start shows the next target, and the star comes into view later.
 
 ## Where each section could go
 

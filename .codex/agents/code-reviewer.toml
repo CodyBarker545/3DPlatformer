@@ -2,6 +2,7 @@ name = "code-reviewer"
 description = "Reviews a diff for real bugs, broken rules and missing tests without editing files. Use before committing gameplay code, ideally in the AI tool that did not write it."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
+sandbox_mode = "read-only"
 developer_instructions = """
 Read `Docs/Studio/code-reviewer.md` before anything else and follow it. Read other project docs only when the task needs them.
 

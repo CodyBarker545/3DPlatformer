@@ -68,23 +68,7 @@ The tongue reaches 8.5 m in any direction (decided 22 December 2026), which chan
 
 ### Distances to build with
 
-The full, newer table is in the [cheat sheet](LevelCheatSheet.md). If the two ever disagree, the cheat sheet is right.
-
-Measured by driving the real player in Godot on 21 December 2026. Press F1 in the game to see these numbers update as you [change values](Movement.md#tuning-menu). Recheck if any value changes.
-
-| Move | Limit | Comfortable |
-| --- | --- | --- |
-| Jump height | 2.1 m | 1.5 m |
-| Running jump, same height | 7.9 m; 10 m with an air dash | 5 m |
-| Long jump, same height | 10.4 m; a dash adds nothing | 8 m |
-| Tongue swing, same height: hook 7 m up, 5 m past the edge | 17 m standing, 20 m running, 22 m from a long jump | 14 m |
-| Tongue swing to a higher deck: hook 8 m up, 5.5 m past the edge | checked at 3.5 m up, 11 m away; the limit is not measured | the same |
-| Next hook in a row, same height | checked at 10 m; the limit is not measured | 10 m |
-| Wall kick | 3.4 m up; 9.6 m far, or 12 m with an air dash | 8 m |
-| Tongue shot | 8.5 m | 6–7 m |
-| Next wall in a chain (he has one shot in the air; the kick gives it back) | About 12 m wall to wall, firing 0.5 s after the kick (worked out from the 8 m figure, not measured) | 8–9 m |
-| Time to kick after a pull | 0.24 s | Test a longer time with new players |
-| Jump from a rising lift | 3.68 m up at 3 m/s; 5.57 m at 6 m/s (2.17 m standing) | About 3 m at 3 m/s |
+Use the [cheat sheet](LevelCheatSheet.md#how-high) for jump, swing and tongue distances. Press F1 in the game to see them update as you [change values](Movement.md#tuning-menu).
 
 On `ShuttlePlatform`, also measured with the real player: the frog stays on at up to 6 m/s, sideways or up, and a jump keeps the platform's velocity. Wall kicks work off walls sliding past, rising or approaching at 3 m/s; the kick is always 12.5 m/s up and 9 m/s out and does not take the wall's speed. He **loses contact** with a wall moving away at 3 m/s, so never require that. With one pull each, he landed on a platform crossing in front and missed one moving away, so never require the second.
 
@@ -137,7 +121,7 @@ Test the scale first, with plain boxes: one stack of pots, one boat and one oar 
 
 ## Example: The Pit Show
 
-A sketch to test the recipe, not a final level.
+A sketch to test the recipe, not a final level. Its punk theme (the mosh pit) was dropped with the [Newfoundland direction](Decisions.md#21-december-2026-newfoundland-replaces-punkmetal); read it for the layout only.
 
 ![Top-down sketch of The Pit Show](Images/pit-show-layout.svg)
 
@@ -241,6 +225,8 @@ All three options fit the shared entrance rule in [GameDesign](GameDesign.md#ove
 5. Write down one idea to use and how the tongue changes it.
 
 To jump straight to a level, add its ID to the address, such as `#sm64ds/27` or `#sms/pinnaParco2`.
+
+**For an AI tool in a browser:** an overhead view shows structure fastest. Changing `location.hash` switches level and keeps scripts' stored text. Hide menus with `window.main.ui.elem.style.display='none'`. Move or aim by setting `window.main.viewer.camera.worldMatrix` (position is elements 12-14). Indoor levels show a cutaway from far outside. To measure, draw a grid on a canvas over the page, projected with the camera matrix and `fovY`, and read distances off a screenshot. Mario 64 DS is drawn about 1.5 times the original's coordinates.
 
 Good next levels to study: Rainbow Ride (moving carriers, for rides; only its overhead view has been seen), Noki Bay, Banjo-Tooie's Witchyworld (a fairground with distinct zones, for The Pit Show) and Galaxy 2's Clockwork Ruins (timing).
 

@@ -1,6 +1,8 @@
 # Light and readability
 
-Part of the [art direction](../ArtDirection.md). **Decided:** ink lines, on scenery too, and light and weather change by zone. The settings are **proposed** until the [wharf style test](StyleTest.md).
+> **Out of date since 25 December 2026 where it disagrees with the [art direction](../ArtDirection.md#the-look):** soft light, carved surfaces, different shines and rim light replace stepped light, brush strokes, an all-matte finish and outlines. This page describes how the levels look today.
+
+Part of the [art direction](../ArtDirection.md). **Decided:** ink lines on characters only, and light and weather change by zone. The wharf as it is now is the model ([art direction](../ArtDirection.md)).
 
 ## Order of importance
 
@@ -14,14 +16,13 @@ When things compete, the higher one wins:
 
 ## Ink lines
 
-| Strongest ink | Thin ink | No ink |
-| --- | --- | --- |
-| The frog and enemies | Scenery, props, landing edges | Water, sky, small detail inside a texture |
+**Decided 25 December:** the frog and enemies get a dark outline 1 pixel thick (at 720 lines). Scenery gets none; the developer found it too intense.
 
-- Ink is dark blue-black, thicker on the outside of a shape than inside it.
-- The renderer can't draw outlines from screen normals. **Built:** `Ink.gdshader` draws a slightly larger dark copy of the frog and the robots, about two pixels thick at any distance. A new robot calls `Ink.Outline(this)` in its view script. See [Technology](../Technology.md).
-- Landing edges get the same thin ink line as everything else, with no gold or straw rim. They are painted by `EdgePaint.gdshader`, through `edged()` in the wharf builder, and are look only.
-- Never run ink across a flat join between two floors. It reads as a drop.
+- `Ink.gdshader` draws a slightly larger dark copy of the character, about one pixel thick at any distance.
+- **Robots light their own paint** so they show in shade: `Emission Energy` in `ClockerPaint.tres`, `LookoutPaint.tres` and `StamperPaint.tres` (0.55), plus a cool rim in `RobotEdge.tres` (0.3). A new robot needs both, set on its view.
+- Scenery is told apart by light and shade: pale tops, darker sides, violet folds. Don't paint outlines into new pictures.
+- Real gaps between boards stay, dark but not black.
+- Old scenery lines are switched off, not deleted: `InkScenery.tres` (`pixels` 0) and `InkLid.tres` (`shown` 0).
 
 ## Light
 
@@ -43,7 +44,7 @@ When things compete, the higher one wins:
 | Pink | Shoot this with the tongue |
 | Gold | Checkpoint or reward; ledge stripes in greybox courses only |
 | Green | Moves (greybox levels only, for now) |
-| Shiny and wet, pale | Refuses the tongue (decided and built) |
+| Shiny and pale | Refuses the tongue. Company metal in new levels ([decided](../Decisions.md#24-december-2026-his-tongue-slips-off-company-metal)); the wharf still uses pale, wet tubs, buoys and legs |
 
 Give each meaning its own shape as well, so nobody depends on color alone.
 

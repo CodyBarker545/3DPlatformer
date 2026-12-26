@@ -43,7 +43,7 @@ Change renderer only if the style test shows it is needed.
 ## Code structure
 
 - **Keep rules apart from nodes.** `PlayerMovement` calculates movement without touching the scene, so unit tests can cover it. Do the same for star counts, doors, saves, damage and swinging.
-- **Nodes connect, they don't decide.** `PlayerController` reads input, calls the rules, moves the body and drives animation. It is already large (over 1,600 lines across its partial files), so new mechanics get their own class, as `TongueGrapple` has.
+- **Nodes connect, they don't decide.** `PlayerController` reads input, calls the rules, moves the body and drives animation. It is already large (over 1,800 lines across its partial files), so new mechanics get their own class, as `TongueGrapple` has.
 - **Announce events.** Gameplay raises a signal such as `Landed` or `TongueHit`; effects, sound and UI listen. Gameplay code never starts particles or sounds itself.
 - **Move in `_PhysicsProcess`.** Use `_Process` for visuals only.
 - **Tune with `[Export]`.** Group settings and give them ranges, as `PlayerController` does.
@@ -61,19 +61,6 @@ Change renderer only if the style test shows it is needed.
 
 **Built:** `SwingHook` (`Scenes/Interactables/SwingHook.tscn`, layer 2) holds the tongue and he swings under it. Move it or its parent and he comes along. See [Movement](Movement.md#tongue-swing).
 
-**Proposed:** the reticle needs other answers, so grow it into this:
-
-```csharp
-public enum TongueResponse { Pull, Bounce, Swing, Strike }
-
-public interface ITongueTarget
-{
-    TongueResponse RespondToTongue(Vector3 point, Vector3 direction);
-}
-```
-
-Look for the interface on the collider. If it is missing, use `Pull`, which is today's behavior. The reticle needs the answer before the shot, so `RespondToTongue` must not change anything; damage and stun happen in a separate call on contact.
-
 ## Testing
 
 | Layer | Use it for |
@@ -84,6 +71,7 @@ Look for the interface on the collider. If it is missing, use `Pull`, which is t
 
 - New mechanics get unit tests for their rules and one engine check for the main path.
 - Fixing a bug starts with a check that fails because of it.
+- The runner also fails a check whose log has a `SCRIPT ERROR`, because a crashed check can still print PASSED.
 - Name engine checks `<Thing>Check.gd` and exit non-zero on failure; the runner finds them automatically.
 - The runner uses fixed 60 Hz steps, which run faster than real time. On 21 December 2026 it matched the real-time results on every check. Use `--realtime` if a result looks suspicious.
 - Two older checks write reports to a fixed path under `D:/SoftwareEng/Platformer/Temp`; change that if the project moves.

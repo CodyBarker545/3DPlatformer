@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/VillageHouses/VillageHouse.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageHouses/HouseWood_Normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageHouses/HouseWood_Surface.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/normal_map = ExtResource("2")
+shader_parameter/surface = ExtResource("3")
+shader_parameter/wall = Color(0.725, 0.569, 0.310, 1)
+shader_parameter/roof = Color(0.486, 0.396, 0.314, 1)
+shader_parameter/door = Color(0.306, 0.420, 0.455, 1)
+shader_parameter/trim = Color(0.824, 0.800, 0.729, 1)
+shader_parameter/worn = 0.45
+shader_parameter/faded = 0.3
+shader_parameter/seed = 10.0

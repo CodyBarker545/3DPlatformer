@@ -1,12 +1,6 @@
 # Frog hero integration
 
-## Original player and rollback
-
-The prototype runs `Game/Scenes/Levels/test_level.tscn`, which instances `Game/Scenes/Player/PlayerController.tscn`. The player started as a `CharacterBody3D` with a capsule, a hidden debug mesh, a camera pivot and spring arm, a separate `VisualRoot/DreamAnt` GLB instance, a sibling `AnimationTree`, the antenna attack, and a ground shadow.
-
-`PlayerMovement.cs` computes velocity and the gameplay state. `PlayerController.cs` turns the visual root, applies movement and collision, and feeds locomotion blend and jump, fall, landing, and crouch states into the animation tree. The ant model held its own skeleton and AnimationPlayer. The antenna attack read the ant skeleton by path. The prototype overrode the ant transform inside its player instance.
-
-The Git branch `checkpoint/pre-frog-hero` marks the original commit. `checkpoint/pre-frog-hero-working-tree` captures the original tracked working files, including the local level, movement, and attack edits present before the replacement. The original ant GLB, source assets, and import settings remain in the project.
+The player is `Game/Scenes/Player/PlayerController.tscn`. The frog replaced an ant; the Git branches `checkpoint/pre-frog-hero` and `checkpoint/pre-frog-hero-working-tree` hold the project as it was before.
 
 ## Source, rig and scale
 
@@ -14,7 +8,7 @@ The source is `SourceAssets/Characters/Frog/Model/Meshy_AI_n64_frog_platformer_h
 
 Blender inspection found a single skinned mesh with 2,800 vertices, 2,553 triangles, one UV set, one material with a packed texture, and a 32-bone Mixamo armature. All vertices had deform weights. The repairs removed thigh and hip influence from the cuffs, corrected weight spill into the thighs, and attached palm weights to the animated wrist bones. The existing rest geometry and bone hierarchy were preserved. Blender timeline sampling found finite joint poses and unit bone scale across the 25 exported takes.
 
-The grounded mesh is 1.20 m tall in its rest pose and 1.50 m tall at the player scene’s 1.25 visual scale. The ant was about 1.80 m tall in its player scene. The existing collision capsule has radius 0.40 m and total height 1.80 m, with its center 0.90 m above the player origin. The frog faces the controller’s local +Z direction. The camera retains its 70° field of view and 5.0 m spring length. Its collision mask is 0 in the existing camera setup.
+The grounded mesh is 1.20 m tall in its rest pose and 1.50 m tall at the player scene’s 1.25 visual scale. The ant was about 1.80 m tall in its player scene. The existing collision capsule has radius 0.40 m and total height 1.80 m, with its center 0.90 m above the player origin. The frog faces the controller’s local +Z direction. The camera has a 70° field of view and stands 10 m behind him ([camera](Movement.md#camera)).
 
 ## The Newfoundland frog
 
@@ -276,26 +270,8 @@ To rebuild, in `MeshyNewfie/scripts/`, each step working on the file the last on
 
 ## GameCube frog
 
-**Rejected by the developer on 22 December 2026. Do not use this model.** See [Decisions](Decisions.md).
-
-This is the same character at GameCube quality, dressed as a Newfoundland fisherman: a yellow sou'wester with a low, soft crown, a short front brim turned up and a long back brim that droops, and a red cable-knit sweater with a rolled turtleneck. Keep it warm and affectionate, not a joke costume. The punk design is not used.
-
-- Edit `SourceAssets/Characters/Frog/Model/FrogGameCube.blend`. The game file is `Game/Assets/Characters/Frog/FrogGameCube.glb`. The old frog is kept hidden in the Blender file for reference and is not exported.
-- Dressed, he is 6,136 triangles: `Body` 3,068, `EyeLeft` and `EyeRight` 224 each, `Sweater` 1,504, `SouWester` 1,116. The body is complete, so either garment can be hidden.
-- There are two materials, each with a 512 px texture: `Body` (skin, mouth and eyes) and `Outfit`. Limbs, torso and clothes share texture space left and right, so paint on one side appears on both. The head is unique.
-- The 32 original bones, their rest poses and all 30 clips match `FrogHero.glb` exactly. The only new bone is `Jaw`, under the head.
-- **Jaw:** rotate `Jaw` about its own X axis, from its rest pose. 0° is shut, 18° is half open and 38° is wide open. No clip moves it after import, because Godot removes tracks that never change. Leave `animation/remove_immutable_tracks` on, or the clips will hold the mouth shut.
-- **Tongue root:** under a `Jaw` bone attachment, use `Transform3D(1, 0, 0, 0, -0.851415, 0.524493, 0, -0.524493, -0.851415, 0, 0.122651, -0.025112)`. Farther back, the tongue cuts through the upper lip. Lower, its root shows under the chin.
-- **Eyes:** each eyeball is a separate mesh on the head bone with its center at the origin, so it can be rotated to look around.
-
-Comparison sheets: `Temp/FrogAnimations/gamecube-turnaround.png`, `gamecube-poses.png` and `gamecube-face.png`.
+**Rejected by the developer on 22 December 2026. Do not use it** ([Decisions](Decisions.md)). `FrogGameCube.blend` and `FrogGameCube.glb` stay on disk.
 
 ## Punk variant
 
-`SourceAssets/Characters/Frog/Model/Punk.blend` is the editable bucket-hat frog. `Game/Assets/Characters/Frog/Punk.glb` exports the original 32-bone hierarchy and its 30 embedded clips. The base frog, hoodie, and shorts have separate skin weights. The hat, headphones, wrist wrap, pouch, and each drumstick are separate bone-parented objects. The sticks follow the hips in the original clips and can be keyed independently for a later draw animation.
-
-`Game/Assets/Characters/Frog/PunkParts` contains the eight standalone untextured GLBs for rebuilding or swapping gear. Use the fitted objects in the Blender file as the starting point for rerigging. The player scene now uses `FrogNewfie.glb`. Check for clothing intersections and foot contact from the gameplay camera before swapping the player mesh.
-
-## Verification
-
-Checked when the first frog replaced the ant. For today, run `python Tools/run_checks.py`.
+No longer used (21 December 2026). Its files stay on disk: `SourceAssets/Characters/Frog/Model/Punk.blend`, `Game/Assets/Characters/Frog/Punk.glb` and `PunkParts`.

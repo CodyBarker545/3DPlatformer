@@ -8,18 +8,20 @@ What we are building and what comes after. Milestones are finished when their ex
 
 Back to how the game feels. One big, cool greybox place holding every move and many platforming challenges, where new ideas get worked out. The [challenge](ChallengeCourses.md) and [retro](RetroChallenges.md) levels taught us the most, so it grows from what was fun there.
 
-1. [ ] **Tongue swinging.** Built 24 December 2026 in `SwingYard.tscn`, waits for the developer to play it. **Must be in.** Rules are in [GameDesign](GameDesign.md), "Swing hooks".
+1. [ ] **Tongue swinging.** Built 24 December 2026 in `SwingYard.tscn` and the big playground. The developer finds it fun for a first try; close swings were fixed that day. **Must be in.** Rules are in [GameDesign](GameDesign.md), "Swing hooks".
 2. [ ] **Healing.** A pickup and enemy drops, both built 24 December 2026; play both and keep what works.
 3. [ ] **Enemy spawn menu.** Built 24 December 2026 as F4, waits for the developer to try it. Also goes to stations and compares the ways to heal.
-4. [ ] **The place itself,** built and checked 24 December 2026 as [BigPlayground](BigPlayground.md), waits for the developer to play it: swinging, walls, enemies, moving things and speed, each easy to hard.
+4. [ ] **The place itself,** built and checked 24 December 2026 as [BigPlayground](BigPlayground.md). The developer likes it and how it all connects; the questions on its page are still open.
 
 **Exit:** the developer messes around in it for ten minutes without being asked to, and swinging for its own sake is fun for five.
 
 ## Beside it
 
+- **Outport village:** the next level. [The bay, the rooftop chain and the lighthouse climb](VillageLevel.md) are built in greybox and wait for a playtest. Then goals 3, 4 and 5.
 - **[Feel issues](FeelIssues.md):** twelve things that get in the way of the fun, worst first. The camera and the facing after a fall are built and wait for a playtest.
-- **Lobster boss:** the harder version is built and waits for a playtest. His 3D model is being made at 16 m; then the round 2 climb, then the model goes into the fight. See [BossLobster](BossLobster.md).
+- **Lobster boss:** the harder version is built and waits for a playtest. The 16 m model with moving parts is built and waits for the developer's eye. Putting it into the fight has not been started: the developer said "Not yet". See [BossLobster](BossLobster.md).
 - **Effects:** the first four are liked and need improving. See [Effects](Effects.md).
+- **Art:** the look is locked as modern GameCube, with depth ([ArtDirection](ArtDirection.md)). The wharf corner is built in it and waits for a color choice; the village is next, one patch at a time ([art plan](ArtPlan.md)). The new red shed's shape is approved and its paint waits.
 
 ## Next
 
@@ -30,7 +32,7 @@ Back to how the game feels. One big, cool greybox place holding every move and m
 
 ## Set aside
 
-- Wharf art: sunny water, the cel shaded looks, and the gaps in [WhatsMissing](Art/WhatsMissing.md).
+- Wharf art: sunny water, the other test looks, and the gaps in [WhatsMissing](Art/WhatsMissing.md).
 - Bell checkpoint and jam jar in 3D, bouncy things, breakable crates.
 - Music, swimming, explosions, hurt and defeat animations.
 - First polished level, then more zones.
@@ -45,6 +47,7 @@ Back to how the game feels. One big, cool greybox place holding every move and m
 
 - `PlaygroundTraversalCheck`: Sluice Crossing needs a 12 m tongue, and the normal length is 8.5 m. The check stops there, so the rest of that course is untested. On the upper spur he also grabs the tall plinth from the small offset landing, and the plinth itself needs a jump and ledge grab since wall kicks steer back less. It needs changes to the developer's own `test_level.tscn`.
 - `RetroChallengesACheck`: in `Retro6_TickTockClock.tscn`, two swinging bobs lost their `SwingDegrees` (40 on `B1/Bob`, 24 on `B3/Bob`).
+- `LobsterBossRuntimeCheck` fails now and then, at random.
 
 ## Not now
 

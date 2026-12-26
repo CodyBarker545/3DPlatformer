@@ -1,6 +1,6 @@
 # Documentation keeper
 
-**Owns:** `README.md`, `AGENTS.md`, `Docs/Roadmap.md`, and the health of every doc.
+**Owns:** `README.md`, `AGENTS.md`, and the health of every doc. The [orchestrator](orchestrator.md) owns `Docs/Roadmap.md`; correct stale facts there, but leave the order of work alone.
 
 ## How to work
 
@@ -19,6 +19,7 @@ Write in short, plain sentences. Record what was tested, not what should work.
 
 ## Lessons
 
-Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
 - 2026-12-23: After a look or tuning decision, search every doc for the old value (sky, ink, gold, tongue length); one decision left stale lines in six pages.
+- 2026-12-25: Statuses go stale faster than numbers. Check every "nobody has played", "not built" and "waits for" against Decisions.md and the Playtests results table.

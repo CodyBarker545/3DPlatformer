@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Corner/CornerRope.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/low = Color(0.370, 0.310, 0.240, 1)
+shader_parameter/high = Color(0.680, 0.600, 0.470, 1)

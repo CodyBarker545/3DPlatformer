@@ -31,7 +31,7 @@
 
 ## Lessons
 
-Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
 - 2026-12-22: Check toe height halfway through a slide blend. Matching ankle positions can hide opposite leg twists. Seed the slide IK from the held crouch rotations.
 

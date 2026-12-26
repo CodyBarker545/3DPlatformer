@@ -2,7 +2,7 @@
 
 What every piece means to the player, and what we still need to make. The rule: **a thing means the same in every level, whatever it is made of.** Sizes are in the [cheat sheet](LevelCheatSheet.md).
 
-Written 24 December 2026. **Rows marked Pick are proposals waiting for the developer.** Making anything with Meshy needs a yes first: 9 credits a drawing, 35 a 3D model. Blender costs nothing.
+Written 24 December 2026. Making anything with Meshy needs a yes first: 9 credits a drawing, 35 a 3D model. Blender costs nothing.
 
 ## What everything means
 

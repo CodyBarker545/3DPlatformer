@@ -2,7 +2,7 @@
 
     python Tools/build_tutorial_level.py
 
-This script owns the scene and overwrites it, so make layout changes here. Design notes and the
+This script owns the scene, so make layout changes here. It stops if Godot saved the scene since; --replace goes ahead. Design notes and the
 reason behind each number are in Docs/TutorialLevel.md; Game/Tests/TutorialLevel*Check.gd drives
 the real frog along it. +x is east, +z is south, y is up. The course runs north up the west side,
 east, south, west, then turns in to the goal tower.
@@ -16,6 +16,8 @@ Rules the layout follows:
 """
 from pathlib import Path
 import math
+
+from scene_guard import remember, stop_if_edited
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Game/Scenes/Levels/TutorialLevel.tscn"
@@ -385,6 +387,8 @@ offset_top = 92.0
 theme_override_font_sizes/font_size = 18
 text = "Flies: 0"
 '''
+stop_if_edited(OUT)
 OUT.write_text(HEADER + "\n".join(resources) + "\n" + SCENE + "\n".join(nodes) + PLAYER,
                encoding="utf-8", newline="\n")
+remember(OUT)
 print(f"wrote {OUT.relative_to(ROOT)} ({len(nodes)} nodes)")

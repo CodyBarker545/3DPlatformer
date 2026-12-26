@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dnvwtnfucjcps"]
+
+[ext_resource type="Shader" uid="uid://bfliig1oc3l7b" path="res://Assets/Materials/VillageArt/Bedding.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://vwc8hc50l3g5" path="res://Assets/Props/VillageArt/Bedding_Normal.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://6ea0t1nsrrgh" path="res://Assets/Props/VillageArt/Minerals.png" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/bedding_normal = ExtResource("2")
+shader_parameter/minerals = ExtResource("3")
+shader_parameter/shale = Color(0.365, 0.196, 0.193, 1)
+shader_parameter/rust = Color(0.505, 0.29, 0.215, 1)
+shader_parameter/sand = Color(0.676, 0.449, 0.35, 1)

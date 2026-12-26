@@ -90,6 +90,8 @@ public partial class StyleSwitcher : Node
     {
         Unfade();
         Undress();
+        if (index != Current)
+            Reshape(index > 0 ? Styles[index - 1].Crooked : -1f);
         Current = index;
         ColorFrog();
         LookSky sky = CurrentSky > 0 ? Skies[CurrentSky - 1] : null;
@@ -101,6 +103,36 @@ public partial class StyleSwitcher : Node
             SwapWater();
         if (FrogLine != null || RobotLine != null || index > 0 && Styles[index - 1].InkOff)
             Outline(FrogLineNow, RobotLineNow);
+        if (Colors != 1f && _level.GetNode("WorldEnvironment") is WorldEnvironment world)
+        {
+            var air = Keep((Environment)world.Environment.Duplicate());
+            air.AdjustmentSaturation *= Colors;
+            Change(world, "environment", air);
+        }
+    }
+
+    /// <summary>How strong every color is, on top of any look. 1 is the look's own choice.</summary>
+    public float Colors { get; set; } = 1f;
+
+    private float? _shapeBefore;
+
+    // Some looks are meant for crooked shapes. Leaving them gives back what was there before; the menu can still change it meanwhile.
+    private void Reshape(float amount)
+    {
+        if (_level.GetNodeOrNull<CrookedShapes>("CrookedShapes") is not { } shapes)
+            return;
+        if (amount >= 0f)
+        {
+            _shapeBefore ??= shapes.Amount;
+            if (!Mathf.IsEqualApprox(shapes.Amount, amount))
+                shapes.Bend(amount);
+        }
+        else if (_shapeBefore is { } before)
+        {
+            _shapeBefore = null;
+            if (!Mathf.IsEqualApprox(shapes.Amount, before))
+                shapes.Bend(before);
+        }
     }
 
     // The camera lends things a clear copy while they are in its way. Those go back first, or a copy would be taken for the thing's own paint.
@@ -166,6 +198,63 @@ public partial class StyleSwitcher : Node
     private LookStyle Look => Current > 0 ? Styles[Current - 1] : null;
     public float FrogLineNow => FrogLine ?? (Look == null ? GameLine : Look.InkOff ? Look.OutlineFrog : Look.ActorInk);
     public float RobotLineNow => RobotLine ?? (Look == null ? GameLine : Look.InkOff ? Look.OutlineRobots : Look.ActorInk);
+    /// <summary>How much the look is drawn in ink. Null is the look's own choice.</summary>
+    public float? ComicInk { get; private set; }
+    public bool HasComicInk => Look?.ComicInk >= 0f;
+    public float ComicInkNow => HasComicInk ? ComicInk ?? Look.ComicInk : 0f;
+
+    /// <summary>What such a look is made of, as its shaders name it. The menu can switch each one off.</summary>
+    public static readonly (string Name, string Title)[] ComicParts = [("colored", "Colored shadows"), ("skylit", "Sky light on edges"), ("brushed", "Brushed shadow edge")];
+    private readonly HashSet<string> _off = [];
+
+    public bool PartIsOn(string name) => !_off.Contains(name);
+
+    // Both change what is dressed already, so a slider can be dragged.
+    public void DrawInk(float? amount)
+    {
+        ComicInk = amount;
+        SetDials();
+    }
+
+    public void SwitchPart(string name, bool on)
+    {
+        if (on ? _off.Remove(name) : _off.Add(name))
+            SetDials();
+    }
+
+    /// <summary>The surface test: the same look with other marks on the scenery. The shaders know them by number.</summary>
+    public static readonly string[] Surfaces = ["Painted", "Flat", "Graphic", "Natural"];
+    public int Surface { get; private set; }
+
+    public void ShowSurface(int kind)
+    {
+        Surface = kind;
+        SetDials();
+    }
+
+    private static int Stuff(string material) => material.GetFile() switch
+    {
+        "AnchorPainted.tres" or "MooringPostPainted.tres" or "PulleyPainted.tres" or "TubPainted.tres" or "BuoyPainted.tres" => 1,
+        "RopeCoilPainted.tres" => 2,
+        "BootPainted.tres" or "CodPainted.tres" => 3,
+        _ => 0
+    };
+
+    private void SetDials()
+    {
+        foreach (Resource made in _made)
+            if (made is ShaderMaterial paint)
+                SetDials(paint);
+    }
+
+    private void SetDials(ShaderMaterial paint)
+    {
+        paint.SetShaderParameter("comic", ComicInkNow);
+        paint.SetShaderParameter("surface", Surface);
+        foreach (var (name, _) in ComicParts)
+            paint.SetShaderParameter(name, PartIsOn(name) ? 1f : 0f);
+    }
+
     public float SkinColorNow => SkinColor ?? (OldFrogColors ? 1f : GameSkin);
 
     private void ColorFrog()
@@ -202,11 +291,13 @@ public partial class StyleSwitcher : Node
         foreach (Node node in _level.FindChildren("*", "Light3D", true, false))
             Relight((Light3D)node, style);
         Change(_level.GetNode("WorldEnvironment"), "environment", style.Sky);
+        if (style.SceneryInk > 0f) // The game itself has no lines on scenery since 25 December 2026.
+            Share("res://Assets/Materials/InkLid.tres", "shown", 1f);
         Share("res://Assets/Materials/Ink.tres", "pixels", style.ActorInk);
         Share("res://Assets/Materials/Ink.tres", "thinnest", style.ActorInk > 0f ? 0.004f : 0f);
         Share("res://Assets/Characters/Frog/EdgeLight.tres", "strength", style.EdgeLight);
-        if (style.OwnPaint != "")
-            Mirror((MeshInstance3D)_level.GetNode("Water"));
+        if (style.OwnPaint != "" && style.Sky.Sky?.SkyMaterial is ShaderMaterial { Shader.ResourcePath: var dome } && dome.StartsWith("res://Assets/Styles/"))
+            Mirror((MeshInstance3D)_level.GetNode("Water")); // The game's own sea is mixed for its own sky already.
         Lean(style);
         _over.Material = style.Over;
         _over.Visible = style.Over != null;
@@ -357,7 +448,7 @@ public partial class StyleSwitcher : Node
             StandardMaterial3D { ShadingMode: not BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency: BaseMaterial3D.TransparencyEnum.Disabled } plain
                 => Actor(plain.AlbedoTexture, plain.NormalTexture, plain.NormalTexture != null ? plain.RoughnessTexture : null, plain.AlbedoColor, 0f, plain.NextPass, style, plain.VertexColorUseAsAlbedo),
             ShaderMaterial { ResourcePath: "res://Assets/Characters/Frog/FrogSkinMaterial.tres" } skin
-                => Actor(skin.GetShaderParameter("color_map").As<Texture2D>(), skin.GetShaderParameter("normal_map").As<Texture2D>(), skin.GetShaderParameter("surface_map").As<Texture2D>(), Colors.White, 1f, skin.NextPass, style),
+                => Actor(skin.GetShaderParameter("color_map").As<Texture2D>(), skin.GetShaderParameter("normal_map").As<Texture2D>(), skin.GetShaderParameter("surface_map").As<Texture2D>(), Godot.Colors.White, 1f, skin.NextPass, style),
             // Without a file it belongs to a script that keeps changing it, like the squeezebox.
             ShaderMaterial { ResourcePath: not "" } painted => Painted(painted, style),
             _ => null
@@ -367,18 +458,32 @@ public partial class StyleSwitcher : Node
     }
 
     // For a look with a folder of its own: the shader there with this name, or null.
-    private static Shader Own(LookStyle style, string name) =>
-        style.OwnPaint != "" && ResourceLoader.Exists(style.OwnPaint + name) ? GD.Load<Shader>(style.OwnPaint + name) : null;
+    private static Shader Own(LookStyle style, string name) => Find(style, name) is { } path ? GD.Load<Shader>(path) : null;
 
-    private static Texture2D Own(LookStyle style, Texture2D picture)
+    private static string Find(LookStyle style, string name)
     {
-        string name = picture == null || style.OwnPaint == "" ? "" : style.OwnPaint + picture.ResourcePath.GetFile();
-        return name.EndsWith(".png") && ResourceLoader.Exists(name) ? GD.Load<Texture2D>(name) : picture;
+        foreach (string folder in new[] { style.OwnPaint, style.SharedPaint })
+            if (style.OwnPaint != "" && folder != "" && ResourceLoader.Exists(folder + name))
+                return folder + name;
+        return null;
+    }
+
+    private Texture2D Own(LookStyle style, Texture2D picture)
+    {
+        string name = picture?.ResourcePath.GetFile() ?? "";
+        // Scenery keeps the pictures its own shader was made for.
+        string path = name.EndsWith(".png") ? style.SharedPaint != "" && _who != Cast.Robot ? style.OwnPaint + name : Find(style, name) : null;
+        return path != null && ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : picture;
     }
 
     private ShaderMaterial Repainted(ShaderMaterial made, LookStyle style)
     {
-        made.SetShaderParameter("marks", GD.Load<Texture2D>(style.OwnPaint + "Marks.png"));
+        if (Find(style, "Marks.png") is { } marks)
+            made.SetShaderParameter("marks", GD.Load<Texture2D>(marks));
+        if (HasComicInk)
+            foreach (string name in new[] { "Bold", "Grain", "Rough" })
+                made.SetShaderParameter($"{name.ToLower()}_marks", GD.Load<Texture2D>($"{style.OwnPaint}{name}.png"));
+        SetDials(made);
         foreach (string picture in new[] { "parts", "picture", "boards", "paint" })
             if (made.GetShaderParameter(picture).Obj is Texture2D before)
                 made.SetShaderParameter(picture, Own(style, before));
@@ -431,13 +536,14 @@ public partial class StyleSwitcher : Node
             puddle.SetShaderParameter("streak", style.WaterCrest);
             return puddle;
         }
-        if (style.OwnPaint != "")
+        if (style.OwnPaint != "" && !style.KeepPaint)
         {
             if (Own(style, kind) is not { } own)
                 return null;
             var copy = Keep((ShaderMaterial)from.Duplicate());
             copy.Shader = own;
-            copy.NextPass = null; // Shapes read by light and dark here, never by a line.
+            copy.NextPass = from.NextPass != null && HasComicInk ? Line(style) : null; // Otherwise shapes read by light and dark alone.
+            copy.SetShaderParameter("stuff", Stuff(from.ResourcePath));
             return Repainted(copy, style);
         }
         if (!water && !from.Shader.Code.Contains(PaintedStep))
@@ -543,6 +649,12 @@ public partial class StyleSwitcher : Node
     {
         if (_line == null || !_made.Contains(_line))
         {
+            if (Own(style, "Line.gdshader") is { } drawn)
+            {
+                _line = Keep(new ShaderMaterial { Shader = drawn });
+                SetDials(_line);
+                return _line;
+            }
             _line = Keep(new ShaderMaterial { Shader = GD.Load<Shader>("res://Assets/Styles/ComicInk.gdshader") });
             _line.SetShaderParameter("pixels", style.SceneryInk);
             _line.SetShaderParameter("wild", style.InkWild);

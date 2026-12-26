@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/VillageArt/Turf.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundTurf_Normal.png" id="t0"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundDirt_Normal.png" id="t1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Ground_Surface.png" id="t2"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Village_Mask.png" id="t3"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundSand.png" id="t4"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundSlab.png" id="t5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/turf_normal = ExtResource("t0")
+shader_parameter/dirt_normal = ExtResource("t1")
+shader_parameter/surface = ExtResource("t2")
+shader_parameter/mask = ExtResource("t3")
+shader_parameter/sand = ExtResource("t4")
+shader_parameter/slab = ExtResource("t5")
+shader_parameter/turf_depth = 0.45
+shader_parameter/dirt_depth = 0.36
+shader_parameter/melt_from = 2.4
+shader_parameter/melt_to = 8.5
+shader_parameter/melt = 0.95

@@ -1,6 +1,6 @@
 # Orca Girl
 
-The developer's own character: a quiet, warm orca girl in a big purple sweater. In the wharf's shed loft she stands beside the squeezebox, waves when the frog comes in and says "Hey babe, grab this!". **Built 24 December 2026, waiting for the developer to judge her.** She is in the wharf's loft.
+The developer's own character: a quiet, warm orca girl in a big purple sweater. In the wharf's shed loft she stands beside the squeezebox, waves when the frog comes in and says "Hey babe, grab this!". **Built 24 December 2026, waiting for the developer to judge her.**
 
 ![Model sheet, in Godot, and the wave](Images/orca-girl.jpg)
 

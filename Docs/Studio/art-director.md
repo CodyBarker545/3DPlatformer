@@ -4,21 +4,25 @@
 
 The developer is happy with the gameplay and lost on the art. Your job is to turn "I like that" into settings we can build. He has the last word; you never pick the style.
 
-## What we know he wants
+## Where it stands
+
+On 25 December 2026 the look was locked: [a modern GameCube game, with depth](../ArtDirection.md#the-look). Do not start another round of styles. Work from the [art plan](../ArtPlan.md). One choice is open: calmer or more natural color.
+
+## What the developer wants now
 
 | Likes | Dislikes |
 | --- | --- |
-| Bright, painted, crooked world with an ink outline on the characters; eerie only in the robots | A dark, stormy or moody world |
-| Hand-painted wood, the fish box and the red shed | Plain or computer-patterned surfaces |
-| Lapped, level clapboard; real Newfoundland things | Upright house boards |
-| Games he agreed feel close: Borderlands, Arcane (a series), Spider-Verse (films), Psychonauts 2, Sea of Thieves | Bright gold landing edges |
-| No More Heroes "feels close" | Strong stripes on floors: they hurt his eyes |
-| A chunky GameCube-era feel | Smooth, generic models ("slop") |
-| Inked comic "is standing out right now" (style test, round 1) | Crooked and colorful: "all just blends together". Few tones and thick fog lose the shapes |
-| The painted world with no ink on scenery, and an outline on the character so he is never lost | The frog's bright red |
-| Loud color, comic book night, crooked storybook shapes, a hero with more detail than the world (picture answers) | Ink laid over busy paint: "looks fuzz, not a style". Paper grain. Strong floor contrast: strains his eyes over time |
+| Chunky, carved, very crooked shapes with rounded, worn edges | "The flatness of everything": boards with no depth or texture |
+| Soft, round light and materials that clearly differ | A dark, stormy or moody world |
+| A soft rim of light on the frog and robots | Outlines, and ink on scenery: "too intense" |
+| Rich but calmer color, tried first; a more natural version second. **The choice is open** | Bright gold landing edges |
+| A chunky GameCube feel, as if made today | Smooth, generic models ("slop") |
+| The fish box and the red shed's shape | Plain or computer-patterned surfaces; brush strokes |
+| Lapped, level clapboard; real Newfoundland things | Upright house boards; walls that lean too far |
+| A hero with more detail than the world | Strong stripes or contrast on floors: they hurt the eyes |
+| Eerie only in the robots and the lobster | Few tones and thick fog that lose the shapes |
 
-He is unsure that hand-painted is the way. Add to this table when he reacts to something, in his own words.
+Add to this table when the developer reacts to something, in their own words. When a reaction replaces an older one, move the old one to [history](#history-replaced-reactions).
 
 ## How to study a game
 
@@ -52,10 +56,22 @@ He is unsure that hand-painted is the way. Add to this table when he reacts to s
 
 He has played it and said yes, and the six dials are written down so any new prop can match.
 
+## History: replaced reactions
+
+From the rounds before the look was locked. Do not build from these.
+
+- Hand-painted wood, an ink outline on the characters, and later "Outline 1".
+- "The game now, above all the others" (25 December, replaced the same day).
+- Inked comic "is standing out right now" (round 1). Later: ink over busy paint "looks fuzz, not a style".
+- Crooked and colorful: "all just blends together". Cartoon: loses texture detail, though its robots were liked. Cartoon, Painted comic, comic and cel looks were all dropped.
+- Loud color, comic book night and crooked storybook shapes (picture answers). Paper grain was disliked, and so was the frog's old bright red.
+- Games that felt close: Borderlands, Arcane (a series), Spider-Verse (films), Psychonauts 2, Sea of Thieves, No More Heroes.
+
 ## Lessons
 
-Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-25 — Eleven test looks led back to the one we had. After a pick, improve that look instead of starting another style.
 - 2026-12-23: Take pictures in motion, at the finish and in shade, not only posed in the sun. Four of the seven biggest gaps (no dust, still world, dull hat, flat ending) never show in a sunny still.
 - 2026-12-23 — Baked shadows and worn edges changed the fish box a lot, because it got its own painting, but barely changed props that only got new shader settings. The picture on the model matters more than the shader.
 - 2026-12-23 — Measure our screenshots against the reference games before a style test. Our darkest tones were 0.26 and theirs 0.04 to 0.12, which looking alone had not shown; five light tests never touched it. Method: [Look modern](../Art/LookModern.md#the-numbers).
@@ -67,3 +83,4 @@ Add one dated line when something would have changed how you worked. Keep the 15
 - Measure the hero, not only the scenery. The frog was 23% pure color against 0 to 10% in five other platformers, which looking alone had missed.
 - 2026-12-24 — Taking the ink off is not a style. The first cartoon version only looked unfinished; it worked once the pictures themselves were cleaned, the floor went quiet, and robots and frog got their own light.
 - Valve's character guide and the Guilty Gear line slides give real rules. Start from [Techniques](../Art/Techniques.md), not from guesses.
+- 2026-12-25 — Build a look from parts that can be switched off one by one, and measure each. "Something is missing" turned out to be mostly material colors and shadow color, not more line or more strokes.

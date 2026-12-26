@@ -24,7 +24,7 @@
 
 ## Lessons
 
-Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
 - 2026-12-22: If a scripted player misses a target in the air, print its path before moving the level. The driver needs to brake early, as a player does.
 - 2026-12-15: Against a wall, the frog's mouth sits inside it. Start rays from the body center first.
@@ -33,6 +33,6 @@ Add one dated line when something would have changed how you worked. Keep the 15
 - 2026-12-22: Test tongue pulls and grabs against walls that move. "Did he move this tick?" is true on a sliding wall even when the pull has ended, so measure the distance left instead.
 - 2026-12-22: Write `using var` for physics queries made every tick. Left to the garbage collector, they crashed Godot on exit.
 - 2026-12-23: Boxes that meet at a weak spot also hide it from the tongue. Fire a real shot at a new target from every side the player may dodge to, not just the front.
-- 2026-12-24: A scripted check that crashes can still print PASSED. Compare its number of checks with the last run, and look for SCRIPT ERROR in the log.
+- 2026-12-24: A scripted check that skips part of its route can still print PASSED. Compare its number of checks with the last run. (The runner catches crashes itself.)
 - 2026-12-24: In a check, `await physics_frame` returns before that tick runs. Hold a tapped key for two frames, or read the result one frame later.
 - 2026-12-24: The crosshair sits above the middle of the screen and hides while the mouse is free. Aim through `ReticleScreenPoint`, and show a mark if a menu depends on it.

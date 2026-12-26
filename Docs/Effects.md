@@ -45,8 +45,8 @@ Timing values are starting points to tune by feel. Add matching sounds from [Sou
 | Air dash | Short trail, frog stretches | Field of view up slightly, about 0.15 s | 2 |
 | Slide and skid | Dust while moving | — | 2 |
 | Swing | Tongue bends and tightens; streaks at top speed | Pulls back slightly with speed | 2 |
-| Star collected | Burst, pose, short fanfare | Brief focus on the frog | 2 |
-| Mote collected | Tiny pop toward the counter | — | 3 |
+| Squeezebox woken | Burst, pose, short fanfare | Brief focus on the frog | 2 |
+| Fly taken | Tiny pop toward the counter | — | 3 |
 | Zone mood | Drifting fog, leaves, embers, paper | — | 3 |
 
 The frog's ground shadow is already built: [PlayerGroundShadow](PlayerGroundShadow.md).

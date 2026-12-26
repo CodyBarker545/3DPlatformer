@@ -14,6 +14,12 @@ public partial class LookStyle : Resource
     /// file name, a picture that of the picture with the same name; Frog, Robot and Thing are for ordinary materials.
     /// </summary>
     [Export(PropertyHint.Dir)] public string OwnPaint { get; set; } = "";
+    /// <summary>Where a look with its own paint finds what its own folder lacks.</summary>
+    [Export(PropertyHint.Dir)] public string SharedPaint { get; set; } = "";
+    /// <summary>With OwnPaint: scenery keeps the game's own shaders and pictures under Light. Only the frog, robots and plain things use the folders.</summary>
+    [Export] public bool KeepPaint { get; set; }
+    /// <summary>Where the menu's comic ink slider starts. Below 0 the look has no such slider.</summary>
+    [Export(PropertyHint.Range, "-1,1,0.05")] public float ComicInk { get; set; } = -1f;
 
     /// <summary>Drawn over the finished picture, under the menus. Empty for none.</summary>
     [Export] public ShaderMaterial Over { get; set; }
@@ -58,6 +64,8 @@ public partial class LookStyle : Resource
     /// <summary>Degrees the far sheds and cliffs lean, turn about. Only things he can never reach.</summary>
     [Export(PropertyHint.Range, "0,20,0.5")] public float ShoreLean { get; set; }
     [Export(PropertyHint.Range, "0.5,2,0.05")] public float ShoreStretch { get; set; } = 1f;
+    /// <summary>How far CrookedShapes bends the wharf when this look is picked. Below 0 leaves it alone.</summary>
+    [Export(PropertyHint.Range, "-1,1.5,0.05")] public float Crooked { get; set; } = -1f;
 
     [ExportGroup("Water")]
     /// <summary>Leaves the sea and puddles as the game has them. The colors below are then unused.</summary>

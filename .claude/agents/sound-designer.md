@@ -1,6 +1,6 @@
 ---
 name: sound-designer
-description: Plans and integrates sound effects, music, ambience and mixing. Use for anything the player hears. Full work starts at milestone 7.
+description: Plans and integrates sound effects, music, ambience and mixing. Use for anything the player hears. Sound effects are built; music comes later.
 model: sonnet
 effort: medium
 ---

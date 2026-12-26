@@ -2,6 +2,47 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## 25 December 2026: Codex's ground, Claude's props, one village scene
+
+The developer compared both: "i like codex dirt add that and the way you are setting up the props all in the main village scene and remove the others". Codex's turf, dirt and layered sandstone are the ground everywhere in the village. `Village.tscn` is the only village scene; the two test scenes are gone.
+
+## 25 December 2026: The next level is an outport village
+
+The developer chose it over growing the wharf, an iceberg bay or a fish plant. Open from the start, five squeezeboxes, the lighthouse as the landmark (first striped, then "Keep it white" after the greybox, so its shiny metal clearly refuses his tongue), on its own rocky island with a rope bridge and challenges outside and inside the tower, a beach and a wharf, the whole place modeled on Open Hall, Bonavista Bay, with colorful houses, a rooftop tongue chain as the big moment, and the company hardly there yet. On choosing goals: "i like the approach of mario 64... the level select is more of a hint of where the goal is". Goals should mix "sliding, flying, jumping, dodgeing, arcade or other mini games", and may change the level where one needs it. Plan: [Outport village](VillageLevel.md).
+
+## 25 December 2026: The look is modern GameCube, with depth
+
+The developer: "it is the flatness of everything. like the boards have no depth or texture to them... i know i said gamecube but i think i want if gamecube were modern. Not AAA graphics". Galaxy and Odyssey are named for their depth, not their style. Their answers:
+
+- **Boards:** chunky and carved, with rounded, worn edges.
+- **Light:** soft and round. The two-step light goes.
+- **Materials:** clearly different from each other.
+- **Paint:** carved in, no brush strokes.
+- **Must stay:** very crooked shapes. Painted chipped color, bright strong color and the outline were not picked.
+- **Outline:** none; a soft rim of light instead, on the robots too.
+- **Feeling in five seconds:** "I want to jump on it".
+- **Color:** "i want to try a but c could be something to". So rich but calmer first, with a natural version beside it. **The final choice is open.**
+
+This replaces "the game now is the look" and the 1.0 outline, both from earlier the same day. Existing levels keep their look until a test corner is approved.
+
+## 25 December 2026: Robots carry a little light
+
+The robots went nearly black in shade. Asked, the developer said "Yes, brighten them". Their own paint stays; the teal Cartoon robots stay a test.
+
+## 25 December 2026: No ink on scenery
+
+The developer: "the main game right now all objects outline is too intense, i like the direction of no ink at all but have 1.0 outline for frog and enemies." So objects and buildings have no outline. This replaces the 22 and 23 December choice of ink on scenery.
+
+## 25 December 2026: The game now is the look
+
+After playing the other looks, the developer: "the game now is still the best... we have stylized 3d and we will use shaders but this directions are not working for me." Offered "Cartoon, detailed" the same day (the game's textures under Cartoon's light), the developer chose again: "Keep the game now". So the wharf's own look is the [art direction](ArtDirection.md), and later art work improves it instead of replacing it. Cartoon, Painted comic, the comic looks and cel shading are not directions any more.
+
+The developer first asked for the other looks and their code to be removed, then chose to see the four surfaces first and update the docs now. So nothing is removed yet.
+
+## 25 December 2026: The new red shed's shape is good
+
+The developer, on the [rebuilt red shed](Images/red-shed-shape.jpg): "Good shape". So its size, boards, frames and lean stay. Its paint waits for the pick between four surfaces. Whether other buildings are rebuilt this way is still open.
+
 ## 24 December 2026: Hooks, houses, cellars, lighthouse and icebergs picked
 
 From [six Meshy sheets](Images/pieces-concepts.jpg): all three hooks (jigger, pulley, killick), all three saltbox houses, the round and the stepped root cellar, the striped lighthouse, and the arch and slide icebergs. Which places become levels is still open.
@@ -285,7 +326,7 @@ Decided by the developer:
 - **All mechanics in greybox before a polished level.**
 - **Sound has not started.** Ignore the recordings in `SourceAssets/Music`.
 - **Part-time, using free tools** and the $20 Claude and Codex plans.
-- **Split Claude and Codex by strength and token cost,** based on research. See [Workflow](Workflow.md).
+- **Split Claude and Codex by strength and token cost,** based on research. See [Workflow](Archive/Workflow.md).
 
 Chosen during setup, easy to change:
 

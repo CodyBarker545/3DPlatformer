@@ -50,10 +50,12 @@ def run_logged(name, command, timeout):
             result = "passed" if code == 0 else f"FAILED (exit {code})"
         except subprocess.TimeoutExpired:
             code, result = 1, f"FAILED (no result after {timeout}s)"
-    # A script that never loads can still exit 0, so treat load errors as failures.
+    # A script that never loads, or crashes halfway, can still exit 0 and print PASSED.
     text = log.read_text(encoding="utf-8", errors="replace")
     if code == 0 and any(m in text for m in ("Parse Error", "Failed to load script")):
         code, result = 1, "FAILED (script did not load)"
+    elif code == 0 and "SCRIPT ERROR" in text:
+        code, result = 1, "FAILED (script error, see the log)"
     seconds = time.monotonic() - started
     return name, code == 0, f"{name:<32} {result}, {seconds:.0f}s, {log.relative_to(ROOT)}"
 

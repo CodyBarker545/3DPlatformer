@@ -43,5 +43,5 @@ These are the current controller values; the course was laid out against them.
 
 - **Slick surfaces** (built since: group `tongue_slick`). Mixing them with sticky pink would force kicks in places where a zip would otherwise do.
 - **Moving and rotating targets** on longer paths. `ShuttlePlatform` already handles attaching to moving bodies.
-- **Swing hooks** for when swinging lands. The Slalom gaps and the shaft are natural places to swap a wall for a hook.
+- **Swing hooks** (built since). The Slalom gaps and the shaft are natural places to swap a wall for a hook.
 - A **timer** from GauntletStart to Summit, to make the course a speedrun.

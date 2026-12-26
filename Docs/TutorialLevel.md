@@ -70,7 +70,7 @@ Not checked by driving: the expert lines above, a full run without stopping, and
 1. Do new players find the wall kick in beat 3, or just pull to the top?
 2. Beat 6: from the far side of a pad, the pad blocks the pull until the frog drops about 2.5 m. Does that feel unfair?
 3. Beat 9: do players overshoot after the kick, or jump the low gate before the ride has moved under the far side?
-4. Beats 8 and 10: the camera is squeezed when the frog's back is to the kick wall (3 m or closer, 5 m normally).
+4. Beats 8 and 10: the camera is squeezed when the frog's back is to the kick wall (3 m or closer, 10 m normally).
 5. Are the 14 to 15 s waits in beats 8 and 9 boring after a miss?
 6. Falling from the top takes about a second and a half before the reset. Too long?
 7. Does anyone notice that the lift throws them?

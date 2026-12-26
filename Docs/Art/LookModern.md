@@ -701,7 +701,7 @@ Middle value across each game's official store screenshots, shrunk to 600 × 338
 
 Only suggestions. The developer picks.
 
-| Style in the [plan](../ArtPlan.md#likely-three-styles) | Borrow most from | Make sure it differs by |
+| Style in the plan | Borrow most from | Make sure it differs by |
 | --- | --- | --- |
 | Full painting | Arcane, Dishonored 2, Team Fortress 2 | No outlines on scenery; deep painted shade; soft far scenery |
 | Clean and chunky | Pumpkin Jack, Psychonauts 2, A Hat in Time | Crooked shapes, few flat colors, thick colored fog, almost no strokes |

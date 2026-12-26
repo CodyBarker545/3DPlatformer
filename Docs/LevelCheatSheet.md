@@ -64,6 +64,7 @@ The numbers above are the most a perfect player gets. These are our starting siz
 - **So a wall is shoot, kick, shoot, kick.** After a pull he has about a quarter of a second to kick.
 - **Sticks to everything** except things in the group `tongue_slick`. Make those pale and shiny.
 - **Kick between two walls:** 7.4 m apart gains 3 m a kick, 8.8 m gains 2 m, and past 10.4 m he loses height. Worked out from his kick, not tested as shafts.
+- **A chain of walls, shot after each kick:** 8 to 9 m apart is comfortable, about 12 m the most. Worked out, not measured.
 - **One flat wall** cannot be climbed by kicks alone.
 
 ## Swinging

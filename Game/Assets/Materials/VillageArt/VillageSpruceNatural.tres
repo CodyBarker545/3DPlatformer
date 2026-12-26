@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/VillageArt/VillageSpruce.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/low = Color(0.09, 0.17, 0.12, 1)
+shader_parameter/high = Color(0.21, 0.31, 0.19, 1)

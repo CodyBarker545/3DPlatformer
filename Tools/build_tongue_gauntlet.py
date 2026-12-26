@@ -5,13 +5,16 @@ Every number here is planned around the current player tuning:
   wall kick +12.5 m/s up / 9 m/s out (apex ~3.3 m up and ~4.7 m out after ~0.5 s);
   ordinary jump rise ~2.1 m, so a +2.2 m step can't be jumped and must be shot.
 Pink (Tongue material) = shoot this. Gold = checkpoint. Numbers float beside targets in order.
-Rerun this script after editing; it overwrites the scene.
+Rerun this script after editing. It stops if Godot saved either scene since; --replace goes ahead.
 """
 from pathlib import Path
 import math
 
+from scene_guard import remember, stop_if_edited
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Game/Scenes/Levels/TongueGauntlet.tscn"
+PLAY = ROOT / "Game/Scenes/Levels/TongueGauntletPlay.tscn"
 
 resources, nodes = [], []
 
@@ -215,6 +218,7 @@ size = Vector3(2.6, 0.6, 2.6)
 
 '''
 
+stop_if_edited(OUT, PLAY)
 OUT.write_text(HEADER + "\n".join(nodes), encoding="utf-8", newline="\n")
 print(f"wrote {OUT.relative_to(ROOT)} ({len(nodes)} nodes)")
 
@@ -223,7 +227,6 @@ print(f"wrote {OUT.relative_to(ROOT)} ({len(nodes)} nodes)")
 # TongueGauntletPlay.tscn wraps it with the frog, light, sky, HUD and checkpoint/reset manager.
 # The player body stays unrotated (the controller assumes that); only the camera pivot and the
 # frog's visual are turned to face west, toward the course.
-PLAY = ROOT / "Game/Scenes/Levels/TongueGauntletPlay.tscn"
 PLAY.write_text('''[gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
@@ -285,4 +288,5 @@ offset_top = 92.0
 theme_override_font_sizes/font_size = 18
 text = "Dream motes: 0 / 3"
 ''', encoding="utf-8", newline="\n")
+remember(OUT, PLAY)
 print(f"wrote {PLAY.relative_to(ROOT)}")

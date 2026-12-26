@@ -4,6 +4,6 @@
 
 [resource]
 shader = ExtResource("1")
-shader_parameter/pixels = 1.4
+shader_parameter/pixels = 0.0
 shader_parameter/thinnest = 0.01
 shader_parameter/thickest = 0.07

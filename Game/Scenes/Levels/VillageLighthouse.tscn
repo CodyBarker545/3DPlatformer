@@ -1,0 +1,2012 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="level"]
+[ext_resource type="Script" path="res://Scripts/Levels/ShuttlePlatform.cs" id="shuttle"]
+[ext_resource type="Script" path="res://Scripts/Levels/ReturnPad.cs" id="return"]
+[ext_resource type="Script" path="res://Scripts/Levels/RobotRespawner.cs" id="respawn"]
+[ext_resource type="Script" path="res://Scripts/Levels/TurningPlatform.cs" id="turning"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/LanternReward.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/SwingHook.tscn" id="hook"]
+[ext_resource type="PackedScene" path="res://Scenes/Debug/PlaygroundMenu.tscn" id="menu"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/CellarRound.glb" id="cellar"]
+[ext_resource type="Script" path="res://Scripts/Levels/LampLight.cs" id="lamp"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.56, 0.78, 0.93, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 1
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.33, 0.37, 0.43, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.72, 0.56, 0.38, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Moving"]
+albedo_color = Color(0.5, 0.78, 0.2, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Tongue"]
+albedo_color = Color(0.8, 0.25, 0.5, 1)
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.19, 1)
+emission_energy_multiplier = 0.35
+
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.74, 0.62, 0.29, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Slick"]
+albedo_color = Color(0.8, 0.9, 0.95, 1)
+roughness = 0.08
+metallic_specular = 0.9
+
+
+[sub_resource type="StandardMaterial3D" id="Goal"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Beacon"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.95, 1, 1)
+emission_energy_multiplier = 1.0
+
+
+[sub_resource type="StandardMaterial3D" id="Void"]
+albedo_color = Color(0.07, 0.09, 0.16, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.69, 0.47, 0.42, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="RedRock"]
+albedo_color = Color(0.64, 0.36, 0.34, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Sand"]
+albedo_color = Color(0.76, 0.68, 0.55, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Grass4"]
+albedo_color = Color(0.67, 0.75, 0.47, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Grass9"]
+albedo_color = Color(0.59, 0.71, 0.41, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Grass14"]
+albedo_color = Color(0.5, 0.64, 0.36, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="HillGreen"]
+albedo_color = Color(0.27, 0.42, 0.24, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Spruce"]
+albedo_color = Color(0.2, 0.38, 0.26, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Lane"]
+albedo_color = Color(0.7, 0.58, 0.42, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Hay"]
+albedo_color = Color(0.78, 0.66, 0.26, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Red"]
+albedo_color = Color(0.78, 0.22, 0.2, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="DarkRed"]
+albedo_color = Color(0.62, 0.17, 0.14, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Yellow"]
+albedo_color = Color(0.92, 0.72, 0.22, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Teal"]
+albedo_color = Color(0.18, 0.56, 0.54, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Blue"]
+albedo_color = Color(0.22, 0.43, 0.74, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Orange"]
+albedo_color = Color(0.9, 0.48, 0.18, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Plum"]
+albedo_color = Color(0.55, 0.33, 0.62, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="White"]
+albedo_color = Color(0.86, 0.87, 0.86, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Grey"]
+albedo_color = Color(0.66, 0.65, 0.63, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Roof"]
+albedo_color = Color(0.33, 0.34, 0.42, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.72, 0.56, 0.38, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.99, 0.93, 0.62, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Brick"]
+albedo_color = Color(0.66, 0.32, 0.26, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Goal1"]
+albedo_color = Color(0.77, 0.2, 0.18, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Goal2"]
+albedo_color = Color(0.84, 0.16, 0.51, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Goal3"]
+albedo_color = Color(0.15, 0.38, 0.75, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Goal4"]
+albedo_color = Color(0.47, 0.27, 0.67, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Goal5"]
+albedo_color = Color(0.89, 0.47, 0.09, 1)
+roughness = 0.82
+
+
+[sub_resource type="StandardMaterial3D" id="Sea"]
+albedo_color = Color(0.2, 0.6, 0.75, 1)
+roughness = 0.3
+
+
+[sub_resource type="StandardMaterial3D" id="WetYellow"]
+albedo_color = Color(1, 0.85, 0.36, 1)
+roughness = 0.08
+metallic_specular = 0.9
+
+
+[sub_resource type="BoxShape3D" id="CheckpointTrigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[sub_resource type="BoxShape3D" id="ReturnTrigger"]
+size = Vector3(1.4, 1, 1.4)
+
+[sub_resource type="BoxShape3D" id="Weight1Shape"]
+size = Vector3(3.2, 1.4, 3.2)
+
+[sub_resource type="BoxMesh" id="Weight1Mesh"]
+material = SubResource("Slick")
+size = Vector3(3.2, 1.4, 3.2)
+
+[sub_resource type="BoxMesh" id="LighthouseWeight1Moving117"]
+material = SubResource("Moving")
+size = Vector3(3.23, 0.23, 3.23)
+
+[sub_resource type="BoxShape3D" id="Weight2Shape"]
+size = Vector3(3.4, 2, 3.4)
+
+[sub_resource type="BoxMesh" id="Weight2Mesh"]
+material = SubResource("Slick")
+size = Vector3(3.4, 2, 3.4)
+
+[sub_resource type="BoxMesh" id="LighthouseWeight2Moving121"]
+material = SubResource("Moving")
+size = Vector3(3.43, 0.23, 3.43)
+
+[sub_resource type="BoxShape3D" id="Gear1Shape0"]
+size = Vector3(4.2, 0.7, 4.2)
+
+[sub_resource type="BoxMesh" id="Gear1Mesh0"]
+material = SubResource("Slick")
+size = Vector3(4.2, 0.7, 4.2)
+
+[sub_resource type="BoxMesh" id="Gear1Top0"]
+material = SubResource("Moving")
+size = Vector3(4.23, 0.25, 4.23)
+
+[sub_resource type="BoxShape3D" id="Gear1Shape1"]
+size = Vector3(4.2, 0.7, 4.2)
+
+[sub_resource type="BoxMesh" id="Gear1Mesh1"]
+material = SubResource("Slick")
+size = Vector3(4.2, 0.7, 4.2)
+
+[sub_resource type="BoxMesh" id="Gear1Top1"]
+material = SubResource("Moving")
+size = Vector3(4.23, 0.25, 4.23)
+
+[sub_resource type="BoxShape3D" id="Gear2Shape0"]
+size = Vector3(7, 0.7, 1.8)
+
+[sub_resource type="BoxMesh" id="Gear2Mesh0"]
+material = SubResource("Slick")
+size = Vector3(7, 0.7, 1.8)
+
+[sub_resource type="BoxMesh" id="Gear2Top0"]
+material = SubResource("Moving")
+size = Vector3(7.03, 0.25, 1.83)
+
+[sub_resource type="BoxShape3D" id="Gear2Shape1"]
+size = Vector3(7, 0.7, 1.8)
+
+[sub_resource type="BoxMesh" id="Gear2Mesh1"]
+material = SubResource("Slick")
+size = Vector3(7, 0.7, 1.8)
+
+[sub_resource type="BoxMesh" id="Gear2Top1"]
+material = SubResource("Moving")
+size = Vector3(7.03, 0.25, 1.83)
+
+[sub_resource type="BoxShape3D" id="Gear3Shape0"]
+size = Vector3(2.6, 0.7, 2.6)
+
+[sub_resource type="BoxMesh" id="Gear3Mesh0"]
+material = SubResource("Slick")
+size = Vector3(2.6, 0.7, 2.6)
+
+[sub_resource type="BoxMesh" id="Gear3Top0"]
+material = SubResource("Moving")
+size = Vector3(2.63, 0.25, 2.63)
+
+[sub_resource type="BoxShape3D" id="Gear3Shape1"]
+size = Vector3(2.6, 0.7, 2.6)
+
+[sub_resource type="BoxMesh" id="Gear3Mesh1"]
+material = SubResource("Slick")
+size = Vector3(2.6, 0.7, 2.6)
+
+[sub_resource type="BoxMesh" id="Gear3Top1"]
+material = SubResource("Moving")
+size = Vector3(2.63, 0.25, 2.63)
+
+[sub_resource type="SphereMesh" id="LampGlass"]
+material = SubResource("Glass")
+radius = 1.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="BeamLight"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(1, 0.9, 0.55, 0.16)
+
+[sub_resource type="CylinderMesh" id="BeamCone"]
+material = SubResource("BeamLight")
+top_radius = 0.7
+bottom_radius = 5.0
+height = 70.0
+radial_segments = 20
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="RaftShape"]
+size = Vector3(3, 0.3, 3)
+
+[sub_resource type="BoxMesh" id="RaftMesh"]
+material = SubResource("Slick")
+size = Vector3(3, 0.3, 3)
+
+[sub_resource type="BoxMesh" id="LighthouseRaftMoving263"]
+material = SubResource("Moving")
+size = Vector3(3.03, 0.23, 3.03)
+
+[node name="VillageLighthouse" type="Node3D"]
+script = ExtResource("level")
+FallHeight = -2.0
+SplashTime = 0.45
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+
+[node name="Stations" type="Node3D" parent="."]
+
+
+[node name="Motes" type="Node3D" parent="."]
+
+
+[node name="Beacons" type="Node3D" parent="."]
+
+
+[node name="Heals" type="Node3D" parent="."]
+
+
+[node name="Rocks" type="Node3D" parent="."]
+
+
+[node name="Houses" type="Node3D" parent="."]
+
+
+[node name="Props" type="Node3D" parent="."]
+
+
+[node name="Sea" type="CSGBox3D" parent="."]
+position = Vector3(-10, -1.75, 45)
+size = Vector3(240, 0.5, 220)
+material = SubResource("Sea")
+
+[node name="Wharf" type="Node3D" parent="."]
+
+
+[node name="Deck" type="CSGPolygon3D" parent="Wharf"]
+position = Vector3(0, 0.06, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-32, -10, -26, -6, -2, -24, -7, -30)
+depth = 0.76
+material = SubResource("Wood")
+
+[node name="Leg1" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-22, -2.55, 18.6)
+size = Vector3(0.4, 6.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg2" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-16, -2.55, 23)
+size = Vector3(0.4, 6.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg3" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-11, -2.55, 27)
+size = Vector3(0.4, 6.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg4" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-7.4, -2.55, 29.2)
+size = Vector3(0.4, 6.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg5" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-2.6, -2.55, 24.2)
+size = Vector3(0.4, 6.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg6" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-9, -2.55, 18.4)
+size = Vector3(0.4, 6.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Leg7" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-15, -2.55, 13.9)
+size = Vector3(0.4, 6.9, 0.4)
+material = SubResource("Concrete")
+
+[node name="Stage" type="Node3D" parent="Houses"]
+position = Vector3(-4.5, 0, 18.5)
+rotation = Vector3(0, -0.6458, 0)
+
+[node name="Walls" type="CSGPolygon3D" parent="Houses/Stage"]
+position = Vector3(4, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+use_collision = true
+polygon = PackedVector2Array(-2.75, -1, 2.75, -1, 2.75, 4.7, -2.75, 4.7)
+depth = 8
+material = SubResource("Red")
+
+[node name="Roof" type="CSGPolygon3D" parent="Houses/Stage"]
+position = Vector3(4, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+use_collision = true
+polygon = PackedVector2Array(-2.75, 4.7, 2.75, 4.7, 2.75, 5.4, 0, 6.2, -2.75, 5.4)
+depth = 8
+material = SubResource("Roof")
+
+[node name="Ends" type="CSGPolygon3D" parent="Houses/Stage/Roof"]
+position = Vector3(2.85, 0, -4)
+rotation = Vector3(0, 1.5708, 0)
+operation = 1
+polygon = PackedVector2Array(-4, 4.4, 4, 4.4, 4, 5.4, 1.25, 6.2, -1.25, 6.2, -4, 5.4)
+depth = 5.7
+material = SubResource("Roof")
+
+[node name="Top" type="Marker3D" parent="Houses/Stage"]
+position = Vector3(0, 6.2, 0)
+
+[node name="PaneA00" type="CSGBox3D" parent="Houses/Stage"]
+position = Vector3(-2.4, 2.15, -2.75)
+size = Vector3(1.3, 1.5, 0.06)
+material = SubResource("White")
+
+[node name="PaneA01" type="CSGBox3D" parent="Houses/Stage"]
+position = Vector3(0, 1.4, -2.75)
+size = Vector3(1.7, 2.8, 0.06)
+material = SubResource("Wood")
+
+[node name="PaneA02" type="CSGBox3D" parent="Houses/Stage"]
+position = Vector3(2.4, 2.15, -2.75)
+size = Vector3(1.3, 1.5, 0.06)
+material = SubResource("White")
+
+[node name="PaneB00" type="CSGBox3D" parent="Houses/Stage"]
+position = Vector3(-2.4, 2.15, 2.75)
+size = Vector3(1.3, 1.5, 0.06)
+material = SubResource("White")
+
+[node name="PaneB01" type="CSGBox3D" parent="Houses/Stage"]
+position = Vector3(0, 1.4, 2.75)
+size = Vector3(1.7, 2.8, 0.06)
+material = SubResource("Wood")
+
+[node name="PaneB02" type="CSGBox3D" parent="Houses/Stage"]
+position = Vector3(2.4, 2.15, 2.75)
+size = Vector3(1.3, 1.5, 0.06)
+material = SubResource("White")
+
+[node name="StageLeg1" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-5.9307, -3, 14.4167)
+size = Vector3(0.4, 6, 0.4)
+material = SubResource("Concrete")
+
+[node name="StageLeg2" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-0.1806, -3, 18.7498)
+size = Vector3(0.4, 6, 0.4)
+material = SubResource("Concrete")
+
+[node name="StageLeg3" type="CSGBox3D" parent="Wharf"]
+position = Vector3(-3.0693, -3, 22.5833)
+size = Vector3(0.4, 6, 0.4)
+material = SubResource("Concrete")
+
+[node name="Boat1" type="CSGBox3D" parent="Wharf"]
+transform = Transform3D(0.798636, 0, -0.601815, 0, 1, 0, 0.601815, 0, 0.798636, -24, -1.1, 22.5)
+use_collision = true
+size = Vector3(6, 1.4, 2.4)
+material = SubResource("Yellow")
+
+[node name="Seat1" type="CSGBox3D" parent="Wharf"]
+transform = Transform3D(0.798636, 0, -0.601815, 0, 1, 0, 0.601815, 0, 0.798636, -24, -0.36, 22.5)
+size = Vector3(5.4, 0.1, 1.8)
+material = SubResource("Wood")
+
+[node name="Boat2" type="CSGBox3D" parent="Wharf"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 12, -1.1, 13)
+use_collision = true
+size = Vector3(6, 1.4, 2.4)
+material = SubResource("Teal")
+
+[node name="Seat2" type="CSGBox3D" parent="Wharf"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 12, -0.36, 13)
+size = Vector3(5.4, 0.1, 1.8)
+material = SubResource("Wood")
+
+[node name="Island" type="Node3D" parent="."]
+
+
+[node name="Bridge" type="Node3D" parent="."]
+
+
+[node name="Shore" type="CSGPolygon3D" parent="Island"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-36, -50, -30, -41, -22, -38.5, -20.5, -42, -19, -49, -17, -58, -21, -64, -25, -67, -33, -63)
+depth = 6
+material = SubResource("RedRock")
+
+[node name="Top" type="CSGPolygon3D" parent="Island"]
+position = Vector3(0, 1, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-33, -50.6, -28.2, -43.4, -21.8, -41.4, -20.6, -44.2, -19.4, -49.8, -17.8, -57, -21, -61.8, -24.2, -64.2, -30.6, -61)
+depth = 1.5
+material = SubResource("Grass9")
+
+[node name="Sunker1" type="CSGPolygon3D" parent="Rocks"]
+position = Vector3(0, -1.2, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-44.12, -58, -45.16, -56.41, -46.81, -56.57, -48.14, -58.01, -46.95, -59.49, -45.17, -59.37)
+depth = 4.8
+material = SubResource("RedRock")
+
+[node name="Sunker2" type="CSGPolygon3D" parent="Rocks"]
+position = Vector3(0, -1, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-39.98, -68, -40.99, -66.72, -42.88, -66.74, -43.9, -68.02, -42.96, -69.56, -41.06, -69.52)
+depth = 5
+material = SubResource("RedRock")
+
+[node name="Sunker3" type="CSGPolygon3D" parent="Rocks"]
+position = Vector3(0, -1.2, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(3.661, -62, 2.997, -60.47, 1.064, -60.75, 0.24, -62.01, 1.133, -63.57, 2.881, -63.58)
+depth = 4.8
+material = SubResource("RedRock")
+
+[node name="Sunker4" type="CSGPolygon3D" parent="Rocks"]
+position = Vector3(0, -1, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(8.128, -50, 6.909, -48.57, 5.185, -48.61, 3.856, -50.01, 5.04, -51.27, 6.997, -51.59)
+depth = 5
+material = SubResource("RedRock")
+
+[node name="Sunker5" type="CSGPolygon3D" parent="Rocks"]
+position = Vector3(0, 0.1, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-15.28, -36.6, -16.18, -35.15, -17.81, -35.35, -18.9, -36.62, -17.91, -37.99, -15.98, -37.84)
+depth = 6.1
+material = SubResource("RedRock")
+
+[node name="Sunker6" type="CSGPolygon3D" parent="Rocks"]
+position = Vector3(0, 0.1, 0)
+rotation = Vector3(-1.5708, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(-10.55, -32.6, -11.52, -30.97, -13.32, -31.15, -14.46, -32.61, -13.36, -34.25, -11.37, -33.85)
+depth = 6.1
+material = SubResource("RedRock")
+
+[node name="Plank1" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-42.6833, -0.1564, 31.7333)
+rotation = Vector3(0, -0.811, -0.1806)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank2" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-42.05, -0.3144, 32.4)
+rotation = Vector3(0, -0.811, -0.1597)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank3" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-41.4167, -0.4527, 33.0667)
+rotation = Vector3(0, -0.811, -0.1387)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank4" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-40.7833, -0.5712, 33.7333)
+rotation = Vector3(0, -0.811, -0.1176)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank5" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-40.15, -0.67, 34.4)
+rotation = Vector3(0, -0.811, -0.0964)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank6" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-39.5167, -0.749, 35.0667)
+rotation = Vector3(0, -0.811, -0.075)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank7" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-38.8833, -0.8083, 35.7333)
+rotation = Vector3(0, -0.811, -0.0537)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank12" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-35.7167, -0.8083, 39.0667)
+rotation = Vector3(0, -0.811, 0.0537)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank13" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-35.0833, -0.749, 39.7333)
+rotation = Vector3(0, -0.811, 0.075)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank14" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-34.45, -0.67, 40.4)
+rotation = Vector3(0, -0.811, 0.0964)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank15" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-33.8167, -0.5712, 41.0667)
+rotation = Vector3(0, -0.811, 0.1176)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank16" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-33.1833, -0.4527, 41.7333)
+rotation = Vector3(0, -0.811, 0.1387)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank17" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-32.55, -0.3144, 42.4)
+rotation = Vector3(0, -0.811, 0.1597)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="Plank18" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-31.9167, -0.1564, 43.0667)
+rotation = Vector3(0, -0.811, 0.1806)
+use_collision = true
+size = Vector3(0.8595, 0.24, 2.6)
+material = SubResource("Wood")
+
+[node name="RopeL1" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-43.0287, 1.0278, 33.3298)
+rotation = Vector3(-0.1597, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7942)
+material = SubResource("Wood")
+
+[node name="RopeL2" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-41.1287, 0.6722, 35.3298)
+rotation = Vector3(-0.0964, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7715)
+material = SubResource("Wood")
+
+[node name="RopeL3" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-39.2287, 0.4944, 37.3298)
+rotation = Vector3(-0.0322, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7601)
+material = SubResource("Wood")
+
+[node name="RopeL4" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-37.3287, 0.4944, 39.3298)
+rotation = Vector3(0.0322, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7601)
+material = SubResource("Wood")
+
+[node name="RopeL5" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-35.4287, 0.6722, 41.3298)
+rotation = Vector3(0.0964, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7715)
+material = SubResource("Wood")
+
+[node name="RopeL6" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-33.5287, 1.0278, 43.3298)
+rotation = Vector3(0.1597, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7942)
+material = SubResource("Wood")
+
+[node name="PostL0" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-43.9787, 0.35, 32.3298)
+size = Vector3(0.4, 2.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="PostL1" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-32.5787, 0.35, 44.3298)
+size = Vector3(0.4, 2.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="RopeR1" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-41.0713, 1.0278, 31.4702)
+rotation = Vector3(-0.1597, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7942)
+material = SubResource("Wood")
+
+[node name="RopeR2" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-39.1713, 0.6722, 33.4702)
+rotation = Vector3(-0.0964, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7715)
+material = SubResource("Wood")
+
+[node name="RopeR3" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-37.2713, 0.4944, 35.4702)
+rotation = Vector3(-0.0322, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7601)
+material = SubResource("Wood")
+
+[node name="RopeR4" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-35.3713, 0.4944, 37.4702)
+rotation = Vector3(0.0322, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7601)
+material = SubResource("Wood")
+
+[node name="RopeR5" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-33.4713, 0.6722, 39.4702)
+rotation = Vector3(0.0964, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7715)
+material = SubResource("Wood")
+
+[node name="RopeR6" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-31.5713, 1.0278, 41.4702)
+rotation = Vector3(0.1597, -2.3818, 0)
+size = Vector3(0.09, 0.09, 2.7942)
+material = SubResource("Wood")
+
+[node name="PostR0" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-42.0213, 0.35, 30.4702)
+size = Vector3(0.4, 2.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="PostR1" type="CSGBox3D" parent="Bridge"]
+position = Vector3(-30.6213, 0.35, 42.4702)
+size = Vector3(0.4, 2.7, 0.4)
+material = SubResource("Concrete")
+
+[node name="Lighthouse" type="Node3D" parent="."]
+position = Vector3(-21, 1, 53)
+
+[node name="Rock" type="CSGPolygon3D" parent="Lighthouse"]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(0.01, -7.5, 12.2, -7.5, 9.25, -0.05, 0.01, -0.05)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("RedRock")
+
+[node name="Base" type="CSGPolygon3D" parent="Lighthouse"]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.4, -0.5, 9.35, -0.5, 9.245, 3, 8.295, 3)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+smooth_faces = true
+material = SubResource("Red")
+
+[node name="Wall" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.295, 3, 9.195, 3, 8.103, 34.2, 7.203, 34.2)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+smooth_faces = true
+material = SubResource("Slick")
+
+[node name="Seam1" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.913, 8.2, 9.043, 8.2, 9.043, 8.3, 8.913, 8.3)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Grey")
+
+[node name="Seam2" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.689, 14.6, 8.819, 14.6, 8.819, 14.7, 8.689, 14.7)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Grey")
+
+[node name="Seam3" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.584, 17.6, 8.714, 17.6, 8.714, 17.7, 8.584, 17.7)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Grey")
+
+[node name="Seam4" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.381, 23.4, 8.511, 23.4, 8.511, 23.5, 8.381, 23.5)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Grey")
+
+[node name="Seam5" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.133, 30.5, 8.262, 30.5, 8.262, 30.6, 8.133, 30.6)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Grey")
+
+[node name="Step1" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.913545, 0, 0.406737, 0, 1, 0, -0.406737, 0, -0.913545, -9.77494, 0.05, -4.35208)
+use_collision = true
+size = Vector3(2.8, 1.1, 1.7)
+material = SubResource("Wood")
+
+[node name="Step2" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.961262, 0, 0.275637, 0, 1, 0, -0.275637, 0, -0.961262, -10.2855, 0.35, -2.94932)
+use_collision = true
+size = Vector3(2.8, 1.7, 1.7)
+material = SubResource("Wood")
+
+[node name="Step3" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, -0.990268, -10.5959, 0.65, -1.48915)
+use_collision = true
+size = Vector3(2.8, 2.3, 1.7)
+material = SubResource("Wood")
+
+[node name="Step4" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -10.7, 0.95, -1.31037e-15)
+use_collision = true
+size = Vector3(2.8, 2.9, 1.7)
+material = SubResource("Wood")
+
+[node name="Hold" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.75471, 0, -0.656059, 0, 1, 0, 0.656059, 0, -0.75471, -8.07539, 6.05, 7.01983)
+use_collision = true
+size = Vector3(2.8, 0.7, 2.608)
+material = SubResource("Wood")
+
+[node name="HoldPink" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.75471, 0, -0.656059, 0, 1, 0, 0.656059, 0, -0.75471, -8.75376, 6.053, 6.23946)
+use_collision = true
+size = Vector3(2.84, 0.72, 0.6)
+material = SubResource("Tongue")
+
+[node name="Shelf" type="CSGBox3D" parent="Lighthouse" groups=["tongue_slick"]]
+transform = Transform3D(-0.398749, 0, -0.91706, 0, 1, 0, 0.91706, 0, -0.398749, -4.26662, 8.2, 9.81254)
+use_collision = true
+size = Vector3(2.8, 0.6, 2.1)
+material = SubResource("Slick")
+
+[node name="ShelfFloor" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.398749, 0, -0.91706, 0, 1, 0, 0.91706, 0, -0.398749, -4.26662, 8.511, 9.81254)
+size = Vector3(2.6, 0.02, 1.9)
+material = SubResource("Wood")
+
+[node name="HoldBrace" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-7.7737, 4.6, 6.7576)
+rotation = Vector3(0.6661, 2.2864, 0)
+size = Vector3(0.25, 0.25, 3.5605)
+material = SubResource("Red")
+
+[node name="ShelfBrace" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-4.0919, 6.8, 9.4106)
+rotation = Vector3(0.6529, 2.7314, 0)
+size = Vector3(0.25, 0.25, 3.6214)
+material = SubResource("Red")
+
+[node name="First" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 4.5728, 0)
+polygon = PackedVector2Array(8.615, 10.5, 12.3, 10.5, 12.3, 11, 8.615, 11)
+mode = 1
+spin_degrees = 38
+spin_sides = 5
+material = SubResource("Slick")
+
+[node name="FirstFloor" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 4.5815, 0)
+polygon = PackedVector2Array(8.615, 11, 12.18, 11, 12.18, 11.02, 8.615, 11.02)
+mode = 1
+spin_degrees = 37
+spin_sides = 5
+material = SubResource("Wood")
+
+[node name="FirstSkirt" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 4.578, 0)
+polygon = PackedVector2Array(8.615, 9.1, 9.215, 9.1, 12.15, 10.5, 8.615, 10.5)
+mode = 1
+spin_degrees = 37.4
+spin_sides = 5
+material = SubResource("Slick")
+
+[node name="FirstRailHoop1" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 4.5728, 0)
+polygon = PackedVector2Array(12.13, 11.55, 12.23, 11.55, 12.23, 11.65, 12.13, 11.65)
+mode = 1
+spin_degrees = 38
+spin_sides = 5
+material = SubResource("Red")
+
+[node name="FirstRailHoop2" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 4.5728, 0)
+polygon = PackedVector2Array(12.13, 12.05, 12.23, 12.05, 12.23, 12.15, 12.13, 12.15)
+mode = 1
+spin_degrees = 38
+spin_sides = 5
+material = SubResource("Red")
+
+[node name="FirstRailPost1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-1.6951, 11.55, 12.062)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="FirstRailPost2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(0.9909, 11.55, 12.1401)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="FirstRailPost3" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(3.6288, 11.55, 11.6274)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="FirstRailPost4" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(6.09, 11.55, 10.5487)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="Door" type="CSGBox3D" parent="Lighthouse/Wall"]
+position = Vector3(2.1909, 13.5, 8.1766)
+rotation = Vector3(0, 4.9742, 0)
+operation = 2
+size = Vector3(2.9, 5, 4.4)
+material = SubResource("Slick")
+
+[node name="DoorSide1" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, 0.0426225, 13.5, 9.23877)
+size = Vector3(0.3, 5.6, 0.3)
+material = SubResource("Red")
+
+[node name="DoorSide2" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, 4.58247, 13.5, 8.02232)
+size = Vector3(0.3, 5.6, 0.3)
+material = SubResource("Red")
+
+[node name="DoorLintel" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, 2.31255, 16.15, 8.63055)
+size = Vector3(0.3, 0.3, 5)
+material = SubResource("Red")
+
+[node name="Door" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-18.2306, 12, 63.3354)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Door"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Door"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Door"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Door"]
+position = Vector3(-0.2588, 0, -0.9659)
+
+[node name="RoomFloor" type="CSGPolygon3D" parent="Lighthouse"]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(0.01, 10.5, 8.215, 10.5, 8.215, 11, 0.01, 11)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Wood")
+
+[node name="Weight1" type="AnimatableBody3D" parent="Lighthouse" groups=["tongue_slick"]]
+position = Vector3(-4.5625, 10.8, -1.5727)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 2.7, 0)
+OneWaySeconds = 2.0
+DockPauseSeconds = 0.9
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Lighthouse/Weight1"]
+shape = SubResource("Weight1Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Lighthouse/Weight1"]
+mesh = SubResource("Weight1Mesh")
+
+[node name="Skin117" type="MeshInstance3D" parent="Lighthouse/Weight1"]
+position = Vector3(0, 0.6, 0)
+mesh = SubResource("LighthouseWeight1Moving117")
+
+[node name="Weight2" type="AnimatableBody3D" parent="Lighthouse" groups=["tongue_slick"]]
+position = Vector3(1.0815, 17.6, -0.6004)
+script = ExtResource("shuttle")
+Travel = Vector3(0, 2, 0)
+OneWaySeconds = 1.8
+DockPauseSeconds = 1.0
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Lighthouse/Weight2"]
+shape = SubResource("Weight2Shape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Lighthouse/Weight2"]
+mesh = SubResource("Weight2Mesh")
+
+[node name="Skin121" type="MeshInstance3D" parent="Lighthouse/Weight2"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("LighthouseWeight2Moving121")
+
+[node name="Rod1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-6.4495, 18.55, -1.2737)
+rotation = Vector3(1.5707, -3.1416, 0)
+size = Vector3(0.18, 0.18, 15.1)
+material = SubResource("Concrete")
+
+[node name="Rod2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(2.858, 18.55, -1.6971)
+rotation = Vector3(1.5707, -3.1416, 0)
+size = Vector3(0.18, 0.18, 15.1)
+material = SubResource("Concrete")
+
+[node name="Sill" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 4.9916, 0)
+polygon = PackedVector2Array(5.2, 19.4, 7.9, 19.4, 7.9, 20, 5.2, 20)
+mode = 1
+spin_degrees = 36
+spin_sides = 5
+material = SubResource("Slick")
+
+[node name="SillFloor" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 5.0091, 0)
+polygon = PackedVector2Array(5.32, 20, 8.6, 20, 8.6, 20.02, 5.32, 20.02)
+mode = 1
+spin_degrees = 34
+spin_sides = 5
+material = SubResource("Wood")
+
+[node name="Window" type="CSGBox3D" parent="Lighthouse/Wall"]
+position = Vector3(4.4388, 22.4, 6.8352)
+rotation = Vector3(0, 5.2883, 0)
+operation = 2
+size = Vector3(2.9, 4.8, 4.4)
+material = SubResource("Slick")
+
+[node name="WindowSide1" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(0.544639, 0, -0.838671, 0, 1, 0, 0.838671, 0, 0.544639, 2.72391, 22.4, 8.50924)
+size = Vector3(0.3, 5.4, 0.3)
+material = SubResource("Red")
+
+[node name="WindowSide2" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(0.544639, 0, -0.838671, 0, 1, 0, 0.838671, 0, 0.544639, 6.66566, 22.4, 5.94944)
+size = Vector3(0.3, 5.4, 0.3)
+material = SubResource("Red")
+
+[node name="WindowLintel" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(0.544639, 0, -0.838671, 0, 1, 0, 0.838671, 0, 0.544639, 4.69479, 24.95, 7.22934)
+size = Vector3(0.3, 0.3, 5)
+material = SubResource("Red")
+
+[node name="RoomLight1" type="OmniLight3D" parent="Lighthouse"]
+position = Vector3(-0.9059, 17.5, -3.3807)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.6
+light_specular = 0.0
+omni_range = 13.0
+
+[node name="RoomLight2" type="OmniLight3D" parent="Lighthouse"]
+position = Vector3(0, 15.5, -0)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.6
+light_specular = 0.0
+omni_range = 13.0
+
+[node name="Fly01" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-25.5625, 16.6, 51.4273)
+
+[node name="Fly02" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-23.7082, 18.2, 46.37)
+
+[node name="Fly03" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-19.9185, 22.9, 52.3996)
+
+[node name="Second" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 5.0964, 0)
+polygon = PackedVector2Array(8.3, 19.5, 12.3, 19.5, 12.3, 20, 8.3, 20)
+mode = 1
+spin_degrees = 33
+spin_sides = 4
+material = SubResource("Slick")
+
+[node name="SecondFloor" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 5.1051, 0)
+polygon = PackedVector2Array(8.3, 20, 12.18, 20, 12.18, 20.02, 8.3, 20.02)
+mode = 1
+spin_degrees = 32
+spin_sides = 4
+material = SubResource("Wood")
+
+[node name="SecondSkirt" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 5.1016, 0)
+polygon = PackedVector2Array(8.3, 18.1, 8.9, 18.1, 12.15, 19.5, 8.3, 19.5)
+mode = 1
+spin_degrees = 32.4
+spin_sides = 4
+material = SubResource("Slick")
+
+[node name="SecondRailHoop1" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 5.0964, 0)
+polygon = PackedVector2Array(12.13, 20.55, 12.23, 20.55, 12.23, 20.65, 12.13, 20.65)
+mode = 1
+spin_degrees = 33
+spin_sides = 4
+material = SubResource("Red")
+
+[node name="SecondRailHoop2" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 5.0964, 0)
+polygon = PackedVector2Array(12.13, 21.05, 12.23, 21.05, 12.23, 21.15, 12.13, 21.15)
+mode = 1
+spin_degrees = 33
+spin_sides = 4
+material = SubResource("Red")
+
+[node name="SecondRailPost1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(4.5627, 20.55, 11.2936)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="SecondRailPost2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(7.5822, 20.55, 9.5327)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="SecondRailPost3" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(9.9773, 20.55, 6.9867)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="Window" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-14.0458, 21, 60.9999)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Window"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Window"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Window"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Window"]
+position = Vector3(0.1474, 0, -0.9891)
+
+[node name="Cradle" type="CSGBox3D" parent="Lighthouse" groups=["tongue_slick"]]
+transform = Transform3D(0.147361, 0, 0.989083, 0, 1, 0, -0.989083, 0, 0.147361, 11.7779, 22.55, -6.8)
+use_collision = true
+size = Vector3(3.6, 0.5, 3.6)
+material = SubResource("Slick")
+
+[node name="CradleFloor" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(0.147361, 0, 0.989083, 0, 1, 0, -0.989083, 0, 0.147361, 11.7779, 22.811, -6.8)
+size = Vector3(3.4, 0.02, 3.4)
+material = SubResource("Wood")
+
+[node name="CradleRope1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(9.7634, 28.5, -7.016)
+rotation = Vector3(1.2629, 2.8138, 0)
+size = Vector3(0.07, 0.07, 11.9625)
+material = SubResource("Wood")
+
+[node name="CradleRope2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(11.4449, 28.5, -6.7655)
+rotation = Vector3(1.1287, 2.1451, 0)
+size = Vector3(0.07, 0.07, 12.6124)
+material = SubResource("Wood")
+
+[node name="CradleRope3" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(9.5129, 28.5, -5.3345)
+rotation = Vector3(1.5121, 1.6741, 0)
+size = Vector3(0.07, 0.07, 11.4197)
+material = SubResource("Wood")
+
+[node name="CradleRope4" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(11.1944, 28.5, -5.084)
+rotation = Vector3(1.2293, 1.464, 0)
+size = Vector3(0.07, 0.07, 12.0987)
+material = SubResource("Wood")
+
+[node name="Hook1" parent="Lighthouse" instance=ExtResource("hook")]
+position = Vector3(10.4847, 27, 1.8801)
+
+[node name="HookArm1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(9.2558, 28.4, 1.6598)
+rotation = Vector3(0, -1.7482, 0)
+size = Vector3(0.3, 0.3, 2.497)
+material = SubResource("Red")
+
+[node name="Hook2" parent="Lighthouse" instance=ExtResource("hook")]
+position = Vector3(5.873, 30.8, -8.9959)
+
+[node name="HookArm2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(5.1292, 32.2, -7.8565)
+rotation = Vector3(0, -0.5784, 0)
+size = Vector3(0.3, 0.3, 2.7213)
+material = SubResource("Red")
+
+[node name="Third" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 1.6581, 0)
+polygon = PackedVector2Array(8.072, 26, 12.3, 26, 12.3, 26.5, 8.072, 26.5)
+mode = 1
+spin_degrees = 43
+spin_sides = 6
+material = SubResource("Slick")
+
+[node name="ThirdFloor" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 1.6668, 0)
+polygon = PackedVector2Array(8.072, 26.5, 12.18, 26.5, 12.18, 26.52, 8.072, 26.52)
+mode = 1
+spin_degrees = 42
+spin_sides = 6
+material = SubResource("Wood")
+
+[node name="ThirdSkirt" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 1.6633, 0)
+polygon = PackedVector2Array(8.072, 24.6, 8.672, 24.6, 12.15, 26, 8.072, 26)
+mode = 1
+spin_degrees = 42.4
+spin_sides = 6
+material = SubResource("Slick")
+
+[node name="ThirdRailHoop1" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 1.6581, 0)
+polygon = PackedVector2Array(12.13, 27.05, 12.23, 27.05, 12.23, 27.15, 12.13, 27.15)
+mode = 1
+spin_degrees = 43
+spin_sides = 6
+material = SubResource("Red")
+
+[node name="ThirdRailHoop2" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 1.6581, 0)
+polygon = PackedVector2Array(12.13, 27.55, 12.23, 27.55, 12.23, 27.65, 12.13, 27.65)
+mode = 1
+spin_degrees = 43
+spin_sides = 6
+material = SubResource("Red")
+
+[node name="ThirdRailPost1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-1.0616, 27.05, -12.1332)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="ThirdRailPost2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-4.0324, 27.05, -11.4927)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="ThirdRailPost3" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-6.7521, 27.05, -10.1366)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="ThirdRailPost4" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-9.0515, 27.05, -8.1495)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="Gate" type="CSGBox3D" parent="Lighthouse/Wall"]
+position = Vector3(-3.473, 29, -7.1207)
+rotation = Vector3(0, 2.0246, 0)
+operation = 2
+size = Vector3(2.9, 5, 4.4)
+material = SubResource("Slick")
+
+[node name="GateSide1" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.438371, 0, 0.898794, 0, 1, 0, -0.898794, 0, -0.438371, -1.56686, 29, -8.5733)
+size = Vector3(0.3, 5.6, 0.3)
+material = SubResource("Red")
+
+[node name="GateSide2" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.438371, 0, 0.898794, 0, 1, 0, -0.898794, 0, -0.438371, -5.7912, 29, -6.51296)
+size = Vector3(0.3, 5.6, 0.3)
+material = SubResource("Red")
+
+[node name="GateLintel" type="CSGBox3D" parent="Lighthouse"]
+transform = Transform3D(-0.438371, 0, 0.898794, 0, 1, 0, -0.898794, 0, -0.438371, -3.67903, 31.65, -7.54313)
+size = Vector3(0.3, 0.3, 5)
+material = SubResource("Red")
+
+[node name="Gears" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-25.6029, 27.5, 43.5627)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Gears"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Gears"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Gears"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Gears"]
+position = Vector3(0.4384, 0, 0.8988)
+
+[node name="Fly04" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-10.5153, 22.6, 54.8801)
+
+[node name="Fly05" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-15.127, 26, 44.0041)
+
+[node name="GearFloor" type="CSGPolygon3D" parent="Lighthouse"]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(0.01, 26.1, 7.673, 26.1, 7.673, 26.5, 0.01, 26.5)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Wood")
+
+[node name="Gear1" type="AnimatableBody3D" parent="Lighthouse" groups=["tongue_slick"]]
+position = Vector3(1.7298, 27.95, -3.0689)
+script = ExtResource("turning")
+SecondsPerTurn = 9.0
+Phase = 0.0
+StaysUpright = false
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Lighthouse/Gear1"]
+rotation = Vector3(0, 0, 0)
+shape = SubResource("Gear1Shape0")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Lighthouse/Gear1"]
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Gear1Mesh0")
+
+[node name="DeckTop" type="MeshInstance3D" parent="Lighthouse/Gear1"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Gear1Top0")
+
+[node name="DeckCollision1" type="CollisionShape3D" parent="Lighthouse/Gear1"]
+rotation = Vector3(0, 0.7854, 0)
+shape = SubResource("Gear1Shape1")
+
+[node name="DeckMesh1" type="MeshInstance3D" parent="Lighthouse/Gear1"]
+rotation = Vector3(0, 0.7854, 0)
+mesh = SubResource("Gear1Mesh1")
+
+[node name="DeckTop1" type="MeshInstance3D" parent="Lighthouse/Gear1"]
+position = Vector3(0, 0.244, 0)
+rotation = Vector3(0, 0.7854, 0)
+mesh = SubResource("Gear1Top1")
+
+[node name="Gear1Shaft" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(1.7298, 27.05, -3.0689)
+size = Vector3(0.4, 1.1, 0.4)
+material = SubResource("Concrete")
+
+[node name="Gear2" type="AnimatableBody3D" parent="Lighthouse" groups=["tongue_slick"]]
+position = Vector3(-2.8828, 29.85, 2.0736)
+script = ExtResource("turning")
+SecondsPerTurn = -9.0
+Phase = 0.0
+StaysUpright = false
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Lighthouse/Gear2"]
+rotation = Vector3(0, 0, 0)
+shape = SubResource("Gear2Shape0")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Lighthouse/Gear2"]
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Gear2Mesh0")
+
+[node name="DeckTop" type="MeshInstance3D" parent="Lighthouse/Gear2"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Gear2Top0")
+
+[node name="DeckCollision1" type="CollisionShape3D" parent="Lighthouse/Gear2"]
+rotation = Vector3(0, 1.5708, 0)
+shape = SubResource("Gear2Shape1")
+
+[node name="DeckMesh1" type="MeshInstance3D" parent="Lighthouse/Gear2"]
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("Gear2Mesh1")
+
+[node name="DeckTop1" type="MeshInstance3D" parent="Lighthouse/Gear2"]
+position = Vector3(0, 0.244, 0)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("Gear2Top1")
+
+[node name="Gear2Shaft" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-2.8828, 28, 2.0736)
+size = Vector3(0.4, 3, 0.4)
+material = SubResource("Concrete")
+
+[node name="Gear3" type="AnimatableBody3D" parent="Lighthouse" groups=["tongue_slick"]]
+position = Vector3(2.9241, 31.85, 2.8017)
+script = ExtResource("turning")
+SecondsPerTurn = 5.0
+Phase = 0.0
+StaysUpright = false
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Lighthouse/Gear3"]
+rotation = Vector3(0, 0, 0)
+shape = SubResource("Gear3Shape0")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Lighthouse/Gear3"]
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Gear3Mesh0")
+
+[node name="DeckTop" type="MeshInstance3D" parent="Lighthouse/Gear3"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Gear3Top0")
+
+[node name="DeckCollision1" type="CollisionShape3D" parent="Lighthouse/Gear3"]
+rotation = Vector3(0, 0.7854, 0)
+shape = SubResource("Gear3Shape1")
+
+[node name="DeckMesh1" type="MeshInstance3D" parent="Lighthouse/Gear3"]
+rotation = Vector3(0, 0.7854, 0)
+mesh = SubResource("Gear3Mesh1")
+
+[node name="DeckTop1" type="MeshInstance3D" parent="Lighthouse/Gear3"]
+position = Vector3(0, 0.244, 0)
+rotation = Vector3(0, 0.7854, 0)
+mesh = SubResource("Gear3Top1")
+
+[node name="Gear3Shaft" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(2.9241, 29, 2.8017)
+size = Vector3(0.4, 5, 0.4)
+material = SubResource("Concrete")
+
+[node name="GearLight" type="OmniLight3D" parent="Lighthouse"]
+position = Vector3(0, 31, -0)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.6
+light_specular = 0.0
+omni_range = 13.0
+
+[node name="Fly06" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-23.8828, 32.6, 55.0736)
+
+[node name="Fly07" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-18.0759, 34.7, 55.8017)
+
+[node name="LampFloor" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(6.3, 34.3, 11, 34.3, 11, 34.8, 6.3, 34.8)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Slick")
+
+[node name="LampBoards" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(6.42, 34.8, 10.88, 34.8, 10.88, 34.82, 6.42, 34.82)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Wood")
+
+[node name="LampSkirt" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(8.003, 32.7, 8.603, 32.7, 10.85, 34.3, 8.003, 34.3)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Slick")
+
+[node name="LampRailHoop1" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 1.6057, 0)
+polygon = PackedVector2Array(10.8, 35.35, 10.9, 35.35, 10.9, 35.45, 10.8, 35.45)
+mode = 1
+spin_degrees = 336
+spin_sides = 45
+material = SubResource("Red")
+
+[node name="LampRailHoop2" type="CSGPolygon3D" parent="Lighthouse"]
+rotation = Vector3(0, 1.6057, 0)
+polygon = PackedVector2Array(10.8, 35.85, 10.9, 35.85, 10.9, 35.95, 10.8, 35.95)
+mode = 1
+spin_degrees = 336
+spin_sides = 45
+material = SubResource("Red")
+
+[node name="LampRailPost1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-0.3787, 35.35, -10.8429)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-2.9907, 35.35, -10.4292)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost3" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-5.425, 35.35, -9.3959)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost4" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-7.537, 35.35, -7.8043)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost5" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-9.2013, 35.35, -5.7491)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost6" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-10.319, 35.35, -3.3523)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost7" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-10.8236, 35.35, -0.7564)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost8" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-10.6852, 35.35, 1.8846)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost9" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-9.912, 35.35, 4.4136)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost10" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-8.5499, 35.35, 6.6804)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost11" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-6.6799, 35.35, 8.5504)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost12" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-4.4131, 35.35, 9.9125)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost13" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-1.8841, 35.35, 10.6857)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost14" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(0.7569, 35.35, 10.8241)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost15" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(3.3528, 35.35, 10.3195)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost16" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(5.7496, 35.35, 9.2018)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost17" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(7.8048, 35.35, 7.5375)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost18" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(9.3964, 35.35, 5.4255)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost19" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(10.4297, 35.35, 2.9912)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost20" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(10.8434, 35.35, 0.3792)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost21" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(10.6129, 35.35, -2.2553)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost22" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(9.7519, 35.35, -4.7558)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost23" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(8.3116, 35.35, -6.9737)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost24" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(6.3775, 35.35, -8.7773)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampRailPost25" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(4.0645, 35.35, -10.0594)
+rotation = Vector3(1.5699, -3.1416, 0)
+size = Vector3(0.1, 0.1, 1.1)
+material = SubResource("Red")
+
+[node name="LampPost1" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-1.5151, 37.9, -6.8336)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="LampPost2" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-5.9037, 37.9, -3.7606)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="LampPost3" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-6.8341, 37.9, 1.5156)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="LampPost4" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-3.7611, 37.9, 5.9042)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="LampPost5" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(1.5151, 37.9, 6.8346)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="LampPost6" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(5.9037, 37.9, 3.7616)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="LampPost7" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(6.8341, 37.9, -1.5146)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="LampPost8" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(3.7611, 37.9, -5.9032)
+rotation = Vector3(1.5706, -3.1416, 0)
+size = Vector3(0.22, 0.22, 6.2)
+material = SubResource("Red")
+
+[node name="CapLining" type="CSGPolygon3D" parent="Lighthouse" groups=["tongue_slick"]]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(0.01, 41, 9, 41, 9, 41.2, 0.01, 41.2)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Slick")
+
+[node name="Cap" type="CSGPolygon3D" parent="Lighthouse"]
+use_collision = true
+rotation = Vector3(0, 0, 0)
+polygon = PackedVector2Array(0.01, 41.2, 8.4, 41.2, 0.01, 45)
+mode = 1
+spin_degrees = 360
+spin_sides = 48
+material = SubResource("Red")
+
+[node name="LampShaft" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(0, 40.8, 0)
+size = Vector3(0.4, 0.4, 0.4)
+material = SubResource("Concrete")
+
+[node name="Lamp" type="Node3D" parent="Lighthouse" node_paths=PackedStringArray("Trigger")]
+position = Vector3(0, 39.8, 0)
+script = ExtResource("lamp")
+Trigger = NodePath("../../Motes/Light")
+
+[node name="Glass" type="MeshInstance3D" parent="Lighthouse/Lamp"]
+mesh = SubResource("LampGlass")
+
+[node name="Light" type="OmniLight3D" parent="Lighthouse/Lamp"]
+light_color = Color(1, 0.85, 0.5, 1)
+light_energy = 0.0
+omni_range = 16.0
+
+[node name="Beam" type="Node3D" parent="Lighthouse/Lamp"]
+visible = false
+
+[node name="Cone1" type="MeshInstance3D" parent="Lighthouse/Lamp/Beam"]
+position = Vector3(36.5, 0, 0)
+rotation = Vector3(0, 0, 1.5708)
+cast_shadow = 0
+mesh = SubResource("BeamCone")
+
+[node name="Cone2" type="MeshInstance3D" parent="Lighthouse/Lamp/Beam"]
+position = Vector3(-36.5, 0, 0)
+rotation = Vector3(0, 0, -1.5708)
+cast_shadow = 0
+mesh = SubResource("BeamCone")
+
+[node name="Light" parent="Motes" instance=ExtResource("lantern")]
+position = Vector3(-29.1753, 37.15, 55.9756)
+
+[node name="Light" type="CSGBox3D" parent="Beacons"]
+position = Vector3(-29.1753, 45.8, 55.9756)
+size = Vector3(0.6, 12, 0.6)
+material = SubResource("Beacon")
+
+[node name="Lamp" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-24.2591, 35.8, 61.0665)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Lamp"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Lamp"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Lamp"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Lamp"]
+position = Vector3(-0.866, 0, -0.5)
+
+[node name="Raft" type="AnimatableBody3D" parent="Lighthouse" groups=["tongue_slick"]]
+position = Vector3(2.188, 34.65, -12.4086)
+script = ExtResource("shuttle")
+Travel = Vector3(-3.588, -35.44, -26.3914)
+OneWaySeconds = 8.0
+DockPauseSeconds = 0.8
+WaitsForRider = true
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Lighthouse/Raft"]
+shape = SubResource("RaftShape")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="Lighthouse/Raft"]
+mesh = SubResource("RaftMesh")
+
+[node name="Skin263" type="MeshInstance3D" parent="Lighthouse/Raft"]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("LighthouseRaftMoving263")
+
+[node name="Rope1" type="CSGBox3D" parent="Lighthouse/Raft"]
+position = Vector3(0.7, 2.5, 0.7005)
+rotation = Vector3(1.1939, 0.7858, 0)
+size = Vector3(0.07, 0.07, 5.3775)
+material = SubResource("Wood")
+
+[node name="Rope2" type="CSGBox3D" parent="Lighthouse/Raft"]
+position = Vector3(0.7, 2.5, -0.6995)
+rotation = Vector3(1.1936, 2.3566, 0)
+size = Vector3(0.07, 0.07, 5.378)
+material = SubResource("Wood")
+
+[node name="Rope3" type="CSGBox3D" parent="Lighthouse/Raft"]
+position = Vector3(-0.7, 2.5, 0.7005)
+rotation = Vector3(1.1939, -0.7858, 0)
+size = Vector3(0.07, 0.07, 5.3775)
+material = SubResource("Wood")
+
+[node name="Rope4" type="CSGBox3D" parent="Lighthouse/Raft"]
+position = Vector3(-0.7, 2.5, -0.6995)
+rotation = Vector3(1.1936, -2.3566, 0)
+size = Vector3(0.07, 0.07, 5.378)
+material = SubResource("Wood")
+
+[node name="Line" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-0.0922, 22.08, -22.8468)
+rotation = Vector3(-0.8362, 0.0818, 0)
+size = Vector3(0.1, 0.1, 47.7582)
+material = SubResource("Wood")
+
+[node name="LinePost" type="CSGBox3D" parent="Lighthouse"]
+position = Vector3(-1.4, 1.91, -41)
+size = Vector3(0.4, 5.1, 0.4)
+material = SubResource("Concrete")
+
+[node name="Fly08" parent="Motes" instance=ExtResource("mote")]
+position = Vector3(-19.3677, 37.3, 43.7428)
+
+[node name="Start" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-28.5, 1, 45.4)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Start"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Start"]
+position = Vector3(-0.1, 0, 1)
+
+[node name="Start" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-28.5, 1, 45.4)
+rotation = Vector3(0, 3.0419, 0)
+
+[node name="Wharf" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+position = Vector3(-26.5, 0.06, 11.4)
+rotation = Vector3(0, 0, 0)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Wharf"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("CheckpointTrigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Wharf"]
+position = Vector3(0, 0.08, 0)
+
+[node name="Pad" type="CSGBox3D" parent="Checkpoints/Wharf"]
+position = Vector3(0, 0.015, 0)
+size = Vector3(2.8, 0.03, 2.8)
+material = SubResource("Gold")
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Wharf"]
+position = Vector3(0.8, 0, 0.6)
+
+[node name="Wharf" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-26.5, 0.06, 11.4)
+rotation = Vector3(0, -2.2143, 0)
+
+[node name="LightDoor" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-18.2306, 12, 63.3354)
+rotation = Vector3(0, 0.2618, 0)
+
+[node name="LightWindow" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-14.0458, 21, 60.9999)
+rotation = Vector3(0, -0.1479, 0)
+
+[node name="LightGears" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-25.6029, 27.5, 43.5627)
+rotation = Vector3(0, -2.6878, 0)
+
+[node name="LightLamp" type="Marker3D" parent="Stations" groups=["playground_station"]]
+position = Vector3(-24.2591, 35.8, 61.0665)
+rotation = Vector3(0, 1.0472, 0)
+
+[node name="PlaygroundMenu" parent="." instance=ExtResource("menu")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(-28.5, 1.04, 45.4)
+
+[node name="CameraPivot" parent="Player"]
+transform = Transform3D(-0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, -0.994522, 0, 1.26, 0)
+
+[node name="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="VisualRoot" parent="Player" index="3"]
+rotation = Vector3(0, 6.178466, 0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
+text = "Checkpoint: Start | R / falls return here"
+
+[node name="Rewards" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 44.0
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
+text = "Flies: 0"
+
+[editable path="Player"]

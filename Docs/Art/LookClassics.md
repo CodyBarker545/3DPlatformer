@@ -616,7 +616,7 @@ Details and references are in each section. "Fit" is my guess at how close it si
 
 ## Five lessons for our wharf
 
-These are ideas to test in the [style corner](../ArtPlan.md#steps), not changes to make now.
+These are ideas to test in the [style corner](../ArtPlan.md), not changes to make now.
 
 1. **Tint the world, not just the props.** Banjo, Spyro and Jak put colored light into large areas: dark at the bottom, warm near lamps, cool in shade. Ours comes from one sun and one shade color, so it looks even. Deep violet toward the waterline and under decks also answers our "deeper darks" gap. **First try:** a height tint in the shared painted shader. Small.
 2. **Make the frog by different rules from the wharf.** Sly, Spyro and Crash are flatter, cleaner and stronger in color than what is behind them. **First try:** calmer skin and sweater, crisp light steps, ink on him, and none on scenery. This speaks against the thin scenery ink now being tried, so compare the two side by side.

@@ -2,7 +2,7 @@
 
 Start with **P1** for the [Cod Hoist](wharf.png) crossing. **P2** adds waterfront detail and a reusable street kit for [Laundry Day](roofs.png). **P3** covers individual landmarks, wildlife and atmosphere where a level calls for them. These are proposed pieces, not a record of finished models. [Sortable CSV](NewfoundlandAssets.csv) · [Route study](StJohns.md) · [Props and surfaces](../Art/Props.md)
 
-The sizes here predate [the little stuff is the level](../ArtDirection.md#the-little-stuff-is-the-level). Use them as a list of things to make, and take sizes from the [level design guide](../LevelDesign.md#building-from-everyday-objects-ours).
+Written before the wharf was built. Since then the world is bright (not a storm) and painted levels have no gold grab strips (NL07, NL45). The sizes here predate [the little stuff is the level](../ArtDirection.md#the-little-stuff-is-the-level). Use them as a list of things to make, and take sizes from the [level design guide](../LevelDesign.md#building-from-everyday-objects-ours).
 
 Use Maps to scout the setting. North Head opens a specific Street View panorama. The other links search for a nearby landmark or street. Props and gameplay features are original suggestions. Individual objects may be absent from a view. See [Google’s imagery guidelines](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) before using imagery. Keep models and textures original.
 

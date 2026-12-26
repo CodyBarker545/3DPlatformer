@@ -1,12 +1,14 @@
 # Workflow
 
+> Retired 25 December 2026. Its useful parts moved to the [orchestrator playbook](../Studio/orchestrator.md).
+
 One developer, two $20 AI plans, eleven roles and an orchestrator. The developer decides what is fun and what ships.
 
-The [orchestrator](Studio/orchestrator.md) is the main session. It plans, hands out jobs, checks them and reports. This page covers the roles and the plans.
+The [orchestrator](../Studio/orchestrator.md) is the main session. It plans, hands out jobs, checks them and reports. This page covers the roles and the plans.
 
 ## The loop
 
-1. **Pick** one unchecked item from the current [milestone](Roadmap.md).
+1. **Pick** one unchecked item from the current [milestone](../Roadmap.md).
 2. **Design** it if the rules are unclear.
 3. **Build** the smallest playable version.
 4. **Check** with `python Tools/run_checks.py`.
@@ -18,21 +20,21 @@ Skip steps for small things. A typo doesn't need a designer or a reviewer.
 
 ## Roles
 
-Each role has one playbook in [Docs/Studio](Studio), used by both tools. The files in `.claude/agents/` and `.codex/agents/` only point to it and choose a model. Playbooks grow through their **Lessons** section.
+Each role has one playbook in [Docs/Studio](../Studio), used by both tools. The files in `.claude/agents/` and `.codex/agents/` only point to it and choose a model. Playbooks grow through their **Lessons** section.
 
 | Role | Ask it to | Start with |
 | --- | --- | --- |
-| [game-designer](Studio/game-designer.md) | Turn an idea into testable rules; zone concepts | Claude |
-| [gameplay-programmer](Studio/gameplay-programmer.md) | Build and tune mechanics | Claude |
-| [level-designer](Studio/level-designer.md) | Greybox courses and star routes | Claude |
-| [modeler](Studio/modeler.md) | Character models, textures, clothing, jaw | Claude |
-| [art-director](Studio/art-director.md) | Find and test the overall look | Claude |
-| [artist](Studio/artist.md) | Concepts, scenery, shaders, effects | Claude; Codex for concept images |
-| [animator](Studio/animator.md) | Character clips, blends and timing | Claude |
-| [sound-designer](Studio/sound-designer.md) | Sound list, buses, integration | Claude; music later |
-| [debugger](Studio/debugger.md) | Find a root cause | Claude; Codex for a second opinion |
-| [code-reviewer](Studio/code-reviewer.md) | Review a diff | Claude; Codex for a second opinion |
-| [docs-keeper](Studio/docs-keeper.md) | Update docs, tidy lessons | Claude |
+| [game-designer](../Studio/game-designer.md) | Turn an idea into testable rules; zone concepts | Claude |
+| [gameplay-programmer](../Studio/gameplay-programmer.md) | Build and tune mechanics | Claude |
+| [level-designer](../Studio/level-designer.md) | Greybox courses and star routes | Claude |
+| [modeler](../Studio/modeler.md) | Character models, textures, clothing, jaw | Claude |
+| [art-director](../Studio/art-director.md) | Find and test the overall look | Claude |
+| [artist](../Studio/artist.md) | Concepts, scenery, shaders, effects | Claude; Codex for concept images |
+| [animator](../Studio/animator.md) | Character clips, blends and timing | Claude |
+| [sound-designer](../Studio/sound-designer.md) | Sound list, buses, integration | Claude; music later |
+| [debugger](../Studio/debugger.md) | Find a root cause | Claude; Codex for a second opinion |
+| [code-reviewer](../Studio/code-reviewer.md) | Review a diff | Claude; Codex for a second opinion |
+| [docs-keeper](../Studio/docs-keeper.md) | Update docs, tidy lessons | Claude |
 
 To use one, name it: "Use the debugger agent on the playground failures." For small jobs, skip the agent and say "follow `Docs/Studio/debugger.md`", which avoids starting a second context.
 
@@ -40,7 +42,7 @@ To use one, name it: "Use the debugger agent on the playground failures." For sm
 
 Claude Code does most of the work. The developer opens Codex now and then, mainly to paint concept images. One tool edits the project at a time.
 
-To switch, use the [handoff steps](Studio/orchestrator.md#switching-between-claude-and-codex). The Codex versions of every role are kept working, so it can take a larger job if needed.
+To switch, use the [handoff steps](../Studio/orchestrator.md#switching-between-claude-and-codex). The Codex versions of every role are kept working, so it can take a larger job if needed.
 
 ### Claude models
 
@@ -74,4 +76,4 @@ Run two agents at once only when they touch different files.
 
 ## When a limit runs out
 
-Ask for a handoff before the limit is reached if you can. The next session reads [Handoff](Handoff.md) and carries on, in either tool.
+Ask for a handoff before the limit is reached if you can. The next session reads [Handoff](../Handoff.md) and carries on, in either tool.

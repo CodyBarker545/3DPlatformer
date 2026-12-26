@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://Assets/Enemies/Stamper/StamperPaint.tres" id="paint"]
+[ext_resource type="Material" path="res://Assets/Enemies/RobotEdge.tres" id="edge"]
 [ext_resource type="Script" path="res://Scripts/Enemies/Stamper.cs" id="stamper"]
 [ext_resource type="Script" path="res://Scripts/Enemies/StamperView.cs" id="view"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/RobotBurst.tscn" id="burst"]
@@ -32,6 +34,8 @@ disabled = true
 
 [node name="Visual" type="Node3D" parent="."]
 script = ExtResource("view")
+Paint = ExtResource("paint")
+Edge = ExtResource("edge")
 
 [node name="Model" parent="Visual" instance=ExtResource("model")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

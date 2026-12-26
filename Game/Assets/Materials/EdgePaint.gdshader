@@ -9,6 +9,7 @@ uniform float across = 0.09; // Metres of paint in from the rim.
 uniform float drop = 0.05; // Metres of paint down the side.
 uniform float chips : hint_range(0.0, 1.0) = 0.0;
 uniform float lift = 0.0; // Metres to stand off the block it is laid over.
+uniform float shown : hint_range(0.0, 1.0) = 1.0; // 0 draws nothing.
 uniform float shine = 0.0; // Keeps gold readable in the shade.
 varying vec3 at;
 varying vec3 way;
@@ -31,6 +32,7 @@ void vertex() {
 	at = VERTEX * size;
 	half_size = abs(at); // Every point of a plain block is a corner.
 	way = NORMAL;
+	VERTEX *= step(0.5, shown);
 }
 
 void fragment() {

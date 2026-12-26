@@ -17,7 +17,4 @@ Configure Player/GroundShadow:
 
 The projector uses [Godot Decal](https://docs.godotengine.org/en/stable/classes/class_decal.html), supported by the project's Mobile renderer. Compatibility renderer does not draw native decals. The cue is visible when the landing surface is in the camera view; the camera itself was not changed.
 
-Validation: C# build has 0 warnings/errors; all 155 xUnit tests pass. PlayerGroundShadowRuntimeCheck passes headless and rendered: standing, self-exclusion, ordinary jump, shadow remaining at ground level, horizontal following, raised and moving platforms, slope alignment, gaps, disabling/re-enabling. A rendered on/off pixel comparison without directional-light shadows measures a clear ground darkening (about 0.24 luminance). The fixture tilts the existing camera downward for ground inspection; normal gameplay camera settings are unchanged. MovementRuntimeCheck also passes.
-
-
-Created: Game/Scripts/Player/PlayerGroundShadow.cs, Game/Tests/PlayerGroundShadowRuntimeCheck.gd/.tscn, Docs/PlayerGroundShadow.md. Modified: Game/Scenes/Player/PlayerController.tscn. Godot may generate normal script UID/import sidecars.
+`PlayerGroundShadowRuntimeCheck` covers standing, jumping, raised and moving platforms, slopes, gaps and switching it off. Code: `Game/Scripts/Player/PlayerGroundShadow.cs`.

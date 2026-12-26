@@ -32,10 +32,16 @@ public partial class StamperView : Node3D
     /// <summary>How far his body is tipped, in degrees. 90 is flat.</summary>
     public float BodyTilt { get; private set; }
 
+    /// <summary>His painted parts wear this. Its emission is the light he gives his own paint, so he does not vanish in shade.</summary>
+    [Export] public Material Paint { get; set; }
+    /// <summary>The lit rim, with the ink line behind it.</summary>
+    [Export] public Material Edge { get; set; }
+
     public override void _Ready()
     {
         _stamper = GetParent<Stamper>();
-        Ink.Outline(this);
+        Ink.Paint(this, Paint);
+        Ink.Outline(this, Edge);
         _body = GetNode<Node3D>("Model/Body");
         _press = GetNode<Node3D>("Model/Press");
         _leftLeg = _body.GetNode<Node3D>("LeftLeg");

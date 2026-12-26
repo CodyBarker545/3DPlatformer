@@ -19,6 +19,6 @@ For a zone concept, answer the four questions and fill in the mood sheet in `Doc
 
 ## Lessons
 
-Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
 - None yet.

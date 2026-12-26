@@ -2,21 +2,22 @@
 
 Part of the [art plan](../ArtPlan.md). Written 24 December 2026 from links the developer sent with "Stylised 3D Art is where I think we are headed... I am still trying to understand where I want to go with the art". **The lean to stylised 3D is the developer's. Everything else here is a proposal.**
 
+**Status: not picked.** On 25 December the developer chose [the game now](../ArtDirection.md) over every other look. Kept for the links, the favorite games and what they teach; the rules and test below are history.
+
 **In one line:** a 1990s Saturday-morning cartoon you can play, set in a crooked, painted Newfoundland.
 
-## Where the developer is now
+## What the developer said on the way
 
-24 December 2026, after playing the first Cartoon version:
+24 and 25 December 2026, after playing the first Cartoon version:
 
 1. "cartoon is getting close i feel looks like we are losing texture detail though"
 2. "cartoon with the crooked look"
 3. "i think the style is some where between where we are the cartoon, and the comic book but frog outline at 1"
-
 4. "i like the robots of cartoon, like ink comic with frog outline set to 1 but not sold on it maybe try added in the reg sky and water and it helps but something is missing in it"
 
-The base is now Inked comic, with the Cartoon robots, regular sky and water. What may be missing, being tested: color in the shadows, a second cool light on the edges, brush strokes where light turns to shade, and a separate color for each material.
+5. "the game now is still the best"
 
-So the target is a **blend**, being built as "Painted comic" in the art menu. Not approved yet.
+The blend in points 3 and 4 was built as [Painted comic](StyleTest.md#before-that-painted-comic). It took:
 
 | From | Take |
 | --- | --- |

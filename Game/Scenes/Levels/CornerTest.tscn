@@ -1,0 +1,438 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/TestCourse.cs" id="level"]
+[ext_resource type="Script" path="res://Assets/Props/Corner/CornerTest.cs" id="corner"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="Environment" path="res://Scenes/Levels/WharfClear.tres" id="sky"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/OldCorner.scn" id="old"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/FishBox.glb" id="oldbox"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/MooringPost.glb" id="oldpost"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boot.glb" id="boot"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
+[ext_resource type="Material" path="res://Assets/Materials/PaintedWarmPlanks.tres" id="planks"]
+[ext_resource type="Material" path="res://Assets/Materials/PaintedPiling.tres" id="piling"]
+[ext_resource type="Material" path="res://Assets/Characters/Frog/EdgeLight.tres" id="oldedge"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerDeck.glb" id="CornerDeck"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerBox.glb" id="CornerBox"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerWall.glb" id="CornerWall"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerPost.glb" id="CornerPost"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerPane.glb" id="CornerPane"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerRope.glb" id="CornerRope"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerBoxIron.glb" id="CornerBoxIron"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerPostIron.glb" id="CornerPostIron"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Corner/CornerDeckBolts.glb" id="CornerDeckBolts"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerWood.tres" id="mCornerWood"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerWoodNatural.tres" id="mCornerWoodNatural"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRope.tres" id="mCornerRope"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRopeNatural.tres" id="mCornerRopeNatural"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerSea.tres" id="mCornerSea"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerSeaNatural.tres" id="mCornerSeaNatural"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerStone.tres" id="mCornerStone"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerStoneNatural.tres" id="mCornerStoneNatural"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRubber.tres" id="mCornerRubber"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerDark.tres" id="mCornerDark"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerClocker.tres" id="mCornerClocker"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRim.tres" id="mCornerRim"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRimRobot.tres" id="mCornerRimRobot"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerIron.tres" id="mCornerIron"]
+[ext_resource type="Shader" path="res://Assets/Materials/Corner/CornerContact.gdshader" id="contact"]
+
+[sub_resource type="BoxShape3D" id="Ground"]
+size = Vector3(22, 1, 8.4)
+
+[sub_resource type="BoxShape3D" id="WallSolid"]
+size = Vector3(5.1, 4.2, 0.34)
+
+[sub_resource type="BoxShape3D" id="ReturnSolid"]
+size = Vector3(0.34, 4.2, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxSolid"]
+size = Vector3(3.52, 1.36, 2.2)
+
+[sub_resource type="BoxShape3D" id="BootFoot"]
+size = Vector3(2.3, 0.75, 1.2)
+
+[sub_resource type="BoxShape3D" id="BootLeg"]
+size = Vector3(1.1, 1.75, 1.15)
+
+[sub_resource type="CylinderShape3D" id="PostSolid"]
+height = 1.4
+radius = 0.47
+
+[sub_resource type="PlaneMesh" id="Water"]
+material = ExtResource("mCornerSea")
+size = Vector2(600, 600)
+subdivide_width = 220
+subdivide_depth = 220
+
+[sub_resource type="BoxMesh" id="Slab"]
+material = ExtResource("mCornerStone")
+size = Vector3(5.9, 1, 8.3)
+
+[sub_resource type="PlaneMesh" id="Spot"]
+size = Vector2(1, 1)
+
+[sub_resource type="BoxMesh" id="Back"]
+material = ExtResource("mCornerDark")
+size = Vector3(5.1, 4.1, 0.2)
+
+[sub_resource type="BoxMesh" id="Back2"]
+material = ExtResource("mCornerDark")
+size = Vector3(0.2, 4.4, 1.75)
+
+[sub_resource type="ShaderMaterial" id="BoxShadeLook"]
+shader = ExtResource("contact")
+shader_parameter/half_size = Vector2(1.7, 1.05)
+shader_parameter/round_by = 0.1
+shader_parameter/reach = 0.75
+
+[sub_resource type="ShaderMaterial" id="PostShadeLook"]
+shader = ExtResource("contact")
+shader_parameter/half_size = Vector2(0.5, 0.5)
+shader_parameter/round_by = 0.48
+shader_parameter/reach = 0.6
+
+[sub_resource type="ShaderMaterial" id="WallShadeLook"]
+shader = ExtResource("contact")
+shader_parameter/half_size = Vector2(2.6, 0.22)
+shader_parameter/round_by = 0.1
+shader_parameter/reach = 0.9
+
+[sub_resource type="ShaderMaterial" id="ReturnShadeLook"]
+shader = ExtResource("contact")
+shader_parameter/half_size = Vector2(0.2, 0.85)
+shader_parameter/round_by = 0.1
+shader_parameter/reach = 0.8
+
+[sub_resource type="ShaderMaterial" id="BootShadeLook"]
+shader = ExtResource("contact")
+shader_parameter/half_size = Vector2(1.1, 0.5)
+shader_parameter/round_by = 0.4
+shader_parameter/reach = 0.5
+
+[sub_resource type="ShaderMaterial" id="ClockerShadeLook"]
+shader = ExtResource("contact")
+shader_parameter/half_size = Vector2(0.36, 0.3)
+shader_parameter/round_by = 0.28
+shader_parameter/reach = 0.4
+
+[node name="CornerTest" type="Node3D" ]
+script = ExtResource("level")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.46947518, 0.40081832, -0.78672594, 0, 0.8910242, 0.45395583, 0.88294566, -0.213121, 0.41831374, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.9, 0)
+mesh = SubResource("Water")
+
+[node name="Slab" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.5, 3.95)
+mesh = SubResource("Slab")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 3.95)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("Ground")
+
+[node name="Old" type="Node3D" parent="."]
+position = Vector3(-11.1, 0, 0)
+
+[node name="WallBody" type="StaticBody3D" parent="Old"]
+position = Vector3(3.7, 2.1, 0.69)
+
+[node name="Shape" type="CollisionShape3D" parent="Old/WallBody"]
+shape = SubResource("WallSolid")
+
+[node name="ReturnBody" type="StaticBody3D" parent="Old"]
+position = Vector3(1.1, 2.1, 1.47)
+
+[node name="Shape" type="CollisionShape3D" parent="Old/ReturnBody"]
+shape = SubResource("ReturnSolid")
+
+[node name="BoxBody" type="StaticBody3D" parent="Old"]
+position = Vector3(6.1, 0.68, 3.3)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Old/BoxBody"]
+shape = SubResource("BoxSolid")
+
+[node name="PostBody" type="StaticBody3D" parent="Old"]
+position = Vector3(6.95, 0.7, 7.05)
+
+[node name="Shape" type="CollisionShape3D" parent="Old/PostBody"]
+shape = SubResource("PostSolid")
+
+[node name="BootBody" type="StaticBody3D" parent="Old"]
+position = Vector3(2.6, 0, 3)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="Foot" type="CollisionShape3D" parent="Old/BootBody"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("BootFoot")
+
+[node name="Leg" type="CollisionShape3D" parent="Old/BootBody"]
+position = Vector3(-0.55, 0.95, 0)
+shape = SubResource("BootLeg")
+
+[node name="Boot" parent="Old" instance=ExtResource("boot")]
+position = Vector3(2.6, 0, 3)
+rotation_degrees = Vector3(0, 25, 0)
+scale = Vector3(2.4, 1.83, 1.4)
+
+[node name="Clocker" parent="Old" instance=ExtResource("clocker")]
+position = Vector3(4.05, 0.02, 4.7)
+rotation_degrees = Vector3(0, 200, 0)
+process_mode = 4
+disable_mode = 1
+
+[node name="Sign" type="Label3D" parent="Old"]
+position = Vector3(4, 5.3, 0.6)
+text = "OLD"
+font_size = 150
+outline_size = 30
+
+[node name="Corner" parent="Old" instance=ExtResource("old")]
+
+
+[node name="Wall" parent="Old/Corner" index="1"]
+position = Vector3(1.2, 0, 0.75)
+
+[node name="Return" parent="Old/Corner" index="2"]
+position = Vector3(1.2, 0, 0.75)
+
+[node name="WallBoards" parent="Old/Corner" index="3"]
+position = Vector3(1.2, 0, 0.75)
+
+[node name="ReturnBoards" parent="Old/Corner" index="4"]
+position = Vector3(1.2, 0, 0.75)
+
+[node name="WallPanes" parent="Old/Corner" index="5"]
+position = Vector3(1.2, 0, 0.75)
+
+[node name="Box" parent="Old" instance=ExtResource("oldbox")]
+position = Vector3(6.1, 0, 3.3)
+rotation_degrees = Vector3(0, -8, 0)
+scale = Vector3(3.5, 1.35, 2.2)
+
+[node name="Post" parent="Old" instance=ExtResource("oldpost")]
+position = Vector3(6.95, 0, 7.05)
+scale = Vector3(1.5, 1.38, 1.9)
+
+[node name="Lid" type="CSGBox3D" parent="Old"]
+position = Vector3(6.1, 1.25, 3.3)
+rotation_degrees = Vector3(0, -8, 0)
+size = Vector3(3.3, 0.22, 2.05)
+material = ExtResource("planks")
+
+[node name="Beam" type="CSGBox3D" parent="Old"]
+position = Vector3(3.6, 4.12, 0.7)
+size = Vector3(5.5, 0.3, 0.5)
+material = ExtResource("planks")
+
+[node name="Beam2" type="CSGBox3D" parent="Old"]
+position = Vector3(1.05, 4.12, 1.55)
+size = Vector3(0.45, 0.3, 1.9)
+material = ExtResource("planks")
+
+[node name="Pile0" type="CSGBox3D" parent="Old"]
+position = Vector3(0.9, -1.8, 7.45)
+size = Vector3(0.8, 2.2, 0.8)
+material = ExtResource("piling")
+
+[node name="Pile1" type="CSGBox3D" parent="Old"]
+position = Vector3(4.1, -1.8, 7.45)
+size = Vector3(0.8, 2.2, 0.8)
+material = ExtResource("piling")
+
+[node name="Pile2" type="CSGBox3D" parent="Old"]
+position = Vector3(7.2, -1.8, 7.45)
+size = Vector3(0.8, 2.2, 0.8)
+material = ExtResource("piling")
+
+[node name="New" type="Node3D" parent="."]
+position = Vector3(3.05, 0, 0)
+
+[node name="WallBody" type="StaticBody3D" parent="New"]
+position = Vector3(3.7, 2.1, 0.69)
+
+[node name="Shape" type="CollisionShape3D" parent="New/WallBody"]
+shape = SubResource("WallSolid")
+
+[node name="ReturnBody" type="StaticBody3D" parent="New"]
+position = Vector3(1.1, 2.1, 1.47)
+
+[node name="Shape" type="CollisionShape3D" parent="New/ReturnBody"]
+shape = SubResource("ReturnSolid")
+
+[node name="BoxBody" type="StaticBody3D" parent="New"]
+position = Vector3(6.1, 0.68, 3.3)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="New/BoxBody"]
+shape = SubResource("BoxSolid")
+
+[node name="PostBody" type="StaticBody3D" parent="New"]
+position = Vector3(6.95, 0.7, 7.05)
+
+[node name="Shape" type="CollisionShape3D" parent="New/PostBody"]
+shape = SubResource("PostSolid")
+
+[node name="BootBody" type="StaticBody3D" parent="New"]
+position = Vector3(2.6, 0, 3)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="Foot" type="CollisionShape3D" parent="New/BootBody"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("BootFoot")
+
+[node name="Leg" type="CollisionShape3D" parent="New/BootBody"]
+position = Vector3(-0.55, 0.95, 0)
+shape = SubResource("BootLeg")
+
+[node name="Boot" parent="New" instance=ExtResource("boot")]
+position = Vector3(2.6, 0, 3)
+rotation_degrees = Vector3(0, 25, 0)
+scale = Vector3(2.4, 1.83, 1.4)
+
+[node name="Clocker" parent="New" instance=ExtResource("clocker")]
+position = Vector3(4.05, 0.02, 4.7)
+rotation_degrees = Vector3(0, 200, 0)
+process_mode = 4
+disable_mode = 1
+
+[node name="Sign" type="Label3D" parent="New"]
+position = Vector3(4, 5.3, 0.6)
+text = "NEW"
+font_size = 150
+outline_size = 30
+
+[node name="Boot" parent="New/Boot" index="0"]
+surface_material_override/0 = ExtResource("mCornerRubber")
+
+[node name="Visual" parent="New/Clocker" index="1"]
+Paint = ExtResource("mCornerClocker")
+Edge = ExtResource("mCornerRimRobot")
+
+[node name="Deck" parent="New" instance=ExtResource("CornerDeck")]
+
+
+[node name="DeckBolts" parent="New" instance=ExtResource("CornerDeckBolts")]
+
+
+[node name="Wall" parent="New" instance=ExtResource("CornerWall")]
+position = Vector3(1.2, 0, 0.75)
+
+[node name="Pane" parent="New" instance=ExtResource("CornerPane")]
+position = Vector3(1.2, 0, 0.75)
+
+[node name="Box" parent="New" instance=ExtResource("CornerBox")]
+position = Vector3(6.1, 0, 3.3)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="BoxIron" parent="New" instance=ExtResource("CornerBoxIron")]
+position = Vector3(6.1, 0, 3.3)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="Post" parent="New" instance=ExtResource("CornerPost")]
+position = Vector3(6.95, 0, 7.05)
+
+[node name="PostIron" parent="New" instance=ExtResource("CornerPostIron")]
+position = Vector3(6.95, 0, 7.05)
+
+[node name="Rope" parent="New" instance=ExtResource("CornerRope")]
+position = Vector3(6.95, 0, 7.05)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="BoxShade" type="MeshInstance3D" parent="New"]
+position = Vector3(6.1, 0.014, 3.3)
+rotation_degrees = Vector3(0, -8, 0)
+scale = Vector3(4.9, 1, 3.6)
+mesh = SubResource("Spot")
+surface_material_override/0 = SubResource("BoxShadeLook")
+
+[node name="PostShade" type="MeshInstance3D" parent="New"]
+position = Vector3(6.95, 0.014, 7.05)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(2.2, 1, 2.2)
+mesh = SubResource("Spot")
+surface_material_override/0 = SubResource("PostShadeLook")
+
+[node name="WallShade" type="MeshInstance3D" parent="New"]
+position = Vector3(3.7, 0.014, 0.75)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(7.0, 1, 2.24)
+mesh = SubResource("Spot")
+surface_material_override/0 = SubResource("WallShadeLook")
+
+[node name="ReturnShade" type="MeshInstance3D" parent="New"]
+position = Vector3(1.1, 0.014, 1.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(2.0, 1, 3.3)
+mesh = SubResource("Spot")
+surface_material_override/0 = SubResource("ReturnShadeLook")
+
+[node name="BootShade" type="MeshInstance3D" parent="New"]
+position = Vector3(2.6, 0.014, 3)
+rotation_degrees = Vector3(0, 25, 0)
+scale = Vector3(3.2, 1, 2.0)
+mesh = SubResource("Spot")
+surface_material_override/0 = SubResource("BootShadeLook")
+
+[node name="ClockerShade" type="MeshInstance3D" parent="New"]
+position = Vector3(4.05, 0.014, 4.7)
+rotation_degrees = Vector3(0, 200, 0)
+scale = Vector3(1.52, 1, 1.4)
+mesh = SubResource("Spot")
+surface_material_override/0 = SubResource("ClockerShadeLook")
+
+[node name="WallBack" type="MeshInstance3D" parent="New"]
+position = Vector3(3.62, 2.03, 0.59)
+mesh = SubResource("Back")
+
+[node name="ReturnBack" type="MeshInstance3D" parent="New"]
+position = Vector3(0.99, 2.1, 1.37)
+mesh = SubResource("Back2")
+
+[node name="Mirror" type="ReflectionProbe" parent="New"]
+position = Vector3(4, 2.2, 4.1)
+size = Vector3(9.6, 7, 10)
+origin_offset = Vector3(0, 0, 1.2)
+box_projection = true
+blend_distance = 0.6
+max_distance = 60.0
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 0.05, 5.6)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Colors" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 76.0
+offset_right = 700.0
+offset_bottom = 110.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "New side colours: Calmer   (C to switch)"
+
+[node name="Looks" type="Node" parent="."]
+script = ExtResource("corner")
+Calmer = Array[Material]([ExtResource("mCornerWood"), ExtResource("mCornerRope"), ExtResource("mCornerSea"), ExtResource("mCornerStone")])
+Natural = Array[Material]([ExtResource("mCornerWoodNatural"), ExtResource("mCornerRopeNatural"), ExtResource("mCornerSeaNatural"), ExtResource("mCornerStoneNatural")])
+OldEdge = ExtResource("oldedge")
+Rim = ExtResource("mCornerRim")
+
+[editable path="Old/Corner"]
+[editable path="New/Boot"]
+[editable path="New/Clocker"]

@@ -52,7 +52,7 @@ The *Guilty Gear* studio published how it draws its lines [2]. Ours works the sa
 
 **Who gets one:** Sly Cooper outlines the characters and mostly not the scenery; its producer said characters were meant to be drawn differently from backgrounds [3]. Valve did the opposite in *Team Fortress 2*: a bright edge instead of a dark line [4]. The frog has both.
 
-**Our guess:** 3.4 pixels for him and 1.8 for robots, on a screen 720 lines high.
+**Now:** 1 pixel for both, on a screen 720 lines high, picked by the developer on 24 December. Our first guess of 3.4 and 1.8 was too heavy at the 10 m camera.
 
 ## 3. Crooked shapes
 
@@ -83,13 +83,13 @@ The sources disagree, so ours follows both sides: **bend what he looks at, keep 
 - **Shade goes cool, not black**, with stronger color where light turns to shade [4].
 - **Places for the eye to rest.** Detail in a small part, plain areas around it. Detail that is smaller than he can see is only noise [1].
 
-## What to do next, best value first
+## What to do next
 
-1. Ink on scenery stays: he picked today's look on 23 December.
-2. Bend the models for good in Blender at "very crooked", his pick. They are bent as the level loads now, so the editor still shows them straight.
-3. Darker darks. Our darkest tones measured 0.26, against 0.04 to 0.12 in eleven other games ([numbers](LookModern.md#the-numbers)). That was before the wharf was darkened, so measure again first.
-4. Line width stored in the frog's model, as in section 2.
-5. Hit effects like a platformer's. Not researched yet.
+The order of work is in the [art plan](../ArtPlan.md#next-in-this-order). Ideas from this page:
+
+1. Bend the models for good in Blender at "very crooked", his pick. They are bent as the level loads now, so the editor still shows them straight.
+2. Line width stored in the frog's model, as in section 2.
+3. Hit effects like a platformer's: four are built as a test ([Effects](../Effects.md)).
 
 ## What we could not find
 

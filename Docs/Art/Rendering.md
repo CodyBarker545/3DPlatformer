@@ -1,6 +1,8 @@
 # Making the world look good
 
-Part of the [art direction](../ArtDirection.md). What we use from the long list of rendering techniques, chosen for our Mobile renderer. **Proposed** until the developer approves the look.
+> **Out of date since 25 December 2026 where it disagrees with the [art direction](../ArtDirection.md#the-look):** soft light, carved surfaces, different shines and rim light replace stepped light, brush strokes, an all-matte finish and outlines. This page describes how the levels look today.
+
+Part of the [art direction](../ArtDirection.md). What we use from the long list of rendering techniques, chosen for our Mobile renderer. This page covers how the wharf is drawn today; lists of what to add are proposed.
 
 ## In the wharf level now
 
@@ -10,7 +12,7 @@ Part of the [art direction](../ArtDirection.md). What we use from the long list 
 | Regular blue sky (`RegularSky.gdshader`, in `WharfClear.tres`) | Picked 23 December. The painted storm sky (`StormSky.gdshader`) stays for the art menu |
 | Depth fog | Lilac, so the far shore fades back instead of going grey. A small contrast and color boost sits on top |
 | Cliff shader (`Cliff.gdshader`) | Painted lilac strokes on steep faces, grass wherever the ground is flat, dark and wet near the water |
-| ACES tone mapping and light glow | The low sun and lamp feel bright without washing out |
+| Filmic tone mapping (setting 2) and light glow | The low sun and lamp feel bright without washing out |
 | Regular water (`RegularWater.gdshader`) | Picked 23 December |
 | Window panes (`WindowGlow.gdshader`) and lantern glass (`LanternGlow.gdshader`) | Painted lamplight, with short-reach lamps so it falls on the walls too |
 | Edge light on the frog (`EdgeLight.gdshader`) | A thin pale edge over skin, sweater and hat, strongest on top, in every level. Set by `EdgeLight` on the player; `strength` and `width` are on the material |
@@ -18,7 +20,7 @@ Part of the [art direction](../ArtDirection.md). What we use from the long list 
 
 ## Painted look
 
-Built on the whole wharf, waiting for the developer's playtest. What it does for the look, and what is left: [Art direction](../ArtDirection.md#how-close-are-we-to-the-wharf-painting).
+Built on the whole wharf, These shaders make the wharf as it looks today. The frog's skin has its own (`FrogSkin.gdshader`); his clothes and the robots use Godot's standard material. The outline is `Ink.gdshader`, on characters only: `InkScenery.tres` has `pixels` at 0 and `InkLid.tres` has `shown` at 0, so scenery gets no line. Raise those two to bring it back.
 
 | Piece | Job |
 | --- | --- |
@@ -40,30 +42,31 @@ Built on the whole wharf, waiting for the developer's playtest. What it does for
 - **The black line on a lid** is the lid's Material Overlay, `InkLid.tres`, so it follows when you resize the lid. Use it on any plain block. Its thickness is `across` and `drop` (0.03 and 0.02 m).
 - Rebuild scripts: `paint_masks.py`, `paint_hand_mask.py`, `bake_shade.py` and `build_shed_skin.py` in `SourceAssets/Props/Wharf/scripts/`.
 
-## Add next, in this order
+## Add next
 
-1. **Painted textures with dark shade baked in** under lips and at the base. This does the work of ambient occlusion and matters most.
+The order of work is in the [art plan](../ArtPlan.md#next-in-this-order). Notes for when we get there:
+
+1. **Sharp painted textures** on one shared sheet, with shade baked in under lips and at the base. Baked shade is on every wharf prop but the boat already; sharpness is what is missing.
 2. **Baked light (LightmapGI)** for soft bounced light in still places. The hoist, buoys and robots stay on live light with light probes.
 3. **One or two reflection probes** near the wet deck and water.
-4. **Wet planks and puddles:** a mask that lowers roughness and darkens the color.
-5. **Decals** for grime, boot scuffs and puddles. At most 8 on one mesh.
-6. **Wind** on nets and rope ends with a simple vertex shader.
-7. **Ink outline** on the frog and enemies: built, see [Light](Light.md).
-8. **MSAA**, and simpler distant models once real props are in.
-9. **Color grading** last, one table per zone.
+4. **Decals** for grime, boot scuffs and fish scales. At most 8 on one mesh.
+5. **Simpler distant models.** Edge smoothing (4x MSAA) is on since 25 December.
+6. **Color grading** last, one table per zone.
+
+Already built: puddles, nets and flags in the wind, the ink outline.
 
 Feel matters as much: coyote time, jump buffering, squash and stretch, camera smoothing, hit pause. Some are built; see [Effects](../Effects.md).
 
 ## Leave out
 
-- **Not in our renderer:** SSAO, screen-space reflections, volumetric fog and real-time global illumination (SDFGI). They need Forward+. Compare the two in the [style test](StyleTest.md) before deciding to switch.
+- **Not in our renderer:** SSAO, screen-space reflections, volumetric fog and real-time global illumination (SDFGI). They need Forward+, and the look does not need them.
 - **Too costly or wrong for the look:** ray tracing, path tracing, Nanite-style geometry, FFT oceans, strand hair, film grain, motion blur, chromatic aberration, lens dirt.
 
 ## Water
 
 **The old storm water** (`HarbourWater.gdshader`, not in the wharf now): four added-up waves, painted in flat greens that follow the swell, torn white patches on the crests, foam where it meets things, and low shine. Spray bursts against the sea rocks and the boat. Far waves are color only, because real bumps line up into a grid at a distance. It is only a picture; falling in returns him to the checkpoint.
 
-**Clear and sunny, a test (F2 in `StyleTest.tscn`):** the same four waves, see-through in the shallows over a real sandy floor (`Seabed.tscn`), a painted web of light, a bright far band, and foam rings where things break the surface. Files: `SunnyWater.gdshader`, `Seabed.gdshader`, `WaterWeb.png`. It costs the same as the regular water: 2.2 ms a frame at 1080p, against 2.1 to 2.2. Flicker is the same too: 2.84 along the deck and 8.52 across, against 2.85 and 8.45. It is not in the real wharf.
+**Clear and sunny, a test that was never picked or turned down (F2 in `StyleTest.tscn`):** the same four waves, see-through in the shallows over a real sandy floor (`Seabed.tscn`), a painted web of light, a bright far band, and foam rings where things break the surface. Files: `SunnyWater.gdshader`, `Seabed.gdshader`, `WaterWeb.png`. It costs the same as the regular water: 2.2 ms a frame at 1080p, against 2.1 to 2.2. Flicker is the same too: 2.84 along the deck and 8.52 across, against 2.85 and 8.45. It is not in the real wharf.
 
 **Physics, later, in this order:**
 
@@ -77,3 +80,19 @@ Feel matters as much: coyote time, jump buffering, squash and stretch, camera sm
 - [Godot: overview of renderers](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html)
 - [Endless ocean with buoyancy, Godot forum](https://forum.godotengine.org/t/endless-ocean-with-buoyancy-all-renderes-supported/144369)
 - [Ocean3D](https://codeberg.org/alvlp/Ocean3D), an example of waves shared by shader and code
+
+## Free shaders worth borrowing
+
+Checked 25 December 2026 from their own pages; none is installed or tested here. We use the Mobile renderer, so ones that read the screen or depth picture need care.
+
+| Shader | Licence | Use here | Watch out |
+| --- | --- | --- | --- |
+| [Grass wind, blades with gusts](https://godotshaders.com/shader/grass-wind-shader-swaying-blades-with-moving-gusts/) | MIT | Grass on cliffs and around the houses | Page says it looks the same on Mobile. Best first try |
+| [Fluffy tree leaves](https://godotshaders.com/shader/stylized-fluffy-tree-leaves/) | CC0 | Bushes and trees | Needs a leaf picture from us |
+| [Hex tiling](https://godotshaders.com/shader/stochastic-hex-tiling-mikkelsens-adaptation/) | MIT | Hides repeats on cliffs and big ground | Several texture reads a pixel; measure the time |
+| [Parallax ice](https://godotshaders.com/shader/parallax-ice-for-fake-depth-to-plane-meshes/) | CC0 | Icebergs and frozen ponds | Written for Godot 3; best on flat faces |
+| [Toon water, no textures](https://godotshaders.com/shader/toon-style-3d-water-shader-no-textures-needed/) | CC0 | Foam ideas for the harbour | Reads screen and depth. The developer chose regular water |
+
+Not needed: general toon shaders ([Ultimate](https://godotshaders.com/shader/ultimate-toon-shader/), [Flexible](https://github.com/atzuk4451/FlexibleToonShaderGD-4.0)). Ours already do stepped light and color in the shade, and they would replace our paint.
+
+Take only CC0 or MIT, keep the MIT notice in the file, never use a page's pictures, and add a row to [Asset credits](../AssetCredits.md).

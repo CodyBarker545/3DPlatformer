@@ -19,10 +19,8 @@ Nine glowing flies mark optional exploration locations. They use a small session
 
 ## Movement budgets
 
-These are the current controller values, not new tuning. No player, camera script, rig or animation was changed for this level.
-
-- Run speed 10 m/s; acceleration 55, braking 65 and air acceleration 55 m/s².
-- Ordinary jump: initial vertical speed 10 m/s, gravity 24 m/s². Ideal rise 2.08 m; same-height flight 0.833 s and full-speed travel 7.08 m.
+These are the current controller values, not new tuning. - Run speed 10 m/s; acceleration 55, braking 65 and air acceleration 55 m/s².
+- Ordinary jump (a full jump on every press): initial vertical speed 10 m/s, gravity 24 m/s². Ideal rise 2.08 m; same-height flight 0.833 s and full-speed travel 7.08 m.
 - Wall jump: 12.5 m/s upward and 9 m/s horizontally away from the contacted wall. Steering back to the same wall is weak since 22 December, so the advanced plinth now needs a jump and ledge grab; its sign still says to steer back.
 - Tongue: 8.5 m. The Sluice Crossing route still needs 12 m; see the known failure in the [roadmap](Roadmap.md).
 - Long jump: 17 m/s horizontally and 5.8 m/s upward. Ideal rise is 0.93 m and level travel is 10.1 m. The raised advanced landing allows about 9.3 m of travel before descending through its top.
@@ -39,12 +37,3 @@ The level reuses `Playground.cs` checkpoints and `ShuttlePlatform.cs` motion. Th
 
 Manual playtesting is still needed for first-time navigation, camera comfort beneath overhead routes, landing difficulty, ferry boarding/pacing, moving-gate timing, sign readability and the feel of sliding while steering. Automated reachability proves sampled routes with controlled inputs; it does not measure how forgiving they feel to a player.
 
-## Files changed for this iteration
-
-- `Game/Scenes/Levels/test_level.tscn`: active interconnected layout, checkpoints, gates and pickups.
-- `Game/Scripts/Levels/Playground.cs`: optional pickup counter added to the existing manager.
-- `Game/Scripts/Levels/ExplorationMarker.cs` and `Game/Scenes/Collectibles/ExplorationMarker.tscn`: reusable temporary marker.
-- `Game/Tests/PlaygroundTraversalCheck.gd` and `.tscn`: real-player route validation and rendered captures.
-- `Tools/build_movement_playground.py`: reproducible scene builder.
-- `Docs/MovementPlaygroundLayout.json` and this document: layout/tuning reference.
-- `SourceAssets/Levels/test_level_before_playground.tscn`: preserved previous course.

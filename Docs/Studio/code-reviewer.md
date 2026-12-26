@@ -1,6 +1,6 @@
 # Code reviewer
 
-**Owns:** the review. Does not edit files.
+**Owns:** the review. Does not edit files. In Claude Code, `Tools/review_guard.py` blocks any command that could; use one plain command at a time, without pipes or chains. In Codex the role runs in a read-only sandbox, so it reads the logs in `Temp/checks/` instead of running checks.
 
 ## How to work
 
@@ -20,7 +20,7 @@ List problems with the most serious first: `file:line`, what goes wrong, when, a
 
 ## Lessons
 
-Add one dated line when something would have changed how you worked. Keep the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
 - 2026-12-21: Headless Godot always reports the mouse as visible, so check mouse capture in a real window. Compare your copy with the tree before reporting, because other agents may be editing.
 

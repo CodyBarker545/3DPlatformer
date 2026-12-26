@@ -1,6 +1,8 @@
 # What is missing in our game
 
-Part of the [art direction](../ArtDirection.md). Researched 23 December 2026 from fresh pictures of the wharf, taken with the game's own camera. **Nothing here is decided or built.**
+Part of the [art direction](../ArtDirection.md). Researched 23 December 2026 from fresh pictures of the wharf, taken with the game's own camera. **Nothing here is decided.**
+
+**Since then (25 December):** dust, splats and hit stars were built in `StyleTest.tscn` only ([Effects](../Effects.md)). The robots' paint and light for the frog in shade were tried in test looks, not in the game. The orca girl now stands near the squeezebox. The rest is still missing. What comes next is in the [art plan](../ArtPlan.md).
 
 ## The verdict
 
@@ -90,7 +92,7 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ![Jagged ink now, and with smoothing on](../Images/missing-jagged.jpg)
 
-Edge smoothing (MSAA) is off, so every ink line has stair steps. The picture on the right is our game with 4x smoothing on, and nothing else changed. It cost 0.5 ms a frame at 1080p on this PC (2.0 to 2.5 ms; 60 frames a second allows 16.7). [Rendering](Rendering.md) listed it and it was never done. It may also calm the shimmer that bothers your eyes, but we have not measured that. It does not smooth cut-out pictures such as the nets [9].
+(Fixed 25 December: smoothing is on.) Edge smoothing (MSAA) was off, so every ink line has stair steps. The picture on the right is our game with 4x smoothing on, and nothing else changed. It cost 0.5 ms a frame at 1080p on this PC (2.0 to 2.5 ms; 60 frames a second allows 16.7). [Rendering](Rendering.md) listed it and it was never done. It may also calm the shimmer that bothers your eyes, but we have not measured that. It does not smooth cut-out pictures such as the nets [9].
 
 **It is not a fix for eye strain.** Measured with `Tools/measure_flicker.gd`, smoothing lowered flicker by only 1% along the deck (2.82 to 2.79) and 4% across it (8.50 to 8.14). It makes lines cleaner. The clean cel shaded look lowers flicker far more.
 

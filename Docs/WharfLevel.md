@@ -1,6 +1,6 @@
 # Wharf level
 
-The first real level, now with its real props. **Built and checked. The developer has played the greybox once, not this version.** Scene: `Game/Scenes/Levels/WharfLevel.tscn`, made by `Tools/build_wharf_level.py`, which overwrites it. The idea comes from the [proposed wharf route](LevelResearch.md#proposed-wharf-route).
+The first real level, now with its real props. **Built and checked. The developer has played it, also with the props** ([feel issues](FeelIssues.md), from a 23 December recording). Scene: `Game/Scenes/Levels/WharfLevel.tscn`, made by `Tools/build_wharf_level.py`, which overwrites it. The idea comes from the [proposed wharf route](LevelResearch.md#proposed-wharf-route).
 
 ![The wharf with its props](Images/wharf-props.png)
 
@@ -21,7 +21,7 @@ Everything is about 10 times life size. The frog is 1.5 m tall with his hat on, 
 | 5 | Between two wet tubs, 5 to 17 m | Wall kicks; the tongue slips off. A shelf half way is a rest | The boxes below |
 | 6 | Two hanging buoys, then one that swings | Timed jumps; the tongue slips off | Boat or north deck |
 | 7 | Hoist, 19 to 27 m | It waits for him, then rises to the loft door | North deck |
-| 8 | Loft inside the red shed, under the wooden cod | The squeezebox he wakes | |
+| 8 | Loft inside the red shed, under the wooden cod | The squeezebox he wakes, with [Orca Girl](OrcaGirl.md) waving beside it | |
 
 ## Harder ways
 
@@ -42,7 +42,7 @@ Everything is about 10 times life size. The frog is 1.5 m tall with his hat on, 
 - **Puddles** are look only, dark on purpose, and kept off the landing spots.
 - **Everything wears the painted look.** Colors live in `Tools/paint_wharf_props.py`; see [Rendering](Art/Rendering.md#painted-look). `BigShedSkin.glb` lays level lapped clapboard over the shed, up to 0.3 m out and look only. Side by side: `Docs/Images/wharf-look-7.png`.
 - **The stepped shed** (`BigShed.glb`) replaced the one-box shed, which is now only a small far shed. It has real rooms. Its loft floor is at 27 m like before, so the hoist, porch, flume and star did not move. The loft doorway is 4.7 m wide and opens onto both the porch and the hoist.
-- **Landing edges have the same thin ink line as everything else** (`InkEdge.tres`, `InkLid.tres`). Gold, then pale straw, edges marked the main route until 23 December; the developer could not tell what they were for. The pots keep their pink tag, and the bright yellow squares are checkpoints.
+- **Landing edges have no drawn line** since 25 December, when ink came off all scenery (`InkEdge.tres` and `InkLid.tres` are switched off). Gold, then pale straw, edges marked the main route until 23 December; the developer could not tell what they were for. The pots keep their pink tag, and the bright yellow squares are checkpoints.
 - **Barrels** are built in Blender from separate staves, hoops and lid boards by `SourceAssets/Props/Wharf/scripts/build_barrel.py`, and wear the deck's board sheet. [Picture](Images/wharf-barrel.jpg).
 - **Windows glow** with panes made by `SourceAssets/Props/Wharf/scripts/build_windows.py`. They are look only. Before and after: `Docs/Images/wharf-look-2.png`.
 - **Editing in Godot:** the builder stops if the scene was saved by anything else since its last run, and `Tools/compare_scenes.gd` lists what changed. Carry real edits into the builder, then run it with `--replace`, which keeps the old scene in `Temp/`.
@@ -57,6 +57,6 @@ Everything is about 10 times life size. The frog is 1.5 m tall with his hat on, 
 
 ## Next
 
-1. The developer plays it with the props in.
+1. Work through the [feel issues](FeelIssues.md) with the developer.
 2. Still plain: wet planks, baked light. See [Rendering](Art/Rendering.md).
 3. Later: more stars on the same ground, such as high tide, something hidden in a lobster pot, and a timed run.

@@ -13,7 +13,7 @@ These rules apply to every AI tool working here. Keep this file under 100 lines:
 | Rules, mechanics, collectibles | `Docs/GameDesign.md` |
 | Enemies | `Docs/Enemies.md` (boss: `Docs/BossLobster.md`), then "Combat" in `Docs/GameDesign.md` |
 | Code | `Docs/Technology.md`, then the mechanic's own doc such as `Docs/Movement.md` |
-| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelResearch.md` (how players move), `Docs/Playground.md`, `Docs/BigPlayground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md`, `Docs/ChallengeCourses.md`, `Docs/RetroChallenges.md`, `Docs/WharfLevel.md` |
+| Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelCheatSheet.md` (reach in metres), then only that level's own page, listed in `README.md`. For a new level, also `Docs/LevelResearch.md` (how players move) |
 | Planning, handing out work, switching tools | `Docs/Studio/orchestrator.md`, `Docs/Handoff.md` |
 | Models, textures, light, zones | `Docs/ArtDirection.md`, then the one page in `Docs/Art/` it points to |
 | Choosing or testing the art style | `Docs/ArtPlan.md`, `Docs/Studio/art-director.md` |
@@ -33,6 +33,7 @@ Each role has a playbook in `Docs/Studio/`. When working in a role, read its pla
 - All checks: `python Tools/run_checks.py`
 - Unit tests plus matching engine checks: `python Tools/run_checks.py Ledge WallJump`
 - Build only: `dotnet build Game/PlayerScene.csproj`
+- Picture from the gameplay camera: `Tools/take_picture.gd`, explained in `Docs/Studio/orchestrator.md`
 
 Logs go to `Temp/checks/`. Known failures are listed in `Docs/Roadmap.md`; do not add to them, and do not loosen a check to make it pass.
 
@@ -40,7 +41,7 @@ Logs go to `Temp/checks/`. Known failures are listed in `Docs/Roadmap.md`; do no
 
 - Settle nothing marked **Open** in `Docs/GameDesign.md` on your own. Ask the developer, then record the answer in `Docs/Decisions.md`.
 - Put tuning values in `[Export]` properties. Changing a movement value can break levels built around it, so rerun the traversal checks.
-- `Tools/build_*.py` scripts overwrite the scenes they build. `build_movement_playground.py` rebuilds `test_level.tscn` from an older copy and drops later edits. Read a builder and check `git diff` before running it.
+- `Tools/build_*.py` scripts overwrite the scenes they build. Level builders stop if the scene was saved since the last build; carry those edits into the script before using `--replace`. `build_movement_playground.py` always drops later edits to `test_level.tscn`. Read a builder and check `git diff` before running it.
 - The Godot editor may be open. Tell the developer which scenes you changed on disk so they reload them instead of saving over them.
 - Commit `.uid` and `.import` files with the files they belong to. Never edit `Game/.godot/`.
 - Do not edit `Game/addons/`; it is third-party code.

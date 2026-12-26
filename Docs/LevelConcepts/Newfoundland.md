@@ -33,6 +33,8 @@ See [Scouting St. John's](StJohns.md) for the real locations and a proposed 3D r
 
 ## Shared image prompt
 
+> Kept as a record. Its ink, brush strokes, storm and gold lips are not the look any more. For a new picture, follow Concepts in the [artist playbook](../Studio/artist.md).
+
 Create a single wide landscape 16:9 hand-painted flat 2D environmental development painting for an original playful Newfoundland platformer. Use the supplied image ONLY as character reference. Translate that same spotted green frog, golden eyes, cream jaw, floppy yellow rain bucket hat, ribbed red turtleneck, bare green webbed feet into lively 2D ink and gouache. One small but clearly legible frog, about 14 percent of image height. The environment is the star. Full bleed. Bold black-blue brush-ink silhouettes and broken expressive contour lines, big matte gouache shapes, dry brush streaks over colored paper, soft distant shapes, restrained exquisite detail. Exaggerated chunky handmade forms, like a GameCube adventure envisioned as a painterly storybook. Joyful wind and motion, stormy lighting but inviting and funny. Clearly visible broad playable top surfaces and purposeful gaps. Reserve hot pink for tongue anchors, thin gold paint on a catchable lip. No text, letters, labels, UI, arrows, borders, collage, photorealism or 3D render.
 
 ## The Cod Hoist

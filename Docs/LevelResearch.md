@@ -398,8 +398,6 @@ Read from the fan-decoded source on 24 December 2026: distances and angle in [ca
 | Four to six stars on the same ground | **Add:** each needs a new way through, or a shortcut past the old one. Repeating the whole climb is the main complaint |
 | Landmark visible most of the time | **Loosen:** hiding it at a bend is good if every rest place shows it |
 
-Several older numbers in the design guide were still built on the 12 m tongue. They have been corrected there.
-
 ## The tutorial course
 
 [TutorialLevel](TutorialLevel.md) is a teaching line, so it need not fold or loop. It already does pattern 3 (tower in view) and pattern 6 (one idea at a time). Nothing in it was changed. Suggestions, cheapest first:
@@ -447,7 +445,7 @@ Heights are above the wharf deck. The water is 4 m below it. The floor is 84 × 
 4. **Skips.** Can a jump and pull from the boat catch the underside of a buoy? By the numbers it can touch one, so they may need to be higher or wet. Also check the 18 m of water beside the plank and the 22 m gap in the boards.
 5. **Flume end.** It stops at 15 m so nobody can climb in from the boot, which allows about 14 m. Check that the drop feels fine.
 6. **Camera** between the tubs, which are 4 m apart, and under the buoys.
-7. **Boat motion.** Ledge grabs don't hold on moving platforms, so either the boat rocks without moving its collision, or nothing on it needs a grab.
+7. **Boat motion.** Settled: ledge grabs now hold on moving platforms.
 
 # Limits of this research
 

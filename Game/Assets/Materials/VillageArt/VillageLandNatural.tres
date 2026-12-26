@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/VillageArt/Turf.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundTurf_Normal.png" id="t0"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundDirt_Normal.png" id="t1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Ground_Surface.png" id="t2"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Village_Mask.png" id="t3"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundSand.png" id="t4"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundSlab.png" id="t5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/turf_normal = ExtResource("t0")
+shader_parameter/dirt_normal = ExtResource("t1")
+shader_parameter/surface = ExtResource("t2")
+shader_parameter/mask = ExtResource("t3")
+shader_parameter/sand = ExtResource("t4")
+shader_parameter/slab = ExtResource("t5")
+shader_parameter/turf_low = Color(0.17, 0.25, 0.12, 1)
+shader_parameter/turf_high = Color(0.36, 0.43, 0.22, 1)
+shader_parameter/turf_dry = Color(0.5, 0.48, 0.28, 1)
+shader_parameter/lip_light = Color(0.64, 0.66, 0.42, 1)
+shader_parameter/dirt_a = Color(0.36, 0.29, 0.24, 1)
+shader_parameter/dirt_b = Color(0.5, 0.43, 0.36, 1)
+shader_parameter/pressed_stone = Color(0.47, 0.41, 0.38, 1)
+shader_parameter/sand_a = Color(0.56, 0.49, 0.38, 1)
+shader_parameter/sand_b = Color(0.66, 0.59, 0.47, 1)
+shader_parameter/slab_a = Color(0.42, 0.27, 0.23, 1)
+shader_parameter/slab_b = Color(0.55, 0.38, 0.32, 1)
+shader_parameter/hay = Color(0.60, 0.50, 0.26, 1)
+shader_parameter/turf_depth = 0.45
+shader_parameter/dirt_depth = 0.36
+shader_parameter/melt_from = 2.4
+shader_parameter/melt_to = 8.5
+shader_parameter/melt = 0.95

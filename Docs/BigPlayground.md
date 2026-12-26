@@ -1,6 +1,6 @@
 # The big playground
 
-One big greybox place to run around in with every move he has, where we work things out. Asked for by the developer on 23 and 24 December 2026. **Built, and checked by a driven frog; nobody has played it yet.**
+One big greybox place to run around in with every move he has, where we work things out. Asked for by the developer on 23 and 24 December 2026. **Built and checked by a driven frog. The developer has played it, likes it and how it all connects, and asked for two changes that are made** (one tongue shot in the air, longer close swings).
 
 - **Play:** open `Game/Scenes/Levels/BigPlayground.tscn` and press F6. F4 opens the playground menu.
 - **Change:** edit `Tools/build_big_playground.py`, then run it. It stops if Godot saved the scene since the last build.
@@ -114,7 +114,7 @@ The level and the menu are built separately and meet here only:
 
 ## Menu
 
-**Built, not yet played by the developer.** [Picture](Images/playground-menu.jpg). `PlaygroundMenu.cs`, debug builds only.
+**Built, waiting for the developer to judge it.** [Picture](Images/playground-menu.jpg). `PlaygroundMenu.cs`, debug builds only.
 
 - **F4** opens and closes it. **G** spawns the last kind again, menu open or not. Click the game to play with it still open; Esc frees the mouse.
 - **Spawn:** Clocker, Lookout, Stamper or loose claw; 1, 3 or 5; at the crosshair (a gold + while the mouse is free) or in the arena. With no good floor there, it goes in front of him. The claw works without the boss but can only be flipped, never destroyed, so "Clear all spawned" removes it.

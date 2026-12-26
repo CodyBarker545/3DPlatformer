@@ -52,6 +52,48 @@ func go() -> void:
 		check(is_equal_approx(bent.Amount, 0.0 if i == 0 else bent.Amounts[i - 1]), "shape %d is picked directly" % i)
 	menu.find_child("CrookedAmount", true, false).value = 0.75
 	check(is_equal_approx(bent.Amount, 0.75), "the crooked slider bends to any amount")
+	# Painted comic: its own slider and switches, and very crooked shapes that go back afterwards.
+	menu.find_child("CrookedAmount", true, false).value = 0.3
+	menu.find_child("Look1", true, false).pressed.emit()
+	await process_frame
+	var ink: Slider = menu.find_child("ComicInk", true, false)
+	var switches := ["ColoredShadows", "SkyLightOnEdges", "BrushedShadowEdge"].map(func(n): return menu.find_child(n, true, false))
+	check(is_equal_approx(bent.Amount, 1.0) and ink.is_visible_in_tree() and switches.all(func(b): return b.is_visible_in_tree() and b.button_pressed), "Painted comic is very crooked and shows its slider and three switches, all on")
+	var paint: ShaderMaterial = null
+	for n in level.get_node("Wharf").find_children("*", "MeshInstance3D", true, false):
+		if n.material_override is ShaderMaterial and "/PaintedComic/" in n.material_override.shader.resource_path: paint = n.material_override
+	ink.value = 0.25
+	for b in switches: b.button_pressed = false
+	check(paint != null and is_equal_approx(paint.get_shader_parameter("comic"), 0.25) and ["colored", "skylit", "brushed"].all(func(n): return paint.get_shader_parameter(n) == 0.0), "the slider and the switches reach the scenery at once")
+	for i in [1, 2, 3, 0, 3]:
+		menu.find_child("Surface%d" % i, true, false).pressed.emit()
+		check(style.Surface == i and paint.get_shader_parameter("surface") == i, "surface %d reaches the scenery at once" % i)
+	menu.find_child("Look2", true, false).pressed.emit()
+	await process_frame
+	check(not ink.is_visible_in_tree() and not switches[0].is_visible_in_tree() and not menu.find_child("Surface1", true, false).is_visible_in_tree() and is_equal_approx(bent.Amount, 0.3), "other looks hide them and the shapes go back")
+	# Cartoon, detailed: the game's own pictures stay on the scenery, and the color slider goes back.
+	menu.find_child("Look3", true, false).pressed.emit()
+	await process_frame
+	var kept := 0
+	var swapped := 0
+	for n in level.get_node("Wharf").find_children("*", "MeshInstance3D", true, false):
+		for i in n.mesh.get_surface_count() if n.mesh else 0:
+			var worn = n.get_active_material(i)
+			for name in ["parts", "picture", "boards", "mask", "strokes"]:
+				if worn is ShaderMaterial and worn.get_shader_parameter(name) is Texture2D:
+					if "/Styles/" in worn.get_shader_parameter(name).resource_path: swapped += 1
+					else: kept += 1
+	check(style.Styles[2].KeepPaint and kept > 0 and swapped == 0, "Cartoon, detailed keeps the game's pictures on %d things" % kept)
+	var world = level.get_node("WorldEnvironment")
+	var full: float = world.environment.adjustment_saturation
+	menu.find_child("ColorStrength", true, false).value = 0.5
+	await process_frame
+	await process_frame
+	check(is_equal_approx(world.environment.adjustment_saturation, full * 0.5), "the color slider halves the color")
+	menu.find_child("ColorStrength", true, false).value = 1.0
+	await process_frame
+	await process_frame
+	check(is_equal_approx(world.environment.adjustment_saturation, full), "and gives it back")
 	var effects = level.get_node("FrogEffects")
 	var switch: CheckButton = menu.find_child("Effects", true, false)
 	check(effects.Enabled and switch.button_pressed, "effects start on in the style test")
@@ -74,7 +116,7 @@ func go() -> void:
 	check(is_equal_approx(now[1], 4.0) and is_equal_approx(now[3], 0.4) and now[5] != before[5] and now[6] != before[6], "robot outline, skin color and old colors all take effect together")
 	menu.ResetAll()
 	await process_frame
-	check(state() == before and style.Current == 0 and is_equal_approx(bent.Amount, bent.StartAmount) and style.Water == 0 and sea.get_active_material(0).shader.resource_path.ends_with("RegularWater.gdshader"), "reset puts everything back")
+	check(state() == before and style.Current == 0 and is_equal_approx(bent.Amount, bent.StartAmount) and switches.all(func(b): return b.button_pressed) and style.Surface == 0 and style.Water == 0 and sea.get_active_material(0).shader.resource_path.ends_with("RegularWater.gdshader"), "reset puts everything back")
 	check(effects.Enabled and switch.button_pressed, "reset turns effects back on")
 	level.free()
 	print("ART_MENU ", "PASS" if failed == 0 else "FAIL")

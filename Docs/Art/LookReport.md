@@ -1,6 +1,6 @@
 # How other games get their look: the report
 
-23 December 2026. Step 1 of the [art plan](../ArtPlan.md). Research, not decisions: the developer picks.
+23 December 2026. Step 1 of the [art plan](../ArtPlan.md). **Research, kept for its lessons.** The developer has since locked [a direction](../ArtDirection.md), so the three styles and the like-or-no list below are closed.
 
 | Part | Covers |
 | --- | --- |
@@ -61,7 +61,7 @@ The goal is a dark, inked look. Measured the same way from screenshots, 0 is bla
 
 ## Three styles to test
 
-Clearer versions of the three in the [plan](../ArtPlan.md#likely-three-styles). All three get real darks, or they will look alike again. (Dropped 24 December 2026 with the dark look.)
+Clearer versions of the three in the plan. All three get real darks, or they will look alike again. (Dropped 24 December 2026 with the dark look.)
 
 | Style | In one line | Borrows from | Line | Surface |
 | --- | --- | --- | --- | --- |

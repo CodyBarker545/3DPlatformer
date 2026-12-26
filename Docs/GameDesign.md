@@ -25,7 +25,7 @@ Use these to settle arguments and cut ideas.
 | Tongue on enemies | It pulls him to them. He lands on a small one, destroys it and bounces off, so enemies can be chained. Bigger ones are stunned first, so he can zip in or finish them. |
 | First level | The [wharf](WharfLevel.md) |
 | Water | For now, falling in returns him to the checkpoint. Swimming comes later. |
-| Walls that refuse the tongue | Some walls cannot be attached to. |
+| Walls that refuse the tongue | Only shiny, pale company metal. Slime and ice hold ([LevelPieces](LevelPieces.md#the-wall-that-refuses-company-metal)). |
 | Tongue length | 8.5 m, about 5.7 times his body length. |
 | Swing hooks | His tongue sticks overhead and he swings on it, like a grapple beam. |
 | Progress | Stars, as in Super Mario 64. Several per level; more stars open more places. |
@@ -39,7 +39,7 @@ Use these to settle arguments and cut ideas.
 
 ## What the frog can do now
 
-Run, jump (every press is a full jump, decided 24 December 2026), crouch, slide, long jump, turnaround skid into a side somersault, air dash, wall slide and wall kick, ledge grab and climb, and tongue pull. [Movement](Movement.md) covers part of this and is out of date in places; the values in `PlayerController.cs` and the player scene are the truth.
+Run, jump (every press is a full jump, decided 24 December 2026), crouch, slide, long jump, turnaround skid into a side somersault, air dash, wall slide and wall kick, ledge grab and climb, and tongue pull. [Movement](Movement.md) covers most of this but not the air dash (Tab) or ledge grab; the values in `PlayerController.cs` and the player scene are the truth.
 
 ## Mechanics to build
 
@@ -50,7 +50,7 @@ What the tongue does depends on what it hits.
 | Target | Result | Status |
 | --- | --- | --- |
 | Ordinary wall or object | Pulls the frog to it | Built |
-| Slick wall | The tongue slips off. Put the solid shape in the group `tongue_slick` | Built. **Decided look:** pale, shiny metal panels the company bolted on ([LevelPieces](LevelPieces.md)). Still needs the model and its own sound |
+| Slick wall | The tongue slips off. Put the solid shape in the group `tongue_slick` | Built, and the metal panels are modeled ([LevelPieces](LevelPieces.md#built-pieces)). Not yet in the levels, and still needs its own sound |
 | Swing hook | Attaches as a rope | Built, not approved |
 | Small enemy | Pulls him to it; it is destroyed and he bounces off, high only if he jumps | Built |
 | Large enemy | Stun, opening it to a zip or finisher | To build |

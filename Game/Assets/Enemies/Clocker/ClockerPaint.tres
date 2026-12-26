@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Enemies/Clocker/Clocker_Clocker_Color.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Enemies/Clocker/Clocker_Clocker_Normal.png" id="2"]
+
+[resource]
+resource_name = "Clocker"
+albedo_texture = ExtResource("1")
+roughness = 0.62
+emission_enabled = true
+emission = Color(0.84, 0.92, 1, 1)
+emission_energy_multiplier = 0.55
+emission_operator = 1
+emission_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")

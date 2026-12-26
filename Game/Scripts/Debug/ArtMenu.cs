@@ -10,7 +10,7 @@ public partial class ArtMenu : CanvasLayer
 {
     [Export] public Key MenuKey { get; set; } = Key.F2;
 
-    private readonly List<Button> _looks = [], _skies = [], _waters = [], _shapes = [];
+    private readonly List<Button> _looks = [], _surfaces = [], _skies = [], _waters = [], _shapes = [];
     private readonly List<Action> _refresh = [];
     private static readonly string[] WaterTitles = ["The look's own water", "Painted", "Regular", "Regular and calm", "Clear and sunny"];
     private StyleSwitcher _style;
@@ -93,6 +93,26 @@ public partial class ArtMenu : CanvasLayer
         list.AddChild(effects);
         AddHeading(list, "Look");
         AddChoices(list, _looks, "Look", ["The game now", .. Array.ConvertAll(_style.Styles, style => style.Title)], _style.Show);
+        AddSlider(list, "Color strength", 0.4, 1.4, 0.05, () => _style.Colors, value => { _style.Colors = (float)value; _restyle = true; });
+        HSlider ink = AddSlider(list, "Comic ink", 0, 1, 0.05, () => _style.ComicInkNow, value => _style.DrawInk((float)value));
+        _refresh.Add(() => ink.GetParent<Control>().Visible = _style.HasComicInk);
+        foreach (var (name, title) in StyleSwitcher.ComicParts)
+        {
+            var part = new CheckButton { Name = title.ToPascalCase(), Text = title, FocusMode = Control.FocusModeEnum.None };
+            part.Toggled += on => _style.SwitchPart(name, on);
+            _refresh.Add(() => { part.Visible = _style.HasComicInk; part.SetPressedNoSignal(_style.PartIsOn(name)); });
+            list.AddChild(part);
+        }
+        var surface = new HBoxContainer { Name = "Surface" };
+        list.AddChild(surface);
+        surface.AddChild(new Label { Text = "Surface" });
+        AddChoices(surface, _surfaces, "Surface", StyleSwitcher.Surfaces, _style.ShowSurface);
+        _refresh.Add(() =>
+        {
+            surface.Visible = _style.HasComicInk;
+            for (int i = 0; i < _surfaces.Count; i++)
+                _surfaces[i].SetPressedNoSignal(i == _style.Surface);
+        });
         AddHeading(list, "Sky");
         AddChoices(list, _skies, "Sky", ["The look's own sky", .. Array.ConvertAll(_style.Skies, sky => sky.Title)], _style.ShowSky);
         AddHeading(list, "Water");
@@ -140,7 +160,7 @@ public partial class ArtMenu : CanvasLayer
         }
     }
 
-    private void AddSlider(Container list, string text, double least, double most, double step, Func<double> now, Action<double> set)
+    private HSlider AddSlider(Container list, string text, double least, double most, double step, Func<double> now, Action<double> set)
     {
         var line = new HBoxContainer();
         list.AddChild(line);
@@ -164,6 +184,7 @@ public partial class ArtMenu : CanvasLayer
                 set(value);
         };
         _refresh.Add(() => { slider.SetValueNoSignal(now()); number.Text = now().ToString("0.0#"); });
+        return slider;
     }
 
     private void Refresh()
@@ -184,7 +205,12 @@ public partial class ArtMenu : CanvasLayer
     {
         _style.FrogLine = _style.RobotLine = _style.SkinColor = null;
         _style.OldFrogColors = false;
+        _style.Colors = 1f;
         _style.CurrentSky = 0;
+        _style.DrawInk(null);
+        foreach (var (name, _) in StyleSwitcher.ComicParts)
+            _style.SwitchPart(name, true);
+        _style.ShowSurface(0);
         _style.Show(0);
         _style.ShowWater(0);
         _crooked.Bend(_crooked.StartAmount);
@@ -194,10 +220,12 @@ public partial class ArtMenu : CanvasLayer
     }
 
     /// <summary>Every choice in words, as Copy settings gives them.</summary>
-    public string Describe() => $"Look: {_looks[_style.Current].Text}\nSky: {_skies[_style.CurrentSky].Text}\n"
+    public string Describe() => $"Look: {_looks[_style.Current].Text}\nColor strength: {_style.Colors:0.0#}\n{(_style.HasComicInk ? $"Comic ink: {_style.ComicInkNow:0.0#}\n{Parts()}Surface: {StyleSwitcher.Surfaces[_style.Surface]}\n" : "")}Sky: {_skies[_style.CurrentSky].Text}\n"
         + $"Water: {WaterTitles[_style.Water]}\nCrooked: {_crooked.Amount:0.0#}\nFrog outline: {_style.FrogLineNow:0.0#}\nRobot outline: {_style.RobotLineNow:0.0#}\n"
         + $"Frog skin color: {_style.SkinColorNow:0.0#}\nOld bright colors: {(_style.OldFrogColors ? "yes" : "no")}\n"
         + $"Effects: {(_effects.Enabled ? "on" : "off")}";
+
+    private string Parts() => string.Concat(Array.ConvertAll(StyleSwitcher.ComicParts, part => $"{part.Title}: {(_style.PartIsOn(part.Name) ? "on" : "off")}\n"));
 
     private void Copy()
     {

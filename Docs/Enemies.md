@@ -14,7 +14,7 @@ The lineup for the company's minions. Rules shared by all combat are in [GameDes
 - Minions are **robots and animals**, and **animals boss the robots**. The animal list below is liked and can grow later.
 - Fights are **a mix**: groups of weak enemies with trickier ones among them. They return in later levels in harder versions and combinations.
 - **Stomping hurts weak enemies** and bounces the frog up: 0.7 m by itself, about 3 m if he presses or holds jump. A tap up to 0.2 s before landing or 0.12 s after still counts (`BounceTapBefore`, `BounceTapAfter` on the player; `StompBounce`, `StompBounceHeld` on each robot). `BounceRuntimeCheck` tests it. The tongue is for reach, tricky enemies and chaining in the air.
-- The big celebration is saved for collecting a star.
+- The big celebration is saved for waking a squeezebox.
 
 **Open:** whether the animal staff know, and what the minions are doing in the levels.
 

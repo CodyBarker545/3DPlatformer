@@ -17,7 +17,7 @@ The first boss. A walking iron factory that has grown over a living lobster. **H
 - **His tail as the way up (proposal):** the good footing across each plate's top narrows from 2.5 m at the factory to 0.9 m above the fan, and the lower half is too steep to walk (58 to 62 degrees; the frog's limit is 45). Holding the tail out, by raising its last four joints 10, 15, 10 and 10 degrees, brings every plate to 33 degrees or less, and the frog can grab the fan at 3.3 m. A frog-sized test capsule then went from the fan to the back deck in three jumps and under 3 seconds; walking alone stops at the plate rims, and at rest it slid off. No reshaping needed. The factory's roofs are too steep to stand on (48 to 56 degrees). The best spot is the back deck behind the tall hall, 8.1 m up, about 1.8 by 1 m.
 - **Rebuild:** four scripts in `SourceAssets/Enemies/Lobster/scripts/`, run in the order each one's first lines say. About 15 minutes.
 
-Still to do: smoke, collision, and joining him to the fight.
+Still to do: smoke, collision, and joining him to the fight. Joining him has not been started; asked about it, the developer said "Not yet".
 
 **First reaction to aim for:** "What is that, and why would they make it?" He is about 16 m tall, in the middle of the arena, claws raised before each slam. Fear comes from size, weight and a blank machine face, never gore. The joke is that something this terrible is only worried about paperwork. Decided 23 December 2026 ([Decisions](Decisions.md)). Every number here is a **starting guess** until the developer plays it.
 
@@ -93,7 +93,7 @@ The harbour in St. John's works with mobile harbour cranes: a heavy body on spre
 
 **Rules:** only his roofs, the lowered crane arm and the jammed claw can be stood on. The drawing is spiky, so the greybox decides how wide the roofs must be before the 3D model. He never moves in a way that throws the frog without a warning. Falling off his back lands on the dock, not in the water. His wet shell refuses the tongue; dry iron and the hook hold it.
 
-**Order of work:** the harder version of the current fight first, then round 2's ramp, then round 3's crane. Each can be played before the next. The model waits for the size and shape of his back.
+**Order of work:** the harder version of the current fight first, then round 2's ramp, then round 3's crane. Each can be played before the next.
 
 ## Arena
 

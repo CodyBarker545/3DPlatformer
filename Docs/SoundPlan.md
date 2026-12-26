@@ -50,7 +50,7 @@ To work out when building it:
 
 ## Direction
 
-A Newfoundland kitchen party that the frog is the life of: button accordion out front, fiddle answering, feet and homemade percussion underneath. Loud, handmade, a bit rough, always cheerful. Movement is wet, rubbery and small. The tongue is the signature sound. Stormy looks, bright sound: no drones, stings or dread.
+A Newfoundland kitchen party that the frog is the life of: button accordion out front, fiddle answering, feet and homemade percussion underneath. Loud, handmade, a bit rough, always cheerful. Movement is wet, rubbery and small. The tongue is the signature sound. Bright sound: no drones, stings or dread.
 
 Where this differs from SoundDirection:
 
@@ -167,19 +167,19 @@ A reset (R or a fall) clears the tongue silently.
 | Checkpoint | Yes | Bright accordion two-note; play only when it changes | 1 | 2 |
 | Respawn and return pad | Yes | Quick squeeze-box "wheeze-pop" | 2 | 2 |
 | Fly pickup | Yes | Spoon tick, rising in a chain | 3 | 2 |
-| Star | No | Short full-band flourish, music dips | 1 | 2 |
-| Hurt, low health, heal | No | Squawk-ribbit; comic, never painful | 4, 1, 2 | 2 |
-| Enemy hit, stun, defeat, attack warning | No | Ugly-stick clonk; dizzy jew's harp; pop; a distinct call per enemy | 3 each | 2 |
-| Tongue bounce off slick wall | No | Squeaky "boing-skid", unmistakable | 3 | 1 when built |
+| Squeezebox fanfare | No | Short full-band flourish, music dips | 1 | 2 |
+| Hurt, low health, heal | Hurt yes; low health and heal no | Squawk-ribbit; comic, never painful | 4, 1, 2 | 2 |
+| Enemy hit, stun, defeat, attack warning | Yes for the three robots; no stun yet | Ugly-stick clonk; dizzy jew's harp; pop; a distinct call per enemy | 3 each | 2 |
+| Tongue slips off a slick wall | Yes (`tongue_slip`); company metal has no sound of its own | Squeaky "boing-skid", unmistakable | 3 | 1 |
 | Swing ring catch, swing and release | Yes, [above](#swinging) | Wet slap, rubber twang, whoosh, boing | 3 to 4 | 1 |
-| Wharf ambience, gulls, water | No scenery yet | Cheerful harbour | 1 bed, 6 gulls | 3 |
+| Wharf ambience, gulls, water | Water and wind yes; gulls no | Cheerful harbour | 1 bed, 6 gulls | 3 |
 
 ## Building it in Godot 4.7
 
 ### Files and buses
 
-- `Game/Assets/Audio/SFX`, `Music`, `Ambience`.
-- Buses: `Master` with `Music`, `SFX`, `Ambience`, `UI`. Separate music and effects volume is already a requirement.
+- `Game/Assets/Audio/Sfx` today; add `Music` and `Ambience` when needed.
+- Buses: `Sfx` and `Ambience` exist under `Master`; `Music` and `UI` are still to add. Separate music and effects volume is already a requirement.
 - Short effects as WAV; music and long loops as Ogg Vorbis ([import guide](https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_audio_samples.html)). Trim silence from the start of every effect.
 - One [`AudioStreamRandomizer`](https://docs.godotengine.org/en/4.7/classes/class_audiostreamrandomizer.html) resource per sound. It avoids immediate repeats and varies pitch and volume. Its `random_pitch` is a multiplier, so keep it near 1.05.
 - Frog one-shots: one non-positional player with [`AudioStreamPolyphonic`](https://docs.godotengine.org/en/4.7/classes/class_audiostreampolyphonic.html) so sounds overlap. A plain player has [`max_polyphony`](https://docs.godotengine.org/en/4.7/classes/class_audiostreamplayer.html) 1 by default, so each sound cuts the last.
@@ -195,7 +195,7 @@ A reset (R or a fall) clears the tongue silently.
 | [Method tracks](https://docs.godotengine.org/en/4.7/tutorials/animation/animation_track_types.html) | Possibly the jig's taps | Frame exact, but most clips live inside an imported GLB, and blended clips can both fire ([forum report](https://forum.godotengine.org/t/multiple-call-methods-in-animation-player-while-using-blendspace/47232), excerpt). |
 | Audio tracks | Not recommended | Hard to vary by surface or speed, and blend with the animation. |
 
-Proposed shape: a `FrogAudio` node in the player scene. `PlayerController` and `TongueGrapple` raise C# events (none exist yet, so this is a gameplay programmer task), and effects can use the same ones. Volumes and thresholds are `[Export]` values. Loops (pull, slide) stop on state change and on reset. Surfaces: a group or metadata on level colliders, wood if unmarked.
+Built as `FrogSounds` and the other listeners in [What is built](#what-is-built). Surfaces are not tagged yet: a group or metadata on level colliders, wood if unmarked.
 
 ### Music
 
@@ -240,16 +240,9 @@ Recording with a phone (general advice):
 
 Every file gets a row in [AssetCredits](AssetCredits.md) with source and licence. Nothing from `SourceAssets/Music`.
 
-## First step: one weekend
+## Next steps
 
-Effects only, no music. The effects were started early, synthesized instead of recorded; see [What is built](#what-is-built). Recording your own is still the way to replace them.
-
-1. **Record** (a few hours): tongue shot, stick, pull, miss, swallow; wood footstep; jump; land; wall kick. Use the variation counts above, fewer if short of time.
-2. **Trim and export** in Audacity; log them in AssetCredits.
-3. **Build:** the bus layout, `FrogAudio`, and events for those sounds only. Footsteps are the fiddly one; drop them first if the weekend runs out.
-4. **Listen** in the Tongue Gauntlet. Is each tongue result clear with eyes closed? Is anything annoying after ten minutes? Does anything feel late?
-
-Then: dash, ledge and the other movement sounds; one 16 to 32 bar loop; stems; surfaces and world sounds.
+The first effects are built, synthesized rather than recorded; see [What is built](#what-is-built). Recording your own is still the way to replace them. Then: surfaces and world sounds, one 16 to 32 bar loop, stems.
 
 ## Open questions
 

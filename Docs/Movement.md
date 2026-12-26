@@ -12,9 +12,9 @@
 - Press Space again during airborne wall contact to jump up and away from the wall. Space also buffers briefly before contact. The wall jump ends long jumps and active tongue pulls, then briefly locks steering. See [Wall kick](#wall-kick) for steering afterwards.
 - If Shift and Space are pressed together at valid slide-entry speed, slide entry happens first and the player long-jumps. If Shift is released together with Space during a slide, release exits the slide first and Space performs a normal jump.
 
-Shift is crouch and slide. The air dash (Tab) and ledge grab are also built, but this page does not describe them yet.
+Shift is crouch and slide. The air dash (Tab) and ledge grab are also built, but this page does not describe them.
 
-## New exported settings
+## Exported settings
 
 All settings are exposed on PlayerController.
 
@@ -139,19 +139,12 @@ CrouchEnter takes one sixth of a second. CrouchIdle holds its final pose and Cro
 - `Game/Scripts/Player/PlayerController.cs`: exported tuning, input and gameplay integration, grounded-only visual rotation.
 - `Game/Scripts/Player/PlayerMovement.cs`: testable gameplay states, momentum, steering, jumping and recovery.
 - `Game/project.godot`: physical Left Shift crouch action; no input conflict found.
-- `Tests/Player/CrouchSlideLongJumpTests.cs`: 18 new xUnit cases.
+- `Tests/Player/CrouchSlideLongJumpTests.cs`: crouch, slide and long jump rules.
 - `Game/Tests/MovementRuntimeCheck.gd` and `.tscn`: opt-in runtime checks with the real player, input map, floor collision and physics. They do not alter the project's main scene.
 - `Tests/Player/WallKickAndSlopeTests.cs`: wall return, slope launch and leftover upward speed.
 - `Game/Tests/WallJumpRuntimeCheck.gd`, `SlopeSlideRuntimeCheck.gd`, `CameraHideRuntimeCheck.gd`, `CameraRuntimeCheck.gd`: the same with real input.
-- `Docs/Movement.md`: this handoff.
 
-## Verification
-
-- `dotnet build Game/PlayerScene.csproj --no-restore --disable-build-servers`: passed, zero warnings/errors.
-- `dotnet test Tests/Platformer.Tests.csproj --no-restore --disable-build-servers`: **85 passed, 0 failed, 0 skipped**. The sandboxed test runner stalled; running outside the sandbox completed successfully.
-- Godot MCP ran `res://Tests/MovementRuntimeCheck.tscn` in Godot **4.7.2 Mono**. The Godot log reported **MOVEMENT RUNTIME CHECK PASSED**, with no errors. This checks the physical Left Shift mapping, stationary crouch, running, slide entry/deceleration, long-jump launch velocities, airborne facing, landing recovery and sliding off a ledge. The test exits automatically.
-
-Manual playtesting is still needed for the subjective feel of slide friction, steering and jump range.
+The C# tests are in `Tests/Player/`, run by `python Tools/run_checks.py`. The feel of slide friction, steering and jump range still needs a playtest.
 
 ## Midair directional control
 

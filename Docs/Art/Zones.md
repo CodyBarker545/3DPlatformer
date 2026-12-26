@@ -31,15 +31,15 @@ Two zones shouldn't share both a weather and a main color. Shadow, main and ligh
 
 ## Newfoundland ideas
 
-Proposed. In the "little stuff" direction, buildings are backdrops and objects are platforms.
+Proposed. What refuses the tongue in every zone is shiny [company metal](../LevelPieces.md#the-wall-that-refuses-company-metal). In the "little stuff" direction, buildings are backdrops and objects are platforms.
 
 | Place | Twist | Little stuff to play on | For the tongue |
 | --- | --- | --- | --- |
-| Wharf | The gear on deck is the landscape | Fish boxes, lobster pots, boat, oars, rope, boots | Buoys, pulleys, net hooks; wet fish tubs refuse it |
-| Kitchen party | Everyone is dancing, and the table shakes in time | Mugs, spoons, bread, kettle, accordion | Hanging pots and cup hooks; glazed plates refuse it |
+| Wharf | The gear on deck is the landscape | Fish boxes, lobster pots, boat, oars, rope, boots | Buoys, pulleys, net hooks; wet fish tubs refuse it for now |
+| Kitchen party | Everyone is dancing, and the table shakes in time | Mugs, spoons, bread, kettle, accordion | Hanging pots and cup hooks |
 | Clothesline street | Laundry day in a gale | Clothes pegs, baskets, window boxes, paint tins | Pulleys, lines, socks |
-| Iceberg bay | Things are frozen inside the ice | Tackle boxes, sleds, frozen gear | Ice refuses it; frozen rope and wood accept it |
-| Lighthouse store room | The great lamp sweeps the room | Oil cans, books, lenses, stairs | Brass hooks and chains; glass refuses it |
+| Iceberg bay | Things are frozen inside the ice | Tackle boxes, sleds, frozen gear | Frozen rope and hooks in the ice. Ice holds the tongue for now |
+| Lighthouse store room | The great lamp sweeps the room | Oil cans, books, lenses, stairs | Brass hooks and chains |
 | Moving house | The whole house is being towed across the bay, supper still on | Furniture, crates, tow ropes | Swinging lamps, drawer handles |
 | Mummers' Christmas | Friendly visitors in disguise hide a star | Parcels, boots, tins, tree ornaments | Disguises to pull off |
 

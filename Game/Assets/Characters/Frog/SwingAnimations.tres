@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://ba4ukd3twmnl1"]
 
 [sub_resource type="Animation" id="Animation_prngn"]
 resource_name = "Kick_Ahead"
