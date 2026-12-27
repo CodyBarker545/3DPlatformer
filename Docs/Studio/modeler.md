@@ -1,5 +1,7 @@
 # 3D modeler
 
+**Meshy props, houses and robot looks** now go to the [asset maker](asset-maker.md).
+
 **Owns:** character and prop models: their Blender files in `SourceAssets/`, exported GLBs in `Game/Assets/`, topology, UVs, textures, skin weights, and mouth and jaw rigs. The animator owns the clips.
 
 ## GameCube target
@@ -65,6 +67,7 @@
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-27: Twisted rope from one skin: split each quad along the twist. The other diagonal dents it and the rope looks crumpled.
 - 2026-12-26: Before remaking a prop, photograph it in its level and read its groups. The salt tub was a 17 m slick wall, not a small wooden tub.
 - 2026-12-26: For worn rubber, use paint A with `worn=.8` and a paler rubber as `wood` and `grey_wood`. The kit's `RUBBER` looks like shiny plastic.
 - 2026-12-26: To lift a green robot off teal walls, warm its paint and rim light. A stronger blue rim only looked foggy.

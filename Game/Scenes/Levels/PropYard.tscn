@@ -3,21 +3,22 @@
 [ext_resource type="Script" path="res://Scripts/Levels/TestCourse.cs" id="level"]
 [ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
 [ext_resource type="Environment" path="res://Scenes/Levels/WharfStorm.tres" id="sky"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Dory.glb" id="Dory"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Woodpile.glb" id="Woodpile"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Chimney.glb" id="Chimney"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Mattress.glb" id="Mattress"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/Dory.glb" id="Dory"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/Woodpile.glb" id="Woodpile"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/Chimney.glb" id="Chimney"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/Mattress.glb" id="Mattress"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/Crate.glb" id="Crate"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedPallet.glb" id="Pallet"]
 [ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedPallet.tres" id="CarvedPalletLook"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CableSpool.glb" id="CableSpool"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedSpool.glb" id="CableSpool"]
+[ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedSpool.tres" id="CarvedSpoolLook"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Platforms/LobsterPot.glb" id="LobsterPot"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/RailTrack.glb" id="RailTrack"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTrack.glb" id="RailTrack"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTrampoline.glb" id="NetTrampoline"]
 [ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedTrampoline.tres" id="CarvedTrampolineLook"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTire.glb" id="Tire"]
 [ext_resource type="Material" path="res://Assets/Materials/Carved/CarvedTire.tres" id="CarvedTireLook"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/CrackedCrate.glb" id="CrackedCrate"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedCracked.glb" id="CrackedCrate"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/CargoPlatform.tscn" id="CargoPlatform"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/BarrelRaft.tscn" id="BarrelRaft"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/RailCart.tscn" id="RailCart"]
@@ -75,6 +76,9 @@ surface_material_override/0 = ExtResource("CarvedPalletLook")
 
 [node name="CableSpool" parent="Props" instance=ExtResource("CableSpool")]
 position = Vector3(-5, 0, -31)
+
+[node name="CableSpool" parent="Props/CableSpool" index="0"]
+surface_material_override/0 = ExtResource("CarvedSpoolLook")
 
 [node name="LobsterPot" parent="Props" instance=ExtResource("LobsterPot")]
 position = Vector3(0, 0, -31)

@@ -2,6 +2,17 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## 27 December 2026: Asset makers, and Meshy sea rocks
+
+- **One agent takes an asset the whole way,** from Meshy picture to 3D to a cleaned, retextured model in the game, in Claude and Codex: [asset maker](Studio/asset-maker.md). The developer wants the result to look like professional, human-made models.
+- **Sea rocks come from Meshy:** all three on [the sheet](Images/searock-concepts.jpg), 9 credits and 105 for the 3D. More rocks are then made from these in Blender.
+- **Sea arch:** the Tickle Cove sea arch was drawn ([three designs](Images/seaarch-concepts.jpg)), then parked: "nm work on assets we have". No 3D made, no design picked.
+- **The brick chimney is in:** "Yes, use it" ([old and new](Images/chimney-review.jpg), [in the game](Images/chimney-in-game.jpg)).
+- **The direction is right:** "i like where we are going so i approve all changes so far", 27 December, about the pieces in the game that day. How they play is still on the [playtest list](Playtests.md).
+- **The new pulley hook is in:** "Yes, use it", 27 December ([old and new](Images/pulley-review.jpg)). All three hooks are now remade.
+- **Eleven more pieces are in:** "Yes, all eleven", 27 December: raft, rail cart, rail track, plank swing, cracked crate, dory, woodpile, killick, jigger, round root cellar and leaning sea stack ([prop yard](Images/yard-eleven.jpg), [village and hooks](Images/village-eleven.jpg)). The cellar door went from red to blue, so that his sweater stands out.
+- **Mattress and cable spool are in:** "Yes, both" ([mattress](Images/mattress-review.jpg), [spool](Images/spool-review.jpg), [in the game](Images/mattress-spool-in-game.jpg)). The mattress is the first piece made the new way.
+
 ## 26 December 2026: Salt tubs and tire are in
 
 The developer saw both old beside new and said "Yes, both": the salt tubs in the wharf ([old and new](Images/salt-tub-review.jpg)) and the tire ([old and new](Images/tire-review.jpg)). [In the game](Images/tire-tub-in-game.jpg).

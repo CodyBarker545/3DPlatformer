@@ -1,0 +1,26 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Props/Made/Killick_Color.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Made/Killick_Normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Made/Killick_Surface.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Made/Killick_Glow.png" id="4"]
+
+[resource]
+resource_name = "Killick"
+cull_mode = 2
+albedo_texture = ExtResource("1")
+metallic_specular = 0.4
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 0.35
+emission_texture = ExtResource("4")
+ao_enabled = true
+ao_light_affect = 0.4
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("2")
+texture_filter = 5

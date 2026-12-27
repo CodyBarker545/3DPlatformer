@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/Carved/CarvedProp.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageHouses/HouseWood_Normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageHouses/HouseWood_Surface.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/normal_map = ExtResource("2")
+shader_parameter/surface = ExtResource("3")
+shader_parameter/fixed_wear = true
+shader_parameter/weathered = 0.2
+shader_parameter/wood = Color(0.451, 0.212, 0.137, 1)
+shader_parameter/grey_wood = Color(0.722, 0.482, 0.263, 1)
+shader_parameter/silver = Color(0.753, 0.541, 0.322, 1)
+shader_parameter/under = Color(0.459, 0.204, 0.118, 1)
+shader_parameter/paint_a = Color(0.157, 0.459, 0.451, 1)
+shader_parameter/paint_b = Color(0.737, 0.659, 0.502, 1)
+shader_parameter/rope_low = Color(0.318, 0.169, 0.094, 1)
+shader_parameter/rope_high = Color(0.788, 0.573, 0.318, 1)
+shader_parameter/iron = Color(0.149, 0.204, 0.282, 1)
+shader_parameter/iron_edge = Color(0.443, 0.549, 0.631, 1)
+shader_parameter/rough_iron = 0.31
+shader_parameter/rusty = 0.15
+shader_parameter/rust = Color(0.518, 0.243, 0.125, 1)
+shader_parameter/half_long = 1.7
+shader_parameter/nails_at = Vector3(-1.1,1.1,99)
+shader_parameter/depth = 0.53
+shader_parameter/worn = 0.58
+shader_parameter/salt = 0.29
+shader_parameter/damp = 0.45
+shader_parameter/damp_height = 0.32

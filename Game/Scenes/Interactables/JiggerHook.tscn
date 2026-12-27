@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Levels/SwingHook.cs" id="hook"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/Jigger.glb" id="model"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/Jigger.glb" id="model"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Pieces/HookRope.glb" id="rope"]
 
 [sub_resource type="SphereShape3D" id="Target"]

@@ -31,7 +31,8 @@ Each role has one playbook here, used by both tools. The files in `.claude/agent
 | [gameplay-programmer](gameplay-programmer.md) | Build and tune mechanics |
 | [level-designer](level-designer.md) | Greybox courses and star routes. For research only, run it on Sonnet |
 | [art-director](art-director.md) | Look questions and style tests. The look is locked, so rarely needed |
-| [modeler](modeler.md) | Characters and props: shape, textures, clothing, rigs |
+| [asset-maker](asset-maker.md) | One prop, house or robot look from a Meshy model to the game: cleanup, light mesh, layout, textures |
+| [modeler](modeler.md) | Characters: shape, clothing, rigs; and script-built props |
 | [artist](artist.md) | Concepts, scenery, materials, light, effects |
 | [animator](animator.md) | Clips, blends and timing |
 | [sound-designer](sound-designer.md) | Sound list, buses, integration |

@@ -60,12 +60,16 @@ shape = SubResource("Boards")
 ''')
 
 
+MADE = ("Killick", "Jigger", "Pulley", "CellarRound")  # Rebuilt up to the frog: their models are in Assets/Props/Made.
+model = lambda name: f"res://Assets/Props/Made/{name}.glb" if name in MADE else f"{MODELS}/{name}.glb"
+
+
 def hook(name, top):
     """The same as SwingHook.tscn: its script, layer 2 and 0.5 m target. Only the look differs."""
     write(HOOKS / f"{name}Hook.tscn", f'''[gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Levels/SwingHook.cs" id="hook"]
-[ext_resource type="PackedScene" path="{MODELS}/{name}.glb" id="model"]
+[ext_resource type="PackedScene" path="{model(name)}" id="model"]
 [ext_resource type="PackedScene" path="{MODELS}/HookRope.glb" id="rope"]
 
 [sub_resource type="SphereShape3D" id="Target"]
@@ -102,7 +106,7 @@ position = {vec((0, at, 0))}
 
 
 def put(name, at, scene=None, parent="Pieces", turn=0, as_name=None):
-    scene = scene or f"{MODELS}/{name}.glb"
+    scene = scene or model(name)
     used[name] = scene
     turned = f"\nrotation_degrees = {vec((0, turn, 0))}" if turn else ""
     nodes.append(f'[node name="{as_name or name}" parent="{parent}" instance=ExtResource("p_{name}")]\nposition = {vec(at)}{turned}\n')

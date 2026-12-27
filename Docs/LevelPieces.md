@@ -39,13 +39,13 @@ Built 24 December 2026, waiting for a playtest. All of them stand in `Game/Scene
 
 | Piece | Size | Triangles | Good for |
 | --- | --- | --- | --- |
-| `JiggerHook`, `PulleyHook`, `KillickHook` | 1.0 to 1.7 wide, 2.1 to 2.7 tall | 2,599 / 2,600 / 3,600 | Swinging. Same script and swing as `SwingHook` |
+| `JiggerHook`, `PulleyHook`, `KillickHook` | 1.0 to 1.7 wide, 2.1 to 2.7 tall | 3,964 / 3,900 / 3,983 | Swinging. Same script and swing as `SwingHook` |
 | `CompanyMetal2x2`, `2x4`, `4x4`, `4x4B`, `1x4` | As named, 0.4 deep | 938 to 2,612 | Tongue slips off. Origin is bottom centre of the back |
 | `CraneArm`, `PoleBracket`, `LinePosts`, `BeamBracket` | Hook 7.5 up; the beam hangs one 2.25 under a ceiling | 1,196 to 3,772 | Put a hook on the `HookPoint` marker |
 | `HouseRed` | 7.7 x 7.6 x 12.0 | 6,476 | Run under it (2.6 clear), roof, chimney |
 | `HouseYellow` | 11.5 x 8.2 x 9.7 | 8,472 | Porch, outside stairs to 4.5, plain back wall for the tongue |
 | `HouseTeal` | 8.8 x 17.4 x 8.8 | 6,411 | Run up the back roof from the ground |
-| `CellarRound` | 9.5 x 8.3 x 4.7 | 4,870 | Low hill to stand on. The door does not open |
+| `CellarRound` | 9.5 x 8.3 x 4.7 | 7,305 | Low hill to stand on. The door does not open |
 | `CellarSteps` | 9.6 x 9.3 x 4.3 | 4,893 | Stone steps to the top, a small room inside |
 | `Lighthouse` | 14.2 x 15.2 x 29.4 | 14,887 | Walk the stairs to the lamp at 22 |
 | `IcebergArch` | 16.7 x 18.2 x 15.2, 4.8 more under water | 4,953 | Run through, stand on the slopes |

@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Levels/TurningPlatform.cs" id="1"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/PlankSwing.glb" id="2"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Platforms/SwingBeam.glb" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedSwing.glb" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedSwingBeam.glb" id="3"]
 
 [sub_resource type="BoxShape3D" id="Deck"]
 size = Vector3(3.4, 0.26, 1.44)

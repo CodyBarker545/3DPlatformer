@@ -6,6 +6,11 @@ Only the developer can move something out of **Waiting**. Agents add to it, and 
 
 | Added | Try | Look for |
 | --- | --- | --- |
+| 27 Dec | **Village pieces:** `Village.tscn`, F6 ([pictures](Images/village-eleven.jpg)): round root cellars, dories, woodpile, sea stack beyond the boat | Is the blue cellar door right? Is the hanging grass too even? Does he stand on the cellar and dory without floating or sinking? Does the stack tempt you to swim out, though he cannot get over from there? |
+| 27 Dec | **New hooks:** `PieceYard.tscn`, F6: killick, jigger and pulley ([pulley](Images/pulley-review.jpg)) | Are they as easy to spot and hit as the old ones? |
+| 27 Dec | **Prop yard pieces:** `PropYard.tscn`, F6 ([pictures](Images/yard-eleven.jpg)): raft, rail cart and track, swing, cracked crate, dory, woodpiles | Do the moving ones ride as before? Does the crate look breakable (nothing breaks it yet)? Are the cart wheels, which do not turn, a bother? |
+| 27 Dec | **Brick chimney:** `PropYard.tscn`, F6 ([in the game](Images/chimney-in-game.jpg)). Solid shapes as before | Do wall kicks between the two still feel right? Does he look odd standing over the open hole? Is it worn enough, or too tidy? |
+| 27 Dec | **Mattress and cable spool:** `PropYard.tscn`, F6 ([in the game](Images/mattress-spool-in-game.jpg)). The mattress does not bounce yet | Is the mattress still cheerful, or too dark? Are its springs too thin? Do his feet touch the cloth in the dips? |
 | 26 Dec | **Salt tubs:** `WharfLevel.tscn`, F6 ([in the game](Images/tire-tub-in-game.jpg)), the two towers beside the boat | Do they still look slippery? He kicks off a square solid: the wood is 25 cm behind it mid-side, about 1 m near the corners. Does that show? |
 | 26 Dec | **Tire:** `PropYard.tscn`, F6. It does not bounce yet | Does it say "jump on me"? Can you stand on air at the edge? |
 | 26 Dec | **The fish box:** `Village.tscn`, F6 ([in the game](Images/third-batch-in-game.jpg)), on the shore by the wharf | Do you see the fish side when you come past? How does standing on the chipped edge of the lid feel? |

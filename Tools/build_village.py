@@ -504,7 +504,7 @@ def save(scene, last, name, title, view, first, extra=(), jars=None):
     text = text.replace(old, f"position = Vector3({spot[0]}, {float(spot[1]) + 0.04:g}, {spot[2]})")
     text = text.replace('rotation = Vector3(0, 3.141593, 0)', f"rotation = Vector3(0, {math.radians(look + 180):.6f}, 0)")
     more = "".join(f'[ext_resource type="PackedScene" path="res://{path}" id="{key}"]\n' for key, path in [
-        ("hook", "Scenes/Interactables/SwingHook.tscn"), ("menu", "Scenes/Debug/PlaygroundMenu.tscn"), ("cellar", "Assets/Props/Pieces/CellarRound.glb")])
+        ("hook", "Scenes/Interactables/SwingHook.tscn"), ("menu", "Scenes/Debug/PlaygroundMenu.tscn"), ("cellar", "Assets/Props/Made/CellarRound.glb")])
     more += "".join(line + "\n" for line in extra)
     anchor = '[sub_resource type="Environment"'
     text = text.replace(anchor, more + "\n" + anchor, 1)

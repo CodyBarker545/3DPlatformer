@@ -14,7 +14,7 @@
 
 [ext_resource type="PackedScene" path="res://Scenes/Interactables/SwingHook.tscn" id="hook"]
 [ext_resource type="PackedScene" path="res://Scenes/Debug/PlaygroundMenu.tscn" id="menu"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Pieces/CellarRound.glb" id="cellar"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/CellarRound.glb" id="cellar"]
 [ext_resource type="Script" path="res://Scripts/Levels/LampLight.cs" id="lamp"]
 
 [sub_resource type="Environment" id="Environment"]

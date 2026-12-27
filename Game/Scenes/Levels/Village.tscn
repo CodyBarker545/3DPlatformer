@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpo1d8wure3m"]
 
-[ext_resource type="PackedScene" uid="uid://dkaqvf6usuvv7" path="res://Assets/Props/Pieces/CellarRound.glb" id="cellar"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/CellarRound.glb" id="cellar"]
 [ext_resource type="PackedScene" path="res://Scenes/Levels/VillageDressing.tscn" id="dressing"]
 [ext_resource type="PackedScene" path="res://Scenes/Levels/VillageGround.tscn" id="ground"]
 [ext_resource type="PackedScene" path="res://Scenes/Interactables/SwingHook.tscn" id="hook"]

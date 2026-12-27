@@ -87,8 +87,7 @@ W, C = "Assets/Props/Wharf/", "Assets/Props/Corner/"
 wharf = lambda name, bake=True, **k: look(name, f"{W}{name}_{name}_Color.png", name if bake else None, **k)
 coil, anchor, boat = wharf("RopeCoil"), wharf("Anchor", rough=0.45), wharf("Boat", glow=0.4)
 buoy = wharf("Buoy", False)  # Its baked shade came out nearly black.
-dory = look("Dory", "Assets/Props/Platforms/Dory_Color.png", "Dory")
-pile = look("Woodpile", "Assets/Props/Platforms/Woodpile_Color.png", "Woodpile")
+MADE = "Assets/Props/Made/"  # Rebuilt from Meshy models, one script each in SourceAssets/Props/*/scripts. Each wears its own look.
 timber = paint("Timber", "a8584a", "565d5e", "474c52", "d2ccba", worn=0.3, faded=0.3, seed=14.0)  # Tables, poles: carved wood, dark iron.
 DECK = LOOKS + "VillageDeck.tres"  # The same carved wood, bleached, salted and damp in broad patches.
 WOOD, IRON, ROPE, RUBBER = (f"Assets/Materials/Corner/Corner{n}.tres" for n in ("Wood", "Iron", "Rope", "Rubber"))
@@ -166,9 +165,11 @@ put("Anchor", W + "Anchor.glb", *spot(29.3, 3.0), 0.07, 60, (1.9, 2.4, 0.65), an
 put("Skiff1", W + "Boat.glb", -24, -23.5, -1.5, -37, 0.14, boat)
 put("Skiff2", W + "Boat.glb", 10, -14, -1.5, 160, 0.14, boat)
 # Dories lie upside down on the shore, as they do in winter.
-put("Dory1", "Assets/Props/Platforms/Dory.glb", -35.2, -13.4, 0, 34, wear=dory)
-put("Dory2", "Assets/Props/Platforms/Dory.glb", 30.5, -11, 0.03, -40, wear=dory)
+put("Dory1", MADE + "Dory.glb", -35.2, -13.4, 0, 34, wear=MADE + "Dory.tres")
+put("Dory2", MADE + "Dory.glb", 30.5, -11, 0.03, -40, wear=MADE + "Dory.tres")
 put("Longliner", W + "Boat.glb", 14, -33, -1.9, 28, 0.3, boat)
+# A sea stack out at sea, its foot half a metre under. Over 25 m from the wharf, its sunkers and the lighthouse island, so that it is no way over: keep it there.
+put("SeaStack", MADE + "SeaStack.glb", 22, -48, -2.0, 25, wear=MADE + "SeaStack.tres")
 
 # ---------------------------------------------------------------- TREES
 # Old crooked spruces to land on. Not near the red or the yellow house: from their tops he could skip a part of the route.
@@ -180,7 +181,7 @@ for i, (x, y, up, turn, size) in enumerate([(-24, 35.5, 9, 30, 1), (11, 26.5, 9,
 # Nothing he can stand on within 5 m of the red house: from the ground a jump and a shot end 0.4 m under its roof, and it is to be reached by the teal one.
 carved("Barrow", "CarvedBarrow", -40.6, 8.4, 4.02, 205)
 carved("Barrel3", "CarvedBarrelHoops", -47.6, 34.6, 9.02, 20, look="CarvedBarrel")
-put("Woodpile", "Assets/Props/Platforms/Woodpile.glb", -40.2, 14.6, 4, 110, 0.36, pile)
+put("Woodpile", MADE + "Woodpile.glb", -40.2, 14.6, 4, 110, 0.36, MADE + "Woodpile.tres")
 for i in range(3):
     carved(f"Fence{i + 1}", "CarvedFence", -41.6 + 0.1 * i, 0.2 + 3.02 * i, 3.98, (88, 270, 92)[i], shade=False, tip=(-4, -3, 7)[i])  # Leaning, as old ones do.
 # By the teal shed on the shore: pots stacked two high, floats against its wall. The stack stays low, so that it is no way up.
