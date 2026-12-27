@@ -76,11 +76,11 @@ func setup(at := SPOT, faster := true) -> void:
 	floor_body.position.y = -0.5
 	world.add_child(floor_body)
 	boss = BOSS.instantiate()
+	boss.Seed = 1 # Before he enters: he rolls his dice in _Ready, and some rolls drop two pots, not three.
 	world.add_child(boss)
 	player = PLAYER.instantiate()
 	player.position = at
 	world.add_child(player)
-	boss.Seed = 1
 	if faster:
 		boss.RestTime = 0.2
 		boss.DoubleSlams = 0.0

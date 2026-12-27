@@ -30,6 +30,7 @@ If two attempts fail, stop and write down what is known, what was ruled out and 
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-27: A check that fails now and then: see whether the seed is set before the node enters the tree. The boss rolled his dice in `_Ready`, before the test set its seed.
 - 2026-12-21: Fixed-step runs gave the same results as real time on every check, so use the fast default when chasing a failure.
 - 2026-12-21: Routes in the playground check run back to back, so one obstacle fails every route after it. Fix the first failure, then rerun.
 - 2026-12-25: "Not declared in the current scope" for an addon class, in one check only, is probably an open Godot editor rewriting `.godot/global_script_class_cache.cfg` mid-run. Compare that file's time with the log, and rerun the check before looking for a bug.
