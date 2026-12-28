@@ -10,6 +10,8 @@ public partial class PlayerController
     [Signal] public delegate void BouncedEventHandler();
     /// <summary>A hit that knocked him back.</summary>
     [Signal] public delegate void KnockedEventHandler();
+    /// <summary>His feet shove off the wall below a ledge: where they were, and which way the wall faces.</summary>
+    [Signal] public delegate void LedgeKickedEventHandler(Vector3 at, Vector3 outward);
     /// <summary>He lost a health or got it back.</summary>
     [Signal] public delegate void HealthChangedEventHandler(int health, int max);
     /// <summary>Out of health and done tumbling. The level puts him back at the checkpoint.</summary>

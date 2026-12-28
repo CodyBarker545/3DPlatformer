@@ -103,29 +103,26 @@ METAL = HOUSELOOKS + "VillageMetal.tres"
 open(os.path.join(GAME, METAL), "w", encoding="utf-8", newline="\n").write('[gd_resource type="ShaderMaterial" format=3]\n\n[ext_resource type="Shader" path="res://Assets/Materials/VillageHouses/VillageMetal.gdshader" id="1"]\n\n[resource]\nshader = ExtResource("1")\n')
 route = lambda name, x, y, turn, *colours, **k: put(name, f"{HOUSES}{name}.glb", x, y, 0, turn, wear=paint(name, *colours, **k), metal=METAL if name == "Yellow" else None, firm=True)
 route("Store", 21, -6.5, -10, "74352b", "5d4f49", "3e5a5c", worn=0.55, faded=0.35, seed=1.0)
-route("Shed1", 13.5, 2.2, 0, "2f7773", "4e5b5e", "a8563a", worn=0.42, faded=0.2, seed=2.0)
-route("Orange", 9.5, 13.6, 6, "b06b3c", "664940", "4a6472", worn=0.3, faded=0.25, seed=3.0)
-route("Blue", -2.5, 12.6, -12, "49688c", "535a66", "b98a45", worn=0.36, faded=0.4, seed=4.0)
-route("TealLong", -25, 18, -62, "478a80", "4d6a69", "8c4636", worn=0.25, faded=0.35, seed=6.0)
+route("Shed1", 13.5, 2.2, 0, "2f7773", "4e5b5e", "a8563a", worn=0.42, faded=0.2, seed=2.0, handmade=1.0, quiet=1.0, foot=0.2, damp_height=1.6, bleached=0.7)
+route("Orange", 9.5, 13.6, 6, "b06b3c", "664940", "4a6472", worn=0.3, faded=0.25, seed=3.0, handmade=1.0, quiet=1.0, foot=4.0, bleached=0.8)
+route("Blue", -2.5, 12.6, -12, "49688c", "535a66", "b98a45", worn=0.36, faded=0.4, seed=4.0, handmade=1.0, quiet=1.0, foot=4.0, bleached=0.8)
+route("TealLong", -25, 18, -62, "478a80", "4d6a69", "8c4636", worn=0.25, faded=0.35, seed=6.0, handmade=1.0, quiet=1.0, foot=8.9, bleached=0.75)
 route("Red", -31, 4.5, 12, "913a30", "6a443f", "3f6460", worn=0.33, faded=0.2, seed=7.0)
-route("Yellow", 25, 1.6, -16, "bf9a52", "94784a", "56707c", worn=0.4, faded=0.3, seed=8.0)
+route("Yellow", 25, 1.6, -16, "bf9a52", "94784a", "56707c", worn=0.4, faded=0.3, seed=8.0, handmade=1.0, quiet=1.0, foot=0.0, damp_height=1.7, bleached=0.6)
 
 
-# Edited copies of our three house models (house_copies.py). The copy wears its own picture, the parts added to it the carved wood.
-def copied(name, model, x, y, up, turn, *colours, **k):
-    own = look(name + "Copy", f"{HOUSES}{name}_Color.png", model, HOUSELOOKS, glow=0.25)
-    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, wear=paint(name, *colours, **k), copy=own, firm=True, solid=True)  # Its simple solids leave out what was added.
+# The two built by village_cottages.py. Their own faces are what he stands on: their simple solids leave out what was added.
+for name, x, y, up, turn, colours, numbers in (
+        ("YellowSmall", 81, 22, 14, 160, ("cda968", "8c745d", "4e6b74"), dict(wood="866649", worn=0.36, faded=0.3, seed=10.0, depth=0.7, bleached=0.7)),
+        ("RedLong", -1, 46, 9, -115, ("9a473b", "80695a", "4b6467"), dict(corner_shade="a38c99", worn=0.38, faded=0.12, seed=11.0, depth=0.75, bleached=0.35))):
+    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, wear=paint(name, *colours, handmade=1.0, quiet=1.0, foot=0.1, **numbers), firm=True, solid=True)
 
 
-copied("YellowSmall", "HouseYellow", 81, 22, 14, 160, "b9914f", "7c6550", "4e6b74", worn=0.45, faded=0.3, seed=10.0)
-copied("RedLong", "HouseTeal", -1, 46, 9, -115, "8a3d33", "564a48", "4b6467", worn=0.55, faded=0.3, seed=11.0)
-
-
-def new_house(name, x, y, up, turn, replaces=(), stands_on="model", size=1, glow=0.28, depth=0.75, box=None, **k):
+def new_house(name, x, y, up, turn, replaces=(), stands_on="model", size=1, glow=0.16, depth=0.9, box=None, **k):
     """A house made from a raw Meshy model by bake_depth.py, its front toward local -y. replaces = the grey houses it goes over, such as ["Plum"].
     stands_on = "grey" for a house on the rooftop route: the grey one stays solid under it, and its roof has to match within 10 cm. "model": his feet are on the new one."""
     (hides if stands_on == "model" else hides_look).extend(f"Houses/{n}" for n in replaces)
-    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, size, look(name, f"{HOUSES}{name}_Color.png", name, HOUSELOOKS, glow=glow, depth=depth, **k), box=box, firm=True)
+    put(name, f"{HOUSES}{name}.glb", x, y, up, turn, size, look(name, f"{HOUSES}{name}_Color.png", name, HOUSELOOKS, glow=glow, depth=depth, strength=0.88, **k), box=box, firm=True)
 
 
 # The houses drawn and modelled with Meshy.

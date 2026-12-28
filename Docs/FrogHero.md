@@ -120,16 +120,28 @@ The idle, step dance and run are in `RunIdleAnimations.tres`, built by `scripts/
 | Catch | `swing/Swing_Catch`: a stretched jolt for about 0.07 s as the tongue goes tight. |
 | Leap | `swing/Swing_Leap`: Space lets go. Coil, legs snap back, arms wide, held while he shoots up, then a tuck into `Falling`. |
 | Wall slide | `action/Wall_Slide`: feet and hands on the wall, one hand slipping and grabbing again. Restarts on contact because the slide lasts only 0.24 s. |
-| Ledge hang | `action/Ledge_Hang`: hips swing under fixed hands, feet arrive late, one lazy paddle per 3 s loop. |
+| Ledge catch, hang | `ledge/Catch`: one hand, then the other slaps down; legs fly on, splay and bounce back. Runs on into `ledge/Hang`: long legs dangle and sway, feet arrive late. |
+| Ledge climb | `ledge/Climb`: feet tuck onto the wall, a long squash, one big frog kick into a wide star, a quick forward flip, then into `Landing`. See [The ledge](#the-ledge). |
 | Crouch | `ground/Crouch` folds into a wide, forward-leaning squat over four frames at 24 fps. Hold the last pose and reverse on release. |
 | Slide | `ground/Slide` loops low over the crouch. As speed falls from the slide entry threshold to the exit threshold, `SlidePose` and the sweater shape ease back to the held squat. A launch cuts straight to the long jump. |
 | Long jump | `action/Frog_Long_Jump_Start`, `_Rise` and `Frog_Long_Falling`: a flat dive with both legs straight behind, then the same tuck and reach. |
 
 To see every clip in motion, run `python Tools/build_animation_viewer.py`.
 
+### The ledge
+
+The three clips come from `MeshyNewfie/scripts/ledge_clips.py`, which writes `NewfieFrog_Ledge.blend`. Then `python Tools/convert_blender_actions.py --ledge` saves `LedgeAnimations.tres`.
+
+- **The climb is shown by how far the climb is,** not by a clock, so changing `LedgeClimbDuration` (0.625 s) stretches both together. The climb moves his body; `root()` in the script must match the `Climb...` shares at the top of `PlayerController.Ledge.cs`, or his feet slide on the wall.
+- **It carries into the run.** Holding a direction or jump, he is under control again from 76% (`LedgeRunFrom`), over solid ground, at 80% of run speed (`LedgeRunSpeed`). The flip finishes on top of ordinary movement and goes straight to the run, without the landing squat. With nothing held, or less than 2.5 m of floor ahead (`LedgeRunRoom`), he lands and stops, so a tiny pad does not throw him off.
+- **The kick** (28% in) sends `LedgeKicked`: a puff on the wall, the grunt, and a dip of the view (`LedgeKickBump` times the camera's `CameraBump`; 0 turns it off).
+- **Two weights:** `_ledgeClipWeight` is how much the clips show, `_ledgePoseWeight` how close he leans to the wall.
+- `LedgeRuntimeCheck` covers the hands on the edge, one kick, and the flip staying above the edge.
+- No throat puff: the model has no bone or shape there.
+
 ### Tongue, wall and ledge clips
 
-The four `action/` clips live in `ActionAnimations.tres`. They were posed in Blender, in `SourceAssets/Characters/Frog/Model/MeshyNewfie/NewfieFrog.blend`, as the actions `Tongue_Shot`, `Tongue_Pull`, `Wall_Slide_Grip` and `Ledge_Hang_Sway`. That file is a copy of `FrogHero.blend` and is ignored by Git. After editing an action, save the file and run `python Tools/convert_blender_actions.py`. It also converts the model's old `Wall_Slide` and saves nothing if that does not match `FrogHero.glb`. The `AnimReference` collection holds stand-in wall and ledge blocks for posing.
+The `action/` clips live in `ActionAnimations.tres`. They were posed in Blender, in `SourceAssets/Characters/Frog/Model/MeshyNewfie/NewfieFrog.blend`, as the actions `Tongue_Shot`, `Tongue_Pull`, `Wall_Slide_Grip` and `Ledge_Hang_Sway` (the old hang, now only the starting pose of the new one). That file is a copy of `FrogHero.blend` and is ignored by Git. After editing an action, save the file and run `python Tools/convert_blender_actions.py`. It also converts the model's old `Wall_Slide` and saves nothing if that does not match `FrogHero.glb`. The `AnimReference` collection holds stand-in wall and ledge blocks for posing.
 
 The wall and ledge clips play in the AnimationTree. The shot and pull are layered on afterwards by `TongueBodyPose`, whose exports hold the timing, lean and stretch; `TonguePose` holds the tested rules. The pull now uses the loops in [Fighting his own tongue](#fighting-his-own-tongue); the old `Tongue_Pull` clip is still in the library, unused. `TongueGrapple` starts each shot from the mouth of the pose *underneath* those two layers, so they cannot change a hit or a pull. The wall and ledge poses do set where a shot starts, as before, so keep the mouth within about 2 cm of where it is now when editing them.
 

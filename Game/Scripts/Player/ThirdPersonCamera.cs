@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Godot;
 
 /// <summary>
-/// The camera behind the frog. The player's mouse alone turns it. This only chooses where along that view it stands: it moves in
+/// The camera behind the frog. The player's mouse turns it, and a slide does when the mouse rests. This only chooses where along that view it stands: it moves in
 /// at once for anything solid, drifts back out, slides along floors and roofs, and rises when squeezed so the frog stays in view.
 /// SeeThrough clears away things that are not solid. In the open it is exactly SpringLength behind him.
 /// </summary>
@@ -54,6 +54,12 @@ public partial class ThirdPersonCamera : SpringArm3D
 	[Export(PropertyHint.Range, "0,2,0.05")]
 	public float FadeRadius { get; set; } = 0.8f;
 
+	/// <summary>Metres the view dips for a heavy push. 0 turns it off.</summary>
+	[Export(PropertyHint.Range, "0,0.3,0.01")]
+	public float CameraBump { get; set; } = 0.08f;
+
+	private const float BumpFade = 13f, BumpSpeed = 34f, BumpEnd = 0.4f;
+	private const double MouseRest = 0.6; // Seconds after the mouse moved before anything else may turn the view.
 	private const float ShowBodyMargin = 0.05f;
 	private const float BodyBottom = 0.2f;
 	private const float HeadMiddle = 0.1f; // Above the head bone. Hat and all it is about 0.4 m round this.
@@ -80,6 +86,9 @@ public partial class ThirdPersonCamera : SpringArm3D
 	private float _startPitch;
 	private bool _snap = true;
 	private float _ledgeWeight;
+	private double _mouseMoved = double.NegativeInfinity;
+	private double _clock;
+	private float _bump, _bumpTime;
 
 	public override void _Ready()
 	{
@@ -138,6 +147,19 @@ public partial class ThirdPersonCamera : SpringArm3D
 		_ledgeOffset = ((Node3D)GetParent()).GlobalBasis.Inverse() * worldOffset;
 	}
 
+	/// <summary>One quick dip and back, to feel a push. It moves the picture, not the camera, so walls do not matter.</summary>
+	public void Bump(float strength) => (_bump, _bumpTime) = (strength, 0f);
+
+	/// <summary>Swings round to look along this way, unless the player has just turned the view himself. Higher rate is quicker.</summary>
+	public void Follow(Vector3 way, float rate, float delta)
+	{
+		if (rate <= 0f || _clock - _mouseMoved < MouseRest || new Vector2(way.X, way.Z).LengthSquared() < 4f)
+			return;
+		way = ((Node3D)GetParent()).GlobalBasis.Inverse() * way;
+		float yaw = Mathf.LerpAngle(Rotation.Y, Mathf.Atan2(-way.X, -way.Z), 1f - Mathf.Exp(-rate * delta));
+		Rotation = Rotation with { Y = yaw };
+	}
+
 	/// <summary>Turns the view to look along this way, level with how the level started. Only for putting him back somewhere.</summary>
 	public void LookAlong(Vector3 way)
 	{
@@ -152,9 +174,18 @@ public partial class ThirdPersonCamera : SpringArm3D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		_clock += delta;
 		float blend = 1f - Mathf.Exp(-14f * (float)delta);
 		Position = Position.Lerp(_standingOffset + _ledgeOffset, blend);
 		Place((float)delta);
+		if (_bump > 0f)
+		{
+			_bumpTime += (float)delta;
+			_camera.VOffset = _bumpTime < BumpEnd
+				? -CameraBump * _bump * Mathf.Exp(-BumpFade * _bumpTime) * Mathf.Sin(BumpSpeed * _bumpTime) * 1.6f : 0f;
+			if (_bumpTime >= BumpEnd)
+				_bump = 0f;
+		}
 	}
 
 	// SpringArm3D has just put the camera at the first thing it hit. This moves it to the eased place.
@@ -298,6 +329,7 @@ public partial class ThirdPersonCamera : SpringArm3D
 		if (@event is InputEventMouseMotion mouseMotion
 			&& Input.MouseMode == Input.MouseModeEnum.Captured)
 		{
+			_mouseMoved = _clock;
 			float pitch = RotationDegrees.X;
 			RotateY(Mathf.DegToRad(
 				-mouseMotion.Relative.X * MouseSensitivity

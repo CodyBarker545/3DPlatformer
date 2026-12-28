@@ -242,7 +242,7 @@ func springboard(clockers: String, ledge: String, wait_at: Vector3, offset := Ve
   for one in live(clockers):
    if not dead(one) and (robot == null or gap_to(one) < gap_to(robot)):
     robot = one
-  if robot and gap_to(robot) < 2.8 and flat(player.global_position - wait_at).length() < 1.0:
+  if robot and gap_to(robot) < 2.8 and flat(player.global_position - wait_at).length() < 3.0: # On the run: stopped, they reach him first.
    break
   # Nobody has noticed him yet: go closer, then lead him back.
   if robot and robot.Mood == 0 and gap_to(robot) > 5.0:
@@ -250,13 +250,15 @@ func springboard(clockers: String, ledge: String, wait_at: Vector3, offset := Ve
   else:
    steer(wait_at)
   await frames()
+ # They come in pairs, and either one will do.
+ var pair := live(clockers).filter(func(one): return not dead(one))
  press("jump")
  for frame in 60:
   await frames()
-  if dead(robot):
+  if pair.any(dead):
    break
   steer(robot.global_position)
- check(dead(robot), "stomps a Clocker")
+ check(pair.any(dead), "stomps a Clocker")
  await arrive(ledge, offset, "springs off him to " + ledge)
 
 func gap_to(robot: Node3D) -> float:

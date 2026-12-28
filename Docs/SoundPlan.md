@@ -8,7 +8,7 @@ Checked by `Game/Tests/AudioRuntimeCheck.gd` and `SwingSoundCheck.gd` (swinging)
 
 | Listener (`Game/Scripts/Audio/`) | Lives in | Plays, and when |
 | --- | --- | --- |
-| `FrogSounds` | player scene | Steps when a toe comes down while running; taps for step-dance feet; ugly-stick thump when the stick lands and clack when the beater falls; jump, long jump, flip, wall kick (`Jumped` signal); soft or hard landing (split at 17 m/s); skid, air dash, ledge catch and climb; slide and wall-slide loops; tongue shot, stick, rising pull loop, miss, slip, swallow, zip to an enemy; stomp bounce and hit |
+| `FrogSounds` | player scene | Steps when a toe comes down while running; taps for step-dance feet; ugly-stick thump when the stick lands and clack when the beater falls; jump, long jump, flip, wall kick (`Jumped` signal); soft or hard landing (split at 17 m/s); skid, air dash, ledge catch, ledge climb (on the kick, `LedgeKicked` signal); slide and wall-slide loops; tongue shot, stick, rising pull loop, miss, slip, swallow, zip to an enemy; stomp bounce and hit |
 | `FrogSounds` (`FrogSounds.Swing.cs`) | player scene | Swinging: see [below](#swinging) |
 | `RobotSounds` | each robot scene, 3D | Clocker: notice, a tick per waddle step. Lookout: propeller hum that rises with fright, startle. Stamper: heave, smack, shock wave, clonk on a blocked hit. All three: springs-and-bolts burst |
 | `MoteSound` | mote scene, 3D | Spoon tick, climbing in pitch within 4 s of the last |

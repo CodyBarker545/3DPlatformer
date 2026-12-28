@@ -42,6 +42,7 @@ uniform float melt_to = 11.0;
 uniform float melt : hint_range(0.0, 1.0) = 0.9;
 group_uniforms shade;
 uniform vec3 corner_shade : source_color = vec3(0.30, 0.31, 0.42); // Dark corners keep a colour.
+instance uniform bool ridge_study = false;
 varying vec2 on_map; // Not a short name: SeeThrough.cs adds its own code to every shader.
 
 float hash(vec2 p) {
@@ -95,17 +96,44 @@ void fragment() {
 	dirt = mix(dirt, shore, sandy);
 	dirt = mix(dirt, mix(edge_light, slab_b * 1.15, rocky * (1.0 - sandy)), COLOR.g * 0.6);
 	turf = mix(turf, hay * (0.62 + 0.40 * high) * (0.75 + 0.32 * smoothstep(0.9, 1.0, m.b)), smoothstep(0.86, 0.97, m.b) * (1.0 - COLOR.g));
+	// Preserve broad sweeps of colour when the small normal detail fades.
+	float ridge = 0.;
+	if (ridge_study) {
+		vec2 local = metre + map_corner - vec2(72.,-2.5);
+		ridge = 1. - smoothstep(-1.25,0.,max(abs(local.x)-10.,abs(local.y)-7.5));
+		vec2 wind = vec2(local.x + local.y * .45, local.y - local.x * .45);
+		float bed = soft_noise(wind * vec2(.46,1.24) + wide * 4.);
+		float blades = texture(surface,wind * vec2(.23,.48)).g;
+		float value = bed * .62 + blades * .38;
+		vec3 grass = mix(vec3(.032,.115,.052),vec3(.19,.34,.046),smoothstep(.18,.68,value));
+		grass = mix(grass,vec3(.40,.44,.075),smoothstep(.57,.84,value));
+		turf = mix(turf,grass * (.69 + .6*s.r),ridge * .83 * (1.-COLOR.b));
+		// A pressed centre, gravel shoulders and moss breaking through the verge.
+		vec4 gravel = texture(sand, wind * vec2(.43,.56));
+		vec4 rock = texture(slab, wind * vec2(.22,.31));
+		float grit = smoothstep(.27,.62,gravel.a + .19*(bed-.5));
+		float worn = smoothstep(.52,.96,m.r + .26*(bed-.5));
+		vec3 clay = mix(vec3(.235,.098,.056),vec3(.51,.284,.127),.57*worn + .43*bed);
+		clay *= .72 + .32*s.b + .19*gravel.b;
+		clay = mix(clay,vec3(.51,.366,.245)*(.6 + .55*rock.b),grit*(.76-.44*worn));
+		dirt = mix(dirt,clay,ridge*.83);
+		float crust = smoothstep(.58,.73,.62*bed + rock.a*.38 + .16*(1.-m.g));
+		turf = mix(turf,vec3(.067,.138,.046)*(.65+.63*rock.b),crust*ridge*.64);
+		plate = mix(plate,rock,ridge);
+		rocky = max(rocky,ridge * (.18 + .48*grit));
+		earth = mix(earth,smoothstep(.27,.73,m.r + (blades-.5)*.42)*(1.-COLOR.b),ridge);
+	}
 	float bare_open = mix(mix(s.b, plate.b, rocky), beach.b, sandy);
 	float open = mix(mix(s.r, 0.86, far), mix(bare_open, 0.92, far), earth) * m.g * COLOR.r;
 	ALBEDO = mix(turf, dirt, earth) * mix(corner_shade, vec3(1.0), smoothstep(0.0, 0.95, open));
 	AO = open;
 	AO_LIGHT_AFFECT = 0.25;
-	ROUGHNESS = mix(0.88, 0.95, earth);
+	ROUGHNESS = mix(0.88, 0.95, earth) - .19 * ridge * rocky;
 	SPECULAR = 0.25;
 	vec2 a = (texture(turf_normal, UV).xy * 2.0 - 1.0) * turf_depth;
 	vec2 b = (texture(dirt_normal, UV).xy * 2.0 - 1.0) * dirt_depth;
 	b = mix(mix(b, (plate.rg * 2.0 - 1.0) * 0.8, rocky), (beach.rg * 2.0 - 1.0) * 0.6, sandy);
-	vec2 bend = mix(a, b, earth) * (1.0 - 0.8 * far);
+	vec2 bend = mix(a, b, earth) * (1.0 - (0.8 - ridge * .52) * far);
 	vec2 px = 1.0 / vec2(textureSize(mask, 0));
 	vec2 down = vec2(texture(mask, on_map + vec2(px.x, 0.0)).r - texture(mask, on_map - vec2(px.x, 0.0)).r, texture(mask, on_map + vec2(0.0, px.y)).r - texture(mask, on_map - vec2(0.0, px.y)).r) / (2.0 * px * map_size);
 	bend += vec2(down.x, -down.y) * bank * 2.0 * (1.0 - COLOR.g) * (1.0 - far);

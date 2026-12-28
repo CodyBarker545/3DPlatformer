@@ -40,9 +40,15 @@ The agreed [bay layout](../VillageLevel.md#new-layout-the-bay-shape-agreed-27-de
 | 6 | **Composition and atmosphere** | Frame landmarks with planting, establish distinct distant hills, and test subtle coastal haze, gulls and wind-driven details. |
 | 7 | **Ground contact, lighting and reactions** | After layout settles, test contact shade and baked lighting on a small section, and [things that react](../Effects.md#the-world-reacts). |
 
+**The land has its own page now:** [Terrain](Terrain.md) details rows 1 to 4, 6 and 7, with a small test place to do first.
+
 **Review in play:** the same views in sun, shade, a run and a jump, in gray at quarter size, then flicker and frame rate. The developer plays it before it becomes the reference for other levels.
 
 **Repeatable camera checks.** Use [take_picture.gd](../Studio/orchestrator.md#take-a-picture-from-the-game) with `Village`. At `at=-28,0.4,2.5 turn=40` the slope hid the frog. At `at=-26.5,0.2,11.4 turn=-127` it covered his legs. At `at=-32,16.45,-5.6 turn=-83` the yellow roof barely showed. These were forced views. Check them during normal movement too.
+
+**Starting ridge sample.** Run Village, face the lighthouse and press O to compare the [existing view](../Images/hall-before.jpg) with [the revised meadow](../Images/ridge-coast.jpg) and [side view](../Images/ridge-side.jpg). O toggles the whole preview. Only a 12 × 12 m area gets extra planting. Pink and violet lupins stand in for fireweed among daisies, buttercups and grass. The [first planting](../Images/hall-start.jpg) kept its flowers. Curved blades with dark roots now grow over broken green and straw patches. The near wall has tilted seams and lichen. Across the bay overlapping slabs break up the Terrain3D slope and the sea arch. All added scenery is visual only. Keep the sample opt-in pending review.
+
+`VillageGround/RidgePreview` loads `OpenHall.tscn` on demand. To regenerate the backdrop, run `python Tools/art/open_hall.py` then Godot .NET with `--path Game --rendering-method gl_compatibility --script ../Tools/art/bake_open_hall.gd` from the project root. This overwrites the generated regions and spruce, including any brush changes.
 
 **Terrain tools.** The finished rock look comes from the rock kit, no longer from a script that bends one long wall. The village mesh and grass masks stay for the ground he walks on. [TerraBrush](https://godotengine.org/asset-library/asset/2700) uses a heightmap, so undercuts would still need separate meshes.
 
@@ -94,7 +100,7 @@ The game uses baked resources. To rebuild from the Standard archive, run Godot w
 - Finished ground and houses are laid over the greybox, which stays underneath as what he stands on.
 - **Must hold in every level:** 60 fps with room to spare, calm when running, ledges readable from 10 m, no grass hiding a landing or an edge, the green frog easy to find on green ground.
 - **Flicker:** keep it near the wharf's 2.80 along the deck and 8.16 across (25 December 2026, `Tools/measure_flicker.gd`).
-- **Terrain3D is not for the ground he plays on.** Version 1.1.0 works with our Godot, but it is a height map: no overhangs, and upright walls stretch. Worth another look for a big open zone with rolling hills.
+- **Terrain3D is not for the ground he plays on.** Version 1.1.0 works with our Godot, but it is a height map: no overhangs, and upright walls stretch. Worth another look for a big open zone with rolling hills. **Being looked at again** for the bay's meadow and hills, never for cliffs: [the test](Terrain.md#terrain3d-test-it-then-decide).
 - Meshy costs credits. Ask every time.
 
 ## How we got to this look

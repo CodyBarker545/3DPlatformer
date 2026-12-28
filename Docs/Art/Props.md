@@ -148,7 +148,16 @@ The second UV is empty, kept for baked light. `WharfSheet.gdshader` reads the ch
 
 ## Houses and props in the village
 
-**Half done on 26 December; the nine Meshy houses are placed but need a new bake.** `VillageDressing.tscn` lays houses, sheds, boats and wharf gear over the greybox. It sits in `Village.tscn` as "Dressing".
+**Village house trial, built for review.** Compare the wharf [before](../Images/houses-before.jpg) and [after](../Images/houses-after.jpg), then check the [lower lane](../Images/houses-lane.jpg). The developer rejected the small lofts perched on flat roofs. Judge the new [red house](../Images/rooflines-wharf.jpg) and [store](../Images/rooflines-store.jpg) by how the roof meets the walls and how the route plays.
+
+- Keep the layered eaves, projecting sills, painted drip edges and shutter braces. Blue, Orange and TealLong use their earlier roof profiles again.
+- Red’s clapboards run up to a full-width gable with a shuttered attic window. The rear deck gives the frog room to land and launch. The store has a long pitched roof above its loading doors with an open run behind it. See the [approach to Red](../Images/rooflines-route.jpg).
+- `House.gable` cuts the horizontal courses to the slopes. `shape_roof` applies the Blender study’s ridge bends to the model and solid additions. Check the profile from the front, side and above, then run the roof chain both ways. Keep the store below the 12.4 m shortcut threshold.
+
+- `VillageHouse.gdshader` softens the trim, varies paint with exposure and shades warm and cool glass under the lintels. The eight imported buildings and two edited copies have quieter materials from `build_dressing.py`. A fresh texture bake for the imported buildings remains outstanding.
+- Review the apparent reach of the new trim on the rooftop chain before carrying this treatment into the bay.
+
+`VillageDressing.tscn` lays houses, sheds, boats and wharf gear over the greybox. It sits in `Village.tscn` as "Dressing".
 
 - **Place things** in `Tools/art/build_dressing.py`, then run `python Tools/art/build_dressing.py`. It overwrites the scene and its materials, so edit the script, not the scene. Map x is east, y is north.
 - **The look** is `VillageProp.gdshader`: the model's own picture, smooth light, bumps, dark corners, windows that shine. No ink, no brush strokes.
@@ -162,10 +171,14 @@ The second UV is empty, kept for baked light. `WharfSheet.gdshader` reads the ch
 5. One line in `build_dressing.py`: `new_house("NAME", x, y, height, turn, ["GreyHouse"])`. The grey house goes, with its solid shape. Add `"grey"` when he should keep standing on the grey one, as on the rooftop route: then the roofs must match within 10 cm.
 6. Add it to `OWN` or `ROUTE` in `VillageDressingCheck.gd` and run the checks.
 
+**Never run `bake_depth.py` on HouseTall, HouseWhite, HouseOrange, HouseHalves, HousePorch, Church, ShedTeal or StageRed again.** They were rebuilt on 28 December 2026 from clean boards measured on the raw Meshy model; the script would put the melted ones back. Its single Decimate, from about 1.5 million to 14,000 triangles, is what softened them. The scripts that made the new ones are in `SourceAssets/Props/Village/scripts/`, `tall/` and `halves/`; Git does not keep that folder.
+
+**Rebuilding Red or Store changes their models.** The tear fix of 28 December is in `house_kit.py`, which all board houses share. Compare old and new before replacing either.
+
 **Three kinds of house stand there now**
 
 - **Built from boards by our own scripts**, to the exact size of the rooftop route: `village_houses.py` with the pieces in `house_kit.py`. All share one 2K picture. Run it with a house's name.
-- **Edited copies** of our older houses: `house_copies.py`.
+- **The small yellow and the long red house:** `village_cottages.py`, from the same boards. It takes only their solid shapes from `house_copies.py`.
 - **New Meshy models**, as above.
 
 **What each house on the rooftop route has to be.** Wide Ã— deep and heights in metres; the eave is the height above sea level where the walkable roof begins, the ridge is how much higher its middle is. No chimney, balcony or ledge may stand where it blocks a jump or gives a way past the next roof.

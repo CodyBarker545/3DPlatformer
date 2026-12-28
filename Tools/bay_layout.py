@@ -78,12 +78,15 @@ RAMPS = [("Middle", (103, 163), 0, (103, 181.5), 7), ("ToRoofs", (49, 147), 0, (
 
 # Ideas for squeezeboxes: number, x, y on the map, name. Not picked yet; what each is: Docs/VillageLevel.md.
 GOALS = [(1, 118, 191, "Light the street"), (2, 80, 170, "Rooftop run"), (3, 12, 197, "Ring the church bell"), (4, 38, 218, "Robot gang"), (5, 60, 222, "School's out"), (6, -22, 99, "Up the barn"),
-         (7, 110, 250, "Slippery as a caplin"), (8, 212, 122, "Return to sender"), (9, 112, 159, "Race to the lighthouse"), (10, 70, 85, "Big enemy on the wharf"), (11, 62, 119, "Floaters"), (12, 104, 84, "Catch the boats"),
-         (13, 104, 27, "Iceberg climb"), (14, 90, 38, "Inside the iceberg"), (15, *TOWER, "Light the lighthouse"), (16, 160, 45, "Long way down"), (17, 164, 65, "Secret door to space"), (18, None, None, "Five lost things"), (19, None, None, "All the coins")]
+         (8, 212, 122, "Return to sender"), (9, 112, 159, "Race to the lighthouse"), (10, 70, 85, "Big enemy on the wharf"), (11, 62, 119, "Floaters"), (12, 104, 84, "Catch the boats"),
+         (13, 104, 27, "Iceberg climb"), (14, 90, 38, "Slide inside the iceberg"), (15, *TOWER, "Light the lighthouse"), (16, 160, 45, "Long way down"), (17, 164, 65, "Secret door to space"), (18, None, None, "Five lost things"), (19, None, None, "All the coins")]
 
-# The slide from the hill to the beach: x, y, height of its floor. He jumps the gap over the east lane between the two.
-CHUTES = [[(177, 237.5, 24), (184, 230, 22.5), (190.5, 219.5, 21.0), (196, 206, 18.6), (192, 193, 16.7), (184, 181, 15.2), (178, 168, 13.4)],
-          [(173, 156, 11.0), (168, 146, 9.4), (163.5, 140, 7.9), (158, 134, 4.4), (152, 128, 0.35)]]
+# The slide in the ice cave inside the iceberg. Each piece: gap in metres and drop before it, has walls, then stretches of
+# length, degrees to turn (right is +) and drop for each metre. Between pieces he jumps; the long gap has a ring over it.
+SLIDE = [(0, 0, True, [(26, 0, 0.32), (42, 90, 0.18), (42, -90, 0.18), (190, 450, 0.18), (18, 0, 0.12)]),
+         (10, 2.5, True, [(26, 0, 0.2)]),
+         (0, 0, False, [(36, 60, 0.16), (62, -110, 0.16), (32, 50, 0.16), (24, 0, 0.12)]),
+         (22, 3, True, [(40, 0, 0.16), (60, -180, 0.16), (14, 0, 0.16), (60, 180, 0.16), (44, 0, 0.22), (10, 0, 0.02)])]
 # The rival's way from the beach to the lighthouse.
 RACE = [(112, 158.5, 0), (130, 154, 0), (147, 140, 0), (155, 118, 0), (157, 113, 0), (163.5, 96.5, 7), (166, 84, 7), (164.5, 71, 10.5), (164.5, 58, 10.5), (167, 46, 7), (160, 41, 7), (157, 32, 7), (160.5, 23.5, 7)]
 RACE_SECONDS = 24  # The driven frog needs 18 by land.

@@ -1,14 +1,20 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dh7rnq7cb32vv"]
 
-[ext_resource type="Shader" path="res://Assets/Materials/RegularWater.gdshader" id="1"]
+[ext_resource type="Shader" uid="uid://bpg4okh2xcbka" path="res://Assets/Materials/RegularWater.gdshader" id="1"]
 
 [resource]
+render_priority = 0
 shader = ExtResource("1")
 shader_parameter/deep = Color(0.05, 0.215, 0.29, 1)
-shader_parameter/shallow = Color(0.13, 0.40, 0.42, 1)
+shader_parameter/shallow = Color(0.13, 0.4, 0.42, 1)
 shader_parameter/crest = Color(0.33, 0.53, 0.555, 1)
 shader_parameter/foam = Color(0.93, 0.96, 0.96, 1)
-shader_parameter/sky_low = Color(0.70, 0.79, 0.87, 1)
+shader_parameter/sky_low = Color(0.7, 0.79, 0.87, 1)
 shader_parameter/sky_high = Color(0.33, 0.54, 0.77, 1)
 shader_parameter/height_scale = 0.55
+shader_parameter/wave_a = Vector4(1, 0.3, 0.34, 21)
+shader_parameter/wave_b = Vector4(0.4, 1, 0.2, 12)
+shader_parameter/wave_c = Vector4(-0.7, 0.6, 0.08, 7)
+shader_parameter/wave_d = Vector4(0.9, -0.5, 0.05, 4.6)
+shader_parameter/depth_fade = 5.0
 shader_parameter/foam_width = 1.5

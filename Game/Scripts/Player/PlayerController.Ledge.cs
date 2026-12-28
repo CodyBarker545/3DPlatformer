@@ -8,7 +8,17 @@ public partial class PlayerController
     [Export(PropertyHint.Range, "0.1,2,0.01")] public float LedgeMaximumHeight = 1.60f;
     [Export(PropertyHint.Range, "0.05,1,0.01")] public float LedgeMinimumHeight = 0.3f;
     [Export(PropertyHint.Range, "0.05,1,0.01")] public float LedgeCatchDuration = 0.2f;
-    [Export(PropertyHint.Range, "0.05,1,0.01")] public float LedgeClimbDuration = 0.4f;
+    /// <summary>Squash, kick, flip and touchdown. The clip stretches to fit.</summary>
+    [Export(PropertyHint.Range, "0.05,1,0.005")] public float LedgeClimbDuration = 0.625f;
+    /// <summary>How hard the view dips as his feet leave the wall, times the camera's own CameraBump.</summary>
+    [Export(PropertyHint.Range, "0,2,0.05")] public float LedgeKickBump = 1f;
+    /// <summary>Holding a direction or jump, he is his own again from this share of the climb, still finishing the flip. 1 waits for the landing.</summary>
+    [Export(PropertyHint.Range, "0.7,1,0.01")] public float LedgeRunFrom = 0.76f;
+    /// <summary>Share of MoveSpeed he comes out with when he runs on.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float LedgeRunSpeed = 0.8f;
+    /// <summary>Metres of floor he needs ahead to run on. On a smaller top he lands and stops, so holding forward does not throw him off.</summary>
+    [Export(PropertyHint.Range, "0,6,0.1")] public float LedgeRunRoom = 2.5f;
+    [Export] private AnimationLibrary _ledgeAnimations;
     [Export(PropertyHint.Range, "0,1,0.01")] public float LedgeRegrabCooldown = 0.2f;
     [Export(PropertyHint.Range, "0.02,0.5,0.01")] public float LedgeLandingClearance = 0.1f;
     [ExportGroup("Step Assistance")]
@@ -16,7 +26,13 @@ public partial class PlayerController
 
     private const float LedgeEdgeInset = 0.08f;
     private const float LedgeWallGap = 0.025f;
-    // Contact point in the Ledge_Hang clip at the frog's scene scale.
+    // Shares of the climb. They match root() in SourceAssets/.../MeshyNewfie/scripts/ledge_clips.py: change both.
+    private const float ClimbGather = 0.24f, ClimbRisen = 0.58f, ClimbCross = 0.52f, ClimbCrossed = 0.90f, ClimbDrop = 0.92f;
+    private const float ClimbKick = 0.28f; // His feet leave the wall.
+    private const float LedgeCatchFade = 0.08f, LedgeClimbFade = 0.06f, LedgeRunFade = 0.1f;
+    private const float ClimbOpened = 0.88f; // The flip is done and his feet are under him.
+    private const float KickFeetBelowEdge = 0.72f;
+    // Contact point in the ledge/Hang clip at the frog's scene scale.
     private const float HangHandHeight = 1.37f;
     private const float HangVisualAdvance = 0.08f;
     private const float HangGripHalfWidth = 0.26f;
@@ -46,6 +62,12 @@ public partial class PlayerController
     private float _ledgeRegrabRemaining;
     private float _ledgePoseWeight;
     private float _climbInitialPoseWeight;
+    private float _ledgeClipWeight; // How much of the ledge clips shows. _ledgePoseWeight is how close he leans to the wall.
+    private float _ledgeClimbWeight;
+    private bool _ledgeKicked;
+    private bool _ledgeRunning; // Control is back, but the flip is still finishing.
+    private AnimationNodeAnimation _ledgeClip;
+    private float _ledgeCatchLength, _ledgeClimbLength;
     private bool _ledgeClimbPressed;
     private bool _ledgeDropPressed;
 
@@ -63,6 +85,13 @@ public partial class PlayerController
         _stepCollision = new KinematicCollision3D();
         _approachCollision = new KinematicCollision3D();
         _visualRestPosition = _mesh.Position;
+    }
+
+    private void ReadyLedgeClips()
+    {
+        _ledgeClip = (AnimationNodeAnimation)((AnimationNodeBlendTree)_animationTree.TreeRoot).GetNode("LedgeHang");
+        _ledgeCatchLength = (float)_ledgeAnimations.GetAnimation("Catch").Length;
+        _ledgeClimbLength = (float)_ledgeAnimations.GetAnimation("Climb").Length;
     }
 
     private Godot.Collections.Dictionary LedgeRay(Vector3 from, Vector3 to)
@@ -248,10 +277,11 @@ public partial class PlayerController
         _ledgeBodyPlace = LedgeBodyPlace(ledge);
         _ledgeRide = _carried = Vector3.Zero;
         _ledgeMotionStart = GlobalPosition;
-        _ledgeElapsed = _ledgePoseWeight = 0f;
+        _ledgeRunning = false;
+        _ledgeElapsed = _ledgePoseWeight = _ledgeClipWeight = _ledgeClimbWeight = 0f;
         LeaveKickedWall();
         _movement.SetLedgeState(LedgeCatch);
-        _animationTree.Set("parameters/LedgeHangStart/seek_request", 0.0);
+        PlayLedgeClip("ledge/Catch");
         ClearWallSlide();
         _wallContact = null;
         _wallJumpControlRemaining = 0f;
@@ -306,6 +336,7 @@ public partial class PlayerController
             _ledgeMotionStart = GlobalPosition;
             _climbInitialPoseWeight = _ledgePoseWeight;
             _ledgeElapsed = 0f;
+            _ledgeKicked = false;
             _movement.SetLedgeState(LedgeClimb);
         }
 
@@ -333,13 +364,13 @@ public partial class PlayerController
 
     private bool AdvanceLedgeClimb(Ledge ledge, float delta)
     {
-        // Lift outside the face, cross above the lip, then let MoveAndSlide establish a floor.
+        // Squash against the wall, shoot up outside the face, cross above the lip, then let MoveAndSlide establish a floor.
         float progress = Mathf.Clamp(_ledgeElapsed / LedgeClimbDuration, 0f, 1f);
         Vector3 aboveStart = _ledgeMotionStart with { Y = ledge.AboveLanding.Y };
-        float rise = EaseLedgeMotion(Mathf.Min(progress / 0.58f, 1f));
-        float across = EaseLedgeMotion(Mathf.Clamp((progress - 0.58f) / 0.34f, 0f, 1f));
+        float across = EaseLedgeMotion(Share(progress, ClimbCross, ClimbCrossed));
+        float rise = across > 0f ? 1f : 1f - Mathf.Pow(1f - Share(progress, ClimbGather, ClimbRisen), 2.8f);
         Vector3 target = _ledgeMotionStart.Lerp(aboveStart, rise);
-        if (_ledgeElapsed - delta < LedgeClimbDuration * 0.92f
+        if (_ledgeElapsed - delta < LedgeClimbDuration * ClimbDrop
             && ((across > 0f && GlobalPosition.Y < aboveStart.Y - SafeMargin && !MoveLedgeTo(aboveStart))
                 || !MoveLedgeTo(target.Lerp(ledge.AboveLanding, across))))
         {
@@ -347,7 +378,15 @@ public partial class PlayerController
             return false;
         }
 
-        float descent = Mathf.Clamp((progress - 0.92f) / 0.08f, 0f, 1f);
+        if (_jumpBufferRemaining > 0f)
+            _jumpBufferRemaining = JumpBufferTime; // A jump pressed on the way up waits for the top.
+        if (progress >= LedgeRunFrom && progress < 1f && (_jumpBufferRemaining > 0f || HasRoomToRun(SteeringDirection())))
+        {
+            RunFromLedge(ledge);
+            return false;
+        }
+
+        float descent = Share(progress, ClimbDrop, 1f);
         if (descent > 0f)
         {
             float y = Mathf.Lerp(ledge.AboveLanding.Y, ledge.LandingY - ContactTolerance, descent);
@@ -370,9 +409,102 @@ public partial class PlayerController
         }
 
         _ledgePoseWeight = _climbInitialPoseWeight
-            * (1f - EaseLedgeMotion(Mathf.Clamp(progress / 0.58f, 0f, 1f)));
+            * (1f - EaseLedgeMotion(Share(progress, ClimbKick, ClimbCrossed)));
+        if (!_ledgeKicked && progress >= ClimbKick)
+        {
+            _ledgeKicked = true;
+            _cameraArm.Bump(LedgeKickBump);
+            EmitSignal(SignalName.LedgeKicked, ledge.Edge + Vector3.Down * KickFeetBelowEdge, ledge.Wall.Direction);
+        }
         UpdateLedgePose(ledge, delta);
         return true;
+    }
+
+    private bool HasRoomToRun(Vector3 way)
+    {
+        if (way == Vector3.Zero)
+            return false;
+        // Half way too, so that he does not run across a gap.
+        for (float share = 0.5f; share <= 1f; share += 0.5f)
+        {
+            Vector3 ahead = GlobalPosition + way.Normalized() * (LedgeRunRoom * share);
+            if (LedgeRay(ahead + Vector3.Up * 0.8f, ahead + Vector3.Down * 0.8f).Count == 0)
+                return false;
+        }
+        return true;
+    }
+
+    // Over the top and clear of the edge: ordinary movement takes over with the speed of the leap.
+    private void RunFromLedge(Ledge ledge)
+    {
+        Vector3 way = SteeringDirection();
+        float speed = HasRoomToRun(way) ? MoveSpeed * LedgeRunSpeed * Mathf.Clamp(-way.Dot(ledge.Wall.Direction), 0f, 1f) : 0f;
+        _ledge = null;
+        _ledgePoseWeight = 0f;
+        _ledgeRunning = true;
+        _movement.ResetAirborneMovement();
+        _movement.UpdateFloorContact(true); // The top is just under him: he has his dash back.
+        _wallContact = null;
+        Velocity = way * speed;
+        CarryPlatformSpeed(_ledgeRide);
+    }
+
+    /// <summary>How far a value has come from one mark to the next, 0 to 1.</summary>
+    private static float Share(float value, float from, float to) => Mathf.Clamp((value - from) / (to - from), 0f, 1f);
+
+    private void PlayLedgeClip(StringName clip)
+    {
+        _ledgeClip.Animation = clip;
+        _animationTree.Set("parameters/LedgeHangStart/seek_request", 0.0);
+    }
+
+    // The catch runs on into the hang. The climb is shown by how far the climb is, so the two always agree.
+    private void AdvanceLedgeClip(float delta)
+    {
+        if (IsClimbingLedge)
+        {
+            _ledgeClipWeight = Mathf.MoveToward(_ledgeClipWeight, 1f, delta / LedgeClimbFade);
+            _ledgeClimbWeight = Mathf.MoveToward(_ledgeClimbWeight, 1f, delta / LedgeClimbFade);
+            _animationTree.Set("parameters/LedgeClimbStart/seek_request",
+                _ledgeClimbLength * Mathf.Clamp(_ledgeElapsed / LedgeClimbDuration, 0f, 1f));
+        }
+        else
+        {
+            _ledgeClipWeight = Mathf.Min(_ledgeElapsed / LedgeCatchFade, 1f);
+            if (_ledgeElapsed >= _ledgeCatchLength && _ledgeClip.Animation == "ledge/Catch")
+                PlayLedgeClip("ledge/Hang");
+        }
+        ShowLedgeClip();
+    }
+
+    // Off the ledge. A climb melts into the landing, anything else has cut to its own pose already.
+    private void FadeLedgeClip(float delta, bool jumped)
+    {
+        if (_ledgeRunning)
+        {
+            _ledgeElapsed += delta;
+            float progress = Mathf.Min(_ledgeElapsed / LedgeClimbDuration, 1f);
+            _animationTree.Set("parameters/LedgeClimbStart/seek_request", _ledgeClimbLength * progress);
+            // A new move cuts the flip short.
+            if (progress < ClimbOpened && !jumped && GameplayState == Normal && !_tongue.IsAttached)
+            {
+                ShowLedgeClip();
+                return;
+            }
+        }
+        _ledgeClipWeight = _ledgeClimbWeight > 0f ? Mathf.MoveToward(_ledgeClipWeight, 0f, delta / (_ledgeRunning ? LedgeRunFade : LedgeClimbFade)) : 0f;
+        if (_ledgeClipWeight == 0f)
+        {
+            _ledgeClimbWeight = 0f;
+            _ledgeRunning = false;
+        }
+        ShowLedgeClip();
+    }
+
+    private void ShowLedgeClip()
+    {
+        _animationTree.Set("parameters/LedgePose/blend_amount", _ledgeClipWeight);
+        _animationTree.Set("parameters/LedgeClimbPose/blend_amount", _ledgeClimbWeight);
     }
 
     private static float EaseLedgeMotion(float progress) => progress * progress * (3f - 2f * progress);
@@ -428,7 +560,7 @@ public partial class PlayerController
         // A moving ledge is drawn one tick ahead of its solid shape, so his hands lead with it.
         _mesh.GlobalPosition += _ledgeRide * delta;
         _cameraArm.SetLedgeFocus(ledge.Wall.Direction, _ledgePoseWeight);
-        _animationTree.Set("parameters/LedgePose/blend_amount", _ledgePoseWeight);
+        AdvanceLedgeClip(delta);
         _wallSlidePoseWeight = Mathf.MoveToward(_wallSlidePoseWeight, 0f, delta * 20f);
         _animationTree.Set("parameters/WallSlidePose/blend_amount", _wallSlidePoseWeight);
         AdvancePose(delta, Mathf.Max(_ledgePoseWeight, _wallSlidePoseWeight));

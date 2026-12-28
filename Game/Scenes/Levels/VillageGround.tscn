@@ -1,46 +1,46 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bovktw1llbyl"]
 
-[ext_resource type="Script" path="res://Assets/Props/VillageArt/VillageArt.cs" id="art"]
-[ext_resource type="Material" path="res://Assets/Characters/Frog/EdgeLight.tres" id="oldedge"]
-[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRim.tres" id="rim"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageRock.tres" id="mRock"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageRockNatural.tres" id="mRockN"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageStone.tres" id="mStone"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageStoneNatural.tres" id="mStoneN"]
-[ext_resource type="Script" path="res://Assets/Props/VillageArt/VillageGrowth.cs" id="growth"]
-[ext_resource type="Script" path="res://Assets/Props/VillageArt/BankGrass.gd" id="banks"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump1.glb" id="Clump1"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump2.glb" id="Clump2"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump3.glb" id="Clump3"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Lupin.glb" id="Lupin"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Buttercup.glb" id="Buttercup"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Daisy.glb" id="Daisy"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageGrass.tres" id="mGrass"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageGrassNatural.tres" id="mGrassN"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageLupin.tres" id="mLupin"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageLupinNatural.tres" id="mLupinN"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageButtercup.tres" id="mButtercup"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageButtercupNatural.tres" id="mButtercupN"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageDaisy.tres" id="mDaisy"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageDaisyNatural.tres" id="mDaisyN"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump1Far.glb" id="Clump1F"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump2Far.glb" id="Clump2F"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump3Far.glb" id="Clump3F"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageShade.glb" id="Shade"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageLand.glb" id="Land"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageLips.glb" id="Lips"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageRock.glb" id="Rock"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageStones.glb" id="Stones"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Outport/OutportNature.tscn" id="Trees"]
-[ext_resource type="Image" path="res://Assets/Props/VillageArt/Village_Grow.png" id="grow"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageLand.tres" id="mLand"]
+[ext_resource type="Script" uid="uid://bu0mbkrvk3hlg" path="res://Assets/Props/VillageArt/VillageArt.cs" id="art"]
+[ext_resource type="Script" uid="uid://cnae5pwf2o6i8" path="res://Assets/Props/VillageArt/BankGrass.gd" id="banks"]
+[ext_resource type="PackedScene" uid="uid://cv5fkac70inju" path="res://Assets/Props/VillageArt/Buttercup.glb" id="Buttercup"]
+[ext_resource type="PackedScene" uid="uid://cve8nxllsd11n" path="res://Assets/Props/VillageArt/Clump1.glb" id="Clump1"]
+[ext_resource type="PackedScene" uid="uid://w433htnqjmdj" path="res://Assets/Props/VillageArt/Clump1Far.glb" id="Clump1F"]
+[ext_resource type="PackedScene" uid="uid://dwql1u8tid3l" path="res://Assets/Props/VillageArt/Clump2.glb" id="Clump2"]
+[ext_resource type="PackedScene" uid="uid://cwrbr0fqy4pp4" path="res://Assets/Props/VillageArt/Clump2Far.glb" id="Clump2F"]
+[ext_resource type="PackedScene" uid="uid://ca7118a368y22" path="res://Assets/Props/VillageArt/Clump3.glb" id="Clump3"]
+[ext_resource type="PackedScene" uid="uid://dk12gteg0govq" path="res://Assets/Props/VillageArt/Clump3Far.glb" id="Clump3F"]
+[ext_resource type="PackedScene" uid="uid://bnnxoquofkfdp" path="res://Assets/Props/VillageArt/Daisy.glb" id="Daisy"]
+[ext_resource type="Script" uid="uid://gxjjaskq3vkx" path="res://Scripts/Effects/FrogFill.cs" id="fill"]
+[ext_resource type="Image" uid="uid://br47ksts5rnkb" path="res://Assets/Props/VillageArt/Village_Grow.png" id="grow"]
+[ext_resource type="Script" uid="uid://ds0dily8wdqtj" path="res://Assets/Props/VillageArt/VillageGrowth.cs" id="growth"]
+[ext_resource type="Script" uid="uid://cb4knjm8yx2pa" path="res://Assets/Props/OpenHall/Preview.gd" id="headlands"]
+[ext_resource type="PackedScene" uid="uid://fml2xjcwkhqf" path="res://Assets/Props/VillageArt/VillageLand.glb" id="Land"]
+[ext_resource type="PackedScene" uid="uid://d1g8nknb0tu6m" path="res://Assets/Props/VillageArt/VillageLips.glb" id="Lips"]
+[ext_resource type="PackedScene" uid="uid://bsli82xbu1c34" path="res://Assets/Props/VillageArt/Lupin.glb" id="Lupin"]
+[ext_resource type="Material" uid="uid://bcfgxldv1ks2d" path="res://Assets/Materials/VillageArt/VillageButtercup.tres" id="mButtercup"]
+[ext_resource type="Material" uid="uid://dnwlkkyr5055c" path="res://Assets/Materials/VillageArt/VillageButtercupNatural.tres" id="mButtercupN"]
+[ext_resource type="Material" uid="uid://dh8bgjvi5lsyj" path="res://Assets/Materials/VillageArt/VillageDaisy.tres" id="mDaisy"]
+[ext_resource type="Material" uid="uid://bux1di87fkfll" path="res://Assets/Materials/VillageArt/VillageDaisyNatural.tres" id="mDaisyN"]
+[ext_resource type="Material" uid="uid://bmx5yn6187ed6" path="res://Assets/Materials/VillageArt/VillageGrass.tres" id="mGrass"]
+[ext_resource type="Material" uid="uid://b28wlimbdb8tp" path="res://Assets/Materials/VillageArt/VillageGrassNatural.tres" id="mGrassN"]
+[ext_resource type="Material" uid="uid://dw378y52pmbjr" path="res://Assets/Materials/VillageArt/VillageLand.tres" id="mLand"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageLandNatural.tres" id="mLandN"]
+[ext_resource type="Material" uid="uid://bkaemot0yfy6h" path="res://Assets/Materials/VillageArt/VillageLupin.tres" id="mLupin"]
+[ext_resource type="Material" uid="uid://bo017v1mlpyi7" path="res://Assets/Materials/VillageArt/VillageLupinNatural.tres" id="mLupinN"]
+[ext_resource type="Material" uid="uid://c7f5lslmxpduj" path="res://Assets/Materials/VillageArt/VillageRock.tres" id="mRock"]
+[ext_resource type="Material" uid="uid://dnvwtnfucjcps" path="res://Assets/Materials/VillageArt/VillageRockNatural.tres" id="mRockN"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageSpruce.tres" id="mSpruce"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageSpruceNatural.tres" id="mSpruceN"]
-
-[ext_resource type="Script" path="res://Scripts/Effects/FrogFill.cs" id="fill"]
+[ext_resource type="Material" uid="uid://b17unje7l6axg" path="res://Assets/Materials/VillageArt/VillageStone.tres" id="mStone"]
+[ext_resource type="Material" uid="uid://ci1gvsj4ioeuh" path="res://Assets/Materials/VillageArt/VillageStoneNatural.tres" id="mStoneN"]
+[ext_resource type="Material" path="res://Assets/Characters/Frog/EdgeLight.tres" id="oldedge"]
+[ext_resource type="Material" path="res://Assets/Materials/Corner/CornerRim.tres" id="rim"]
+[ext_resource type="PackedScene" uid="uid://klhcf58la7s3" path="res://Assets/Props/VillageArt/VillageRock.glb" id="Rock"]
+[ext_resource type="Material" uid="uid://dh7rnq7cb32vv" path="res://Assets/Materials/VillageArt/VillageSea.tres" id="sea"]
+[ext_resource type="PackedScene" uid="uid://btp1w3nea4isv" path="res://Assets/Props/VillageArt/VillageShade.glb" id="Shade"]
+[ext_resource type="PackedScene" uid="uid://ff6un78on3uh" path="res://Assets/Props/VillageArt/VillageStones.glb" id="Stones"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/GreyTimber.tres" id="timber"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageSea.tres" id="sea"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Outport/OutportNature.tscn" id="Trees"]
 
 [sub_resource type="PlaneMesh" id="NearSea"]
 size = Vector2(300, 300)
@@ -52,56 +52,60 @@ size = Vector2(1600, 1600)
 subdivide_width = 40
 subdivide_depth = 40
 
-[node name="Ground" type="Node3D"]
+[node name="Ground" type="Node3D" unique_id=1856362276]
 script = ExtResource("art")
 OldEdge = ExtResource("oldedge")
 Rim = ExtResource("rim")
+Calmer = [ExtResource("mLand"), ExtResource("mRock"), ExtResource("mStone"), ExtResource("mGrass"), ExtResource("mLupin"), ExtResource("mButtercup"), ExtResource("mDaisy"), ExtResource("mSpruce")]
+Natural = [ExtResource("mLandN"), ExtResource("mRockN"), ExtResource("mStoneN"), ExtResource("mGrassN"), ExtResource("mLupinN"), ExtResource("mButtercupN"), ExtResource("mDaisyN"), ExtResource("mSpruceN")]
 Finished = Dictionary[String, Material]({
 "Concrete": ExtResource("timber"),
 "Wood": ExtResource("timber")
 })
-Calmer = Array[Material]([ExtResource("mLand"), ExtResource("mRock"), ExtResource("mStone"), ExtResource("mGrass"), ExtResource("mLupin"), ExtResource("mButtercup"), ExtResource("mDaisy"), ExtResource("mSpruce")])
-Natural = Array[Material]([ExtResource("mLandN"), ExtResource("mRockN"), ExtResource("mStoneN"), ExtResource("mGrassN"), ExtResource("mLupinN"), ExtResource("mButtercupN"), ExtResource("mDaisyN"), ExtResource("mSpruceN")])
 
-[node name="Land" type="StaticBody3D" parent="."]
+[node name="Land" type="StaticBody3D" parent="." unique_id=713519360]
 
-[node name="Ground" parent="Land" instance=ExtResource("Land")]
+[node name="Ground" parent="Land" unique_id=1048600110 instance=ExtResource("Land")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037072897, -0.037023306, -0.020497084)
 
-[node name="Lips" parent="Land" instance=ExtResource("Lips")]
+[node name="Lips" parent="Land" unique_id=1911465973 instance=ExtResource("Lips")]
 
-[node name="Rock" parent="Land" instance=ExtResource("Rock")]
+[node name="Rock" parent="Land" unique_id=295185332 instance=ExtResource("Rock")]
 
-[node name="Shade" parent="Land" instance=ExtResource("Shade")]
+[node name="Shade" parent="Land" unique_id=466169534 instance=ExtResource("Shade")]
 
-[node name="Stones" parent="Land" instance=ExtResource("Stones")]
+[node name="Stones" parent="Land" unique_id=1870643394 instance=ExtResource("Stones")]
 
-[node name="Trees" parent="Land" instance=ExtResource("Trees")]
+[node name="Trees" parent="Land" unique_id=667349716 instance=ExtResource("Trees")]
 
-[node name="Growth" type="Node3D" parent="Land"]
+[node name="Growth" type="Node3D" parent="Land" unique_id=1614177858]
 script = ExtResource("growth")
 Grow = ExtResource("grow")
-Clumps = Array[PackedScene]([ExtResource("Clump1"), ExtResource("Clump2"), ExtResource("Clump3")])
-FarClumps = Array[PackedScene]([ExtResource("Clump1F"), ExtResource("Clump2F"), ExtResource("Clump3F")])
+Clumps = [ExtResource("Clump1"), ExtResource("Clump2"), ExtResource("Clump3")]
+FarClumps = [ExtResource("Clump1F"), ExtResource("Clump2F"), ExtResource("Clump3F")]
 GrassLook = ExtResource("mGrass")
-Flowers = Array[PackedScene]([ExtResource("Lupin"), ExtResource("Buttercup"), ExtResource("Daisy")])
-FlowerLooks = Array[Material]([ExtResource("mLupin"), ExtResource("mButtercup"), ExtResource("mDaisy")])
+Flowers = [ExtResource("Lupin"), ExtResource("Buttercup"), ExtResource("Daisy")]
+FlowerLooks = [ExtResource("mLupin"), ExtResource("mButtercup"), ExtResource("mDaisy")]
 
-[node name="BankGrass" type="Node3D" parent="Land"]
+[node name="BankGrass" type="Node3D" parent="Land" unique_id=1892819621]
 script = ExtResource("banks")
 
-[node name="Sea" type="MeshInstance3D" parent="."]
+[node name="RidgePreview" type="Node" parent="." unique_id=158862090]
+script = ExtResource("headlands")
+
+[node name="Sea" type="MeshInstance3D" parent="." unique_id=585455061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 0)
+material_override = ExtResource("sea")
 cast_shadow = 0
 mesh = SubResource("NearSea")
-material_override = ExtResource("sea")
 
-[node name="FarSea" type="MeshInstance3D" parent="."]
+[node name="FarSea" type="MeshInstance3D" parent="." unique_id=2052096079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+material_override = ExtResource("sea")
 cast_shadow = 0
 mesh = SubResource("FarSea")
-material_override = ExtResource("sea")
 
-[node name="FrogFill" type="OmniLight3D" parent="."]
+[node name="FrogFill" type="OmniLight3D" parent="." unique_id=1646670138]
 light_color = Color(1, 0.96, 0.9, 1)
 light_specular = 0.3
 omni_range = 7.0
@@ -109,9 +113,9 @@ omni_attenuation = 0.6
 script = ExtResource("fill")
 Unseen = [NodePath("../../Land/EdgeNorth"), NodePath("../../Land/EdgeEast")]
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1393595568]
 
-[node name="Colors" type="Label" parent="HUD"]
+[node name="Colors" type="Label" parent="HUD" unique_id=677526734]
 offset_left = 24.0
 offset_top = 110.0
 offset_right = 700.0

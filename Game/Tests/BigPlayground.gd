@@ -344,6 +344,8 @@ func works() -> Dictionary:
    await hop("Works/Drawer2", "Works/Drawer3")
    await hop("Works/Drawer3", "Works/Desk", along("Works", 0, 1))
    await go(top("Works/Desk", along("Works", -3.2, 0)))
+   # As it swings in, not as it is about to leave.
+   await wait_for(func(): return points_at("Works/Hand", player.global_position) < 0.95, "the hand to go")
    await wait_for(func(): return points_at("Works/Hand", player.global_position) > 0.985, "the hand")
    await hop("Works/Desk", "Works/Hand", along("Works", 7, 0))
    await run_to(at("Works", 3, 0, -64), 1.0)

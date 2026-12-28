@@ -65,6 +65,8 @@
 
 ## Lessons
 
+- 2026-12-28 — Check new roof peaks against shortcut heights and run both approaches. The first east-facing loft on TealLong blocked the run and the robot shot even though the roof surface check passed.
+
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
 - 2026-12-27: Twisted rope from one skin: split each quad along the twist. The other diagonal dents it and the rope looks crumpled.

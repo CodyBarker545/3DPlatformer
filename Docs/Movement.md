@@ -12,7 +12,7 @@
 - Press Space again during airborne wall contact to jump up and away from the wall. Space also buffers briefly before contact. The wall jump ends long jumps and active tongue pulls, then briefly locks steering. See [Wall kick](#wall-kick) for steering afterwards.
 - If Shift and Space are pressed together at valid slide-entry speed, slide entry happens first and the player long-jumps. If Shift is released together with Space during a slide, release exits the slide first and Space performs a normal jump.
 
-Shift is crouch and slide. The air dash (Tab) and ledge grab are also built, but this page does not describe them.
+Shift is crouch and slide. The air dash (Tab) and ledge grab are also built, but this page does not describe them. A ledge climb takes 0.625 s (0.4 until 27 December 2026). Holding a direction, with 2.5 m of floor ahead, he has control after 0.48 s and is at full run after about 0.52 s, and a jump pressed on the way up goes off at the top. Allow for it in timed spots; how high he reaches and where he lands did not change. Its moves are in [The ledge](FrogHero.md#the-ledge).
 
 ## Exported settings
 
@@ -135,9 +135,13 @@ The slope is read 0.4 m ahead of his center. A jump from flat ground further bac
 
 On the ground, leftover upward speed is dropped each tick. Godot refuses to snap to the floor while velocity points up, which used to make the slide flicker after a long jump was caught by a ramp.
 
+## Slippery slides
+
+Ground in the group `chute` (`PlayerController.Chute.cs`). He slides down by himself and cannot stop. Left and right steer, forward and back only change his speed a little, and jump leaves with all his speed. The tongue works as always. Values are under **Chute** in F1: `ChuteGravity` 34, `ChuteMaximumSpeed` 18 m/s, `ChuteSteering` 26, `ChuteBraking` 0.2. A bend of 18 m radius or more is comfortable. A gap of 10 m needs a jump, 22 m needs a ring. Built, not played.
+
 ## Camera
 
-The mouse turns the arm at once. Only the distance is eased (`CameraBoom`):
+The mouse turns the arm at once. On a slippery slide it also swings round behind him by itself when the mouse has rested for 0.6 s (`ChuteCameraTurn`, 4; 0 turns it off). Only the distance is eased (`CameraBoom`):
 
 - **Solid things:** it moves in at once, waits, then drifts back out. Near the floor it slides along the boards instead of coming close, so he can look up.
 - **A wall right behind him:** it rises a little to look over his hat. If it is still too close, only his shadow is drawn. The tongue stays visible. In a tight corner that is accepted.

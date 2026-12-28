@@ -314,29 +314,6 @@ def copy(x, y, turn, size, eave, base, seed, coat):
     return wrap
 
 
-@copy(-45, 14, 20, (9.8, 4.7), 4.7, 4, 21, ("HouseYellow", "c08a1a", "b9914f", "7c6550", 7.2, dict(worn=.45, seed=3, bare_wood=(((-9, -6, -1), (-3.95, 3, 4.6)), ((-9, -6, -1), (5, -2.62, 5.8)), ((-4, -3, -1), (5, 3, .42))))))
-def YellowSmall(h):
-    """The yellow house as a one-storey cottage: the upper floor and the stairs are gone, it is longer, with a stone chimney at its end."""
-    c = Copy("HouseYellow")
-    c.remove((-3.35, -5.4, -1), (3.4, -2.35, 6.9), solids=(9, 10, 11, 12, 13, 14, 15))
-    c.remove((-3.75, -5.4, .85), (4.6, -2.62, 6.9))
-    c.remove((3.3, -5.4, -1), (4.6, -2.62, 1))
-    c.remove((-3.78, -5.4, -1), (-3.3, -2.62, .9))
-    c.take_out("z", 4.45, 6.85)
-    c.lay_in("x", -1.0, 1.1)
-    c.onto(h)
-    backing(h, "x", (0, 7.15), ((-3.1, 4.62), (3.0, 4.62)), (-4.1, 6.3))
-    front, back, end = Face((0, -1), 2.46), Face((0, 1), 2.36), Face((1, 0), 5.98)
-    h.boards(front, -3.5, 5.75, .45, 4.85, .4)  # A new front, where the stairs went up.
-    h.run(front, -3.7, 5.9, 4.62, .02, wide=.8)
-    for u, wide in ((-1.6, 1), (3.1, 2)):
-        h.window(front, u, 2.7, 1.15, 1.35, wide=wide, shutters=wide == 2)
-    h.window(back, -3.6, 2.7, 1.1, 1.3)
-    h.window(back, .8, 2.7, 1.1, 1.3, lit=False)
-    h.window(end, -1.3, 2.7, .95, 1.2)
-    h.chimney(6.45, .55, -.4, 8.6, 1.25, code=6)
-
-
 @copy(-7, 34, -12, (7.6, 4.7), 7.2, 9, 22, ("HouseYellow", "c08a1a", "7d6674", "5c565c", 7.2, dict(worn=.36, seed=8, bare_wood=(((-9, -6, -1), (-3.95, 3, 4.6)), ((-9, -6, -1), (5, -2.62, 5.8)), ((-4, -3, -1), (5, 3, .42))))))
 def Plum(h):
     """The yellow house the other way round, a steeper roof, deeper at the back, with a shed leaning there and a chimney through the ridge."""
@@ -350,30 +327,6 @@ def Plum(h):
     for u, z in ((-2.0, 2.6), (-1.9, 5.6), (1.7, 5.6)):
         h.window(back, u, z, 1.05, 1.3, lit=z > 3)
     h.chimney(1.4, .15, 9.6, 12.3, 1.05)
-
-
-@copy(-52, 40, 30, (9.8, 9.5), 4.0, 9, 23, ("HouseTeal", "0d807a", "8a3d33", "564a48", 4.3, dict(worn=.55, seed=12)))
-def RedLong(h):
-    """The teal house as a barn: the ramp is gone and two big doors stand there, it is longer, and a cart shed leans on its end."""
-    c = Copy("HouseTeal")
-    c.remove((2.1, -6.0, -1), (4.7, -2.88, 4.32), solids=(3, 2))
-    c.remove((-2.62, -10, -1), (2.12, -2.9, 4.62))
-    c.lay_in("x", 2.2, 3.3, 2)
-    c.onto(h)
-    backing(h, "x", (1.95, 8.55), ((-3.3, 4.32), (7.3, 4.32)), (-4.2, 6.4))
-    front = Face((0, -1), 2.80)
-    h.flat([front.at(-2.5, -.2, -.12), front.at(2.1, -.2, -.12), front.at(2.1, 4.2, -.12), front.at(-2.5, 4.2, -.12)], DARK, shade=.5)
-    h.boards(front, -2.62, 2.2, -.1, 4.15, .42, trim_at=lambda z: (-2.62, 2.2))
-    h.boards(front, 2.55, 5.75, .0, 4.3, .5, o=.03)  # New boards where the rain pipe and the ramp's edge left holes.
-    for u in (-1.5, 1.1):
-        h.put("roof0", (u, -3.22, 4.60), (1, 0, 0), (0, -.62, .78), ROOF, 2.72, .62)
-    for u in (-1.18, .72):
-        h.door(front, u, .1, 1.72, 3.1, double=True, steps=False)
-    h.run(front, -2.8, 6.2, 4.16, .10, wide=.9)
-    h.put("frame0", (5.88, -2.76, 2.05), (0, 0, 1), (0, -1, 0), TRIM, 4.3, 1.5, .7)  # The corner, where one could see through.
-    h.window(Face((0, -1), 2.86), 4.0, 2.1, 1.0, 1.2)
-    h.hoist(front, -.23, 4.75, 1.6, 1.5)
-    h.leanto(Face((1, 0), 6.02), 2.0, 5.2, 2.6, 2.3, 3.4)
 
 
 @copy(66, 22, 8, (6.6, 8.6), 5.4, 14, 24, ("HouseRed", "a01a17", "4f8578", "52605f", 7.75, dict(worn=.3, seed=17, bare_wood=(((-9, -9, -1), (9, 9, 3.36)),))))

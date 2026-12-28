@@ -22,6 +22,7 @@ In `WharfLevel.tscn` and `Village.tscn` since 27 December 2026, and in `StyleTes
 | Landing dust | Falls faster than 4.5 m/s (a drop of about 0.3 m) | Grows with fall speed. A few puffs up to 17 m/s, a full ring from there, as the hard landing sound |
 | Step puffs, scuffs | Foot plants above 7 m/s. Turnaround skids, and every 0.34 s of a slide | Small; scuffs are bigger |
 | Tongue splat, droplets | Where the tongue sticks. Droplets where it slips or is blocked | The splat has a hole, so the target shows through |
+| Ledge kick | His feet shove off the wall below a ledge: the landing ring, stood up on the wall, with a small dip of the view | `LedgeKickSize` |
 | Hit star, hurt burst | Cream star on a stomp, a small one when the tongue catches a robot. Dark jagged burst when he is hit | Bouncing off a raised stamp gives dust, because it hurt nobody |
 
 - `FrogEffects.tscn` listens to the frog and holds a small pool of each burst. Put it in a level after the player to have effects there; the wharf and village builders do. Sizes, speeds and gaps are its exported values.

@@ -39,6 +39,8 @@ public partial class FrogEffects : Node
     /// <summary>Seconds between scuffs while he slides. Never under a third: faster looks like flashing (Docs/Effects.md).</summary>
     [Export(PropertyHint.Range, "0.34,1,0.01")] public float SlideGap { get; set; } = 0.34f;
     [Export(PropertyHint.Range, "0.1,3,0.05")] public float SlideSize { get; set; } = 0.7f;
+    /// <summary>The puff on the wall as he kicks up from a ledge.</summary>
+    [Export(PropertyHint.Range, "0.1,3,0.05")] public float LedgeKickSize { get; set; } = 0.5f;
     [ExportGroup("Tongue and hits")]
     [Export(PropertyHint.Range, "0.1,3,0.05")] public float SplatSize { get; set; } = 1f;
     [Export(PropertyHint.Range, "0.1,3,0.05")] public float DropsSize { get; set; } = 1f;
@@ -96,6 +98,7 @@ public partial class FrogEffects : Node
         _tongue.Struck += TongueStruck;
         _player.Bounced += Bounced;
         _player.Knocked += Knocked;
+        _player.LedgeKicked += LedgeKicked;
     }
 
     public override void _ExitTree()
@@ -108,6 +111,7 @@ public partial class FrogEffects : Node
             return;
         _player.Bounced -= Bounced;
         _player.Knocked -= Knocked;
+        _player.LedgeKicked -= LedgeKicked;
     }
 
     private void Fill(StringName name, PackedScene scene, int count)
@@ -224,6 +228,10 @@ public partial class FrogEffects : Node
         Vector3 at = _player.GlobalPosition + Vector3.Up * 0.8f - Flat(_player.Velocity).Normalized() * 0.45f;
         Show("hurt", at, ToCamera(at), HurtSize);
     }
+
+    // The landing ring, stood up against the wall.
+    private void LedgeKicked(Vector3 at, Vector3 outward) =>
+        Show("landing", at, new Basis(outward.Cross(Vector3.Up), outward, Vector3.Up), LedgeKickSize);
 
     private static Vector3 Flat(Vector3 velocity) => velocity with { Y = 0f };
 

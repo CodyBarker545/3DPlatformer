@@ -175,38 +175,124 @@ def spot3(x, y, high):
     return px, high, -py
 
 
-def chute(name, points):
-    """A slippery trough swept along the points. Its floor is what counts as chute (PlayerController.Chute.cs)."""
-    ps = [spot3(*p) for p in points]
+def chute(parent, name, points, walls):
+    """A slippery track swept along the points. Its floor is what counts as chute (PlayerController.Chute.cs)."""
     data = []
-    for i, p in enumerate(ps):
-        a, b = ps[max(i - 1, 0)], ps[min(i + 1, len(ps) - 1)]
+    for i, p in enumerate(points):
+        a, b = points[max(i - 1, 0)], points[min(i + 1, len(points) - 1)]
         reach = [(v - u) / 6 for u, v in zip(a, b)]
         data += [-c for c in reach] + reach + list(p)
-    resources.append(f'[sub_resource type="Curve3D" id="{name}"]\n_data = {{\n"points": PackedVector3Array({", ".join(f"{c:.5g}" for c in data)}),\n'
-                     f'"tilts": PackedFloat32Array({", ".join("0" for _ in ps)})\n}}\npoint_count = {len(ps)}\n')
-    node(f"{name}Path", "Path3D", "Chutes", f'curve = SubResource("{name}")')
-    node(name, "CSGPolygon3D", "Chutes", 'use_collision = true\npolygon = PackedVector2Array(-3.3, -0.4, -3.3, 1, -3, 1, -3, 0, 3, 0, 3, 1, 3.3, 1, 3.3, -0.4)\nmode = 2\n'
+    resources.append(f'[sub_resource type="Curve3D" id="{name}"]\n_data = {{\n"points": PackedVector3Array({", ".join(f"{c:.6g}" for c in data)}),\n'
+                     f'"tilts": PackedFloat32Array({", ".join("0" for _ in points)})\n}}\npoint_count = {len(points)}\n')
+    node(f"{name}Path", "Path3D", parent, f'curve = SubResource("{name}")')
+    outline = "-3.3, -0.4, -3.3, 1, -3, 1, -3, 0, 3, 0, 3, 1, 3.3, 1, 3.3, -0.4" if walls else "-3, -0.4, -3, 0, 3, 0, 3, -0.4"
+    node(name, "CSGPolygon3D", parent, f'use_collision = true\npolygon = PackedVector2Array({outline})\nmode = 2\n'
          f'path_node = NodePath("../{name}Path")\npath_interval_type = 0\npath_interval = 2.0\npath_simplify_angle = 0.0\npath_rotation = 1\npath_local = false\npath_continuous_u = true\npath_u_distance = 1.0\npath_joined = false\n'
          'material = SubResource("Chute")', ' groups=["chute"]')
-    for i, (x, y, high) in enumerate(points[:-1]):
-        low = ground(*place(x, y))
-        if high - low > 1.2:
-            px, _, pz = spot3(x, y, 0)
-            leg(f"Chutes/{name}Leg{i + 1}", px, pz, high - 0.4, low)
 
 
-def slide():
-    top, end = bay.CHUTES[0][0], bay.CHUTES[-1][-1]
-    a, b = spot3(*top), spot3(*end)
-    group("Chutes")
-    challenge("Slide", "slide", (150, 129.5), f"End = {vec([q - p for p, q in zip(a, b)])}\nSeconds = 12.0", a)
-    for i, points in enumerate(bay.CHUTES):
-        chute(f"Chute{i + 1}", points)
-    # Up to the top: two steps and a stage behind it.
-    deck("Chutes/Stage", *place(174.2, 240.3), (6, 6), 24.2, 42, thick=4.2)
-    deck("Chutes/Step", *place(171, 243.6), (3.2, 3.2), 22.1, 42, thick=2.1)
-    sign("Chutes/Sign", spot3(174, 241.5, 28.5), "SLIPPERY AS A CAPLIN\n12 seconds to the sea", 60)
+def slide_line():
+    """The slide's pieces as lists of (point, heading), starting at 0, and where its rings hang. Heading 0 is -z, right is +."""
+    x, y, z, way = 0.0, 0.0, 0.0, 0.0
+    pieces, rings = [], []
+    for gap, drop, walls, stretches in bay.SLIDE:
+        if gap > 15:
+            rings.append((x + 8 * math.sin(way), y + 7, z - 8 * math.cos(way)))
+        x, y, z = x + gap * math.sin(way), y - drop, z - gap * math.cos(way)
+        line = [((x, y, z), way)]
+        for long, turn, fall in stretches:
+            steps = max(1, round(long / 4))
+            for _ in range(steps):
+                way += math.radians(turn) / steps / 2
+                x, y, z = x + long / steps * math.sin(way), y - fall * long / steps, z - long / steps * math.cos(way)
+                way += math.radians(turn) / steps / 2
+                line.append(((x, y, z), way))
+        pieces.append((walls, line))
+    return pieces, rings
+
+
+def cave():
+    """A hole in the top of the iceberg, and the ice cave under it. It is far bigger than the iceberg, so it hangs high over the level."""
+    high = 1200
+    room = "Cave/Room"
+    pieces, rings = slide_line()
+    up = lambda p: (p[0], p[1] + high, p[2])
+    pieces = [(walls, [(up(p), way) for p, way in line]) for walls, line in pieces]
+    (ex, ey, ez), way = pieces[-1][1][-1]
+    everything = [p for _, line in pieces for p, _ in line]
+    middle = [(min(p[k] for p in everything) + max(p[k] for p in everything)) / 2 for k in range(3)]
+    wide = max(math.dist(p, middle) for p in everything) + 45
+    node("Cave", "Node3D", ".", f'script = ExtResource("secret")\nRoomFall = {ey - 25:.1f}\nRoomDrop = 20.0\nRoomName = "Ice cave"\nOutsideName = "Iceberg"\nRoom = NodePath("Room")', ' node_paths=PackedStringArray("Room")')
+    resources.append('[sub_resource type="Gradient" id="CaveShades"]\noffsets = PackedFloat32Array(0, 0.45, 1)\ncolors = PackedColorArray(0.85, 0.97, 1, 1, 0.4, 0.74, 0.9, 1, 0.12, 0.36, 0.66, 1)\n')
+    resources.append('[sub_resource type="GradientTexture2D" id="CaveFade"]\ngradient = SubResource("CaveShades")\nfill_to = Vector2(0, 1)\n')
+    resources.append('[sub_resource type="StandardMaterial3D" id="CaveWall"]\nshading_mode = 0\nalbedo_texture = SubResource("CaveFade")\ndisable_fog = true\n')
+    resources.append(f'[sub_resource type="SphereMesh" id="CaveBall"]\nradius = {wide:.1f}\nheight = {2 * wide:.1f}\nradial_segments = 48\nrings = 24\nflip_faces = true\nmaterial = SubResource("CaveWall")\n')
+
+    def area(name, at):
+        node(name, "Area3D", "Cave", f"position = {vec((at[0], at[1] + 1.5, at[2]))}\ncollision_layer = 0")
+        node("Shape", "CollisionShape3D", f"Cave/{name}", 'shape = SubResource("DoorTrigger")')
+
+    def mark(name, at, yaw):
+        node(name, "Marker3D", "Cave", f"position = {vec((at[0], at[1] + 0.05, at[2]))}\nrotation = {vec((0, yaw, 0))}")
+
+    def floor(name, at, size, yaw=0.0, color="Ice", collide=True):  # at = the middle of its top
+        node(name, "CSGBox3D", room, f"position = {vec((at[0], at[1] - size[1] / 2, at[2]))}\nrotation = {vec((0, yaw, 0))}\n" + ("use_collision = true\n" if collide else "") + f'size = {vec(size)}\nmaterial = SubResource("{color}")')
+
+    # The hole on top, and where he comes out: on top again when he turns back, down on the shore when he has done the slide.
+    # The last step comes up on the left, so the hole is on the right, past the squeezebox: he must not land in it.
+    hx, _, hz = spot3(bay.BERG[0] + 2.8, bay.BERG[1] - 0.9, 0)
+    area("Door", (hx, 29, hz))
+    node("Hole", "CSGCylinder3D", "Goals", f'position = {vec((hx, 29.03, hz))}\nradius = 1.5\nheight = 0.08\nsides = 20\nmaterial = SubResource("CaveHole")')
+    node("HoleRim", "CSGTorus3D", "Goals", f'position = {vec((hx, 29.02, hz))}\ninner_radius = 1.45\nouter_radius = 1.85\nsides = 20\nmaterial = SubResource("IceStep")')
+    x, _, z = spot3(bay.BERG[0] - 2.6, bay.BERG[1] + 0.8, 0)
+    mark("Outside", (x, 29, z), -math.pi / 2)
+    x, y, way_out, _ = SPOTS["Iceberg"]
+    x, _, z = spot3(x, y, 0)
+    mark("Outlet", (x, BERG_TOP, z), 0)
+
+    node("Room", "Node3D", "Cave")
+    mark("Inside", (0, high, 5.5), 0)
+    floor("Stage", (0, high, 5.5), (12, 1.5, 11), color="IceStep")
+    sign("Goals/CaveSign", (0, high + 6, -3), "SLIPPERY AS A CAPLIN\nstay on, all the way down", 60)
+    for i, (walls, line) in enumerate(pieces):
+        chute(room, f"Slide{i + 1}", [p for p, _ in line], walls)
+    # Bands across the floor show how fast he goes.
+    count = 0
+    for walls, line in pieces:
+        for (p, a), (q, _) in list(zip(line, line[1:]))[1::2]:
+            count += 1
+            pitch = math.atan2(q[1] - p[1], math.hypot(q[0] - p[0], q[2] - p[2]))
+            node(f"Band{count:03}", "CSGBox3D", room, f'position = {vec((p[0], p[1] + 0.02, p[2]))}\nrotation = {vec((pitch, -a, 0))}\nsize = Vector3(5.8, 0.03, 0.5)\nmaterial = SubResource("Ice")')
+    for i, at in enumerate(rings):
+        nodes.append(f'[node name="Ring{i + 1}" parent="{room}" instance=ExtResource("hook")]\nposition = {vec(up(at))}\n')
+    # Pillars of ice close by, so that something rushes past. Never in the way.
+    rng, pillars = random.Random(8), []
+    for _ in range(4000):
+        (px, _, pz), a = rng.choice(rng.choice(pieces)[1])
+        off, r = rng.uniform(7, 20) * rng.choice((-1, 1)), rng.uniform(1.4, 3.6)
+        cx, cz = px + off * math.cos(a), pz + off * math.sin(a)
+        if len(pillars) < 34 and min(math.hypot(cx - p[0], cz - p[2]) for p in everything) > r + 4.2 and all(math.hypot(cx - x, cz - z) > r + s + 7 for x, z, s in pillars) and math.hypot(cx, cz - 5) > 14 + r:
+            pillars.append((cx, cz, r))
+    for i, (cx, cz, r) in enumerate(pillars):
+        node(f"Pillar{i + 1}", "CSGCylinder3D", room, f'position = {vec((cx, middle[1], cz))}\nradius = {r:.2f}\nheight = {wide * 1.5:.0f}\nsides = 7\nsmooth_faces = false\nmaterial = SubResource("IceStep")')
+    # The end: a floor to stop on, the squeezebox, and the way out.
+    ahead = lambda d: (ex + d * math.sin(way), ey - 0.3, ez - d * math.cos(way))
+    floor("End", ahead(15), (16, 2, 31), -way, "IceStep")
+    floor("EndWall", (ahead(31)[0], ey + 7, ahead(31)[2]), (16, 9, 1.5), -way)
+    nodes.append(f'[node name="Prize" parent="{room}" instance=ExtResource("lantern")]\nposition = {vec((ahead(20)[0], ahead(20)[1] + 1.35, ahead(20)[2]))}\n')
+    area("Exit", ahead(28))
+    floor("ExitGlow", (ahead(30.1)[0], ey + 3, ahead(30.1)[2]), (2.6, 3.3, 0.1), -way, "StarDoor", collide=False)
+    area("WayOut", (-4.6, high, 5.5))
+    floor("WayOutGlow", (-5.8, high + 3, 5.5), (0.1, 3, 2.6), color="StarDoor", collide=False)
+    node("Walls", "MeshInstance3D", room, f'position = {vec(middle)}\ncast_shadow = 0\nmesh = SubResource("CaveBall")')
+    for i, (piece, k, side) in enumerate(((0, 11, 0), (0, 22, 1.8), (0, 40, 1.8), (0, 58, 1.8), (1, -1, 0), (2, 16, -1.5), (3, 14, -1.8), (3, 34, 1.8))):
+        (px, py, pz), a = pieces[piece][1][k]
+        COINS.append((px + side * math.cos(a), py + 1.1, pz + side * math.sin(a)))
+    length = sum(math.dist(p, q) for _, line in pieces for (p, _), (q, _) in zip(line, line[1:]))
+    print(f"slide: {length:.0f} m long, {high - ey:.0f} m down, cave {wide:.0f} m round")
+
+
+COINS = []  # In the cave, x, y, z.
 
 
 def race():
@@ -384,10 +470,11 @@ def places():
 
 
 SCRIPTS = [f'[ext_resource type="Script" path="res://Scripts/Levels/{file}.cs" id="{key}"]' for key, file in
-           (("street", "StreetLights"), ("lostset", "LostSet"), ("slide", "SlideRun"), ("race", "RaceRival"), ("secret", "SecretDoor"))]
+           (("street", "StreetLights"), ("lostset", "LostSet"), ("race", "RaceRival"), ("secret", "SecretDoor"))]
 SCRIPTS += ['[ext_resource type="PackedScene" path="res://Scenes/Collectibles/LostMitt.tscn" id="mitt"]', '[ext_resource type="Shader" path="res://Assets/Materials/SecretSky.gdshader" id="secretsky"]']
 resources.append('[sub_resource type="ShaderMaterial" id="SecretSky"]\nshader = ExtResource("secretsky")\n')
 resources.append('[sub_resource type="StandardMaterial3D" id="StarDoor"]\nshading_mode = 0\nalbedo_color = Color(0.45, 0.5, 1, 1)\n')
+resources.append('[sub_resource type="StandardMaterial3D" id="CaveHole"]\nshading_mode = 0\nalbedo_color = Color(0.06, 0.24, 0.5, 1)\n')
 
 
 def finish():
@@ -420,11 +507,13 @@ def main():
     water()
     iceberg()
     island()
-    slide()
     race()
     mitts()
     secret()
+    cave()
     places()
+    big.TURN["Cave"] = 0
+    big.flies("Cave", *[(x, y, z) for x, y, z in COINS])
     nodes.extend(PRIZES)
     village.save(SCENE, LAST, "Bay", "THE BAY", 90, "Start", [light.SCRIPT, *SCRIPTS], jars=17)
     finish()

@@ -41,3 +41,4 @@ Add one dated line when something would have changed how you worked. One lesson 
 - 2026-12-26 — When a "solid where it looks" check fails, print both places first. Farther out than the wall means the ray met a neighbor, not a hole.
 - 2026-12-26 — Test new walls with the play camera pressed against them, at every turn. It stops 26 cm from the solid shape, so rock that bulges farther puts it inside the hill.
 - 2026-12-27 — Check each root in a planting group against the ground height after rotation. A bush on a terrace can leave its neighbouring ferns hanging five metres above the next step.
+- 2026-12-28 — Bake vegetation MultiMeshes with a graphics device. Headless saved empty transforms here. Check the Terrain3D material on Direct3D as well as the bake renderer.

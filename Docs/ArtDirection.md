@@ -45,8 +45,9 @@ Agreed 27 December 2026. The frog and the props have personality; the land aroun
 
 - **Know it by its outline.** Filled in black, every tree, rock and landmark is still recognizable, also from far off.
 - **It looks good with its detail turned off.** Big, planned color changes carry it: warm and cool faces, dark undersides, pale worn upper edges, moss where it is sheltered.
+- **The ground itself has shape and several surfaces.** What to build, with rules and order: [Terrain](Art/Terrain.md).
 - **Everything he jumps on keeps its size.** Push the scenery only. How much is a side-by-side test; 25 to 40 percent is the first guess.
-- **Houses wait** until the developer says what they want.
+- **Houses** use level, lapped clapboard with deep window reveals, chunky sills, braced shutters and layered eaves. Keep the trim warm and the panes quiet in daylight. Judge the [village trial](Art/Props.md#houses-and-props-in-the-village) from the lane and rooftop route.
 
 ### Landscape reference
 
@@ -66,6 +67,7 @@ The [revised village planting](Images/outport-house.jpg) is our working foliage 
 | **The standard every asset must meet, and the plan for it** | [Bring the world up to the frog](Art/FrogStandard.md) |
 | **Making or improving a prop,** step by step | [Prop recipe](Art/PropRecipe.md) |
 | Scenery, village ground and houses, collision | [Props](Art/Props.md) |
+| **The land:** surfaces, rolling ground, cliffs, plants, far light | [Terrain](Art/Terrain.md) |
 | Sky, water, shaders, which effects to use | [Rendering](Art/Rendering.md) |
 | Lighting, fog, making jumps readable | [Light and readability](Art/Light.md) |
 | A zone's theme, colors and weather | [Zones](Art/Zones.md) |

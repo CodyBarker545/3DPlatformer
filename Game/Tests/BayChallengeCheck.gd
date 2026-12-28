@@ -7,6 +7,10 @@ extends "res://Tests/BayLevelCheck.gd"
 func parts() -> Array:
 	return ["Street", "Slide", "Race", "Mitts", "Secret"]
 
+# Slides and doors turn the camera, and the keys go by the camera. Ways here are the level's own.
+func stick(direction: Vector2) -> void:
+	super(direction.rotated((player.get_node("CameraPivot/SpringArm3D") as Node3D).global_rotation.y) if is_instance_valid(player) else direction)
+
 func asleep(prize: Node3D) -> bool:
 	return not prize.visible
 
@@ -34,40 +38,103 @@ func way_between(i: int) -> Vector2:
 	return flat(ring("Poles/Light%d" % (i + 2)) - ring("Poles/Light%d" % (i + 1))).normalized()
 
 func slide_part() -> void:
-	var run := node("Slide")
-	var prize := node("Motes/Slide") as Node3D
-	var path_a := (node("Chutes/Chute1Path") as Path3D).curve
-	var path_b := (node("Chutes/Chute2Path") as Path3D).curve
-	await settle(spot_on(174.2, 240.3, 24.2))
-	check(player.is_on_floor() and asleep(prize), "on the stage at the top")
-	await settle(spot_on(166.5, 247, 20))
-	await jump_to(spot_on(168.6, 245.2, 20), spot_on(171, 243.6, 22.1), "up the step", 2.5)
-	await jump_to(spot_on(171.6, 243, 22.1), spot_on(174.2, 240.3, 24.2), "onto the stage", 4.5)
-	var goal := path_a.sample_baked(4)
-	var most := 0.0
-	var jumped := false
-	var fell := false
-	for frame in 1500:
-		var a := path_a.get_closest_offset(player.global_position)
-		var on_first := a < path_a.get_baked_length() - 1.0 and not jumped
-		if on_first:
-			goal = path_a.sample_baked(a + 5.0)
-			if a > path_a.get_baked_length() - 2.5:
-				press("jump")
-				jumped = true
-		else:
-			goal = path_b.sample_baked(path_b.get_closest_offset(player.global_position) + 5.0)
-		stick(way_to(goal))
+	var cave := node("Cave")
+	await settle(node("Cave/Outside").global_position)
+	check(player.is_on_floor(), "on top of the iceberg")
+	await into_cave()
+	check(cave.IsInside and player.is_on_floor() and player.global_position.y > 1150, "down the hole into the ice cave")
+	player.global_position += Vector3(30, 0, 0)
+	var since := Engine.get_physics_frames()
+	for frame in 500:
 		await frames()
-		most = maxf(most, player.velocity.length())
-		if tracing and frame % 15 == 0:
-			print("SLIDE %s speed %.1f chute %s" % [player.global_position.snappedf(0.1), player.velocity.length(), player.IsOnChute])
-		if run.IsDone or (run.Elapsed > 0.5 and not run.IsRunning):
+		if player.is_on_floor():
+			break
+	await frames(30)
+	check(player.is_on_floor() and flat(player.global_position).length() < 8 and player.global_position.y > 1199, "a fall goes back to the top of the slide")
+	check(Engine.get_physics_frames() - since < 130, "within two seconds")
+	look_north()
+	player.call("Revive")
+	for frame in 90:
+		stick(way_to(node("Cave/WayOut").global_position))
+		await frames()
+		if not cave.IsInside:
 			break
 	stick(Vector2.ZERO)
-	Input.action_release("jump")
-	print("VILLAGE: slide took %.1f s, fastest %.1f m/s" % [run.Elapsed, most])
-	check(run.IsDone and not asleep(prize), "down the slide in one go, over the gap")
+	await frames(20)
+	check(not cave.IsInside and player.is_on_floor() and player.global_position.y > 28, "the door behind him goes back to the top of the iceberg")
+	await into_cave()
+
+	var pieces: Array[Curve3D] = []
+	while level.has_node("Cave/Room/Slide%dPath" % (pieces.size() + 1)):
+		pieces.append((node("Cave/Room/Slide%dPath" % (pieces.size() + 1)) as Path3D).curve)
+	var lead := 9.0
+	for word in OS.get_cmdline_user_args():
+		lead = float(word.trim_prefix("lead=")) if word.begins_with("lead=") else lead
+	since = Engine.get_physics_frames()
+	var most := 0.0
+	for i in pieces.size():
+		var path := pieces[i]
+		var long := path.get_baked_length()
+		var next := pieces[i + 1].sample_baked(0) if i + 1 < pieces.size() else Vector3.INF
+		var gap := flat(next - path.sample_baked(long)).length() if i + 1 < pieces.size() else 0.0
+		for frame in 2400:
+			var at := path.get_closest_offset(player.global_position)
+			most = maxf(most, player.velocity.length())
+			if at > long - (2.0 if gap > 1.0 else 0.6):
+				break
+			if i == 0 and frame == 420:
+				var view := -(player.get_node("CameraPivot/SpringArm3D") as Node3D).global_basis.z
+				check(rad_to_deg(absf(flat(view).angle_to(flat(player.velocity)))) < 40, "the camera swings round behind him in the corkscrew")
+			stick(way_to(path.sample_baked(at + lead) if at + lead < long else path.sample_baked(long) + (path.sample_baked(long) - path.sample_baked(long - 2.0)) * 3.0))
+			await frames()
+			if tracing and frame % 15 == 0:
+				print("SLIDE piece %d at %.0f of %.0f %s speed %.1f chute %s" % [i + 1, at, long, player.global_position.snappedf(0.1), player.velocity.length(), player.IsOnChute])
+			if player.global_position.y < path.sample_baked(at).y - 6 or player.global_position.y > 1199 and at > 60:
+				break
+		if not check(player.global_position.y > path.sample_baked(long).y - 2 and flat(path.sample_baked(long) - player.global_position).length() < 5, "slide %d, to its end" % (i + 1)):
+			return
+		if gap > 1.0:
+			press("jump")
+			await frames(2)
+			Input.action_release("jump")
+			if gap > 15:
+				stick(way_to(next))
+				await fly_to_ring("Cave/Room/Ring1")
+				stick(way_to(next))
+				await let_go("Cave/Room/Ring1", 40, next - ring("Cave/Room/Ring1"))
+			for frame in 120:
+				steer(next + (next - path.sample_baked(long)).normalized() * 5.0)
+				await frames()
+				if player.is_on_floor():
+					break
+			check(player.IsOnChute or player.is_on_floor() and player.global_position.y > next.y - 8, "over the gap of %.0f m, %.0f m past the edge" % [gap, flat(player.global_position - next).length()])
+	print("VILLAGE: slide took %.1f s, fastest %.1f m/s" % [(Engine.get_physics_frames() - since) / 60.0, most])
+	var prize := node("Cave/Room/Prize") as Node3D
+	await run_to(prize.global_position, 0.8, 200)
+	await frames(5)
+	check(prize.IsCollected, "takes the squeezebox at the bottom")
+	for frame in 200:
+		stick(way_to(node("Cave/Exit").global_position))
+		await frames()
+		if not cave.IsInside:
+			break
+	stick(Vector2.ZERO)
+	await frames(30)
+	check(not cave.IsInside and player.is_on_floor() and flat(player.global_position - spot("Iceberg")).length() < 2, "and out on the iceberg's shore")
+
+func look_north() -> void: # The runs steer as if W is north; a door turns the camera.
+	player.get_node("CameraPivot/SpringArm3D").rotation_degrees = Vector3(-15, 0, 0)
+
+func into_cave() -> void:
+	look_north()
+	for frame in 120:
+		stick(way_to(node("Cave/Door").global_position))
+		await frames()
+		if node("Cave").IsInside:
+			break
+	stick(Vector2.ZERO)
+	await frames(30)
+	look_north()
 
 func race_part() -> void:
 	var race := node("Race")

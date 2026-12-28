@@ -12,7 +12,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
-from house_kit import BRICK, DARK, DOOR, FOOT, FRONT, GLASS, ROOF, STONE, TRIM, UPV, WALL, WOOD, Face, House, Under  # noqa: E402,F401
+from house_kit import BRICK, DARK, DOOR, FOOT, FRONT, GLASS, ROOF, STONE, TRIM, UPV, WALL, WOOD, Face, House, Under, unit  # noqa: E402,F401
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "Game/Assets/Props/VillageHouses")
 MADE = {}
@@ -66,11 +66,22 @@ def Store(h):
         for k in (-1.2, 1.2):
             h.beam((-9.6, y + k, z - .6), (-7.1, y + k, z - 2.3), .5)
     h.chimney(5.4, 1.5, 9.2, 11.1)
+    # One long roof over the loading doors. The inland half keeps the running line.
+    section = [(-3.75, 9.4), (-2.22, 11.82), (-.45, 10.14)]
+    h.gable(h.E, *section, base=9.1)
+    h.gable(h.W, *((-y, z) for y, z in reversed(section)), base=9.1)
+    for edge, end, start in [((-3.95, 9.08), 7.2, -7.2), ((-.45, 10.14), -7.2, 7.2)]:
+        h.slope_roof([(start, *edge), (end, *edge), (end, *section[1]), (start, *section[1])])
+    h.run(Face((0, -1), 2.22), -7.26, 7.26, 11.81, 0, "frame", ROOF, 1.25, out=UPV)
+    # Close the junction where the old hipped roof falls away towards both ends.
+    h.boards(Face((0, 1), -.45), -7, 7, 9.24, 10.10, .35)
+    h.solid([(x, y, z) for x in (-7, 7) for y, z in [*section, (-.45, 9.3)]])
 
 
 @house(13.5, 2.2, 0, (3.5, 3.5), 9.6, 0, 12)
 def Shed1(h):
     """A net loft, tall and thin, on a stone foot, with one loft door over another."""
+    h.sway, h.flare = (.20, -.06), .12
     h.stones(-.3, 1.5)
     h.sill(1.65)
     for f in h.sides:
@@ -90,6 +101,7 @@ def Shed1(h):
 @house(9.5, 13.6, 6, (11, 7.6), 9.6, 4, 13)
 def Orange(h):
     """A long cottage backed into the bank: a porch on the lane, a chimney up its east end, shingles."""
+    h.sway, h.flare = (-.16, 0), .09
     h.stilts(4.5)
     h.sill(4.42)
     for f in h.sides:
@@ -111,6 +123,7 @@ def Orange(h):
 @house(-2.5, 12.6, -12, (7.7, 7.6), 7.6, 4, 14)
 def Blue(h):
     """The low one: a door in the middle, shutters, and a wood store leaning on its west side."""
+    h.sway, h.flare = (-.13, 0), .10
     h.stones(3.7, 4.6)
     for f in h.sides:
         w = h.wide[f] / 2 - .1
@@ -135,6 +148,7 @@ def StoneFoot(h):
 @house(-25, 18, -62, (8.8, 12), 13, 4, 16)
 def TealLong(h):
     """The long one, whose roof comes down to the grass as a ramp."""
+    h.sway, h.flare = (0, .17), .12
     h.stones(3.8, 9.1)
     h.sill(9.2)
     for f in h.sides:
@@ -149,9 +163,13 @@ def TealLong(h):
     foot, top = -12.4, -4.35
     up = lambda x: 9 + 4 * (x - foot) / (top - foot)
     h.slope_roof([(foot, 2.5, 9), (foot, -2.5, 9), (top, -2.5, 13), (top, 2.5, 13)], solid=False)
+    start = len(h.P)
+    slope = [((foot, 0, 9), unit((-4, 0, top - foot)))]
     for y, f in ((-2.5, Face((0, -1), 2.5)), (2.5, Face((0, 1), 2.5))):
         way = f.a[0]
-        h.boards(f, -12, 12, 8.9, 12.6, .5, o=-.06, trim_at=lambda z, w=way: tuple(sorted((w * (foot + (z + .5 - 9) / 4 * (top - foot)), w * -4.3))))
+        h.boards(f, -12, 12, 8.9, 12.6, .5, o=-.06, planes=slope,
+                 trim_at=lambda z, w=way: tuple(sorted((w * (foot + (z + .1 - 9) / 4 * (top - foot)), w * -4.3))))
+    h.stiff.append((start, len(h.P)))
     h.door(h.S, .6, 9.3, 1.4, 2.4)
     h.window(h.S, -2.6, 11.0, 1.05, 1.25)
     h.window(h.E, -3.4, 11.0, 1.1, 1.3, wide=2)
@@ -166,7 +184,7 @@ def TealLong(h):
 
 @house(-31, 4.5, 12, (7.7, 7.6), 16.3, 4, 17)
 def Red(h):
-    """The tall one on open legs, with a flat roof: here the chain begins."""
+    """A seaward gable over the upstairs rooms, with the chain starting on the back deck."""
     h.stilts(7.2, 3.4, dark=False)
     h.beam((0, 0, 3.7), (0, 0, 7.1), 1.)
     h.solid_box((0, 0, 5.4), (.5, .5, 3.4))
@@ -180,21 +198,40 @@ def Red(h):
         h.boards(f, -w, w, 7.4, 16.0, .54)
     h.corners(7.4, 16.0)
     h.low_roof(0, "plank", solid=6.85)
-    h.eaves()
+    h.eaves((h.W, h.N, h.E))
     for f in (h.S, h.N):
         for u in (-2.2, 0, 2.2) if f is h.N else (-2.3, 2.3):
-            h.window(f, u, 13.9, 1.0, 1.3, lit=u < 1)
-        h.window(f, -.9 if f is h.S else 1.4, 9.8, 1.1, 1.45, wide=2, shutters=f is h.S)
+            h.window(f, u, 13.9, 1.0, 1.3, lit=u < 1, shutters=f is h.S and u < 0)
+        h.window(f, 0 if f is h.S else 1.4, 9.8, 1.1, 1.45, wide=2, shutters=f is h.S)
     for u, z, lit in ((-1.7, 13.9, True), (1.7, 13.9, False), (0, 9.8, True)):
         h.window(h.E, u, z, 1.05, 1.4, lit, shutters=z < 10)
     for u, z, lit in ((0, 13.9, True), (-1.8, 9.8, False), (1.8, 9.8, True)):
-        h.window(h.W, u, z, 1.05, 1.4, lit)
-    h.chimney(-2.65, -2.6, 16.1, 17.6, 1.0)
+        h.window(h.W, u, z, 1.05, 1.4, lit, shutters=z > 12)
+    # Continue the front wall to the ridge. The roof ends before the east launch.
+    half = h.size[0] / 2
+    front, rear = -h.size[1] / 2, -.92
+    peak = 19.52
+    h.gable(h.S, (-half, h.eave), (0, peak), (half, h.eave), 15.93)
+    h.gable(Face((0, 1), rear), (-half, h.eave), (0, peak), (half, h.eave), 16.17)
+    h.window(h.S, 0, 17.23, 1.02, 1.08, tilt=0, shutters=True)
+    for side in (-1, 1):
+        start, end = front - .27, rear + .15
+        if side > 0:
+            start, end = end, start
+        edge = side * (half + .23)
+        low = h.eave - .23 * (peak - h.eave) / half
+        h.slope_roof([(edge, start, low), (edge, end, low), (0, end, peak), (0, start, peak)])
+    h.put("frame1", (0, (front + rear) / 2 - .06, peak - .015), (0, 1, 0), UPV,
+          ROOF, rear - front + .56, 1.45, tone=.34, mirror=False)
+    h.solid([(x, y, z) for y in (front, rear)
+             for x, z in [(-half, h.eave), (half, h.eave), (0, peak)]])
+    h.chimney(-2.65, -2.6, 16.9, 19.18, .89)
 
 
 @house(25, 1.6, -16, (11.5, 8.2), 18, 0, 18)
 def Yellow(h):
     """The far one. The company has clad its upper floors in its own pale metal: that is where the tongue slips."""
+    h.sway, h.flare = (.17, 0), .12
     wet = 9.4
     h.stones(-.3, 1.1)
     h.sill(1.25)

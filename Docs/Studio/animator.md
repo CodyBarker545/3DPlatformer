@@ -35,6 +35,7 @@ Add one dated line when something would have changed how you worked. One lesson 
 
 - 2026-12-22: Check toe height halfway through a slide blend. Matching ankle positions can hide opposite leg twists. Seed the slide IK from the held crouch rotations.
 
+- 2026-12-27: Show a new move as a clip before wiring it in, at real speed and slowed. The developer changed the ledge climb twice from the preview alone. Weight comes from a longer squash and a faster burst, not a slower kick. Measure ticks until full run after any move that takes control: a clip can finish on top of ordinary movement.
 - 2026-12-21: The model's `Idle` clip is the Jig, cleaned up to loop in place. The raw `Jig` clip drifts and does not close.
 - 2026-12-21: Shots start from the mouth, so any pose that moves the head moves the shot. Layer reactions after `TongueGrapple.CaptureShotOrigin`, and compare trajectories with the pose on and off.
 - 2026-12-21: The tongue is out for about 10 ticks and seen from behind the hat. Judge its shapes on a contact sheet from the gameplay camera first; the side view flatters it.

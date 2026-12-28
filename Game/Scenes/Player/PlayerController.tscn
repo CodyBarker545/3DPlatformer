@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://db7bjrp83jvle" path="res://Scripts/Player/ChinStrap.cs" id="23_strap"]
 [ext_resource type="AnimationLibrary" uid="uid://6r11hvopigjj" path="res://Assets/Characters/Frog/GroundAnimations.tres" id="ground"]
 [ext_resource type="AnimationLibrary" uid="uid://ba4ukd3twmnl1" path="res://Assets/Characters/Frog/SwingAnimations.tres" id="swing_clips"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Frog/LedgeAnimations.tres" id="ledge_clips"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c17k3"]
 radius = 0.4
@@ -45,7 +46,7 @@ size = Vector3(0.3, 0.2, 0.5)
 radius = 0.18
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ledge_hang"]
-animation = &"action/Ledge_Hang"
+animation = &"ledge/Hang"
 
 [sub_resource type="AnimationNodeTimeSeek" id="TimeSeek_ledge_hang"]
 
@@ -253,6 +254,14 @@ transitions = ["Locomotion", "JumpStart", SubResource("Transition_jump_start"), 
 
 [sub_resource type="AnimationNodeTimeScale" id="TimeScale_movement"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ledge_climb"]
+animation = &"ledge/Climb"
+
+[sub_resource type="AnimationNodeTimeSeek" id="TimeSeek_ledge_climb"]
+
+[sub_resource type="AnimationNodeBlend2" id="Blend2_ledge_climb_pose"]
+sync = true
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_slide"]
 animation = &"ground/Slide"
 
@@ -287,9 +296,15 @@ nodes/Slide/node = SubResource("AnimationNodeAnimation_slide")
 nodes/Slide/position = Vector2(-380, 320)
 nodes/SlidePose/node = SubResource("Blend2_slide_pose")
 nodes/SlidePose/position = Vector2(100, 320)
+nodes/LedgeClimb/node = SubResource("AnimationNodeAnimation_ledge_climb")
+nodes/LedgeClimb/position = Vector2(-140, 460)
+nodes/LedgeClimbStart/node = SubResource("TimeSeek_ledge_climb")
+nodes/LedgeClimbStart/position = Vector2(100, 460)
+nodes/LedgeClimbPose/node = SubResource("Blend2_ledge_climb_pose")
+nodes/LedgeClimbPose/position = Vector2(320, 260)
 nodes/LedgePose/node = SubResource("Blend2_ledge_pose")
 nodes/LedgePose/position = Vector2(320, 40)
-node_connections = [&"output", 0, &"LedgePose", &"MovementClock", 0, &"Movement", &"LedgeHangStart", 0, &"LedgeHang", &"WallSlideStart", 0, &"WallSlide", &"WallSlidePose", 0, &"SlidePose", &"WallSlidePose", 1, &"WallSlideStart", &"SlidePose", 0, &"MovementClock", &"SlidePose", 1, &"Slide", &"LedgePose", 0, &"WallSlidePose", &"LedgePose", 1, &"LedgeHangStart"]
+node_connections = [&"output", 0, &"LedgePose", &"MovementClock", 0, &"Movement", &"LedgeHangStart", 0, &"LedgeHang", &"WallSlideStart", 0, &"WallSlide", &"WallSlidePose", 0, &"SlidePose", &"WallSlidePose", 1, &"WallSlideStart", &"SlidePose", 0, &"MovementClock", &"SlidePose", 1, &"Slide", &"LedgePose", 0, &"WallSlidePose", &"LedgePose", 1, &"LedgeClimbPose", &"LedgeClimbPose", 0, &"LedgeHangStart", &"LedgeClimbPose", 1, &"LedgeClimbStart", &"LedgeClimbStart", 0, &"LedgeClimb"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1634488841]
 script = ExtResource("1_2be4l")
@@ -298,6 +313,7 @@ _airDashAnimations = ExtResource("8_air_dash")
 _idleAnimations = ExtResource("9_idle")
 _actionAnimations = ExtResource("10_action")
 _groundAnimations = ExtResource("ground")
+_ledgeAnimations = ExtResource("ledge_clips")
 EdgeLight = ExtResource("20_edge_light")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=676284404]
@@ -377,6 +393,8 @@ parameters/WallSlideStart/seek_request = -1.0
 parameters/WallSlidePose/blend_amount = 0.0
 parameters/SlidePose/blend_amount = 0.0
 parameters/LedgePose/blend_amount = 0.0
+parameters/LedgeClimbStart/seek_request = -1.0
+parameters/LedgeClimbPose/blend_amount = 0.0
 
 [node name="GroundShadow" type="Node3D" parent="." unique_id=1405607814]
 script = ExtResource("5_shadow")

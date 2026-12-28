@@ -39,7 +39,7 @@ The look is locked ([art direction](ArtDirection.md)). Work is bringing everythi
 - **To remake, wharf:** buoy, rope coil, lantern, boot, cod, pulley.
 - **To remake, village and pieces:** fish flake, pole, old spruce, two icebergs, lighthouse, company metal set, sea boulder and fang.
 - **Quick swaps to models we already have:** the prop yard's crate and lobster pot; the wharf's barrel, fish box, lobster pot and mooring post; the pieces' wheelbarrow.
-- **Houses:** the remade ones were turned down. None until the developer says what they want.
+- **Houses** — [Village house trial](Art/Props.md#houses-and-props-in-the-village) built. All 15 of ours are rebuilt and liked, 28 December. The red house and the store (Codex) still glow by day and have small roof holes; bring them level, then adapt the houses to the bay.
 - **Parked:** the sea arch (three designs drawn, no pick), and the bell checkpoint and jam jar in 3D ([drawings](Images/rewards-concepts.png)).
 - **Waiting for a pick:** Calmer or Natural color in `CornerTest.tscn`; paint for the new red shed.
 - **Never made:** moving platform rails or ropes that show they move, signs and arrows, one clear "shoot me" object, breakable crates and barrels.
@@ -47,6 +47,7 @@ The look is locked ([art direction](ArtDirection.md)). Work is bringing everythi
 **Picked for art, 27 December: [push the land further](ArtDirection.md#push-the-land-further).** More batches of props can wait.
 
 - **Can be done now, for the bay** ([plan](Art/FrogStandard.md#the-plan)):
+  - **The land** ([page](Art/Terrain.md)), asked for 28 December: a 30 × 30 m test place with rolling ground, eight surfaces that blend by height, one Newfoundland cliff, plant communities and better far light. **Next:** pick the tested grass and bedrock, then plants on the rocks. Cliffs come after that.
   - **Recommended next art task:** the eight-piece rock kit and a sculpted cliff to compare with the existing StageBank trial.
   - Thick turf caps, broad grass color transitions and selected SimpleGrassTextured beds.
   - Reuse the adapted MegaKit spruce family and revised low shrubs. The developer liked the direction; full play approval is pending.
@@ -73,7 +74,6 @@ The look is locked ([art direction](ArtDirection.md)). Work is bringing everythi
 
 ## Animation and effects
 
-- **Ledge hang and climb, asked for by the developer:** make them move like a frog. Hang: toe pads slap onto the edge, long legs dangle loose. Climb: both feet tuck high against the wall, one big frog kick, over the top into a squat with a small throat puff. He does not pull himself up with his arms.
 - Hurt, tumble, defeat, get-up and swim clips.
 - **Squeezebox celebration:** he pulls out the ugly stick and plays along to a short jingle, 3 to 4 s and skippable.
 - Better versions of the first four [effects](Effects.md), and sparkle on pickups. Waves and spray.
@@ -88,9 +88,9 @@ The look is locked ([art direction](ArtDirection.md)). Work is bringing everythi
 
 At most ten lines. Only the developer takes one off by playing it.
 
-1. **The bay,** `Bay.tscn`: is the town big enough now? Are the light poles hard but fair, and far enough apart? Is crossing the water fun? Is losing a third of his health for falling in too harsh? Do the house groups feel right? The five challenges: which is the most fun, is any too easy or unfair, and does the slide steer well? Are the coins easy to see, and the right size?
+1. **The bay,** `Bay.tscn`: is the town big enough now? Are the light poles hard but fair, and far enough apart? Is crossing the water fun? Is losing a third of his health for falling in too harsh? Do the house groups feel right? The five challenges: which is the most fun, is any too easy or unfair, and does the slide in the iceberg steer well, is it too long, and does the camera follow him well? Are the coins easy to see, and the right size?
 2. **The new swing,** `SwingYard.tscn`: is the catch smooth from the side, above and close? Is holding forward too strong, does holding back slow him enough? Do left and right mouse pull him up and let him down at a good speed?
-3. **The village** — Run both ways between the red house and wharf. At spawn, turn towards the arch and lighthouse. Do trees hide the frog or hooks? Check the low shrubs for flicker and path clearance by the house. Does the grass shimmer or hide a landing? Turn beside the rocks to check his feet. Can you read the next jump on the roofs and lighthouse climb?
+3. **The village** — New houses everywhere: run the whole rooftop route. Do his feet meet every roof, and is any window or roof too dark? Jump under the church bell and walk through the fishing stage's door. Run both ways between the red house and wharf. At spawn, face the lighthouse and press O to compare the meadow and headlands. Do the grass and rock layers hold up in motion while leaving the landing clear? Do trees hide the frog or hooks? Check the low shrubs for flicker and path clearance by the house. Does the grass shimmer or hide a landing? Turn beside the rocks to check his feet. Do the sills look climbable? Can you see the next jump past the new gables, swing from Red and climb the lighthouse? Check for shortcuts from the store ridge.
 4. **The wharf,** `WharfLevel.tscn`: is the new dust and splat fun, or too much? do his feet touch the new boat's deck, also at the edges? Is it too dark in shade? Do the salt tubs still look slippery?
 5. **New hooks,** `PieceYard.tscn`: as easy to spot and hit as the old ones?
 6. **Prop yard,** `PropYard.tscn`: do the raft, cart and swing ride as before? Does he stand on air anywhere?

@@ -22,6 +22,7 @@ The developer backed the [outport review plan](../Art/FrogStandard.md#the-plan) 
 | The fish box and the red shed's shape | Plain or computer-patterned surfaces; brush strokes |
 | Lapped, level clapboard; real Newfoundland things | Upright house boards; walls that lean too far |
 | Adapted MegaKit trees "kinda match"; revised low layered shrubs are "looking better" | The first bright, uniform flowering bushes |
+| Judge roof and walls together from the street and the roof route | The first lofts looked like random shapes added to the houses |
 | A hero with more detail than the world | Strong stripes or contrast on floors: they hurt the eyes |
 | Eerie only in the robots and the lobster | Few tones and thick fog that lose the shapes |
 

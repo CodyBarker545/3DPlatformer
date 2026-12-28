@@ -17,6 +17,37 @@ Newest first. Add an entry when a choice would be expensive to reverse or someon
 
 Add a line here when the goal itself changes.
 
+## 28 December 2026: The terrain becomes part of the artwork
+
+From an art review the developer passed on: "update the art so we know what we have to do".
+
+- **Eight ground surfaces, real shape of 10 to 40 cm, better blending, Newfoundland cliffs, more plants and stronger far light.** All on one page: [Terrain](Art/Terrain.md).
+- **Routes stay as they are.** Run-ups, landings and ledges stay level.
+- **Terrain3D gets tested** for meadow and hills. Cliffs come from the rock kit. The choice follows the test.
+- **Codex's grass and flowers are liked,** the [ridge sample](Images/ridge-coast.jpg): "i like ... what codex has done with grass and flowers". Build the rest of the land from there.
+- **Rocks get some vegetation:** "also cover rocks with some vegatiain".
+- **Cliffs come later:** "the general cliffs need work which we will do later".
+
+## 28 December 2026: Every village house comes up to the art direction
+
+The developer: "fixing houses, they need to match our art direction and fix the issues with roofs and tearing", then "all houses need to be updated and match the art direction we are going to".
+
+- **This lifts the stop of 26 December** on touching the houses. What was turned down then still counts: the same house brought up, not a new one built from boards.
+- **Codex has the red house and the store.** Claude agents have the other 15. Each is shown old beside new before it goes in the game.
+- **Picked, "Yes, all three":** the tall blue house ([picture](Images/house-tall-review.jpg)), the white one ([picture](Images/house-white-review.jpg)) and the long yellow one ([picture](Images/house-halves-review.jpg)). Same shape and colors, every board rebuilt clean at the raw model's sizes, a real roof, warm worn trim, calm windows. The yellow one's shaded roof still gets a small correction.
+- **Picked, "Yes, use it":** the small orange house on the rooftop run ([picture](Images/house-orange-review.jpg)).
+- **Picked, "Yes, all 11":** teal shed, orange, blue, long teal and big yellow ([picture](Images/houses-route-review.jpg)), purple house ([picture](Images/house-porch-review.jpg)), church ([picture](Images/house-church-review.jpg)), teal shore shed ([picture](Images/house-shed-teal-review.jpg)), red fishing stage ([picture](Images/house-stage-review.jpg)), small yellow ([picture](Images/house-yellow-small-review.jpg)) and long red ([picture](Images/house-red-long-review.jpg)). On the last two the solid end walls moved back up to 70 cm, to where they are drawn; before, he hit air there.
+- **Windows no longer glow by day** on any of the 15.
+- **Seen in the game:** "i like the houses".
+
+## 27 December 2026: The ledge climb is a frog kick and a flip
+
+Asked for by the developer over three previews: "what would a frog do", "more of a kick and he flips around up", then "the kick needs to be slower and more impactful and the flip quick".
+
+- **He never pulls himself up with his arms.** Tuck, squash, one big kick, a quick somersault over the edge.
+- **The climb takes 0.625 s, up from 0.4,** to give the kick its weight. If it feels slow in play, shorten the squash first and keep the kick.
+- **It flows into the run** (28 December, after the first playtest: "slight lock out window and makes it feel clunky"). Holding a direction, he comes out of the flip already running, at full speed after 0.52 s instead of 0.82. Played and approved: "Feels good".
+
 ## 27 December 2026: Push the land further
 
 From Codex's second review, confirmed by the developer: "Yes, all eight" (documents).
@@ -50,7 +81,7 @@ The developer liked the [art review and plan](Art/FrogStandard.md#the-plan) and 
 - **The tongue comes first:** "The whole point of the game is the tongue". Challenges are fun, hard, feel good and are rewarding.
 - **Levels were too small** for how fast he moves. After the first greybox the bay and beach were right, but the town needed more ground: it is now 284 m wide.
 - **A coin replaces the small fly.** The firefly drawings were turned down. The coin belongs to the company and stays the same in every level, as other levels are not Newfoundland. On it is the company's own money sign, "4" of four: soft curves on top, hard corners below. Turned down: a company face, a cog, a necktie, a frog print, a lily pad, a fly, a brass nut, a pay ticket, a half heart, a barred person and a power switch.
-- **More than 9 squeezeboxes:** "9 is small for modern game". About 15 plus the flies; [the ideas](VillageLevel.md#squeezebox-ideas-to-pick-from) are listed. The developer took the five suggested first: light the street, the hill slide, the race, the secret door to space and five lost things.
+- **More than 9 squeezeboxes:** "9 is small for modern game". About 15 plus the flies; [the ideas](VillageLevel.md#squeezebox-ideas-to-pick-from) are listed. The developer took the five suggested first: light the street, the hill slide, the race, the secret door to space and five lost things. After they were built: "remove slide and challege, that will be iceberg you get to top and go inside and do slide course". The hill slide is gone; the slide is now in an ice cave inside the iceberg.
 - **Houses stand in groups with a reason,** not in a row. **Swings are fewer and farther apart,** on the light poles. Lighting them all without touching the ground is a challenge.
 - **Effects are in the wharf and village, without outlines:** "Remove the edge" ([with and without](Images/effects-in-levels.jpg)). It matches the locked look.
 

@@ -12,6 +12,9 @@ public partial class PlayerController
     /// <summary>Part of the steering that also works straight ahead and back.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float ChuteBraking = 0.2f;
 
+    /// <summary>How quickly the view swings round behind him while the mouse rests. 0 leaves it to the mouse.</summary>
+    [Export(PropertyHint.Range, "0,10,0.5")] public float ChuteCameraTurn = 4f;
+
     public static readonly StringName ChuteGroup = "chute";
 
     public bool IsOnChute { get; private set; }
@@ -53,6 +56,8 @@ public partial class PlayerController
         Velocity = flat + Vector3.Up * (jumped ? JumpVelocity : -(normal.X * flat.X + normal.Z * flat.Z) / normal.Y);
         if (jumped)
             EmitSignal(SignalName.Jumped, (int)JumpKind.Jump);
+        if (_camera.GetParent() is ThirdPersonCamera view)
+            view.Follow(flat, ChuteCameraTurn, step);
         FaceDirection(flat, Mathf.Clamp(TurnSpeed * step, 0f, 1f));
         ResetTurnaroundVisual();
         MoveAndCheckWall();

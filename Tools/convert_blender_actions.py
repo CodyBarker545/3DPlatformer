@@ -3,6 +3,7 @@
     python Tools/convert_blender_actions.py
     python Tools/convert_blender_actions.py --ground
     python Tools/convert_blender_actions.py --swing
+    python Tools/convert_blender_actions.py --ledge
 
 Edit the actions listed in CLIPS in MeshyNewfie/NewfieFrog.blend, save the file, then run this.
 It reads the saved file in a background Blender, so an open Blender session is not touched.
@@ -30,9 +31,13 @@ SWING_CLIPS = {"Swing_Behind": ("Swing_Behind", True), "Swing_Under": ("Swing_Un
                "Swing_Leap": ("Swing_Leap", False)} | {name: (name, True) for name in (
                    "Kick_Behind", "Kick_Under", "Kick_Ahead", "Struggle_Look", "Struggle_Limp", "Struggle_Reach",
                    "Pull_Brake", "Pull_Bolt", "Pull_Tug")}
+# The catch, the dangle and the kick up and over. MeshyNewfie/scripts/ledge_clips.py rebuilds it.
+LEDGE_SOURCE = MODELS / "NewfieFrog_Ledge.blend"
+LEDGE_CLIPS = {"Frog_Ledge_Catch": ("Catch", False), "Frog_Ledge_Hang": ("Hang", True), "Frog_Ledge_Climb": ("Climb", False)}
 # Sources that fill a library of their own: file, clips, library.
 OWN = {"--ground": (GROUND_SOURCE, GROUND_CLIPS, "GroundAnimations"),
-       "--swing": (SWING_SOURCE, SWING_CLIPS, "SwingAnimations")}
+       "--swing": (SWING_SOURCE, SWING_CLIPS, "SwingAnimations"),
+       "--ledge": (LEDGE_SOURCE, LEDGE_CLIPS, "LedgeAnimations")}
 # A copy of SOURCE plus the jump clips. MeshyNewfie/scripts/jump_clips.py rebuilds it.
 JUMP_SOURCE = MODELS / "NewfieFrog_Jump.blend"
 # The easy and panicking falls. MeshyNewfie/scripts/fall_clips.py rebuilds it.

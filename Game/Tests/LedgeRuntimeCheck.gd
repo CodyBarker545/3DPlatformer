@@ -94,6 +94,13 @@ func wait_for_state(expected: int, limit := 40) -> bool:
   await frames()
  return state() == expected
 
+## The climb and two ticks for its landing.
+func climb_ticks() -> int:
+ return ceili(float(player.get("LedgeClimbDuration")) * 60.0) + 2
+
+func climb_time() -> void:
+ await frames(climb_ticks())
+
 func palms_on_lip() -> bool:
  var skeleton: Skeleton3D = player.get_node("VisualRoot/FrogHero/SmartRigArmature/Skeleton3D")
  for side in ["Left", "Right"]:
@@ -121,9 +128,52 @@ func held_and_fresh_press() -> void:
  await frames()
  check(state() == CLIMB, "release and fresh W start climb from hang")
  key(KEY_W, false)
- await frames(26)
+ var kicks: Array[Vector3] = []
+ player.connect("LedgeKicked", func(at: Vector3, _outward: Vector3) -> void: kicks.append(at))
+ var skeleton: Skeleton3D = player.get_node("VisualRoot/FrogHero/SmartRigArmature/Skeleton3D")
+ var head := skeleton.find_bone("mixamorig_Head")
+ var hips := skeleton.find_bone("mixamorig_Hips")
+ var upside_down := false
+ var head_clear := true
+ for tick in climb_ticks():
+  await frames()
+  var over := skeleton.to_global(skeleton.get_bone_global_pose(head).origin)
+  if over.y < skeleton.to_global(skeleton.get_bone_global_pose(hips).origin).y:
+   upside_down = true
+   head_clear = head_clear and over.y > 4.2
+ check(upside_down and head_clear, "he flips head over heels above the edge")
+ check(kicks.size() == 1 and absf(kicks[0].z + 2.0) < 0.05 and kicks[0].y < 4.2,
+  "one kick, off the wall below the edge")
  check(state() == NORMAL and player.is_on_floor() and absf(player.position.y - 4.2) < 0.04,
   "climb hands back to grounded movement on top")
+
+## Holding on through the climb runs straight out of the flip. A jump pressed on the way up is kept.
+func climb_into_run() -> void:
+ for jumping in [false, true]:
+  setup(Vector3(0, 3.56, 0))
+  box(Vector3(0, 2.1, -12), Vector3(5, 4.2, 20))
+  key(KEY_W, true)
+  player.velocity = Vector3(0, -0.05, -10)
+  if not await wait_for_state(HANG):
+   check(false, "run-out setup hangs")
+   return
+  key(KEY_W, false)
+  key(KEY_W, true)
+  var ran := -1
+  var highest := 0.0
+  for tick in 70:
+   await frames()
+   if jumping and tick == 15:
+    Input.action_press("jump")
+   if ran < 0 and Vector2(player.velocity.x, player.velocity.z).length() > 9.5:
+    ran = tick
+   highest = maxf(highest, player.position.y)
+  Input.action_release("jump")
+  key(KEY_W, false)
+  if jumping:
+   check(highest > 5.8, "a jump pressed during the climb goes off at the top (%.2f)" % highest)
+  else:
+   check(ran > 0 and ran <= 34 and player.is_on_floor(), "he is at full run within 34 ticks of climbing (%d)" % ran)
 
 func thin_ledge_long_hold() -> void:
  setup(Vector3(0, 2.8, -1.15))
@@ -170,7 +220,7 @@ func catch_interrupts() -> void:
  await frames()
  check(state() == CLIMB, "fresh Up starts climbing before catch finishes")
  key(KEY_UP, false)
- await frames(26)
+ await climb_time()
  check(player.is_on_floor(), "early climb still reaches a floor")
 
  setup_ledge()
@@ -298,7 +348,7 @@ func geometry_checks() -> void:
   key(KEY_W, true)
   await frames(3)
   box(Vector3(0, 5.25, -3), Vector3(5, 0.4, 2))
-  await frames(27)
+  await climb_time()
   check(state() == NORMAL and player.position.z >= -2.0,
    "an obstruction introduced during a climb stops the capsule outside the platform")
  else:
@@ -395,7 +445,9 @@ func prototype_ledge() -> void:
  check(await wait_for_state(HANG), "the existing prototype hub pillar supports a catch")
  key(KEY_W, false)
  key(KEY_W, true)
- await frames(26)
+ await frames(4)
+ key(KEY_W, false) # Held, he would run on across the pillar.
+ await climb_time()
  check(player.is_on_floor() and absf(player.position.y - 3.3) < 0.05,
   "the existing prototype hub pillar supports a climb")
 
@@ -410,6 +462,7 @@ func run() -> void:
  observer.process_physics_priority = 100
  root.add_child(observer)
  await held_and_fresh_press()
+ await climb_into_run()
  await thin_ledge_long_hold()
  await catch_interrupts()
  await camera_under_platform()

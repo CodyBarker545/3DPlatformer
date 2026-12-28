@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DAssets" path="res://Assets/Props/OpenHall/Headland.res" id="assets"]
+[ext_resource type="MultiMesh" path="res://Assets/Props/OpenHall/Spruce.res" id="forest"]
+[ext_resource type="Script" path="res://Assets/Props/OpenHall/Coast.gd" id="coast"]
+
+[ext_resource type="Shader" path="res://Assets/Props/OpenHall/Heath.gdshader" id="paint"]
+
+[sub_resource type="Terrain3DMaterial" id="heath"]
+world_background = 0
+shader_override = ExtResource("paint")
+shader_override_enabled = true
+output_specular = false
+
+[node name="OpenHall" type="Node3D" unique_id=1338049426]
+script = ExtResource("coast")
+
+[node name="Headlands" type="Terrain3D" parent="."]
+data_directory = "res://Assets/Props/OpenHall/Hills"
+material = SubResource("heath")
+assets = ExtResource("assets")
+collision_mode = 0
+cast_shadows = 0
+mesh_lods = 5
+mesh_size = 64
+
+[node name="SpruceWoods" type="MultiMeshInstance3D" parent="."]
+multimesh = ExtResource("forest")
+cast_shadow = 0

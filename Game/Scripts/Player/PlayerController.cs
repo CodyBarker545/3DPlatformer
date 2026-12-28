@@ -73,7 +73,7 @@ public partial class PlayerController : CharacterBody3D
     /// <summary>Seconds of standing still before he plays an idle act: the ugly stick, then the step dance, in turn. Zero turns them off.</summary>
     [Export(PropertyHint.Range, "0,60,0.5")] public float FlourishDelay = 8f;
     [Export] private AnimationLibrary _idleAnimations;
-    /// <summary>Tongue shot, tongue pull, wall slide and ledge hang.</summary>
+    /// <summary>Tongue shot, tongue pull and wall slide.</summary>
     [Export] private AnimationLibrary _actionAnimations;
     [Export] private AnimationLibrary _groundAnimations;
     [ExportGroup("Look")]
@@ -200,12 +200,14 @@ public partial class PlayerController : CharacterBody3D
         ReadyLedgeMovement();
         _aimHud = GetNode<CanvasLayer>("TongueAimHUD");
         _animationTree = GetNode<AnimationTree>("AnimationTree");
+        ReadyLedgeClips();
         AnimationPlayer animationPlayer = _animationTree.GetNode<AnimationPlayer>(_animationTree.AnimPlayer);
         animationPlayer.AddAnimationLibrary("turnaround", _turnaroundAnimations);
         animationPlayer.AddAnimationLibrary("air_dash", _airDashAnimations);
         animationPlayer.AddAnimationLibrary("idle", _idleAnimations);
         animationPlayer.AddAnimationLibrary("action", _actionAnimations);
         animationPlayer.AddAnimationLibrary("ground", _groundAnimations);
+        animationPlayer.AddAnimationLibrary("ledge", _ledgeAnimations);
         _tonguePose = GetNode<TongueBodyPose>("TongueBodyPose");
         _tonguePose.Setup(_animationTree.GetNode<Node3D>(_animationTree.RootNode), _actionAnimations);
         _face = GetNode<FrogFace>("FrogFace");
@@ -750,7 +752,7 @@ public partial class PlayerController : CharacterBody3D
         _mesh.Position = _visualRestPosition;
         _mesh.Rotation = new Vector3(0f, _visualYaw, 0f);
         _cameraArm.SetLedgeFocus(Vector3.Zero, 0f);
-        _animationTree.Set("parameters/LedgePose/blend_amount", 0f);
+        FadeLedgeClip(delta, jumpAccepted);
         float slidePoseTarget = Mathf.Clamp(_wallSlideRemaining * 20f, 0f, 1f);
         // The slide lasts a moment, so its clip has to start on contact.
         if (_wallSlidePoseWeight == 0f && slidePoseTarget > 0f)
@@ -785,6 +787,9 @@ public partial class PlayerController : CharacterBody3D
             HasJustLanded(wasGrounded, isGrounded), landingComplete,
             crouchWanted, crouchTransitionComplete
         );
+        // Out of a ledge flip on the run: no squat, his legs just start.
+        if (_ledgeRunning && nextState == PlayerAnimationState.Landing && ReadMovementInput() != Vector2.Zero)
+            nextState = PlayerAnimationState.Locomotion;
         if (pulledByTongue && !isGrounded)
             nextState = PlayerAnimationState.Falling;
         if (isGrounded && GameplayState == PlayerMovement.MovementState.TurnaroundSkid)

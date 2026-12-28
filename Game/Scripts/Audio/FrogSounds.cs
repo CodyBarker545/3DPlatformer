@@ -61,6 +61,7 @@ public partial class FrogSounds : Node
     public override void _Ready()
     {
         _player = GetParent<PlayerController>();
+        _player.LedgeKicked += (_, _) => Play("ledge_climb"); // On the kick, not on the squash before it.
         _tongue = _player.GetNode<TongueGrapple>("TongueGrapple");
         var tree = _player.GetNode<AnimationTree>("AnimationTree");
         _playback = tree.Get("parameters/Movement/playback").As<AnimationNodeStateMachinePlayback>();
@@ -186,8 +187,6 @@ public partial class FrogSounds : Node
             Play("air_dash");
         else if (state == LedgeCatch && !wasOnLedge)
             Play("ledge_grab");
-        else if (state == LedgeClimb)
-            Play("ledge_climb");
     }
 
     private void UpdateTongue(float delta)

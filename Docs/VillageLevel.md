@@ -54,14 +54,16 @@
 
 ### Squeezebox ideas, to pick from
 
-**The developer picked the first five on 27 December 2026: 1, 7, 9, 17 and 18.** They are built in greybox and driven by `BayChallengeCheck.gd`, not played yet. 13 and 15 were built before. The rest wait for a pick. Aim: about 15 plus the flies. The numbers are on the map.
+**The developer picked the first five on 27 December 2026: 1, 7, 9, 17 and 18.** 7, a slide down the hill, was taken out again for the slide inside the iceberg (14). They are built in greybox and driven by `BayChallengeCheck.gd`, not played yet. 13 and 15 were built before. The rest wait for a pick. Aim: about 15 plus the flies. The numbers are on the map.
 
-![The slide, the race, the secret door and its room](Images/bay-challenges.jpg)
+![The slide in the ice cave, the race, the secret door and its room](Images/bay-challenges.jpg)
+
+![The hole on top of the iceberg, the stage, the bends and the ring over the gap](Images/iceberg-slide.jpg)
 
 | Built | How it goes now | Tune it in |
 | --- | --- | --- |
 | 1 Light the street | Each lamp lights as he swings on it, from any end. Touching ground or a roof puts them all out. With all seven lit they stay on, and the squeezebox turns up in the square | `StreetLights.cs`, places in `LIGHTS` |
-| 7 Slippery as a caplin | A chute from the stage on the hill (east) to the beach. He speeds up by himself, steers, and must jump the gap over the east lane. Down within 12 s without standing on anything else; the simple driver took 8 | `SlideRun.cs`, `CHUTES`; the feel is **Chute** in F1 |
+| 14 Slide inside the iceberg | A hole in the top of the iceberg drops him into an ice cave, much bigger than the iceberg looks. 737 m of track: a corkscrew, a 10 m jump, open bends without walls, a ring over a 22 m gap, two hairpins. No clock: the squeezebox waits at the bottom and the door there comes out on the shore. A fall goes back to the top of the slide and costs health. The driver takes 47 s | `SLIDE` in `bay_layout.py`, `cave()`; the feel is **Chute** in F1 |
 | 9 Race | Stand by the puffin for 3 s. It runs round the land in 24 s; the driven frog takes 17. Any way counts. Lose, and it waits on the beach again | `RaceRival.cs`, `RACE`, `RACE_SECONDS` |
 | 17 Secret door | In the wall under the arch. Two hops, three rings, a moving ring that carries him 26 m, and a wall for the tongue. No checkpoints; a fall goes back to its start and costs health as everywhere | `SecretDoor.cs`, `secret()` |
 | 18 Five lost mitts | Behind the barn, on the church tower (tongue only), behind a root cellar, on a garden roof, on an ice pan. The squeezebox turns up in the square | `LostSet.cs`, `MITTS` |
@@ -76,14 +78,13 @@ A squeezebox stays hidden until its challenge is done (`Challenge.cs`). **Placeh
 | 4 | Churchyard | **Robot gang.** Beat six before the first one gets back up | Tongue from robot to robot without landing | Fight a bunch |
 | 5 | School | **School's out.** Hit the bell and run: a trail of coins over desks, windows and roof before it stops ringing | Quick pulls round corners | Against the clock |
 | 6 | Barn | **Up the barn.** Inside, from beam to beam to the loft | Short swings and wall kicks in a tight space | Climb inside |
-| 7 | Hill to beach | **Slippery as a caplin.** A wet lane from the lone red house down through the town to the sea | Grab hooks to take the corners | Slide |
 | 8 | Gardens | **Return to sender.** Lost Stampers stamp the cabbages. Grab four parcels while their rings cross the ground | Snatch the parcels out of the air | Dodging |
 | 9 | Beach to lighthouse | **Race** against one rival who comes back in every level | The water is the shortcut | Race |
 | 10 | Wharf | **Big enemy on the wharf** | Its weak spot is only in reach of the tongue | Boss |
 | 11 | Left of the bay | **Floaters.** Net floats sink a second after he lands | Pull to the next before it goes under | Jumping |
 | 12 | Middle of the bay | **Catch the boats.** Three boats circle the bay. Ride all three without touching rock or shore | Shoot the mast as it goes by | Timing |
 | 13 | Iceberg | **Iceberg climb** (built) | Pull to ledges | Reach the top |
-| 14 | Iceberg | **Inside the iceberg.** A blue shaft with ice that breaks when kicked | Each wall holds once | Climb, hard |
+| 14 | Iceberg | **Slide inside the iceberg** (built). Climb to the top, go in, slide down | A ring over the widest gap | The developer's idea, instead of a slide down the hill |
 | 15 | Lighthouse | **The light's gone out** (built) | All of it | The big climb |
 | 16 | Lighthouse to iceberg | **Long way down.** Leap from the lamp and pass five rings before the ice | Swing from rings while falling | Leap |
 | 17 | Under the arch | **Secret door to space.** Simple platforms, no checkpoints, northern lights | A few hard moves in a row | Challenge room |
@@ -92,7 +93,7 @@ A squeezebox stays hidden until its challenge is done (`Challenge.cs`). **Placeh
 
 **Cut first,** if 15 is the limit: 5, 6 and 16, because others already cover their kind.
 
-**New things the others need:** 11 sinking floats; 14 ice that breaks. The rest is built from pieces we have or have planned.
+**New things the others need:** 11 sinking floats. The rest is built from pieces we have or have planned.
 
 **To change it:** places are in `Tools/bay_layout.py`, used by the map and the level. Then run `Tools/draw_bay_plan.py` (and take a new picture of the SVG) and `Tools/build_bay.py`. Check with `python Tools/run_checks.py Bay`.
 
