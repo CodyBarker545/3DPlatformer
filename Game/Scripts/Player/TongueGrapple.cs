@@ -104,15 +104,24 @@ public partial class TongueGrapple : Node3D
     public Vector3 GetAimPoint(Camera3D camera)
     {
         Vector2 screenPoint = ReticleScreenPoint;
+        Vector3 look = camera.ProjectRayNormal(screenPoint);
         _shotQuery.From = camera.ProjectRayOrigin(screenPoint);
         float aimDistance = Range + _shotQuery.From.DistanceTo(ShotOrigin);
-        _shotQuery.To = _shotQuery.From + camera.ProjectRayNormal(screenPoint) * aimDistance;
+        _shotQuery.To = _shotQuery.From + look * aimDistance;
         _shotQuery.CollisionMask = SurfaceMask;
         var hit = _player.GetWorld3D().DirectSpaceState.IntersectRay(_shotQuery);
+        // The ring he just left can hang between the camera and him. It must not take the aim from the next one.
+        float past = (ShotOrigin - _shotQuery.From).Dot(look);
+        if (hit.Count > 0 && hit["collider"].AsGodotObject() is SwingHook
+            && (hit["position"].AsVector3() - _shotQuery.From).Dot(look) < past)
+        {
+            _shotQuery.From += look * past;
+            hit = _player.GetWorld3D().DirectSpaceState.IntersectRay(_shotQuery);
+        }
         if (hit.Count > 0 && hit["collider"].AsGodotObject() is ITongueTarget or SwingHook)
             return hit["position"].AsVector3();
         Vector3 aimPoint = hit.Count > 0 ? hit["position"].AsVector3() : _shotQuery.To;
-        return NearestTarget(_shotQuery.From, camera.ProjectRayNormal(screenPoint)) ?? aimPoint;
+        return NearestTarget(camera.ProjectRayOrigin(screenPoint), look) ?? aimPoint;
     }
 
     // The enemy or swing hook closest to the reticle, if it is close enough, in reach and in plain sight of his mouth.
@@ -136,7 +145,7 @@ public partial class TongueGrapple : Node3D
             Vector3 middle = enemy is ITongueTarget target
                 ? (enemy.GlobalPosition + target.TonguePerch) * 0.5f : enemy.GlobalPosition;
             float angle = look.AngleTo(middle - eye);
-            if (angle >= closest || mouth.DistanceTo(middle) > Range)
+            if (angle >= closest || mouth.DistanceTo(middle) > Range || (enemy is SwingHook && (middle - mouth).Dot(look) < 0f))
                 continue;
             _shotQuery.From = mouth;
             _shotQuery.To = middle;

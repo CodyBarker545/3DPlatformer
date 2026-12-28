@@ -99,7 +99,8 @@ func catch_and_swing() -> void:
 		var air := loop("swing_whoosh")
 		levels.append([player.SwingVelocity.length(), air.volume_db if air.playing else -80.0, air.pitch_scale])
 	var to: float = player.global_position.distance_to(HIGH - Vector3.UP * 0.9)
-	check(from < 6.0 and stretched > 5 and first_stretch < 12 and last_stretch < 50,
+	# It lets out once he has flown in under the ring, not from the moment it sticks.
+	check(from < 6.0 and stretched > 5 and first_stretch < 30 and last_stretch < 50,
 		"the tongue lets out from %.1f m, and stretches while it does (%d ticks, from tick %d to %d, now %.1f m)" % [from, stretched, first_stretch, last_stretch, to])
 	check(pitches.size() > 1 and pitches[-1] > pitches[0], "rising in pitch (%.2f to %.2f)" % [pitches[0] if pitches else 0.0, pitches[-1] if pitches else 0.0])
 	check(count("swing_catch") == 1, "one catch in ten seconds of hanging")
@@ -133,6 +134,8 @@ func catch_and_swing() -> void:
 
 func release(angle: float, kind := "run") -> Array:
 	var ring: Node3D = await on_hook(kind)
+	if kind == "stand": # Without steering, a hop is too small a swing to get there.
+		hold("move_forward")
 	await until_angle(ring, angle)
 	await frames(1)
 	var jumps := count("jump") # The one that took him off the deck.
@@ -155,9 +158,9 @@ func release(angle: float, kind := "run") -> Array:
 	return [speed_now, boing, fly]
 
 func releases() -> void:
-	# Close under the ring and from a standing hop is slow; a running entry let go low is fast.
-	var fast: Array = await release(5.0)
-	var slow: Array = await release(60.0, "stand")
+	# Let go at the top of a swing is slow; a long jump let go low is fast.
+	var fast: Array = await release(5.0, "long")
+	var slow: Array = await release(75.0, "stand")
 	check(fast[0] > slow[0] + 3.0 and fast[1] > slow[1] + 1.0 and fast[2] > slow[2] + 4.0,
 		"faster is bigger (%.1f m/s: boing %.1f dB, air %.1f; %.1f m/s: %.1f and %.1f)" % [fast[0], fast[1], fast[2], slow[0], slow[1], slow[2]])
 

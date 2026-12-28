@@ -105,7 +105,7 @@ public partial class Playground : Node3D
 
     public void RecordMarker(ExplorationMarker marker)
     {
-        if (!IsAncestorOf(marker)) return;
+        if (!IsAncestorOf(marker) || !marker.IsInGroup("playground_rewards")) return;
         if (marker is LanternReward) _lit++;
         else CollectedMarkers++;
         UpdateRewards();
@@ -114,7 +114,7 @@ public partial class Playground : Node3D
     private void UpdateRewards()
     {
         if (_rewards == null) return;
-        _rewards.Text = $"Flies: {CollectedMarkers} / {TotalMarkers}";
+        _rewards.Text = $"Coins: {CollectedMarkers} / {TotalMarkers}";
         if (_lanterns > 1) _rewards.Text += $"   |   Squeezeboxes: {_lit} / {_lanterns}";
         else if (_lanterns > 0) _rewards.Text += _lit < _lanterns ? "   |   Squeezebox: asleep" : "   |   Squeezebox: awake!";
     }

@@ -1,6 +1,6 @@
 using Godot;
 
-/// <summary>Looks only: a fat glowing fly that beats its wings and bobs about lazily.</summary>
+/// <summary>Looks only: a fat glowing fly, as they circle a sleeping squeezebox. It beats its wings and bobs about lazily.</summary>
 public partial class FlyView : Node3D
 {
     [Export(PropertyHint.Range, "0,1,0.01")] public float Wander { get; set; } = 0.12f;

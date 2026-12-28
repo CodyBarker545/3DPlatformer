@@ -281,7 +281,7 @@ func goes_back() -> void:
 	var ring := await on_hook()
 	await frames(20)
 	ring.free()
-	await frames(50)
+	await frames(80) # He drops to the floor of the pit, and his hat settles from that.
 	check(not player.IsSwinging and gone(not player.is_on_floor()), "a hook that vanishes lets go of all of it")
 	await on_hook()
 	await tap("jump")

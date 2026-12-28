@@ -264,7 +264,7 @@ public partial class PlayerController : CharacterBody3D
             _ledgeClimbPressed |= @event.IsActionPressed("move_forward");
             _ledgeDropPressed |= @event.IsActionPressed("move_backward");
         }
-        if (Input.MouseMode == Input.MouseModeEnum.Captured && _camera.Current
+        if (!ReadSwingInput(@event) && Input.MouseMode == Input.MouseModeEnum.Captured && _camera.Current
             && @event.IsActionPressed("tongue_grapple"))
             _tongueRequested = true;
     }
@@ -346,10 +346,10 @@ public partial class PlayerController : CharacterBody3D
         if (wasAttached)
             Velocity = _carried = Vector3.Zero;
 
-        Vector2 input = ReadMovementInput();
-        Vector3 wishDirection = CalculateCameraRelativeMovement(
-            input, _camera.GlobalBasis.X, -_camera.GlobalBasis.Z, 1.0f
-        );
+        if (AdvanceChute(step, jumpPressed, wasGrounded))
+            return;
+
+        Vector3 wishDirection = SteeringDirection();
         Vector3 dashDirection = Vector3.Zero;
         if (!wasGrounded && !typing && Input.IsActionJustPressed("air_dash")
             && _animationState != PlayerAnimationState.SideSomersault)
@@ -447,6 +447,10 @@ public partial class PlayerController : CharacterBody3D
         UpdateAnimation(step, jumpAccepted || bounced, wasGrounded);
         DrawTongue();
     }
+
+    /// <summary>Level, relative to the camera. Zero with nothing pressed.</summary>
+    private Vector3 SteeringDirection() => CalculateCameraRelativeMovement(
+        ReadMovementInput(), _camera.GlobalBasis.X, -_camera.GlobalBasis.Z, 1.0f);
 
     private Vector2 ReadMovementInput()
     {

@@ -1,6 +1,6 @@
 using Godot;
 
-/// <summary>A glowing fly, worth nothing yet beyond the count. A trail of them shows the way without a word.
+/// <summary>The small pickup: a company coin, worth nothing yet beyond the count. A trail of them shows the way without a word.
 /// He gets it by touching it or by snapping it up with his tongue.</summary>
 public partial class ExplorationMarker : Area3D
 {
@@ -11,7 +11,7 @@ public partial class ExplorationMarker : Area3D
 
     public bool IsCollected { get; private set; }
 
-    private Node3D _fly;
+    private Node3D _look;
     private TongueGrapple _tongue;
     private Vector3 _lastTip;
     private bool _wasOut;
@@ -19,7 +19,7 @@ public partial class ExplorationMarker : Area3D
     public override void _Ready()
     {
         AddToGroup("playground_rewards");
-        _fly = GetNode<Node3D>("Mesh");
+        _look = GetNode<Node3D>("Mesh");
         BodyEntered += body =>
         {
             if (body is PlayerController)
@@ -42,7 +42,7 @@ public partial class ExplorationMarker : Area3D
             if (_tongue.CanFire)
                 PutAway();
             else
-                _fly.GlobalPosition = _tongue.Tip;
+                _look.GlobalPosition = _tongue.Tip;
             return;
         }
 
@@ -74,7 +74,7 @@ public partial class ExplorationMarker : Area3D
         (parent as Playground)?.RecordMarker(this);
     }
 
-    /// <summary>What is left once it has been taken: nothing, for a fly.</summary>
+    /// <summary>What is left once it has been taken: nothing, for a coin.</summary>
     protected virtual void PutAway()
     {
         SetPhysicsProcess(false);

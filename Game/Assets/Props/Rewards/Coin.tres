@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Coin"
+vertex_color_use_as_albedo = true
+metallic = 0.35
+metallic_specular = 0.6
+roughness = 0.34
+emission_enabled = true
+emission = Color(0.42, 0.24, 0.05, 1)
+emission_energy_multiplier = 0.45

@@ -3123,40 +3123,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="VisualRoot" parent="Player" index="3" unique_id=139791750]
 transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, 0)
 
-[node name="FrogHero" parent="Player/VisualRoot" index="0"]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
-
-[node name="MouthAttachment" parent="Player/VisualRoot" index="1"]
+[node name="MouthAttachment" parent="Player/VisualRoot" index="1" unique_id=776602162]
 transform = Transform3D(1.2499044, 0.0101373615, -0.011676126, -0.011676127, 1.2375739, -0.17542717, 0.010137361, 0.1755228, 1.2375735, 0.00060562266, 1.0104287, -0.043281555)
-bone_idx = 28
 
-[node name="TongueOrigin" parent="Player/VisualRoot/MouthAttachment" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007, 0.1752, 0.2768)
-
-[node name="JawAttachment" parent="Player/VisualRoot" index="2"]
+[node name="JawAttachment" parent="Player/VisualRoot" index="2" unique_id=1060643184]
 transform = Transform3D(-1.2499999, -2.3283349e-09, 2.4025212e-07, 2.271554e-07, -0.40748864, 1.1817162, 7.334165e-08, 1.1817158, 0.40748858, -3.1286618e-09, 1.0625002, 0.018749237)
-bone_idx = 35
-
-[node name="AnimationTree" parent="Player" index="4"]
-parameters/Movement/Falling/Reach/blend_position = 0.0
-parameters/Movement/Falling/Pace/scale = 1.0
-parameters/Movement/Falling/Paddle/blend_amount = 0.0
-parameters/Movement/Falling/Flail/blend_amount = 0.0
-parameters/Movement/JumpRise/blend_position = 0.0
-parameters/Movement/JumpStart/blend_position = 0.0
-parameters/Movement/Locomotion/1/Pace/scale = 1.0
-parameters/LedgeHangStart/seek_request = -1.0
-parameters/WallSlideStart/seek_request = -1.0
-parameters/SlidePose/blend_amount = 0.0
-
-[node name="Ring" parent="Player/HealthHUD" index="0"]
-layout_mode = 3
-
-[node name="Center" parent="Player/TongueAimHUD" index="0"]
-anchors_preset = -1
-
-[node name="Reticle" parent="Player/TongueAimHUD/Center" index="0"]
-layout_mode = 2
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1559056473]
 

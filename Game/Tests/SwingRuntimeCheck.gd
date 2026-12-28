@@ -14,6 +14,10 @@ func check(ok: bool, message: String) -> bool:
 		failures += 1
 	return ok
 
+# His speed if he were back at the height he was caught at. Climbing slows him as in any jump, so only this must not drop.
+func worth(height: float) -> float:
+	return sqrt(maxf(0.0, player.velocity.length_squared() + 2.0 * player.SwingGravity * (player.global_position.y - height)))
+
 func on_hook(kind := "run", at := HIGH) -> Node3D:
 	await fresh(Vector3(0, 0.05, 0.4 if kind == "stand" else 9.0))
 	var ring := hook(at)
@@ -44,6 +48,7 @@ func catch_and_cross() -> void:
 		before = speed()
 		last = player.global_position
 		await frames()
+	var caught := player.global_position.y
 	var lowest := INF
 	var crossed := 0
 	var furthest := 0.0
@@ -51,13 +56,13 @@ func catch_and_cross() -> void:
 		step = maxf(step, player.global_position.distance_to(last))
 		last = player.global_position
 		if ahead(ring) < 0 and crossed == 0:
-			lowest = minf(lowest, speed())
+			lowest = minf(lowest, worth(caught))
 		elif crossed == 0:
 			crossed = i
 		if i > 360:
 			furthest = maxf(furthest, absf(ahead(ring)))
 		await frames()
-	check(lowest > before - 0.3, "no speed lost at the catch or on the way down (%.1f, then never under %.1f)" % [before, lowest])
+	check(lowest > before - 0.3, "no speed lost at the catch or on the way down, height counted (%.1f, then never under %.1f)" % [before, lowest])
 	check(crossed > 0 and crossed < 60, "he passes under the hook by himself in %.2f s" % (crossed / 60.0))
 	check(step < 0.36, "no teleport: %.2f m is the biggest step" % step)
 	check(player.IsSwinging, "ten seconds later he still swings, with nothing held")
@@ -154,12 +159,13 @@ func chain() -> void:
 			return
 		var fast := speed()
 		var began: float = player.global_position.z
+		var height: float = player.global_position.y
 		var back := began
 		var slowest := INF
 		for frame in 25:
 			await frames()
 			back = maxf(back, player.global_position.z)
-			slowest = minf(slowest, speed())
+			slowest = minf(slowest, worth(height))
 		check(back < began + 0.2 and player.velocity.z < 0 and slowest > fast - 1.0,
 			"chain: hook %d carries him on forward (%.1f in, never under %.1f)" % [i + 2, fast, slowest])
 
@@ -282,6 +288,141 @@ func misses() -> void:
 			break
 	check(tongue.IsAttached and not player.IsSwinging, "a wall still pulls him in as before")
 
+# As a mouse button or key arrives: an event first, then the held state.
+func press(action: String, on := true) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = on
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func length(ring: Node3D) -> float:
+	return (player.global_position + Vector3.UP * 0.9).distance_to(ring.global_position)
+
+func steering() -> void:
+	var reach := {}
+	for held in ["", "move_forward", "move_backward"]:
+		var ring: Node3D = await on_hook()
+		await until_angle(ring, 0)
+		if held:
+			hold(held)
+		var most := -90.0
+		var back := 90.0
+		for i in 60:
+			await frames()
+			most = maxf(most, ahead(ring))
+			back = minf(back, ahead(ring))
+		reach[held] = most
+		if held == "move_backward":
+			check(player.velocity.z > 2.0 or back < -5.0, "holding back turns him round (%.1f m/s)" % player.velocity.z)
+	check(reach.move_forward > reach[""] + 3.0, "holding forward swings him higher (%.0f degrees, %.0f with nothing held)" % [reach.move_forward, reach[""]])
+	check(reach.move_backward < reach[""] - 8.0, "holding back swings him less high (%.0f degrees)" % reach.move_backward)
+
+	# From a dead hang, and relative to the camera.
+	await fresh(Vector3(0, 0.05, -4), false)
+	var above := hook(Vector3(0, 6.8, -4))
+	await frames(2)
+	tongue.Fire(above.global_position, Vector3.UP) # The camera cannot look straight up.
+	check(await stuck(), "right under a hook: sticks")
+	await frames(120)
+	check(player.IsSwinging and player.SwingAngle < 5.0 and speed() < 1.0, "and just hangs there with nothing held (%.0f degrees, %.1f m/s)" % [player.SwingAngle, speed()])
+	arm.rotation.y = PI / 2 # Looking to -x.
+	arm.force_update_transform()
+	hold("move_forward")
+	var step := 0.0
+	var last := player.velocity
+	var far := 0.0
+	for i in 240:
+		await frames()
+		step = maxf(step, player.velocity.distance_to(last))
+		last = player.velocity
+		far = maxf(far, player.SwingAngle)
+	check(far > 35.0 and step < 3.0, "holding forward builds a swing up from there without a jerk (%.0f degrees, %.1f m/s in a tick)" % [far, step])
+	var way := Vector2(player.global_position.x - above.global_position.x, player.global_position.z - above.global_position.z)
+	check(absf(way.x) > absf(way.y) * 3.0, "along the way the camera looks (%s)" % way)
+
+	# Letting go keeps the way he is really going, also from a bent swing.
+	var bent: Node3D = await on_hook()
+	hold("move_left")
+	await until_angle(bent, 30)
+	var before := Vector2(player.velocity.x, player.velocity.z)
+	await tap("jump")
+	var after := Vector2(player.velocity.x, player.velocity.z)
+	check(before.x < -1.0 and rad_to_deg(before.angle_to(after)) < 8.0 and after.length() > before.length() - 1.0, "steered left, he leaves to the left (%s, then %s)" % [before, after])
+
+func reeling() -> void:
+	await fresh(Vector3(0, 0.05, 9))
+	var ring := hook(HIGH)
+	await frames(2)
+	press("tongue_grapple")
+	press("swing_reel_in") # One click is both.
+	check(await enter("run", ring), "with the shooting button still down: sticks")
+	hold("tongue_grapple")
+	hold("swing_reel_in")
+	await frames(60)
+	var full := length(ring)
+	check(full > 5.8, "the click that caught the hook does not reel him in (%.1f m)" % full)
+	press("swing_reel_in", false)
+	await frames(10)
+	var shots: int = tongue.ShotCount
+	press("swing_reel_in")
+	press("tongue_grapple")
+	await frames(30)
+	var pulled := length(ring)
+	check(full - pulled > 1.5 and full - pulled < 3.0, "the next one does (%.1f m in half a second)" % (full - pulled))
+	await frames(90)
+	check(absf(length(ring) - player.SwingShortestLength) < 0.25, "up to the shortest length (%.2f m)" % length(ring))
+	press("swing_reel_in", false)
+	press("tongue_grapple", false)
+	check(player.IsSwinging and tongue.ShotCount == shots, "without shooting")
+	await frames(30)
+	var stayed := length(ring)
+	check(absf(stayed - player.SwingShortestLength) < 0.35, "he stays at that length (%.2f m)" % stayed)
+	press("swing_reel_out")
+	await frames(30)
+	check(length(ring) - stayed > 1.5, "the other button lets him down (%.1f m)" % (length(ring) - stayed))
+	await frames(120)
+	press("swing_reel_out", false)
+	check(length(ring) < minf(tongue.Range, player.SwingLongestLength) + 0.15 and length(ring) > 8.0, "to the tongue's reach and no further (%.2f m)" % length(ring))
+
+	# A low hook: the floor is the limit.
+	await fresh(Vector3(0, 0.05, 1), false)
+	ring = hook(Vector3(0, 6.5, -4))
+	await frames(2)
+	await shoot(ring.global_position)
+	await stuck()
+	await frames(60)
+	press("swing_reel_out")
+	var lowest := INF
+	for i in 180:
+		await frames()
+		lowest = minf(lowest, player.global_position.y)
+	press("swing_reel_out", false)
+	check(player.IsSwinging and lowest > 0.25, "letting himself down stops clear of the floor (%.2f m)" % lowest)
+
+	var click := InputEventMouseButton.new()
+	click.pressed = true
+	click.button_index = MOUSE_BUTTON_LEFT
+	check(click.is_action_pressed("swing_reel_in") and not click.is_action_pressed("swing_reel_out"), "left mouse pulls him up")
+	click.button_index = MOUSE_BUTTON_RIGHT
+	check(click.is_action_pressed("swing_reel_out") and not click.is_action_pressed("tongue_grapple"), "right mouse lets him down")
+
+# In a row, the ring he just left hangs between the camera and him, right on the crosshair.
+func last_ring_keeps_out_of_the_way() -> void:
+	await fresh(Vector3(0, 0.05, -6), false)
+	var next := hook(Vector3(0, 5, -12))
+	await frames(2)
+	await shoot(next.global_position)
+	player.ResetTongueGrapple()
+	player.global_position = Vector3(0, 0.05, -6)
+	player.velocity = Vector3.ZERO
+	await frames(10)
+	var eye := camera.project_ray_origin(tongue.ReticleScreenPoint)
+	var behind := hook(eye.lerp(next.global_position, 0.2))
+	await frames(2)
+	var aim: Vector3 = tongue.GetAimPoint(camera)
+	check(aim.distance_to(next.global_position) < 1.0, "a ring between the camera and him does not take the aim (%s)" % aim)
+
 func run() -> void:
 	await catch_and_cross()
 	await leaping()
@@ -292,6 +433,9 @@ func run() -> void:
 	await hits_and_resets()
 	await moving_hook()
 	await misses()
+	await steering()
+	await reeling()
+	await last_ring_keeps_out_of_the_way()
 	print("SWING: %d checks, %d failures" % [checks, failures])
 	let_go_all()
 	world.free()

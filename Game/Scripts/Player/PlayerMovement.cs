@@ -58,6 +58,9 @@ public sealed class PlayerMovement
     public void EndFlight() => _flying = false;
     public bool IsFlying => _flying;
 
+    /// <summary>Slippery ground moves him by itself. Until it lets go he counts as sliding.</summary>
+    public void SetChute(bool on) => State = on ? MovementState.Sliding : MovementState.Normal;
+
     public void SetLedgeState(MovementState state)
     {
         ResetAirborneMovement();
