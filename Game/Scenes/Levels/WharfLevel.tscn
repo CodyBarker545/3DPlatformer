@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c0553aexkiss7"]
 
+[ext_resource type="PackedScene" path="res://Scenes/Effects/FrogEffects.tscn" id="frog_effects"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Wharf/WharfBoards.scn" id="boards"]
 [ext_resource type="Environment" uid="uid://bgxhq20i0ibbb" path="res://Scenes/Levels/WharfClear.tres" id="clear"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
@@ -17,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dvnj0f7otvoju" path="res://Assets/Props/Wharf/BigShed.glb" id="m_BigShed"]
 [ext_resource type="PackedScene" uid="uid://dunt60j4wwypg" path="res://Assets/Props/Wharf/BigShedPanes.glb" id="m_BigShedPanes"]
 [ext_resource type="PackedScene" uid="uid://bfm3schfv7vjj" path="res://Assets/Props/Wharf/BigShedSkin.glb" id="m_BigShedSkin"]
-[ext_resource type="PackedScene" uid="uid://d0j3h5ucg5y68" path="res://Assets/Props/Wharf/Boat.glb" id="m_Boat"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/Boat.glb" id="m_Boat"]
 [ext_resource type="PackedScene" uid="uid://q2vd6jnpcucg" path="res://Assets/Props/Wharf/BoatPanes.glb" id="m_BoatPanes"]
 [ext_resource type="PackedScene" uid="uid://dbjrp865nbmid" path="res://Assets/Props/Wharf/Boot.glb" id="m_Boot"]
 [ext_resource type="PackedScene" uid="uid://mm7gw5mqfq2g" path="res://Assets/Props/Wharf/Buoy.glb" id="m_Buoy"]
@@ -1749,6 +1750,8 @@ anchors_preset = -1
 
 [node name="Reticle" parent="Player/TongueAimHUD/Center" index="0"]
 layout_mode = 2
+
+[node name="FrogEffects" parent="." instance=ExtResource("frog_effects")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=752351678]
 

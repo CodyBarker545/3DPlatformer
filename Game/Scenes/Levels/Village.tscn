@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cpo1d8wure3m"]
 
-[ext_resource type="PackedScene" path="res://Assets/Props/Made/CellarRound.glb" id="cellar"]
+[ext_resource type="PackedScene" uid="uid://do86e1aiywcx1" path="res://Assets/Props/Made/CellarRound.glb" id="cellar"]
 [ext_resource type="PackedScene" path="res://Scenes/Levels/VillageDressing.tscn" id="dressing"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/FrogEffects.tscn" id="frog_effects"]
 [ext_resource type="PackedScene" path="res://Scenes/Levels/VillageGround.tscn" id="ground"]
 [ext_resource type="PackedScene" path="res://Scenes/Interactables/SwingHook.tscn" id="hook"]
 [ext_resource type="Script" uid="uid://cxbd8jdmtetf" path="res://Scripts/Levels/LampLight.cs" id="lamp"]
@@ -3962,46 +3963,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="VisualRoot" parent="Player" index="3" unique_id=139791750]
 transform = Transform3D(0.3420201, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.3420201, 0, 0, 0)
 
-[node name="FrogHero" parent="Player/VisualRoot" index="0"]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
-
-[node name="MouthAttachment" parent="Player/VisualRoot" index="1"]
+[node name="MouthAttachment" parent="Player/VisualRoot" index="1" unique_id=776602162]
 transform = Transform3D(1.2499044, 0.010137368, -0.0116761625, -0.011676127, 1.2375739, -0.17542717, 0.010137379, 0.1755228, 1.2375736, 0.00060653687, 1.0104294, -0.043281555)
-bone_idx = 28
 
-[node name="TongueOrigin" parent="Player/VisualRoot/MouthAttachment" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007, 0.1752, 0.2768)
-
-[node name="JawAttachment" parent="Player/VisualRoot" index="2"]
+[node name="JawAttachment" parent="Player/VisualRoot" index="2" unique_id=1060643184]
 transform = Transform3D(-1.25, 2.9802322e-08, 2.5331974e-07, 2.271554e-07, -0.40748864, 1.1817162, 5.9604645e-08, 1.1817158, 0.40748858, 1.9073486e-06, 1.0625, 0.018745422)
-bone_idx = 35
-
-[node name="AnimationTree" parent="Player" index="4"]
-parameters/Movement/Falling/Reach/blend_position = 0.0
-parameters/Movement/Falling/Pace/scale = 1.0
-parameters/Movement/Falling/Paddle/blend_amount = 0.0
-parameters/Movement/Falling/Flail/blend_amount = 0.0
-parameters/Movement/JumpRise/blend_position = 0.0
-parameters/Movement/JumpStart/blend_position = 0.0
-parameters/Movement/Locomotion/1/Pace/scale = 1.0
-parameters/LedgeHangStart/seek_request = -1.0
-parameters/WallSlideStart/seek_request = -1.0
-parameters/SlidePose/blend_amount = 0.0
-
-[node name="Ring" parent="Player/HealthHUD" index="0"]
-layout_mode = 3
-
-[node name="Center" parent="Player/TongueAimHUD" index="0"]
-anchors_preset = -1
-
-[node name="Reticle" parent="Player/TongueAimHUD/Center" index="0"]
-layout_mode = 2
 
 [node name="Ground" parent="." unique_id=1223069328 instance=ExtResource("ground")]
 
 [node name="Dressing" parent="." unique_id=888932791 instance=ExtResource("dressing")]
 
 [node name="Life" parent="." unique_id=544794016 instance=ExtResource("life")]
+
+[node name="FrogEffects" parent="." unique_id=1335724714 instance=ExtResource("frog_effects")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1054066116]
 

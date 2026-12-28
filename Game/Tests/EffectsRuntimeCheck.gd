@@ -107,6 +107,22 @@ func route(on: bool, with_effects := true) -> Array:
 	release()
 	return path
 
+# In the real level: exactly one set, switched on, and it answers a landing.
+func level_has_effects(level_name: String) -> void:
+	world = load("res://Scenes/Levels/%s.tscn" % level_name).instantiate()
+	root.add_child(world)
+	current_scene = world
+	var found := world.find_children("FrogEffects*", "Node", true, false)
+	check(found.size() == 1 and found[0].Enabled, "%s has one set of effects, switched on" % level_name)
+	player = world.get_node("Player")
+	await ticks(60)
+	seen.clear()
+	found[0].Shown.connect(func(what, at, size): seen.append({"what": str(what), "at": at, "size": size, "feet": player.global_position}))
+	var dust: Array = await drop(2.2)
+	check(dust.size() == 1 and dust[0].at.distance_to(player.global_position) < 0.3, "and a landing there puffs at his feet")
+	world.free()
+	await process_frame
+
 func run() -> void:
 	await setup()
 	check(playing() == 0, "nothing shows while he stands still")
@@ -244,8 +260,7 @@ func run() -> void:
 	await process_frame
 	check(bursts.all(func(b): return not is_instance_valid(b)) and root.get_children().filter(func(n): return n is GPUParticles3D).is_empty(), "a freed level leaves no effect behind")
 
-	var wharf = load("res://Scenes/Levels/WharfLevel.tscn").instantiate()
-	check(wharf.find_children("*", "GPUParticles3D", true, false).is_empty() and not wharf.has_node("FrogEffects"), "the real wharf has no effects")
-	wharf.free()
+	for level_name in ["WharfLevel", "Village"]:
+		await level_has_effects(level_name)
 	print("EFFECTS: %d failures" % failures)
 	quit(1 if failures else 0)

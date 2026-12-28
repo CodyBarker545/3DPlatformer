@@ -28,6 +28,7 @@ LAST = ROOT / "Tools/build_village_lighthouse.last"
 T = "Lighthouse"
 SCRIPT = '[ext_resource type="Script" path="res://Scripts/Levels/LampLight.cs" id="lamp"]'
 
+GRASS = 1  # Height of the ground round it. build_bay.py changes this, TOWER, LINE, DOCK and RIDE to put the climb in the bay.
 WALL = 0.9
 FOOT = 3.0                                    # Red and dry up to here, metal above.
 DOOR, WINDOW, GEARS, LAMP = 11.0, 20.0, 26.5, 34.8   # The floors: into the weights, out for the swings, in to the gears, the top.
@@ -62,7 +63,7 @@ def heading(a, b):
 
 def on_map(point):
     """From the tower's frame to map x, y, height, for things that are not children of the tower."""
-    return TOWER[0] + point[0], TOWER[1] - point[2], point[1] + 1
+    return TOWER[0] + point[0], TOWER[1] - point[2], point[1] + GRASS
 
 
 # ---------------------------------------------------------------- pieces
@@ -159,7 +160,7 @@ def flies(*spots):
 
 
 def tower():
-    node(T, "Node3D", ".", f"position = {vec(at(*TOWER, 1))}")
+    node(T, "Node3D", ".", f"position = {vec(at(*TOWER, GRASS))}")
     # A rock foot that is too steep to stand on where the sea comes up to it.
     ring("Rock", [(0.01, -7.5), (12.2, -7.5), (9.25, -0.05), (0.01, -0.05)], "RedRock")
     ring("Base", [(inner(0), -0.5), (outer(0) + 0.05, -0.5), (outer(FOOT) + 0.05, FOOT), (inner(FOOT), FOOT)], "Red", smooth=True)
@@ -281,7 +282,8 @@ def gears():
 HOLE = 6.3
 PRIZE = 200
 LINE = 80
-DOCK = (-22.4, -14.2)  # On the wharf.
+DOCK = (-22.4, -14.2, 0.36)  # On the wharf.
+RIDE = 8.0  # Seconds.
 
 
 def lamp():
@@ -312,12 +314,12 @@ def lamp():
     rest("Lamp", 248, 8.7, LAMP, 150)
     # The rescue line: a green raft with a metal belly he rides down to the wharf. It waits for him.
     start = place(LINE, rim + 1.6, LAMP)
-    x, y = DOCK
-    end = (x - TOWER[0], 0.36 - 1, TOWER[1] - y)
+    x, y, h = DOCK
+    end = (x - TOWER[0], h - GRASS, TOWER[1] - y)
     resources.append('[sub_resource type="BoxShape3D" id="RaftShape"]\nsize = Vector3(3, 0.3, 3)\n')
     resources.append('[sub_resource type="BoxMesh" id="RaftMesh"]\nmaterial = SubResource("Slick")\nsize = Vector3(3, 0.3, 3)\n')
     node("Raft", "AnimatableBody3D", T, f'position = {vec((start[0], start[1] - 0.15, start[2]))}\nscript = ExtResource("shuttle")\n'
-         f"Travel = {vec([q - p for p, q in zip(start, end)])}\nOneWaySeconds = 8.0\nDockPauseSeconds = 0.8\nWaitsForRider = true", ' groups=["tongue_slick"]')
+         f"Travel = {vec([q - p for p, q in zip(start, end)])}\nOneWaySeconds = {RIDE}\nDockPauseSeconds = 0.8\nWaitsForRider = true", ' groups=["tongue_slick"]')
     node("DeckCollision", "CollisionShape3D", f"{T}/Raft", 'shape = SubResource("RaftShape")')
     node("DeckMesh", "MeshInstance3D", f"{T}/Raft", 'mesh = SubResource("RaftMesh")')
     skin(f"{T}/Raft", (0, 0.05, 0), (3.03, 0.23, 3.03), "Moving")

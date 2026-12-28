@@ -72,6 +72,7 @@ def box(name, parent, x, y, z, material="WarmPlanks", collide=True, slick=False,
 MODELS = ["Boat", "RedShed", "Cod", "Boot", "FishBox", "LobsterPot", "Buoy", "RopeCoil", "Barrel", "MooringPost", "LongShed",
           "TealShed", "Lantern", "Anchor", "Pulley", "RedShedPanes", "TealShedPanes", "LongShedPanes", "BoatPanes",
           "RedShedSkin", "BigShed", "BigShedPanes", "BigShedSkin", "DressingRopes", "DressingNets", "DressingFlags"]
+MADE = ("Boat",)  # Rebuilt up to the frog. The old model stays in Wharf/: make_boat.py reads its solid shape.
 WOOD_SHARE = {"FishBox": 0.788}  # How much of a model's width is wood, not rope handles.
 SHORE = ["CliffA", "CliffB", "CliffC", "SeaRock"]
 
@@ -427,7 +428,7 @@ def material(name, color, extra=""):
 
 
 GLOW = "emission_enabled = true\nemission = Color({})\nemission_energy_multiplier = {}\n"
-EXTERNAL = "\n".join([f'[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/{m}.glb" id="m_{m}"]' for m in MODELS]
+EXTERNAL = "\n".join([f'[ext_resource type="PackedScene" path="res://Assets/Props/{"Made" if m in MADE else "Wharf"}/{m}.glb" id="m_{m}"]' for m in MODELS]
                      + ['[ext_resource type="PackedScene" path="res://Assets/Props/Carved/CarvedTub.glb" id="m_CarvedTub"]']
                      + [f'[ext_resource type="PackedScene" path="res://Assets/Props/Shore/{m}.glb" id="m_{m}"]' for m in SHORE]
                      + [f'[ext_resource type="Material" path="res://Assets/Materials/{p}.tres" id="{p}"]' for p in ["InkLid", "InkEdge", "Puddle"] + [f"Painted{m}" for m in sorted(PAINTED)]])
@@ -443,6 +444,7 @@ HEADER = f'''[gd_scene format=3]
 [ext_resource type="Script" path="res://Scripts/Styles/CrookedShapes.cs" id="crooked"]
 [ext_resource type="Material" path="res://Assets/Materials/RegularWater.tres" id="water"]
 [ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/FrogEffects.tscn" id="frog_effects"]
 [ext_resource type="PackedScene" path="res://Scenes/Collectibles/ExplorationMarker.tscn" id="mote"]
 [ext_resource type="PackedScene" path="res://Scenes/Collectibles/LanternReward.tscn" id="lantern"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/OrcaGirl.tscn" id="orca"]
@@ -550,6 +552,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="VisualRoot" parent="Player" index="3"]
 rotation = Vector3(0, 3.141593, 0)
+
+[node name="FrogEffects" parent="." instance=ExtResource("frog_effects")]
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

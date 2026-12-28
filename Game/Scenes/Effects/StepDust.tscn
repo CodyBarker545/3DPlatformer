@@ -19,7 +19,6 @@ shader_parameter/largest = 0.17
 render_priority = 1
 shader = ExtResource("shapes")
 shader_parameter/shape = 0
-shader_parameter/ink_pixels = 1.4
 
 [sub_resource type="QuadMesh" id="Card"]
 size = Vector2(2, 2)

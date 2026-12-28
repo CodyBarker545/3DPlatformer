@@ -539,13 +539,14 @@ def dress(text):
     more = ('[ext_resource type="Environment" path="res://Scenes/Levels/VillageAir.tres" id="sky"]\n'
             '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageGround.tscn" id="ground"]\n'
             '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageDressing.tscn" id="dressing"]\n'
-            '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageLife.tscn" id="life"]\n')
+            '[ext_resource type="PackedScene" path="res://Scenes/Levels/VillageLife.tscn" id="life"]\n'
+            '[ext_resource type="PackedScene" path="res://Scenes/Effects/FrogEffects.tscn" id="frog_effects"]\n')
     start = text.index('[node name="Sun"')
     end = text.index("\n\n", start)
     text = text[:start] + ('[node name="Sun" type="DirectionalLight3D" parent="."]\nrotation_degrees = Vector3(-27, 62, 0)\nlight_color = Color(1, 0.95, 0.86, 1)\n'
                            "light_energy = 1.6\nshadow_enabled = true\ndirectional_shadow_max_distance = 120.0") + text[end:]
     for old, new in (('\n[sub_resource type="Environment"', more + '\n[sub_resource type="Environment"'), ('environment = SubResource("Environment")', 'environment = ExtResource("sky")'),
-                     ('[node name="HUD" type', '[node name="Ground" parent="." instance=ExtResource("ground")]\n\n[node name="Dressing" parent="." instance=ExtResource("dressing")]\n\n[node name="Life" parent="." instance=ExtResource("life")]\n\n[node name="HUD" type')):
+                     ('[node name="HUD" type', '[node name="Ground" parent="." instance=ExtResource("ground")]\n\n[node name="Dressing" parent="." instance=ExtResource("dressing")]\n\n[node name="Life" parent="." instance=ExtResource("life")]\n\n[node name="FrogEffects" parent="." instance=ExtResource("frog_effects")]\n\n[node name="HUD" type')):
         assert text.count(old) == 1, old
         text = text.replace(old, new)
     return text

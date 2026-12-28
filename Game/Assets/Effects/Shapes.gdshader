@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode skip_vertex_transform, cull_disabled, depth_draw_never, blend_mix;
-// The flat cartoon shapes of the effects: two flat colours and a dark ink edge, drawn with maths, so there is no picture file.
+// The flat cartoon shapes of the effects: two flat colours and no outline, drawn with maths, so there is no picture file.
 // Light and shade fall on the whole piece at once, so a puff in shade is a shaded puff. Placed by Pieces.gdshader.
 
 // 0 puff, 1 splat with a hole, 2 drop, 3 star, 4 jagged burst, 5 dash, 6 zigzag.
@@ -10,8 +10,6 @@ uniform bool faces_camera = true; // Off for a splat, which lies on its surface.
 uniform vec3 body : source_color = vec3(0.86, 0.79, 0.67);
 uniform vec3 shade : source_color = vec3(0.55, 0.49, 0.58);
 uniform vec3 core : source_color = vec3(0.90, 0.86, 0.78); // The pale middle of the jagged burst.
-uniform vec3 ink : source_color = vec3(0.045, 0.05, 0.11);
-uniform float ink_pixels = 2.2; // At 720 lines, like the frog's outline.
 uniform float own_light = 0.12;
 uniform float toward_camera = 0.25; // Metres. Keeps low pieces from being cut by the boards.
 uniform float fade_from = 0.45; // Part of its life after which it starts to vanish.
@@ -108,13 +106,11 @@ void fragment() {
 	} else
 		d += gone * gone * (kind == 1 ? 0.24 : 0.7);
 	float pixel = max(length(dFdx(p)), length(dFdy(p)));
-	float line = clamp(ink_pixels * VIEWPORT_SIZE.y / 720.0 * pixel, 0.02, 0.16);
 	float whole = 1.0 - smoothstep(-pixel, pixel, d);
 	if (whole < 0.01)
 		discard;
-	float inside = 1.0 - smoothstep(-pixel, pixel, d + line);
 	float shaded = smoothstep(-pixel, pixel, inner + 0.02);
-	vec3 paint = mix(ink, mix(body, shade, shaded), inside);
+	vec3 paint = mix(body, shade, shaded);
 	if (kind == 4) {
 		float heart = star(p, 0.36, 7.0, 3.0) + gone * 0.4;
 		paint = mix(paint, core, 1.0 - smoothstep(-pixel, pixel, heart));
