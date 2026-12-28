@@ -2,7 +2,6 @@
 
 [ext_resource type="Resource" path="res://Assets/Styles/Cartoon.tres" id="cartoon"]
 [ext_resource type="Resource" path="res://Assets/Styles/CartoonDetail.tres" id="cartoondetail"]
-[ext_resource type="Resource" path="res://Assets/Styles/PaintedComic.tres" id="paintedcomic"]
 [ext_resource type="Resource" path="res://Assets/Styles/CelClean.tres" id="celclean"]
 [ext_resource type="Resource" path="res://Assets/Styles/CelPainted.tres" id="celpainted"]
 [ext_resource type="Resource" path="res://Assets/Styles/Crooked.tres" id="colorful"]
@@ -13,6 +12,7 @@
 [ext_resource type="Resource" path="res://Assets/Styles/Night.tres" id="night"]
 [ext_resource type="Resource" path="res://Assets/Styles/NoInk.tres" id="noink"]
 [ext_resource type="Resource" path="res://Assets/Styles/PaintedOutlined.tres" id="outlined"]
+[ext_resource type="Resource" path="res://Assets/Styles/PaintedComic.tres" id="paintedcomic"]
 [ext_resource type="Resource" uid="uid://8c0lgqi03tkq" path="res://Assets/Styles/Scratch.tres" id="scratch"]
 [ext_resource type="Resource" path="res://Assets/Styles/SkyClear.tres" id="SkyClear"]
 [ext_resource type="Resource" path="res://Assets/Styles/SkyFog.tres" id="SkyFog"]
@@ -26,18 +26,12 @@
 
 [node name="StyleTest" unique_id=1279630694 instance=ExtResource("wharf")]
 
-[node name="AnimationTree" parent="Player" parent_id_path=PackedInt32Array(1714041229) index="4"]
-parameters/Movement/Falling/Reach/blend_position = 0.0
-parameters/Movement/Falling/Pace/scale = 1.0
-parameters/Movement/Falling/Paddle/blend_amount = 0.0
-parameters/Movement/Falling/Flail/blend_amount = 0.0
-
 [node name="StyleSwitcher" type="Node" parent="." index="21" unique_id=1186651084]
 script = ExtResource("switcher")
 Styles = [ExtResource("paintedcomic"), ExtResource("cartoon"), ExtResource("cartoondetail"), ExtResource("outlined"), ExtResource("noink"), ExtResource("night"), ExtResource("colorful"), ExtResource("comic"), ExtResource("scratch"), ExtResource("neon"), ExtResource("celclean"), ExtResource("celpainted")]
 Skies = [ExtResource("SkyStorm"), ExtResource("SkyMoon"), ExtResource("SkySunset"), ExtResource("SkyFog"), ExtResource("SkyClear"), ExtResource("SkyRegular"), ExtResource("SkyRegularGrey")]
 
-[node name="FrogEffects" parent="." index="22" unique_id=1236515701 instance=ExtResource("effects")]
+[node name="FrogEffects2" parent="." index="22" unique_id=1236515701 instance=ExtResource("effects")]
 
 [node name="ArtMenu" type="CanvasLayer" parent="." index="23" unique_id=1690568216]
 script = ExtResource("menu")

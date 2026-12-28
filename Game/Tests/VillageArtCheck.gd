@@ -4,7 +4,7 @@ extends "res://Tests/VillageLevelCheck.gd"
 # The finished look of the village: he runs over it, climbs its step from the slope and grabs it from the shore,
 # the new ground lies on the greybox he really stands on and covers all of it, no plant hides an edge or stands in the lane, C swaps the colours,
 # and nothing shared with other levels is changed.
-const EXPECTED := 39 # A script error skips checks without failing them.
+const EXPECTED := 44 # A script error skips checks without failing them.
 const SHARED := ["res://Assets/Characters/Frog/EdgeLight.tres", "res://Assets/Materials/Corner/CornerRim.tres", "res://Scenes/Levels/WharfClear.tres",
 	"res://Assets/Materials/RegularWater.tres", "res://Assets/Materials/Ink.tres"]
 var art: Node3D
@@ -168,6 +168,30 @@ func plant_checks(growth: Node) -> void:
  check(at_edge == 0, "none hides an edge")
  check(in_lane == 0, "none stands in the lane")
 
+ # The coastal beds only reuse points inspected above, including their exact heights.
+ var sites := {}
+ for at in places: sites[at] = true
+ var banks := growth.get_node("../BankGrass")
+ var present := true
+ var misplaced := 0
+ var instances := 0
+ for kind in ["BentGrass", "SeedHeads", "Lupins", "SeaDock"]:
+  var bed := banks.get_node_or_null(kind) as MultiMeshInstance3D
+  if not bed or not bed.multimesh or not bed.multimesh.mesh or bed.multimesh.instance_count == 0:
+   present = false
+   continue
+  if kind != "Lupins" and (not bed.get_script() or bed.get_script().resource_path != "res://addons/simplegrasstextured/grass.gd"):
+   present = false
+  instances += bed.multimesh.instance_count
+  if not bed.transform.is_equal_approx(Transform3D.IDENTITY): misplaced += 1
+  if DisplayServer.get_name() != "headless":
+   for i in bed.multimesh.instance_count:
+    if not sites.has(bed.multimesh.get_instance_transform(i).origin): misplaced += 1
+ for p in banks.roots:
+  if not sites.has(banks.transform * p): misplaced += 1
+ check(present, "the wharf banks have windblown grass, seed heads, lupins and dock leaves")
+ check(instances == banks.roots.size() and misplaced == 0, "all %d extra bank plants use checked ground sites (%d misplaced)" % [instances, misplaced])
+
 func run() -> void:
  var kept := SHARED.map(func(path): return load(path)) # Held, or Godot would load a new one to compare with.
  var before := SHARED.map(look_of)
@@ -190,6 +214,11 @@ func run() -> void:
  await ground_checks(land)
  await cover_checks(land)
  plant_checks(land.get_node("Growth"))
+ var nature := land.get_node("Trees")
+ check(nature.has_node("StageBank") and nature.has_node("NeedleGate"), "the wharf bank and sea arch are in the village")
+ check(nature.find_children("*", "CollisionObject3D", true, false).is_empty(), "the scenery leaves the route collision alone")
+ var pieces := nature.find_children("*", "MeshInstance3D", true, false)
+ check(not pieces.is_empty() and pieces.all(func(piece): return piece.mesh != null and piece.get_active_material(0) is ShaderMaterial), "coastal meshes load with their materials")
  # The step from the slope beside it: a jump and a pull up over the lip.
  await settle(on(-28.9, -7.2, 1.95))
  await jump_to(on(-29.1, -6.9), on(-31.0, -4.6, 4), "from the slope he jumps up over the lip of the step", 2.5)

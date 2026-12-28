@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://Assets/Props/Outport/Rock_Medium_1.res" id="1_cllt2"]
+[ext_resource type="ArrayMesh" path="res://Assets/Props/Outport/Rock_Medium_3.res" id="2_h25f8"]
+[ext_resource type="ArrayMesh" path="res://Assets/Props/Outport/Rock_Medium_2.res" id="3_vlh60"]
+[ext_resource type="ArrayMesh" path="res://Assets/Props/Outport/Pine_3.res" id="4_jmbun"]
+
+[node name="NeedleGate" type="Node3D" unique_id=479537204]
+
+[node name="Rock_Medium_1_0" type="MeshInstance3D" parent="." unique_id=990142576]
+transform = Transform3D(4.4184237, 0, 1.5629245, 0, 8.3, 0, -1.8755095, 0, 3.6820195, -10, -4, 0)
+instance_shader_parameters/cover = 0.55
+instance_shader_parameters/warmth = 0.47889084
+mesh = ExtResource("1_cllt2")
+
+[node name="Rock_Medium_3_1" type="MeshInstance3D" parent="." unique_id=676051122]
+transform = Transform3D(-3.6191463, 0, 0.64452595, 0, 8, 0, -0.769273, 0, -3.0322576, -13, 3, -1)
+instance_shader_parameters/cover = 0.55
+instance_shader_parameters/warmth = 0.4908989
+mesh = ExtResource("2_h25f8")
+
+[node name="Rock_Medium_2_2" type="MeshInstance3D" parent="." unique_id=1011680472]
+transform = Transform3D(3.374657, 0, 0.36560804, 0, 5.2, 0, -0.41435578, 0, 2.9776385, -9, 8.5, 0)
+instance_shader_parameters/cover = 0.55
+instance_shader_parameters/warmth = 0.45598054
+mesh = ExtResource("3_vlh60")
+
+[node name="Rock_Medium_1_3" type="MeshInstance3D" parent="." unique_id=36328072]
+transform = Transform3D(0.32904717, 0, 2.282856, 0, 3.4, 0, -2.6798747, 0, 0.28029945, -12, 14, -1)
+instance_shader_parameters/cover = 1.0
+instance_shader_parameters/warmth = 0.4274531
+mesh = ExtResource("1_cllt2")
+
+[node name="Rock_Medium_2_4" type="MeshInstance3D" parent="." unique_id=25640361]
+transform = Transform3D(-4.153481, 0, 0.85410315, 0, 7, 0, -1.1129223, 0, -3.187555, 10, -4, 0)
+instance_shader_parameters/cover = 0.4
+instance_shader_parameters/warmth = 0.35462785
+mesh = ExtResource("3_vlh60")
+
+[node name="Rock_Medium_1_5" type="MeshInstance3D" parent="." unique_id=1304213645]
+transform = Transform3D(-3.1721635, 0, -0.8269119, 0, 5.8, 0, 0.90960306, 0, -2.883785, 11, 4, 1)
+instance_shader_parameters/cover = 0.72
+instance_shader_parameters/warmth = 0.56884176
+mesh = ExtResource("1_cllt2")
+
+[node name="Rock_Medium_3_6" type="MeshInstance3D" parent="." unique_id=1336705516]
+transform = Transform3D(2.888965, 0, 0.21788934, 0, 4.1, 0, -0.25275165, 0, 2.4904869, 13, 9, 0)
+instance_shader_parameters/cover = 1.0
+instance_shader_parameters/warmth = 0.88375396
+mesh = ExtResource("2_h25f8")
+
+[node name="Rock_Medium_2_7" type="MeshInstance3D" parent="." unique_id=1547777886]
+transform = Transform3D(2.3933125, 0, -0.8205353, 0, 3.2, 0, 1.0159009, 0, 1.9330602, 6, 9, 0)
+instance_shader_parameters/cover = 0.85
+instance_shader_parameters/warmth = 0.8222824
+mesh = ExtResource("3_vlh60")
+
+[node name="Rock_Medium_1_8" type="MeshInstance3D" parent="." unique_id=1124696702]
+transform = Transform3D(5.187333, 0, 0.15695205, 0, 2.7, 0, -0.36273363, 0, 2.2445192, -0.8, 11, -0.4)
+instance_shader_parameters/cover = 1.0
+instance_shader_parameters/warmth = 0.09610074
+mesh = ExtResource("1_cllt2")
+
+[node name="Rock_Medium_2_9" type="MeshInstance3D" parent="." unique_id=1622130416]
+transform = Transform3D(-3.387062, 0, -0.1917428, 0, 2.6, 0, 0.29632977, 0, -2.1916285, -5.8, 13, -1)
+instance_shader_parameters/cover = 1.0
+instance_shader_parameters/warmth = 0.13709888
+mesh = ExtResource("3_vlh60")
+
+[node name="Rock_Medium_1_10" type="MeshInstance3D" parent="." unique_id=1442694096]
+transform = Transform3D(2.0966763, 0, 1.6339171, 0, 4.1, 0, -1.3615977, 0, 2.5160117, -17, -3, 2)
+instance_shader_parameters/cover = 0.38
+instance_shader_parameters/warmth = 0.2898773
+mesh = ExtResource("1_cllt2")
+
+[node name="Rock_Medium_3_11" type="MeshInstance3D" parent="." unique_id=1882386882]
+transform = Transform3D(-1.0260603, 0, 2.161293, 0, 3.2, 0, -2.819078, 0, -0.78664625, 17, -3, 0)
+instance_shader_parameters/cover = 0.4
+instance_shader_parameters/warmth = 0.47492737
+mesh = ExtResource("2_h25f8")
+
+[node name="Rock_Medium_2_12" type="MeshInstance3D" parent="." unique_id=1891265253]
+transform = Transform3D(1.7386664, 0, -0.41411048, 0, 2.1, 0, 0.46587425, 0, 1.5454813, 22, -3, -1)
+instance_shader_parameters/cover = 0.2
+instance_shader_parameters/warmth = 0.7352586
+mesh = ExtResource("3_vlh60")
+
+[node name="Rock_Medium_3_13" type="MeshInstance3D" parent="." unique_id=965291131]
+transform = Transform3D(0.34729645, 0, 1.4772116, 0, 2.1, 0, -1.9696155, 0, 0.26047233, -21, -2, -1)
+instance_shader_parameters/cover = 0.2
+instance_shader_parameters/warmth = 0.5827304
+mesh = ExtResource("2_h25f8")
+
+[node name="Pine_3_14" type="MeshInstance3D" parent="." unique_id=1031156846]
+transform = Transform3D(0.9097892, 0, -0.48374352, 0, 1.12, 0, 0.48374352, 0, 0.9097892, -12, 20.003168, 0)
+visibility_range_end = 160.0
+mesh = ExtResource("4_jmbun")
+
+[node name="Pine_3_15" type="MeshInstance3D" parent="." unique_id=1335412260]
+transform = Transform3D(0.5848645, 0, -0.31097797, 0, 0.72, 0, 0.31097797, 0, 0.5848645, -10, 20.472282, 0.25)
+visibility_range_end = 160.0
+mesh = ExtResource("4_jmbun")
+
+[node name="Pine_3_16" type="MeshInstance3D" parent="." unique_id=155240641]
+transform = Transform3D(0.43052524, 0, -0.22891434, 0, 0.53, 0, 0.22891434, 0, 0.43052524, -13.8, 18.132126, -0.1)
+visibility_range_end = 160.0
+mesh = ExtResource("4_jmbun")
+
+[node name="Pine_3_17" type="MeshInstance3D" parent="." unique_id=1682961422]
+transform = Transform3D(0.5848645, 0, -0.31097797, 0, 0.72, 0, 0.31097797, 0, 0.5848645, 11.6, 16.558222, 0)
+visibility_range_end = 160.0
+mesh = ExtResource("4_jmbun")
+
+[node name="Pine_3_18" type="MeshInstance3D" parent="." unique_id=89360623]
+transform = Transform3D(0.38990963, 0, -0.20731865, 0, 0.48, 0, 0.20731865, 0, 0.38990963, 13, 16.840734, 0.1)
+visibility_range_end = 160.0
+mesh = ExtResource("4_jmbun")

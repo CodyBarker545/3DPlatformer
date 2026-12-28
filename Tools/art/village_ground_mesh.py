@@ -2,6 +2,8 @@
 
     D:/Blender/blender.exe -b --factory-startup --python Tools/art/village_ground_mesh.py            everything (about 3 minutes)
     ... village_ground_mesh.py -- maps        only the two pictures from above
+    ... village_ground_mesh.py -- rock        only the sandstone mesh
+    ... village_ground_mesh.py -- coast       sandstone and overhanging turf
 
 Run it again after the land in Tools/build_village.py changed, then let Godot import. It reads the outlines from there (village_ground.py).
 Writes to Game/Assets/Props/VillageArt/:
@@ -218,15 +220,23 @@ def lip(w):
     wave = field(401 + seed, 64, 3)(u / 1.15 / k, .4)
     fringe = field(411 + seed, 256, 3)(u / .26 / k, .5)
     wave, fringe = ring(wave, u, w.closed), ring(fringe, u, w.closed)
-    drop = (.50 + .105 * wave + .047 * fringe) * strength + .016
+    # Scalloped sod with patches of longer folded leaves below the rim.
+    drape = smooth(-.10, .72, field(925 + seed, 256, 3)(u / 1.68, .35))
+    drape = ring(drape, u, w.closed) * w.turf * (k == 1)
+    drop = (.44 + .12 * wave + .06 * fringe + drape * (.25 + .10 * fringe)) * strength + .016
     push = (.136 + .021 * wave + .013 * fringe) * strength + .005
+    # Where the lane cuts a needle of turf, taper the shoulder back onto
+    # supported ground instead of rolling the two sides through each other.
+    point = smooth(.48, .12, thin)
+    push *= 1 - point
+    drop *= 1 - .91 * point
     rows = [(-.24, 0, 1, 0), (-.12, 0, 1, .18), (0, 0, 1, .56), (.56, .045, 1, .93), (.93, .16, 1, 1), (1, .37, .98, .84), (.97, .63, .89, .64), (.79, .80, .76, .32),
             (.53, .86, .64, .06), (.46, .94, .51, 0), (.18, 1, .48, 0), (-1.35, .97, .36, 0)]
     P, UV, C = [], [], []
     rim_most = np.minimum(strength, 1)
     ground = lambda q: np.where(w.hi_flat, w.top, w.plane(q))
     for x, y, ao, rim in rows:
-        off = x * k * thin if not y else x * push
+        off = x * k * thin * (1 - point) if not y else x * push
         xy = w.p + w.out * off[:, None]
         z = w.top + g.LIFT - drop * y
         if not y:
@@ -241,15 +251,18 @@ def lip(w):
     rng = np.random.default_rng(seed + 100)
     F, P, UV, C, index = [], [], [], [], 0
     for i in range(2, len(u) - 2):
-        if strength[i] < .6 or not w.turf[i] or rng.random() > .24 * every:
+        if strength[i] < .6 or not w.turf[i] or rng.random() > (.13 + .25 * drape[i]) * every:
+            continue
+        # Don't carry a leaf across a corner or a break in the height of a bank.
+        if np.min(w.out[i-2:i+3] @ w.out[i]) < .91 or np.ptp(w.top[i-2:i+3]) > .18:
             continue
         normal = w.out[i]
         along = np.array([-normal[1], normal[0]])
         for j in (-1, 0, 1):
-            width, length = rng.uniform(.028, .061), drop[i] * rng.uniform(.25, .56)
-            for n, (off, down, wide) in enumerate([(.8, .08, 1), (1.12, .20, .85), (1.30, .24, .06)]):
+            width, length = rng.uniform(.050, .105), drop[i] * rng.uniform(.28, .52 + .18 * drape[i])
+            for n, (off, down, wide) in enumerate([(.7, .07, 1), (1.16, .32, .88), (1.24, .34, .16)]):
                 t = n * .5
-                mid = w.p[i] + normal * push[i] * off + along * (.065 * j + t * (.05 + j * .067))
+                mid = w.p[i] + normal * push[i] * off + along * (.094 * j + t * (.16 + j * .10))
                 xy = mid + np.array([-1, 1])[:, None] * along * width * wide
                 P.append(np.c_[xy, np.full(2, w.top[i] - down * drop[i] - t * t * length)])
                 UV.append(xy * (1, -1) / TILE)
@@ -362,6 +375,47 @@ def sandstone(w):
         wear[on] += .24 * fade * np.exp(-((d - .16) / .085) ** 2)
         x += rng.uniform(2.6, 5.2)
     h, ao, tone, wear = (ring(a, at / k, w.closed) for a in (h, ao, tone, wear))
+    # Jointed outcrops. Wind and waves cut softer beds back, leaving broad,
+    # pitched faces. The two nearest warped cells give a bevel on each side
+    # of a fracture. Work in cliff metres, not texture or world axes.
+    if k <= 1.5:
+        along = (u + .38 * noise(418, 4, 2) + .21 * y) / 3.48
+        rise = (y - .22 * u + .27 * noise(419, 4.6, 2.9) + .065 * faults) / 1.37
+        lookup = np.random.default_rng(117 + seed).uniform(-1, 1, (128, 128, 4))
+        ix, iy = np.floor(along).astype(int), np.floor(rise).astype(int)
+        first = np.full_like(y, 100.)
+        second = first.copy()
+        key = np.zeros_like(y, int)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                a, b = ix + dx, iy + dy
+                cell = (a % 128) * 128 + b % 128
+                jitter = lookup.reshape(-1, 4)[cell]
+                du = along - a - .5 - .39 * jitter[:,:,0]
+                dv = rise - b - .5 - .32 * jitter[:,:,1]
+                distance = du * du + dv * dv + .23 * abs(dv)
+                key = np.where(distance < first, cell, key)
+                second = np.minimum(second, np.maximum(first, distance))
+                first = np.minimum(first, distance)
+        face = lookup.reshape(-1, 4)[key]
+        edge = second - first
+        joint = 1 - smooth(.015, .26, edge)
+        shoulder = smooth(.10, .37, edge) * (1 - smooth(.37, .8, edge))
+        # Keep a few sweeping bands of the original sediment between outcrops.
+        mass = smooth(-.88, .14, noise(421, 5.2, 3.8)) * .83 + .17
+        height = .035 + .125 * face[:,:,2] + .075 * faults - .32 * joint
+        # Fade the chiselled joints across two mesh samples to avoid a
+        # staircase of dark triangles at glancing angles.
+        mass *= .68 + .32 * smooth(-.55, .15, noise(424, 3.9, 2.7))
+        h = h * (1 - .80 * mass) + height * mass
+        ao = ao * (1 - .74 * mass) + mass * (.74 - .53 * joint)
+        tone = tone * (1 - mass) + mass * (.47 + .35 * face[:,:,3] + .10 * faults)
+        wear = wear * (1 - .7 * mass) + mass * (.21 * shoulder + .22 * np.maximum(face[:,:,2],0))
+        def bevel(a):
+            padded = np.pad(a, 1, mode="edge")
+            return (.44 * a + .14 * (padded[1:-1, :-2] + padded[1:-1, 2:] +
+                                      padded[:-2, 1:-1] + padded[2:, 1:-1]))
+        h, ao, tone, wear = (ring(bevel(a), at / k, w.closed) for a in (h, ao, tone, wear))
     # Deep cracks lie back. Near the top and the foot the rock keeps to the line he collides with.
     fit = smooth(.18, .65, under) * smooth(.02, .4, over)
     h = .009 + np.clip(h, -.26, .142) * fit - .012 * (1 - fit)
@@ -387,7 +441,58 @@ def sandstone(w):
         F = F[P[F][:, :, 2].max(1) > -2.6]
     if not len(F):
         return []
-    return [Part(F, P, np.stack((u / 4.8, -bedding / 2.4), -1).reshape(-1, 2), np.stack((ao, tone, wear), -1).reshape(-1, 3))]
+    parts = [Part(F, P, np.stack((u / 4.8, -bedding / 2.4), -1).reshape(-1, 2), np.stack((ao, tone, wear), -1).reshape(-1, 3))]
+
+    # Low fragments wedged into level banks, clear of paths and slopes.
+    if w.name.startswith("Step"):
+        chips = np.random.default_rng(642 + seed)
+        for at_m in np.arange(2., w.u[-1] - 2., 5.8):
+            i = np.searchsorted(w.u, at_m + chips.uniform(-1.35, 1.35))
+            if w.lo[i] < 0 or w.top[i] - w.foot[i] < 2.0:
+                continue
+            normal = w.out[i]
+            tangent = np.array([-normal[1], normal[0]])
+            site = w.p[i] + normal * .24
+            check = site + np.array([-.95, 0, .95])[:,None] * tangent
+            if np.max(abs(g.highest(check)[1] - w.foot[i])) > .02:
+                continue
+            if any(near_lane(site, line) for line in g.LAID["lanes"]):
+                continue
+            for offset, radius in ((0, .63), (-.53, .34), (.54, .28), (.84, .15)):
+                pos = site + offset * tangent + normal * chips.uniform(-.08, .14)
+                chip = stone(*pos, w.foot[i], radius, int(chips.integers(100000)), max_level=2)
+                chip.C[:, 1] = .16 + chip.C[:, 1] * .48
+                parts.append(chip)
+    if w.name == "Shore":
+        # Tide-cut reefs at the waterline. Embed them in the sea wall and
+        # slope the crowns away so they don't read as another jump route.
+        sea = np.random.default_rng(seed + 322)
+        for station in np.arange(3, w.u[-1] - 2, 7.8):
+            i = np.searchsorted(w.u, station + sea.uniform(-1.6, 1.6))
+            if w.foot[i] > -2 or w.top[i] < -.2:
+                continue
+            across = w.out[i]
+            along_shore = np.array([-across[1], across[0]])
+            for side, radius, reach in ((0, 1.45, .14), (-1.15, .86, .35), (1.3, .7, .1), (.88, .48, .94)):
+                pos = w.p[i] + side * along_shore + reach * across
+                reef = stone(0, 0, 0, radius, int(sea.integers(100000)))
+                local = reef.P.copy()
+                local[:,2] *= sea.uniform(1.1, 1.45)
+                local[:,2] -= .28 * local[:,1]
+                reef.P[:,:2] = pos + local[:,0:1] * along_shore + local[:,1:2] * across
+                reef.P[:,2] = -1.69 + local[:,2]
+                reef.C[:,0] = .52 + .48 * smooth(-1.68, -.98, reef.P[:,2])
+                reef.C[:,2] = .35 * smooth(-1.25, -.85, reef.P[:,2])
+                parts.append(Part(reef.F[:,::-1], reef.P, reef.UV, reef.C))
+    return parts
+
+
+def near_lane(site, line):
+    points = np.array(line)[:, :2]
+    span = np.diff(points, axis=0)
+    along = np.sum((site - points[:-1]) * span, axis=1) / np.maximum((span * span).sum(axis=1), 1e-6)
+    closest = points[:-1] + span * np.clip(along, 0, 1)[:,None]
+    return np.any(np.linalg.norm(site - closest, axis=1) < 2.7)
 
 
 def shade(w):
@@ -413,9 +518,9 @@ def ball(level):
 BALLS = {}
 
 
-def stone(x, y, z, size, seed):
+def stone(x, y, z, size, seed, max_level=3):
     """A chip from the beds: a ball with flat faces knocked off, wider than high, set into the ground."""
-    level = 3 if size > 0.24 else 2 if size > 0.13 else 1
+    level = min(max_level, 3 if size > 0.24 else 2 if size > 0.13 else 1)
     if level not in BALLS:
         BALLS[level] = ball(level)
     P, F = BALLS[level]
@@ -576,6 +681,12 @@ def main():
         w.slopes = np.array([g.SOLIDS[h].plane for h in w.hi], float)
         w.plane = lambda q, s=w.slopes: q[:, 0] * s[:, 0] + q[:, 1] * s[:, 1] + s[:, 2]
         print(f"LAND wall {w.seed} {w.name}: {w.u[-1]:.0f} m, {w.foot.min():.1f} to {w.top.max():.1f}{', closed' if w.closed else ''}")
+    if "coast" in sys.argv:
+        write("VillageLips", "Ground", [a for w in all_walls for a in lip(tucked(w))])
+    if "rock" in sys.argv or "coast" in sys.argv:
+        write("VillageRock", "Rock", [a for w in all_walls for a in sandstone(tucked(w))])
+        print(f"LAND rock done after {time.time() - began:.0f} s")
+        return
     near = g.Near(all_walls)
     maps = g.Maps(all_walls)
     stones = places_for_stones(all_walls, maps)

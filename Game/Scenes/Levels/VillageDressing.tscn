@@ -63,8 +63,8 @@
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/Buoy.tres" id="r61"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Anchor.glb" id="r62"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/Anchor.tres" id="r63"]
-[ext_resource type="PackedScene" path="res://Assets/Props/Wharf/Boat.glb" id="r64"]
-[ext_resource type="Material" path="res://Assets/Materials/VillageArt/Boat.tres" id="r65"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Made/Boat.glb" id="r64"]
+[ext_resource type="Material" path="res://Assets/Props/Made/Boat.tres" id="r65"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Made/Dory.glb" id="r66"]
 [ext_resource type="Material" path="res://Assets/Props/Made/Dory.tres" id="r67"]
 [ext_resource type="PackedScene" path="res://Assets/Props/Made/SeaStack.glb" id="r68"]
@@ -294,11 +294,11 @@ metadata/look = ExtResource("r63")
 metadata/box = AABB(-0.5, 0, -0.5, 1, 1, 1)
 
 [node name="Skiff1" parent="." instance=ExtResource("r64")]
-transform = Transform3D(0.11181, 0, -0.084254, 0, 0.14, 0, 0.084254, 0, 0.11181, -24, -1.5, 23.5)
+transform = Transform3D(0.11181, 0, -0.084254, 0, 0.14, 0, 0.084254, 0, 0.11181, -24, -1.75, 23.5)
 metadata/look = ExtResource("r65")
 
 [node name="Skiff2" parent="." instance=ExtResource("r64")]
-transform = Transform3D(-0.13156, 0, 0.047883, 0, 0.14, 0, -0.047883, 0, -0.13156, 10, -1.5, 14)
+transform = Transform3D(-0.13156, 0, 0.047883, 0, 0.14, 0, -0.047883, 0, -0.13156, 10, -1.75, 14)
 metadata/look = ExtResource("r65")
 
 [node name="Dory1" parent="." instance=ExtResource("r66")]
@@ -310,7 +310,7 @@ transform = Transform3D(0.76604, 0, -0.64279, 0, 1, 0, 0.64279, 0, 0.76604, 30.5
 metadata/look = ExtResource("r67")
 
 [node name="Longliner" parent="." instance=ExtResource("r64")]
-transform = Transform3D(0.26488, 0, 0.14084, 0, 0.3, 0, -0.14084, 0, 0.26488, 14, -1.9, 33)
+transform = Transform3D(0.26488, 0, 0.14084, 0, 0.3, 0, -0.14084, 0, 0.26488, 14, -2.1, 33)
 metadata/look = ExtResource("r65")
 
 [node name="SeaStack" parent="." instance=ExtResource("r68")]

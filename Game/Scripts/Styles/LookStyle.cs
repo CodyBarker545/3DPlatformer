@@ -1,6 +1,6 @@
 using Godot;
 
-/// <summary>One whole look for the style test: light, line, surface, color and sky together. See Docs/ArtPlan.md.</summary>
+/// <summary>One whole look for the style test: light, line, surface, color and sky together. See Docs/Archive/Look/StyleTest.md.</summary>
 [GlobalClass]
 public partial class LookStyle : Resource
 {

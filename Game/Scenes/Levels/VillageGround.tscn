@@ -8,6 +8,7 @@
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageStone.tres" id="mStone"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageStoneNatural.tres" id="mStoneN"]
 [ext_resource type="Script" path="res://Assets/Props/VillageArt/VillageGrowth.cs" id="growth"]
+[ext_resource type="Script" path="res://Assets/Props/VillageArt/BankGrass.gd" id="banks"]
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump1.glb" id="Clump1"]
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump2.glb" id="Clump2"]
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/Clump3.glb" id="Clump3"]
@@ -30,7 +31,7 @@
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageLips.glb" id="Lips"]
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageRock.glb" id="Rock"]
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageStones.glb" id="Stones"]
-[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageTrees.glb" id="Trees"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Outport/OutportNature.tscn" id="Trees"]
 [ext_resource type="Image" path="res://Assets/Props/VillageArt/Village_Grow.png" id="grow"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageLand.tres" id="mLand"]
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageLandNatural.tres" id="mLandN"]
@@ -84,6 +85,9 @@ FarClumps = Array[PackedScene]([ExtResource("Clump1F"), ExtResource("Clump2F"), 
 GrassLook = ExtResource("mGrass")
 Flowers = Array[PackedScene]([ExtResource("Lupin"), ExtResource("Buttercup"), ExtResource("Daisy")])
 FlowerLooks = Array[Material]([ExtResource("mLupin"), ExtResource("mButtercup"), ExtResource("mDaisy")])
+
+[node name="BankGrass" type="Node3D" parent="Land"]
+script = ExtResource("banks")
 
 [node name="Sea" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 0)

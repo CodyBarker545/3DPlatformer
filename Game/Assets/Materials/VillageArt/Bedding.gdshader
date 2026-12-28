@@ -41,7 +41,10 @@ void fragment(){
     float up = soft_noise(place * vec3(.32,.4,.32) + 23.);
     rock *= mix(1., .80 + .40 * wide, patches);
     rock = mix(rock, earth, smoothstep(.60,.78,run) * .65 * patches);
-    rock = mix(rock, lichen, smoothstep(.58,.76,up) * smoothstep(.42,.62,wide) * .60 * patches);
+    // Warm worn rims and cooler exposed shale. Let lichen break across beds.
+    rock *= mix(vec3(.83,.90,1.20), vec3(1.09,1.06,.98), smoothstep(.08,.85,COLOR.g));
+    float crust = smoothstep(.58,.71,up + grain.g * .18) * smoothstep(.39,.59,wide);
+    rock = mix(rock, lichen, crust * .78 * patches);
     rock *= mix(vec3(.62,.66,.70), vec3(1.), smoothstep(wet.x,wet.y,place.y)); // Wet by the sea.
     rock = mix(rock, vec3(.17,.20,.10), weed * (1. - smoothstep(wet.x,wet.y,place.y + (soft_noise(place * vec3(1.3,.5,1.3)) - .5) * 1.6)) * .8);
     ALBEDO = rock * mix(mix(vec3(.40,.33,.38),vec3(.62,.55,.58),distant), vec3(1.), COLOR.r);

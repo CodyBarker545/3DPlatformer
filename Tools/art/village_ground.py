@@ -111,9 +111,9 @@ def listen():
         got["bare"].append(disc(x, y, 2.2))
         return was["mark"](number, name, x, y, text, high)
 
-    def model(name, scene, x, y, turn):
+    def model(name, scene, x, y, turn, high=None):
         got["bare"].append(disc(x, y, 3.6))
-        return was["model"](name, scene, x, y, turn)
+        return was["model"](name, scene, x, y, turn, high)
 
     new = dict(prism=prism, wedge=wedge, lane=lane, house=house, deck=deck, tree=tree, rest=rest, mark=mark, model=model)
     for k, f in new.items():

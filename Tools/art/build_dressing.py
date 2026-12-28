@@ -85,7 +85,7 @@ def put(name, model, x, y, up, turn=0, size=1, wear=None, box=None, tip=0, solid
 W, C = "Assets/Props/Wharf/", "Assets/Props/Corner/"
 # ---------------------------------------------------------------- LOOKS
 wharf = lambda name, bake=True, **k: look(name, f"{W}{name}_{name}_Color.png", name if bake else None, **k)
-coil, anchor, boat = wharf("RopeCoil"), wharf("Anchor", rough=0.45), wharf("Boat", glow=0.4)
+coil, anchor = wharf("RopeCoil"), wharf("Anchor", rough=0.45)
 buoy = wharf("Buoy", False)  # Its baked shade came out nearly black.
 MADE = "Assets/Props/Made/"  # Rebuilt from Meshy models, one script each in SourceAssets/Props/*/scripts. Each wears its own look.
 timber = paint("Timber", "a8584a", "565d5e", "474c52", "d2ccba", worn=0.3, faded=0.3, seed=14.0)  # Tables, poles: carved wood, dark iron.
@@ -162,12 +162,12 @@ carved("Barrel2", "CarvedBarrelHoops", *spot(4.8, 0.9), 0.07, 50, look="CarvedBa
 carved("Crate1", "CarvedCrate", *spot(9.0, 6.0), 0.07, -26)
 put("Buoy1", W + "Buoy.glb", *spot(13, 0.95), 1.0, 40, (0.42, 0.62, 0.42), buoy)  # A float hangs on the mooring post.
 put("Anchor", W + "Anchor.glb", *spot(29.3, 3.0), 0.07, 60, (1.9, 2.4, 0.65), anchor, True, tip=-14)
-put("Skiff1", W + "Boat.glb", -24, -23.5, -1.5, -37, 0.14, boat)
-put("Skiff2", W + "Boat.glb", 10, -14, -1.5, 160, 0.14, boat)
+put("Skiff1", MADE + "Boat.glb", -24, -23.5, -1.75, -37, 0.14, MADE + "Boat.tres")
+put("Skiff2", MADE + "Boat.glb", 10, -14, -1.75, 160, 0.14, MADE + "Boat.tres")
 # Dories lie upside down on the shore, as they do in winter.
 put("Dory1", MADE + "Dory.glb", -35.2, -13.4, 0, 34, wear=MADE + "Dory.tres")
 put("Dory2", MADE + "Dory.glb", 30.5, -11, 0.03, -40, wear=MADE + "Dory.tres")
-put("Longliner", W + "Boat.glb", 14, -33, -1.9, 28, 0.3, boat)
+put("Longliner", MADE + "Boat.glb", 14, -33, -2.1, 28, 0.3, MADE + "Boat.tres")
 # A sea stack out at sea, its foot half a metre under. Over 25 m from the wharf, its sunkers and the lighthouse island, so that it is no way over: keep it there.
 put("SeaStack", MADE + "SeaStack.glb", 22, -48, -2.0, 25, wear=MADE + "SeaStack.tres")
 
