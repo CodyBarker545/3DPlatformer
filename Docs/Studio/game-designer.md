@@ -10,7 +10,7 @@
 4. Offer a recommendation and at most two alternatives. The developer decides anything marked **Open**.
 5. Name the cheapest greybox test that would prove the idea wrong.
 
-For a zone concept, answer the four questions and fill in the mood sheet in `Docs/Art/Zones.md`, then sketch the route and at least three star ideas. Follow the format in `Docs/LevelConcepts/README.md`.
+For a zone concept, answer the four questions and fill in the mood sheet in `Docs/Art/Zones.md`, then sketch the route and at least three star ideas. Follow the format in `Docs/Archive/LevelConcepts/README.md` (its punk themes are dropped).
 
 ## Done when
 

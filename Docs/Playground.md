@@ -15,7 +15,7 @@ The 64 x 68 metre playground uses a central teal hub with visible north, east an
 | Middle terrace | Two moving gates with a safe edge bypass, plus the existing slow ferry connecting the western islands and dock. |
 | Western courtyard and meadow | Hidden exploration pocket, stairs, landing recovery and ramps back to upper routes. |
 
-Nine glowing flies mark optional exploration locations. They use a small session-only Area3D pickup because no collectible system existed. Collection updates the HUD once; there is no inventory or persistent progression. Four existing checkpoints preserve recovery progress. A broad floor at Y=-2 catches missed jumps; only falls below Y=-6 reset automatically.
+Nine coins mark optional exploration locations. They use a small session-only Area3D pickup because no collectible system existed. Collection updates the HUD once; there is no inventory or persistent progression. Four existing checkpoints preserve recovery progress. A broad floor at Y=-2 catches missed jumps; only falls below Y=-6 reset automatically.
 
 ## Movement budgets
 
@@ -37,3 +37,21 @@ The level reuses `Playground.cs` checkpoints and `ShuttlePlatform.cs` motion. Th
 
 Manual playtesting is still needed for first-time navigation, camera comfort beneath overhead routes, landing difficulty, ferry boarding/pacing, moving-gate timing, sign readability and the feel of sliding while steering. Automated reachability proves sampled routes with controlled inputs; it does not measure how forgiving they feel to a player.
 
+## Tongue Gauntlet
+
+A tongue-aiming course over a void, west of the meadow: walk off its west edge at x = -32. Aim, zip, kick, turn and aim again, mostly in the air. Falling below y = -6 goes back to the last checkpoint.
+
+- **Scene:** `Game/Scenes/Levels/TongueGauntlet.tscn`, placed at the end of `test_level.tscn`. To play it alone, open `TongueGauntletPlay.tscn`; the bare course has no camera.
+- **Change:** edit `Tools/build_tongue_gauntlet.py` and rerun it. It overwrites the scene.
+- **Check:** `Game/Tests/TongueGauntletCheck.gd` drives the real player through every challenge.
+- **It needs a 12 m tongue,** set in `TongueGauntletPlay.tscn` and the check. Walking in from the playground gives the normal 8.5 m, so the course cannot be finished that way.
+
+| # | Challenge | What it asks |
+| --- | --- | --- |
+| 1 | Lily Hops | Shoot the tops of four pink pads in a row, 7 m apart and each 1 m higher, then the landing. Pad 3 drifts, so lead the shot |
+| 2 | Slalom | Zip to a wall, kick, turn about 90 degrees, shoot the next wall on the other side. Five walls, rows 12 m apart |
+| 3 | Over the Top | Kick back off the pink wall and, at the top of the kick, shoot the hidden lip behind it |
+| 4 | Ricochet Shaft | Walls on alternating sides, 8 m higher each time. Every kick needs a 180 degree turn |
+| - | Long Way Home | A 19 degree ramp back to the meadow |
+
+**Learned here:** a ledge lip 0.5 m deep with a flush top catches a tongue pull when the tip lands about 0.3 m under the top. At 0.8 m under, or with a lip deeper than about 1 m, he slides off.

@@ -2,7 +2,7 @@
 
 **Read with care:** written when the game was meant to look dark and stormy. That was dropped on 24 December 2026; the techniques still hold, the comparisons with "our dark look" do not.
 
-Part of the [report](LookReport.md) for step 1 of the [art plan](../ArtPlan.md). Written 23 December 2026. **This is research, not a decision.** The classic 3D platformers are studied separately.
+Part of the [report](LookReport.md) for step 1 of the [art plan](../../Art/FrogStandard.md). Written 23 December 2026. **This is research, not a decision.** The classic 3D platformers are studied separately.
 
 **Jump to:** [Five lessons](#the-five-most-useful-lessons) · [Side by side](#all-twelve-side-by-side) · [Where our wharf stands](#where-our-wharf-stands)
 
@@ -229,8 +229,8 @@ Mostly about *Into the Spider-Verse* (2018).
 
 | Useful part | How | Cost |
 | --- | --- | --- |
-| A "crooked rule" for scenery | Lean and taper sheds, posts and windows, but keep landings level, as [Props](Props.md) says. Bend models in Blender | **Small per prop** |
-| Few colors per zone | Fill in the [mood sheet](Zones.md#mood-sheet), then cut to three color families | **Small** |
+| A "crooked rule" for scenery | Lean and taper sheds, posts and windows, but keep landings level, as [Props](../../Art/Props.md) says. Bend models in Blender | **Small per prop** |
+| Few colors per zone | Fill in the [mood sheet](../../Art/Zones.md#mood-sheet), then cut to three color families | **Small** |
 | Quiet patch behind the hero | Plain, contrasting ground on the main path | **Small** |
 | Cloth, leather and brass as real materials | More modeling and texture work than flat paint, and would pull away from our brushwork | **Large** |
 
@@ -423,7 +423,7 @@ The best-documented look here. Everything marked [24] comes from the makers' pap
 
 | Useful part | How | Cost |
 | --- | --- | --- |
-| Warm band where light meets shade | A narrow warm tint between our steps in `PaintedStep.gdshaderinc`. "Coloured edges" in our [light test](../Images/light-options.jpg) tried a version; it was subtle alone | **Small** |
+| Warm band where light meets shade | A narrow warm tint between our steps in `PaintedStep.gdshaderinc`. "Coloured edges" in our [light test](../../Images/light-options.jpg) tried a version; it was subtle alone | **Small** |
 | Painted light strip | Replace the numbers in our shader with a small strip picture that he can repaint | **Small** |
 | Black-shape test | Fill the frog and each robot with black and check that each can be named | **Small** |
 | Bounced light on characters | Light probes with baked light | **Medium** |
@@ -659,7 +659,7 @@ Middle value across each game's official store screenshots, shrunk to 600 × 338
 
 - **Tones** run from 0 (black) to 1 (white). Darkest is the level that 5% of the picture falls below; brightest is the level that 95% falls below.
 - **Color strength** is 0 for grey and 1 for pure color. **Fine detail** is the average jump between neighboring dots.
-- **Be careful with these.** Store pictures are chosen to sell and some include menus or night scenes. Ours are four daytime views cut from [wharf-repaint.jpg](../Images/wharf-repaint.jpg). The large gap in dark tones is trustworthy; small differences are not. Fine detail here is not the same measure as in [Art direction](../ArtDirection.md).
+- **Be careful with these.** Store pictures are chosen to sell and some include menus or night scenes. Ours are four daytime views cut from [wharf-repaint.jpg](../../Images/wharf-repaint.jpg). The large gap in dark tones is trustworthy; small differences are not. Fine detail here is not the same measure as in [Art direction](../../ArtDirection.md).
 
 ## Where our wharf stands
 

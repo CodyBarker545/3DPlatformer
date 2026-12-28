@@ -1,8 +1,8 @@
 # What makes each look: the full breakdown
 
-Part of the [art plan](../ArtPlan.md). Written 25 December 2026 from our own shaders, settings and measurements. "Measured" means we counted it. "My read" is an opinion. Advice here is **proposed**, not decided.
+Part of the [art direction](../ArtDirection.md). Written 25 December 2026 from our own shaders, settings and measurements. "Measured" means we counted it. "My read" is an opinion. Advice here is **proposed**, not decided.
 
-**Since then:** the developer picked [the game now](../ArtDirection.md) over the other looks. The breakdown and the list of unused techniques still hold. The current order of work is in the [art plan](../ArtPlan.md).
+**Since then:** the developer picked [the game now](../ArtDirection.md) over the other looks. The breakdown and the list of unused techniques still hold. What art there is to do is on the [roadmap](../Roadmap.md#art).
 
 ## The short answer
 
@@ -123,10 +123,10 @@ Sizes are guesses. "Free" means no Meshy credits.
 
 ## What to do, in order
 
-The [art plan](../ArtPlan.md#next-in-this-order) keeps the list. In short: prove a sharp, shared texture sheet on the red shed before repainting anything else.
+In short: prove a sharp, shared texture sheet on the red shed before repainting anything else.
 
 ## How sure we are
 
 - **Measured:** sharpness on the real wharf (the middle value over each model, with its picture at full size), flicker, light and color settings.
 - **My read:** the link between uneven sharpness and "something is off". It fits what you liked and disliked, but only the shed test can prove it.
-- **From general knowledge and our earlier studies**, not new research: what the unused techniques do. Sources are in [Techniques](Techniques.md), [classics](LookClassics.md) and [modern games](LookModern.md).
+- **From general knowledge and our earlier studies**, not new research: what the unused techniques do. Sources are in [Techniques](Techniques.md), [classics](../Archive/Look/LookClassics.md) and [modern games](../Archive/Look/LookModern.md).

@@ -9,6 +9,93 @@
 - **Check:** `python Tools/run_checks.py Village` (about 90 s), or `VillageLevelCheck.gd` with `-- Chain` for one part. `late=20` shoots the last hook 20 ticks later, `release=25` lets go of every hook that early. `VillageLighthouseCheck.gd` drives the tower: `-- Gears` for one part, `-- village` in the whole village.
 - **Finished look:** land, houses, light, sea and what moves lie over the greybox; he still stands on the greybox under the land and the rooftop route. [What each part is and where to change it](Art/FrogStandard.md#what-was-built).
 
+## New layout: the bay (shape agreed 27 December 2026)
+
+**The developer agreed the shape: "Yes, that's it".** It replaces the layout below. **Built in greybox and checked by a driven frog, not yet played by the developer:** `Game/Scenes/Levels/Bay.tscn`, press F6. The squeezebox places are still suggestions. What is below describes the village as it stands today.
+
+![The bay from above](Images/bay-plan.png)
+
+![The greybox: from above, the square, the town from the bay, the hill](Images/bay-greybox.jpg)
+
+**From the developer:** a round, U-shaped bay with the feel of Open Hall. He walks along the beach, with houses up above it. One side leads to the wharf, which sticks out, with fishing boats around it. An iceberg sits farther out, with challenges on it. The water is full of things to jump on, so he can go from the wharf to any part of the beach, to the iceberg, and on to the lighthouse at the other side. The lighthouse can be reached from every side. At first at least 8 squeezeboxes plus one for all the flies, then more ("9 is small for modern game"), among them a hidden set across the level, a secret door to a hard, simple challenge room in space, a race, and fights.
+
+**The town.** The developer found the first greybox too small behind the beach: "level needs to be bigger the bay and beach are fine use more of the ground space more its a small town remember". The bay stays 200 m across; the land is now 284 m wide and about 210 m deep: a lower town with a main street and square, an upper town with church and school, a hill, and farms and gardens on the two arms. Every gap on the six water routes is 8.5 m or less, and the driven frog makes each one both ways.
+
+**Still open:** whether the iceberg is there from the start or drifts in later. Falling in the water costs one health today, which may be too harsh for a level played on the water.
+
+**Landmarks,** so that each part is known from far away by its outline and makes him curious. The look follows [push the land further](ArtDirection.md#push-the-land-further). None is built for the bay yet.
+
+| Where | Landmark | State |
+| --- | --- | --- |
+| Right, on the island | A very crooked lighthouse | On the map |
+| Right | The sea arch, a huge one | On the map |
+| Middle, out at sea | The iceberg | On the map |
+| Left | The fishing stage at the wharf, perched on thin crooked stilts | Suggested |
+| Behind the start | Bright houses climbing the hill | On the map |
+| Back hill | Spruces all bent the same way by the wind | Suggested |
+| Back hill, right | A waterfall down split red rock. It could be a slide | Suggested, the developer decides |
+
+**Why the houses stand where they do.** The developer found a row too even: "more randomly placed but with purpose". Keep a reason for each group, and roof gaps he can jump.
+
+| Group | Reason |
+| --- | --- |
+| Big red store and three crowded sheds | Work, on the way to the wharf |
+| Teal house on stilts over the beach | Sees the boats come in. The rooftop run starts here |
+| Yellow, red, plum and blue | Homes huddled round the lane from the beach |
+| Orange and teal, corner to corner | They dry fish on the flake below |
+| One red house alone on the hill | Would not move down |
+| Two grey sheds and the yellow shack | Left empty; the shack keeps to itself by the arch |
+
+**What works in the greybox:** the beach, ten slopes, the arch, all six water routes, the rooftop run with one swing (stilt house to the east end), seven light poles over the main street, the iceberg climb to a squeezebox, and the whole lighthouse climb moved over from the first village. Its raft now lands on the iceberg. The other goals are marked spots.
+
+**Light poles.** The developer wanted fewer swings, farther apart, on the light poles. There were about 23 hooks 10 m apart; now seven, 19 m apart, at uneven heights. The driven frog reaches them all when he holds forward, at any let-go angle from 30 to 60 degrees, and falls short when he does not.
+
+**Times, driven frog:** start to the lighthouse grass by land 18 s, to the iceberg over the water 15 s, to the end of the wharf 16 s, to the church 14 s. Square to the hilltop 20 s.
+
+### Squeezebox ideas, to pick from
+
+**The developer picked the first five on 27 December 2026: 1, 7, 9, 17 and 18.** They are built in greybox and driven by `BayChallengeCheck.gd`, not played yet. 13 and 15 were built before. The rest wait for a pick. Aim: about 15 plus the flies. The numbers are on the map.
+
+![The slide, the race, the secret door and its room](Images/bay-challenges.jpg)
+
+| Built | How it goes now | Tune it in |
+| --- | --- | --- |
+| 1 Light the street | Each lamp lights as he swings on it, from any end. Touching ground or a roof puts them all out. With all seven lit they stay on, and the squeezebox turns up in the square | `StreetLights.cs`, places in `LIGHTS` |
+| 7 Slippery as a caplin | A chute from the stage on the hill (east) to the beach. He speeds up by himself, steers, and must jump the gap over the east lane. Down within 12 s without standing on anything else; the simple driver took 8 | `SlideRun.cs`, `CHUTES`; the feel is **Chute** in F1 |
+| 9 Race | Stand by the puffin for 3 s. It runs round the land in 24 s; the driven frog takes 17. Any way counts. Lose, and it waits on the beach again | `RaceRival.cs`, `RACE`, `RACE_SECONDS` |
+| 17 Secret door | In the wall under the arch. Two hops, three rings, a moving ring that carries him 26 m, and a wall for the tongue. No checkpoints; a fall goes back to its start and costs health as everywhere | `SecretDoor.cs`, `secret()` |
+| 18 Five lost mitts | Behind the barn, on the church tower (tongue only), behind a root cellar, on a garden roof, on an ice pan. The squeezebox turns up in the square | `LostSet.cs`, `MITTS` |
+
+A squeezebox stays hidden until its challenge is done (`Challenge.cs`). **Placeholders for the developer to decide:** the rival is a puffin made of blocks, and the lost things are red mitts.
+
+| # | Where | Idea | What the tongue does | Kind |
+| --- | --- | --- | --- | --- |
+| 1 | Main street | **Light the street.** Each pole lights as he swings on it. Touch the ground and they all go out. Light all seven | Seven swings in one breath | The developer's idea. Hard |
+| 2 | Roofs | **Rooftop run.** From the stilt house to the last teal roof, no feet on the ground | Swing, pull to eaves, bounce off a robot | Run |
+| 3 | Church | **Ring the bell.** Up the outside of the steeple, then yank the rope | Shoot, kick, shoot, kick | Climb |
+| 4 | Churchyard | **Robot gang.** Beat six before the first one gets back up | Tongue from robot to robot without landing | Fight a bunch |
+| 5 | School | **School's out.** Hit the bell and run: a trail of coins over desks, windows and roof before it stops ringing | Quick pulls round corners | Against the clock |
+| 6 | Barn | **Up the barn.** Inside, from beam to beam to the loft | Short swings and wall kicks in a tight space | Climb inside |
+| 7 | Hill to beach | **Slippery as a caplin.** A wet lane from the lone red house down through the town to the sea | Grab hooks to take the corners | Slide |
+| 8 | Gardens | **Return to sender.** Lost Stampers stamp the cabbages. Grab four parcels while their rings cross the ground | Snatch the parcels out of the air | Dodging |
+| 9 | Beach to lighthouse | **Race** against one rival who comes back in every level | The water is the shortcut | Race |
+| 10 | Wharf | **Big enemy on the wharf** | Its weak spot is only in reach of the tongue | Boss |
+| 11 | Left of the bay | **Floaters.** Net floats sink a second after he lands | Pull to the next before it goes under | Jumping |
+| 12 | Middle of the bay | **Catch the boats.** Three boats circle the bay. Ride all three without touching rock or shore | Shoot the mast as it goes by | Timing |
+| 13 | Iceberg | **Iceberg climb** (built) | Pull to ledges | Reach the top |
+| 14 | Iceberg | **Inside the iceberg.** A blue shaft with ice that breaks when kicked | Each wall holds once | Climb, hard |
+| 15 | Lighthouse | **The light's gone out** (built) | All of it | The big climb |
+| 16 | Lighthouse to iceberg | **Long way down.** Leap from the lamp and pass five rings before the ice | Swing from rings while falling | Leap |
+| 17 | Under the arch | **Secret door to space.** Simple platforms, no checkpoints, northern lights | A few hard moves in a row | Challenge room |
+| 18 | Everywhere | **Five lost things,** hidden in town, farms, water and ice | Some only the tongue reaches | Collect a set |
+| 19 | Everywhere | **All the coins** | Snapped up in passing | Collect all |
+
+**Cut first,** if 15 is the limit: 5, 6 and 16, because others already cover their kind.
+
+**New things the others need:** 11 sinking floats; 14 ice that breaks. The rest is built from pieces we have or have planned.
+
+**To change it:** places are in `Tools/bay_layout.py`, used by the map and the level. Then run `Tools/draw_bay_plan.py` (and take a new picture of the SVG) and `Tools/build_bay.py`. Check with `python Tools/run_checks.py Bay`.
+
 ## The village as built
 
 | From the start | The rooftops |
@@ -91,7 +178,7 @@ From the developer's recording, two tries at the chain. Hook 1 and both robots w
 ### Doubtful
 
 - Is the gear room harder than the swings? For a driven frog it is not; a person has to read three turning things.
-- The kick wall in B has only a fly to mark it.
+- The kick wall in B has only a coin to mark it.
 - When he has ridden down, the raft goes up empty. If he jumps on as it leaves he rides it up again. That needs a finished climb first, so it is left in.
 
 ## The plan
@@ -180,7 +267,7 @@ Each hook and robot gives him his one air shot back, so the chain never runs dry
 
 ## What we have and what is new
 
-- **Ready:** the three saltbox houses (new colors are free), both root cellars, hooks and hangers, Clocker, Lookout, Stamper, slides, flies, squeezebox.
+- **Ready:** the three saltbox houses (new colors are free), both root cellars, hooks and hangers, Clocker, Lookout, Stamper, slides, coins, squeezebox.
 - **New, simple:** a countdown and gate (goals 3 and 5), pop-up floats, parcels to collect, fish flakes and fences, the rope bridge and the rescue line.
 - **New buildings later:** church, big red store, fish stage, ruin, hollow lighthouse.
 

@@ -14,7 +14,7 @@ Start with `Docs/ArtDirection.md`, then open only the page in `Docs/Art/` that f
 
 **Effects.** Follow `Docs/Effects.md`. Get timing right with plain shapes before styling.
 
-Work from the look in `Docs/ArtDirection.md`, and take the next job from `Docs/ArtPlan.md`. Most levels still have the older look. The looks in the F2 menu are tests, not directions. Outside the art plan and what the developer asks for, stay with concepts and greybox.
+Work from the look in `Docs/ArtDirection.md`, and take the next job from the art part of `Docs/Roadmap.md`. Most levels still have the older look. The looks in the F2 menu are tests, not directions. Outside that list and what the developer asks for, stay with concepts and greybox.
 
 ## Done when
 
@@ -26,6 +26,10 @@ Work from the look in `Docs/ArtDirection.md`, and take the next job from `Docs/A
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-27 — Headless MultiMesh readback returned identity for every plant. Check the submitted roots there and verify instance transforms again with graphics enabled.
+
+- 2026-12-27 — Sample every upward-facing turf vertex after changing the fringe. New leaf counts changed which corners the regular one-in-seven check saw and exposed an unsupported fold.
+
 - 2026-12-23 — After writing materials from a script, check the values in the file and in a picture of the running level. An open Godot editor can save its old copy back over them.
 - 2026-12-21 — When keeping an existing animation library, match the new model to the skeleton’s bind pose before weighting. Review fitted clothing in takeoff and run poses as well as idle.
 - 2026-12-22 — Set fixed cameras and take before pictures first, then compare against the concept after each change. Diff the scene before running its builder; the developer edits it in Godot too.
@@ -36,3 +40,4 @@ Add one dated line when something would have changed how you worked. One lesson 
 - 2026-12-26 — Noise made with `fract(sin())` or `fract()` tears into hard squares on wide surfaces. Use the whole-number hash in `RegularWater.gdshader`, and look at a floor from 2 m before calling it done.
 - 2026-12-26 — When a "solid where it looks" check fails, print both places first. Farther out than the wall means the ray met a neighbor, not a hole.
 - 2026-12-26 — Test new walls with the play camera pressed against them, at every turn. It stops 26 cm from the solid shape, so rock that bulges farther puts it inside the hill.
+- 2026-12-27 — Check each root in a planting group against the ground height after rotation. A bush on a terrace can leave its neighbouring ferns hanging five metres above the next step.

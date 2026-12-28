@@ -1,6 +1,6 @@
 # Puppet theater art study
 
-Archived 22 December 2026. The [wharf test](../Art/StyleTest.md) replaced it. Do not build from it.
+Archived 22 December 2026. The [wharf test](Look/StyleTest.md) replaced it. Do not build from it.
 
 ## The world
 

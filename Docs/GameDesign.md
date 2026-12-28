@@ -69,9 +69,15 @@ Proposed: ordinary geometry stays attachable by default, so existing levels keep
 2. He swings under it, carrying the speed he came in with. A shot from close by lets the tongue out to 6.5 m, so every swing is a big one (24 December 2026, after the developer found close swings stubby).
 3. **Space (jump) lets go** (developer) and he flies off with the speed he has. The dash and tongue are ready again.
 
-Play that before adding anything. The swing should cross by itself without pumping, and the camera stays level.
+**Added 27 December 2026, asked for by the developer, built and not played:**
 
-**Ideas for later, only if the simple version needs them:** steering the swing, longer or shorter tongue, more things to swing from (beams, crane hooks, buoys, flying robots).
+- **Momentum:** the speed and direction he arrives with carry into the swing, also from the side or partway through.
+- **Steering:** the way he moves speeds him up, against it slows him and turns him back, sideways turns the swing. With nothing held it just swings on.
+- **Range, "for now":** left mouse held pulls him up, right mouse held lets him down.
+
+The camera stays level.
+
+**Ideas for later:** more things to swing from (beams, crane hooks, buoys, flying robots).
 
 ### Combat
 
@@ -125,7 +131,9 @@ With no shot left, a click gives a small hop of his hat and a dry pop; the cross
 
 ### Stars and places
 
-Decided: **the small one is a glowing fly and the big one is a squeezebox** whose bellows light up ("coin" and "star" were working names). **Flies are hints, never a line to the end.** They lead players toward the objective, or a secret, without telling them: about three point at the next platform, one marks where to turn or look up, and there are none where the way is plain. He takes one by touch or by snapping it up with his tongue. The squeezebox needs a touch. It hangs shut and dark with flies circling it, they fly in, its bellows light up and open wide, and it stays lit and keeps breathing. **Later:** he pulls out his ugly stick and they play a short jingle together. What flies are worth is **Open**.
+Decided: **the small one is a company coin,** the same in every level, not a Newfoundland thing (27 December 2026, in place of a glowing fly). The developer: "its about company i think part of the story is he is out collecting money". That is a thought, not settled story. **On it is the company's own money sign:** a letter that starts in soft curves and ends in hard corners, with two short bars top and bottom. It hints at living things turned into machines; never explain it in the game. See [the coin](Images/coin-frog.jpg).
+
+Decided: **the big one is a squeezebox** whose bellows light up. **Coins are hints, never a line to the end.** They lead players toward the objective, or a secret, without telling them: about three point at the next platform, one marks where to turn or look up, and there are none where the way is plain. He takes one by touch or by snapping it up with his tongue. The squeezebox needs a touch. It hangs shut and dark with flies circling it, they fly in, its bellows light up and open wide, and it stays lit and keeps breathing. **Later:** he pulls out his ugly stick and they play a short jingle together. What coins are worth is **Open**.
 
 Decided: every star is the reward for beating a challenge, and harder sections should feel more rewarding. Challenge types so far: beat an enemy, find a secret, beat a platforming section. More can be added.
 

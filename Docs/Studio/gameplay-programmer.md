@@ -36,3 +36,4 @@ Add one dated line when something would have changed how you worked. One lesson 
 - 2026-12-24: A scripted check that skips part of its route can still print PASSED. Compare its number of checks with the last run. (The runner catches crashes itself.)
 - 2026-12-24: In a check, `await physics_frame` returns before that tick runs. Hold a tapped key for two frames, or read the result one frame later.
 - 2026-12-24: The crosshair sits above the middle of the screen and hides while the mouse is free. Aim through `ReticleScreenPoint`, and show a mark if a menu depends on it.
+- 2026-12-27: Test a move from odd entries (rising, level, above, beside, too close) and compare real positions tick by tick, not `velocity`. The swing hid 12 m/s jumps that its reported speed never showed.

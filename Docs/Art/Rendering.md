@@ -44,7 +44,7 @@ Built on the whole wharf, These shaders make the wharf as it looks today. The fr
 
 ## Add next
 
-The order of work is in the [art plan](../ArtPlan.md#next-in-this-order). Notes for when we get there:
+What art there is to do is on the [roadmap](../Roadmap.md#art). Notes for when we get there:
 
 1. **Sharp painted textures** on one shared sheet, with shade baked in under lips and at the base. Baked shade is on every wharf prop but the boat already; sharpness is what is missing.
 2. **Baked light (LightmapGI)** for soft bounced light in still places. The hoist, buoys and robots stay on live light with light probes.

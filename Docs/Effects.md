@@ -11,9 +11,11 @@ The small feedback that makes actions feel good: dust, stretch, flashes, shake, 
 5. **Use shapes, not realism.** Chunky puffs, ink splats, stars, torn paper. A few large pieces beat many small ones.
 6. **Get the greybox version working first.** Plain white shapes are enough to test timing.
 
-## Built as a test: the first four
+## Built: the first four
 
-In `StyleTest.tscn` only, on at the start. F2, "Effects" turns them off and on ([off and on](Images/effects-first-four.jpg)). Waiting for the developer to play it. The real game does not have them.
+In `WharfLevel.tscn` and `Village.tscn` since 27 December 2026, and in `StyleTest.tscn`, where F2, "Effects" turns them off and on. The greybox courses do not have them. Waiting for a playtest in the real levels.
+
+**No outline.** The dark ink edge was removed on 27 December 2026 ([all seven now](Images/effects-no-edge.jpg), [with and without](Images/effects-in-levels.jpg)). A lilac shaded side keeps them readable on pale things.
 
 | Effect | When | Size |
 | --- | --- | --- |
@@ -22,7 +24,7 @@ In `StyleTest.tscn` only, on at the start. F2, "Effects" turns them off and on (
 | Tongue splat, droplets | Where the tongue sticks. Droplets where it slips or is blocked | The splat has a hole, so the target shows through |
 | Hit star, hurt burst | Cream star on a stomp, a small one when the tongue catches a robot. Dark jagged burst when he is hit | Bouncing off a raised stamp gives dust, because it hurt nobody |
 
-- `FrogEffects.tscn` listens to the frog and holds a small pool of each burst. Put it in a level after the player to have effects there. Sizes, speeds and gaps are its exported values.
+- `FrogEffects.tscn` listens to the frog and holds a small pool of each burst. Put it in a level after the player to have effects there; the wharf and village builders do. Sizes, speeds and gaps are its exported values.
 - Steps, skids and landings come from `FrogSounds.Played`, so sound and picture agree. The tongue says where it hit with `TongueGrapple.Struck`.
 - One scene per burst in `Game/Scenes/Effects/`. `Pieces.gdshader` lays the pieces out; `Shapes.gdshader` draws them. A new burst is a new scene with other numbers.
 - They are lit by the level, so dust in shade goes grey.
@@ -31,7 +33,7 @@ In `StyleTest.tscn` only, on at the start. F2, "Effects" turns them off and on (
 
 ## Planned effects
 
-Timing values are starting points to tune by feel. Add matching sounds from [SoundDirection](SoundDirection.md).
+Timing values are starting points to tune by feel. Add matching sounds from the [sound plan](SoundPlan.md).
 
 | Moment | Visual | Camera or time | Priority |
 | --- | --- | --- | --- |
@@ -46,10 +48,29 @@ Timing values are starting points to tune by feel. Add matching sounds from [Sou
 | Slide and skid | Dust while moving | — | 2 |
 | Swing | Tongue bends and tightens; streaks at top speed | Pulls back slightly with speed | 2 |
 | Squeezebox woken | Burst, pose, short fanfare | Brief focus on the frog | 2 |
-| Fly taken | Tiny pop toward the counter | — | 3 |
+| Coin taken | Tiny pop toward the counter | — | 3 |
 | Zone mood | Drifting fog, leaves, embers, paper | — | 3 |
 
-The frog's ground shadow is already built: [PlayerGroundShadow](PlayerGroundShadow.md).
+The frog's ground shadow is already built: [Movement](Movement.md#ground-shadow).
+
+## The world reacts
+
+Agreed 27 December 2026, **nothing built yet.** Small answers from the things around him, so that the place feels like a toy box.
+
+| When | What happens |
+| --- | --- |
+| He runs through grass | It parts and springs back |
+| He lands near flowers | They wobble |
+| He jumps on a lobster pot | It rattles |
+| He lands on a plank or raft | It dips a little under his weight |
+| His tongue or body hits a float | It swings and bobs |
+| He bumps a tree | A few needles fall |
+| His tongue pulls on a rope | It stretches for a moment |
+| Waves reach a post | A small splash round it |
+
+- **Only what is drawn moves.** The solid shape he stands on stays still, so jumps and checks do not change.
+- **Give each its own timing.** Things that move together look fake.
+- Bigger answers, such as a mattress that bounces him, are game rules and belong in [GameDesign](GameDesign.md).
 
 ## How to build one
 

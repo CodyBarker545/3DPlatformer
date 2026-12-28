@@ -16,15 +16,14 @@ These rules apply to every AI tool working here. Keep this file under 100 lines:
 | Levels | `Docs/Studio/level-designer.md`, `Docs/LevelDesign.md`, `Docs/LevelCheatSheet.md` (reach in metres), then only that level's own page, listed in `README.md`. For a new level, also `Docs/LevelResearch.md` (how players move) |
 | Planning, handing out work, switching tools | `Docs/Studio/orchestrator.md`, `Docs/Handoff.md` |
 | Models, textures, light, zones | `Docs/ArtDirection.md`, then the one page in `Docs/Art/` it points to |
-| Choosing or testing the art style | `Docs/ArtPlan.md`, `Docs/Studio/art-director.md` |
+| Choosing or testing the art style | `Docs/Art/FrogStandard.md`, `Docs/Studio/art-director.md` |
 | Meshy asset: picture, 3D, cleanup, textures, into the game | `Docs/Studio/asset-maker.md` |
 | Prop built from our own scripts | `Docs/Art/PropRecipe.md`, `Docs/Art/FrogStandard.md`, `Docs/Studio/modeler.md` |
 | Character models | `Docs/Studio/modeler.md`, `Docs/FrogHero.md` |
 | Character animation | `Docs/Studio/animator.md`, `Docs/FrogHero.md` |
 | Particles, shake, impact feedback | `Docs/Effects.md` |
-| Audio | `Docs/SoundDirection.md` |
-| Assets still needed | `Docs/AssetList.md` |
-| What to do next | `Docs/Roadmap.md` |
+| Audio | `Docs/SoundPlan.md` |
+| What to work on, assets still needed | `Docs/Roadmap.md` |
 
 Each role has a playbook in `Docs/Studio/`. When working in a role, read its playbook first. The main session is the orchestrator; read its playbook for anything bigger than a small fix.
 
@@ -54,6 +53,6 @@ Logs go to `Temp/checks/`. Known failures are listed in `Docs/Roadmap.md`; do no
 ## Finish a task
 
 1. Run the relevant checks and report real results, including failures.
-2. Add what needs a human playtest to `Docs/Playtests.md`. Say "built" or "checked"; only the developer approves.
+2. If it needs a human playtest, tell the developer, and add one line under "To play" in `Docs/Roadmap.md`. Keep that list at ten or fewer. Say "built" or "checked"; only the developer approves.
 3. Update the doc that describes what you changed.
 4. If you learned something that would have changed how you worked, add one line under **Lessons** in the role's playbook.

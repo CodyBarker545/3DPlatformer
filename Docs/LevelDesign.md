@@ -51,9 +51,9 @@ From articles about the newer six:
    - **Middle:** the main path, with jumps, enemies and simple tongue shots.
    - **High:** small targets, long chains and shortcuts for skilled players.
 5. **Falls usually land on a lower layer,** not in a void. Falling out costs a hit, so save the void for star challenges with a checkpoint just before them.
-6. **Four to six stars**, using at least one fight, one secret and one platforming challenge. Each uses the space differently.
+6. **At least 8 squeezeboxes, plus one for all the coins,** in a full level ([decided 27 December 2026](Decisions.md)); four to six suit a small one. Use at least one fight, one secret and one platforming challenge. Each uses the space differently.
 
-**Starting size:** about 80 × 80 m and 30–40 m tall. The current playground's 64 × 68 m is a close comparison. At 10 m/s the frog crosses 80 m in about 8 seconds, so keep something to do every few seconds. Grow it only if playtests feel cramped.
+**Starting size:** a small level is about 80 × 80 m and 30–40 m tall. A full one is being tried at 200 × 200 m. The current playground's 64 × 68 m is a close comparison. At 10 m/s the frog crosses 80 m in about 8 seconds, so keep something to do every few seconds. Grow it only if playtests feel cramped.
 
 ## Designing for the tongue (ours)
 

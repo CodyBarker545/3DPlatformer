@@ -1,6 +1,6 @@
 # Sound plan
 
-**Status: a first set of effects is built (22 December 2026); music is still research and proposals.** It expands [SoundDirection](SoundDirection.md). Licence and engine facts were read on the linked pages unless marked "excerpt" (seen only in a search result, so open the page before relying on it).
+**Status: a first set of effects is built (22 December 2026); music is still research and proposals.** `SourceAssets/Music` holds screen recordings: do not use, copy, analyze or imitate them for the game. Licence and engine facts were read on the linked pages unless marked "excerpt" (seen only in a search result, so open the page before relying on it).
 
 ## What is built
 
@@ -52,13 +52,26 @@ To work out when building it:
 
 A Newfoundland kitchen party that the frog is the life of: button accordion out front, fiddle answering, feet and homemade percussion underneath. Loud, handmade, a bit rough, always cheerful. Movement is wet, rubbery and small. The tongue is the signature sound. Bright sound: no drones, stings or dread.
 
-Where this differs from SoundDirection:
-
-- **Start with one tune, not one per zone.** Add layers and zones after one works.
-- **Layers follow energy, not danger.** Speed, tongue chains and fights add players to the band.
+- **Frog:** rubbery, wet, small, and barefoot. Stomping boots belong to the band, not to him.
+- **World:** creaking wharves, gulls, slapping water. Keep the foghorn comic and short, or it reads as gloomy.
+- **Enemies:** each has a sound that identifies it before it is seen.
+- **Music (decided 22 December 2026):** the band joins in. One original tune in layers: instruments join with speed, tongue chains and fights, and drop out when he slows. Layers follow energy, not danger. Zone themes come after one tune works.
 - **Write "singles" (2/4) as well as jigs and reels.** They are a big part of what sets the local style apart.
-- **The frog is barefoot.** Stomping boots belong to the band, not to him.
-- **Keep the foghorn comic and short,** or it reads as gloomy.
+
+### Rules
+
+1. Gameplay sounds come first in the mix: tongue, landing, enemy warning, star.
+2. Each tongue result (attach, bounce, hit, swing) must be recognizable with eyes closed.
+3. Repeated sounds need three or more variations, or small random pitch changes.
+4. Leave space. A short drop in the music makes the next big moment hit harder.
+5. Anything important that is heard is also shown on screen.
+
+### Build notes
+
+- Buses today: `Sfx` and `Ambience` under `Master`. Music and Interface are still to add, with separate volume settings for music and effects.
+- `AudioStreamPlayer3D` for things in the world, `AudioStreamRandomizer` for variations, `AudioStreamSynchronized` for layered music, `AudioStreamInteractive` for changes between sections.
+- WAV for short effects, Ogg Vorbis for music and long ambience.
+- Sounds listen to the same gameplay signals as effects.
 
 ## What makes it sound Newfoundland
 
@@ -147,7 +160,7 @@ Flight is very short (8.5 m at 70 m/s is about 0.12 s), so shot and flight share
 
 | Sound | Moment (code) | Character | Make it free | Var | Pri |
 | --- | --- | --- | --- | --- | --- |
-| Shot and fly | `ShotCount` rises | Wet "thwip" with a rising stretch | Tongue click plus rubber glove snap | 4 | 1 |
+| Shot and coin | `ShotCount` rises | Wet "thwip" with a rising stretch | Tongue click plus rubber glove snap | 4 | 1 |
 | Stick | Grapple becomes attached | Fat suction "splock" | Cheek pop, sink plunger | 4 | 1 |
 | Pull | While attached | Creaking stretched rubber, rising pitch | Balloon stretched and rubbed | 1 loop | 1 |
 | Miss | Retracts without attaching | Floppy, descending "fwub" | Loose lips, wet strap flick | 3 | 1 |
@@ -166,7 +179,7 @@ A reset (R or a fall) clears the tongue silently.
 | Moving platform (`ShuttlePlatform`) | Yes | Rope and timber creak loop, knock at the dock | 1 loop, 3 knocks | 2 |
 | Checkpoint | Yes | Bright accordion two-note; play only when it changes | 1 | 2 |
 | Respawn and return pad | Yes | Quick squeeze-box "wheeze-pop" | 2 | 2 |
-| Fly pickup | Yes | Spoon tick, rising in a chain | 3 | 2 |
+| Coin pickup | Yes | Spoon tick, rising in a chain | 3 | 2 |
 | Squeezebox fanfare | No | Short full-band flourish, music dips | 1 | 2 |
 | Hurt, low health, heal | Hurt yes; low health and heal no | Squawk-ribbit; comic, never painful | 4, 1, 2 | 2 |
 | Enemy hit, stun, defeat, attack warning | Yes for the three robots; no stun yet | Ugly-stick clonk; dizzy jew's harp; pop; a distinct call per enemy | 3 each | 2 |

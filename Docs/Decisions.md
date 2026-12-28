@@ -2,13 +2,66 @@
 
 Newest first. Add an entry when a choice would be expensive to reverse or someone will ask why. Don't rewrite old entries; add a new one that replaces them.
 
+## How the goal changed
+
+| When | The goal |
+| --- | --- |
+| Before 21 December 2026 | A platformer about an ant and a Dream Bank ([archive](Archive/README.md)) |
+| 21 December | A frog in Newfoundland, in place of the punk/metal theme |
+| 22 December | A painted wharf where the little stuff is the level |
+| 23 December | Back to how it feels: the big playground, and a lobster boss |
+| 24 December | Bright, not dark. His tongue is the swing rope |
+| 25 December | The look is locked: modern GameCube, with depth. The outport village is next |
+| 26 and 27 December | Bring every asset up to the frog |
+| 27 December | One open list of work by area, in no order. The village becomes a big bay, with land as exaggerated as the frog |
+
+Add a line here when the goal itself changes.
+
+## 27 December 2026: Push the land further
+
+From Codex's second review, confirmed by the developer: "Yes, all eight" (documents).
+
+- **The land gets the same exaggeration as the frog and props:** separate chunky rocks, thick turf, bent spruces, hills with their own outline ([what it means](ArtDirection.md#push-the-land-further)). The modern GameCube look stays.
+- **Cliffs come from a [rock kit](Art/PropRecipe.md#the-rock-kit),** no longer from a script that bends one long wall. We tried that several times and it reached its limit.
+- **The bay first.** This replaces "Polish one stretch of the outport" below, because the bay replaces that layout.
+- **Limits:** what he jumps on keeps its size, exaggeration is tested side by side first, and houses wait for the developer.
+
+## 27 December 2026 — Coastal grass trial
+
+The developer enabled SimpleGrassTextured. Use its wind and custom meshes for the [village banks](Art/FrogStandard.md#what-was-built). Keep the existing ground survey, flower materials and distance meshes elsewhere. The trial is waiting for a playtest.
+
+## 27 December 2026 — Polish one stretch of the outport
+
+The developer liked the [art review and plan](Art/FrogStandard.md#the-plan) and asked for terrain work. Keep the modern GameCube look and the frog. Use the lobster pot, fish box and fishing boat as references. Work on the red house slope, wharf and shoreline together before more batches of props. The palette, layout changes and approval of the finished stretch remain open.
+
+## 27 December 2026: Fewer docs, and a roadmap without an order
+
+- **The roadmap is a list of work by area:** sound, level design, art, enemies and bosses, and more. "Now we're not going to set it to like this has to be done this has to be done. It's just things that we need to be done."
+- **One asset doc.** `AssetCredits` stays, because it records sources and licences. What still needs making is in the [roadmap](Roadmap.md).
+- **The long playtest list is gone.** The developer deleted it; the roadmap keeps ten lines at most. Older results are in Git.
+- **The look research is archived,** since the look is locked.
+- **Picked from the roadmap:** the lobster model goes into the fight (this replaces "Not yet"), the missing sound effects, and his moves playing a tune.
+- **The village:** the developer will explain how the level should look before more of it is built.
+
+## 27 December 2026: The village becomes a U-shaped bay, with 9 squeezeboxes
+
+- **The shape:** beach round a U, houses above it, the wharf on one side, the lighthouse on the other, an iceberg out in the water, and the water full of things to jump on ([map](VillageLevel.md#new-layout-the-bay-shape-agreed-27-december-2026)). "Yes, that's it". It replaces the layout built in greybox.
+- **At least 8 squeezeboxes a level, plus one for all the flies.** This replaces five for the village. Every level has a set to collect across it, a secret door to a hard challenge room with simple platforms in space, a race against a character, and classics such as fights and getting to a place.
+- **The tongue comes first:** "The whole point of the game is the tongue". Challenges are fun, hard, feel good and are rewarding.
+- **Levels were too small** for how fast he moves. After the first greybox the bay and beach were right, but the town needed more ground: it is now 284 m wide.
+- **A coin replaces the small fly.** The firefly drawings were turned down. The coin belongs to the company and stays the same in every level, as other levels are not Newfoundland. On it is the company's own money sign, "4" of four: soft curves on top, hard corners below. Turned down: a company face, a cog, a necktie, a frog print, a lily pad, a fly, a brass nut, a pay ticket, a half heart, a barred person and a power switch.
+- **More than 9 squeezeboxes:** "9 is small for modern game". About 15 plus the flies; [the ideas](VillageLevel.md#squeezebox-ideas-to-pick-from) are listed. The developer took the five suggested first: light the street, the hill slide, the race, the secret door to space and five lost things.
+- **Houses stand in groups with a reason,** not in a row. **Swings are fewer and farther apart,** on the light poles. Lighting them all without touching the ground is a challenge.
+- **Effects are in the wharf and village, without outlines:** "Remove the edge" ([with and without](Images/effects-in-levels.jpg)). It matches the locked look.
+
 ## 27 December 2026: Asset makers, and Meshy sea rocks
 
 - **One agent takes an asset the whole way,** from Meshy picture to 3D to a cleaned, retextured model in the game, in Claude and Codex: [asset maker](Studio/asset-maker.md). The developer wants the result to look like professional, human-made models.
 - **Sea rocks come from Meshy:** all three on [the sheet](Images/searock-concepts.jpg), 9 credits and 105 for the 3D. More rocks are then made from these in Blender.
 - **Sea arch:** the Tickle Cove sea arch was drawn ([three designs](Images/seaarch-concepts.jpg)), then parked: "nm work on assets we have". No 3D made, no design picked.
 - **The brick chimney is in:** "Yes, use it" ([old and new](Images/chimney-review.jpg), [in the game](Images/chimney-in-game.jpg)).
-- **The direction is right:** "i like where we are going so i approve all changes so far", 27 December, about the pieces in the game that day. How they play is still on the [playtest list](Playtests.md).
+- **The new fishing boat is in:** "Yes, use it", 27 December ([old and new](Images/boat-review.jpg), [in the game](Images/boat-in-game.jpg)). The village's moored boat and two skiffs are the same model.
+- **The direction is right:** "i like where we are going so i approve all changes so far", 27 December, about the pieces in the game that day. How they play is still on the [playtest list](Roadmap.md#to-play).
 - **The new pulley hook is in:** "Yes, use it", 27 December ([old and new](Images/pulley-review.jpg)). All three hooks are now remade.
 - **Eleven more pieces are in:** "Yes, all eleven", 27 December: raft, rail cart, rail track, plank swing, cracked crate, dory, woodpile, killick, jigger, round root cellar and leaning sea stack ([prop yard](Images/yard-eleven.jpg), [village and hooks](Images/village-eleven.jpg)). The cellar door went from red to blue, so that his sweater stands out.
 - **Mattress and cable spool are in:** "Yes, both" ([mattress](Images/mattress-review.jpg), [spool](Images/spool-review.jpg), [in the game](Images/mattress-spool-in-game.jpg)). The mattress is the first piece made the new way.
@@ -195,10 +248,10 @@ This replaces "storm just passed" for the wharf. It is in the real level, not on
 
 Decided by the developer:
 
-- **The wharf is darker:** less fog, deep violet shade, stronger color. Measured against similar games it was too pale for a dark, inked look. See the [report](Art/LookReport.md#our-biggest-gap-the-wharf-is-not-dark).
+- **The wharf is darker:** less fog, deep violet shade, stronger color. Measured against similar games it was too pale for a dark, inked look. See the [report](Archive/Look/LookReport.md#our-biggest-gap-the-wharf-is-not-dark).
 - **The painted fish box replaces the old one.**
 
-The final art style is still open: [Art plan](ArtPlan.md).
+The final art style is still open: [Art plan](Art/FrogStandard.md).
 
 ## 22 December 2026: Life circle and collectibles
 

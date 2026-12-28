@@ -27,7 +27,7 @@ Everything is about 10 times life size. The frog is 1.5 m tall with his hat on, 
 
 | Way | What it asks | Pays |
 | --- | --- | --- |
-| Two Lookouts over the water beside the pots (the developer took the middle one out) | Shoot, zip, bounce, twice, with jump on the first | Skips the pots and the plank; 2 flies |
+| Two Lookouts over the water beside the pots (the developer took the middle one out) | Shoot, zip, bounce, twice, with jump on the first | Skips the pots and the plank; 2 coins |
 | Second buoy to the shed's low roof | A long jump, then a tongue shot at the edge of its reach | Skips the swinging buoy and the hoist |
 | Fish flume home, 95 m | A fast run with two gaps over the water | Shakes a plank loose that bridges the missing boards, so the tubs are seconds from the start |
 

@@ -51,7 +51,7 @@ The numbers above are the most a perfect player gets. These are our starting siz
 | Gap, long jump | 6 | 8 | 10 |
 | Tongue target | 5 | 6.5 | 8 |
 | Swing to a platform | 12 | 14 | 17 |
-| Space between rings | 8 | 9 | 10 |
+| Space between rings | 14 | 17 | 20 |
 | Kick shaft, wall to wall | 5 | 6 | 7.5 |
 | Platform size | 5 | 3 | 1.5 |
 
@@ -77,7 +77,7 @@ Shoot the ring, swing, press Space to fly off. Hang the ring about **7 m above t
 | Running jump | 20 to 21 m |
 | Long jump | 22 m |
 
-- **Rings in a row:** 10 m apart works. Farther is not tested.
+- **Rings in a row,** level with each other: 14 m apart works with nothing held. Up to 20 m he has to hold forward. 22 m also needs a late let-go, 24 m only just works. The dash adds nothing. Measured 27 December 2026 with the steered swing.
 - **To a higher platform:** 3.5 m up and 11 m away works, with the ring 8 m up.
 - **Room below:** leave 8 m under the ring. With less, the tongue shortens and the swing is smaller.
 - **Room to swing:** nothing solid within 7 m in front of or behind the ring.
@@ -118,7 +118,7 @@ It stands **10 m behind him** and shows about 11% of the screen as frog.
 - **Falling never hurts,** from any height, if there is ground below.
 - **Checkpoint** right before every hard part.
 - **Colors:** pink = shoot, green = moves, pale and shiny = tongue slips, gold = land, grab or checkpoint.
-- **Flies** show the way. **The squeezebox** is the prize.
+- **Coins** show the way. **The squeezebox** is the prize.
 - Teach each idea somewhere safe, then make it harder, then twist it, then test it.
 
 ## If his moves change

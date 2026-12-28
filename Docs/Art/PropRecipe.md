@@ -47,13 +47,35 @@ The developer turned down the first pot: "before was way better". It was calm an
 | Meshy models with messy or thin shapes | Kit, using the old one only for its size | As the pot |
 | Houses | They have their own kit, `house_kit.py` | See [Props](Props.md#houses-and-props-in-the-village) |
 | Bare wood left outdoors | Kit with `weathered=1.0`. Upright boards need the third grain mark, see `upright()` in `CarvedBarrel.py`; rusty hoops need `rusty` | Pot, barrel, crate, wheelbarrow |
-| Rock, cliffs | Not this recipe: `Bedding.gdshader` and `village_ground_mesh.py` | Not tried here |
+| Rock, cliffs | [The rock kit](#the-rock-kit). Not the old script-made walls | The sea stack is built, `make_searock.py` |
 | Robots | Not the kit. Repaint on the old layout, with worn edges read from the Meshy original and separate roughness and metal; `SourceAssets/Enemies/Clocker/scripts/worn/`. Judge it on `Tools/art/robot_bench.gd`, which keeps the eye's own material | Built on the Clocker |
 | Worn iron | `rough_iron=1.0` in `look()`, and edges broken up in the model: `band()` and `bolt()` in `CarvedPost.py`. Compare it with the old anchor. Not tried on anything as big as an anchor: its rust sits in blotches that may repeat | Mooring post |
 | Things that move | `fixed_wear=True` in `look()`, or the wear crawls over them. What he rides needs bright boards, a dead-level top and rays to prove it | Cargo platform, `CarvedCargo.py` |
 | Things to shoot at | Keep one big calm patch of pink. A strap or rope across it breaks the target up at 10 m | Tried on the pulley hook |
 
 **Why code and not Meshy for wood:** the shape can be counted and thinned, the size is exact, all wood shares one picture, and a change takes seconds to see.
+
+## The rock kit
+
+Agreed 27 December 2026. The [Outport trial](FrogStandard.md#what-was-built) tests three borrowed boulders on one bank and a sea arch. The full custom kit below remains to build. Separate rocks, put together by hand into cliffs, in place of one long wall with a rock surface.
+
+| Piece | For |
+| --- | --- |
+| Large rounded block | The body of a cliff |
+| Tilted slab | Layers and overhangs |
+| Tall split rock | Height in the outline |
+| Broken wedge | Corners, and hiding joins |
+| Rounded boulder | Ground, foot of a cliff |
+| Mossy rock | Where rock meets plants |
+| Grass-capped rock | Edges he stands on; flat top |
+| Shore rock | The tide line, dark and wet at the foot |
+
+- **Start from what we have:** `SeaStack`, `SeaBoulder` and `SeaFang` in `SourceAssets/Props/Shore/`, with `make_searock.py`. Ask before spending Meshy credits on more.
+- **Shape:** a few broad, sculpted planes, big round edges, two or three deep cracks. No fine cracks all over. It must look different from each side, so that turning it gives a new rock.
+- **Paint the big colors onto the model** (vertex color): warm and cool faces, dark underside and foot, pale worn upper edges, moss where it is sheltered. Judge it once with the detail texture off; it should still look good.
+- **Putting them together:** overlap them, sink them into each other, leave real recesses. Mix sizes. No two the same way round side by side.
+- **Solid shapes:** the camera stops 26 cm from what is solid. A rock that comes out farther than that needs its own simple solid shape, or the camera ends up inside it. Then check that nobody can climb where they should not: he grabs anything up to 3.7 m.
+- **Count the cost:** the village already draws 1.9 to 2.5 million triangles, aim 1.5. One material for the whole kit, and lighter versions far away.
 
 ## Numbers that worked
 

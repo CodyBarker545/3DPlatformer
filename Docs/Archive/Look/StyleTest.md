@@ -1,6 +1,6 @@
 # The style test: looks and skies
 
-**The answer, 25 December 2026: "the game now is still the best."** The look in the real wharf stays ([art direction](../ArtDirection.md)). Everything else on this page is a record of tests, kept for what it taught us. Do not build new art to match these looks. Only the [four surfaces](#newest-four-surfaces) still wait to be seen, and sunny water was never answered.
+**The answer, 25 December 2026: "the game now is still the best."** The look in the real wharf stays ([art direction](../../ArtDirection.md)). Everything else on this page is a record of tests, kept for what it taught us. Do not build new art to match these looks. Only the [four surfaces](#newest-four-surfaces) still wait to be seen, and sunny water was never answered.
 
 **Round 1, what the developer said:**
 
@@ -39,14 +39,14 @@ Built 25 December, waiting for his pick. He asked: is the hand painting bringing
 
 The game now is 2.88 / 7.92.
 
-![Painted, flat, graphic, natural](../Images/surface-test.jpg)
+![Painted, flat, graphic, natural](../../Images/surface-test.jpg)
 
 **Fair test:** in five views the average color of the surfaces is within 6 steps of 255, mostly within 3. The marks are drawn in metres at one sharpness on every prop. The model pictures only say which part has which color, except in Painted.
 
 **So, is the hand painting the problem?** Not by itself.
 
 - **Marks change little from the play camera.** Swapping all of them changes the deck view by 4 to 6 steps of 255. Colored shadows alone changed it by 8, and going from Inked comic to our own colors and light by 22. Close up, at 2 to 3 m, marks matter much more: 16 to 18 on the fish box.
-- **Blur is a problem, and it is in the model pictures.** The big shed has 9 texture pixels per metre, the frog's skin 885 ([the breakdown](LookBreakdown.md)). Even in Flat, the borders between colors on the boat and shed trim are ragged for that reason.
+- **Blur is a problem, and it is in the model pictures.** The big shed has 9 texture pixels per metre, the frog's skin 885 ([the breakdown](../../Art/LookBreakdown.md)). Even in Flat, the borders between colors on the boat and shed trim are ragged for that reason.
 - **Some pictures have light painted in.** We compared brightness in each picture with where the model faces up and where it is open. 0 means no link, 1 a full one. Rope coil 0.54 and lobster pot 0.46 follow the open parts; boat 0.60 follows up-facing parts, though part of that is simply its cream deck over a red hull. Sheds and tubs are near 0. So it is real on a few props, not on all.
 - **The models are the limit on some props.** The lobster pot looks almost the same in all four. It needs a new model or cleaner parts, not new paint.
 
@@ -92,7 +92,7 @@ Built 25 December. **Not picked.** He asked for something between the game now, 
 
 Our aim was 2.1 and 6.5 or less.
 
-![The game now, Inked comic, Painted comic; then the parts one by one; then the ink slider](../Images/painted-comic.jpg)
+![The game now, Inked comic, Painted comic; then the parts one by one; then the ink slider](../../Images/painted-comic.jpg)
 
 **How it works:** `Game/Assets/Styles/PaintedComic/` stands in for the game's shaders, as Cartoon does, and borrows Cartoon's robots and pictures (`LookStyle.SharedPaint`). `Tools/paint_comic.py` draws `Marks.png`, the strokes, in metres.
 
@@ -114,7 +114,7 @@ Built 24 December. **Not picked.** It is the test asked for in [the cartoon look
 | The game now | 2.88 | 8.48 | 21.8 / 40.8 | 2.1 to 2.7 ms |
 | Cartoon | 1.66 | 5.37 | 15.0 / 32.2 | 2.5 to 3.2 ms |
 
-![The game now on the left, Cartoon on the right](../Images/cartoon-look.jpg)
+![The game now on the left, Cartoon on the right](../../Images/cartoon-look.jpg)
 
 **How it works:** a look can own a folder (`LookStyle.OwnPaint`, here `Game/Assets/Styles/Cartoon/`). A shader or picture in it stands in for the game's file of the same name; `Frog`, `Robot` and `Thing` dress the rest. `Tools/paint_cartoon.py` makes the pictures by cleaning ours. If a model gets a new picture, run it again, or this look keeps the old one.
 
@@ -135,7 +135,7 @@ Both use `Cel.gdshaderinc`, the regular sky and the regular water. Models painte
 | Cel shaded, clean | 1.89 | 6.53 | 2.2 ms |
 | Cel shaded, painted | 2.71 | 8.89 | 2.2 ms |
 
-![The game now, cel shaded clean, cel shaded painted](../Images/cel-shaded.jpg)
+![The game now, cel shaded clean, cel shaded painted](../../Images/cel-shaded.jpg)
 
 The plain cliffs in "Crooked and colorful" were pink by mistake. The same fix made them grey-lilac.
 
@@ -143,7 +143,7 @@ The plain cliffs in "Crooked and colorful" were pink by mistake. The same fix ma
 
 Water "Clear and sunny" is in the F2 menu, never answered. Left is the sea in the wharf now, right is the sunny one.
 
-![The sea now on the left, clear and sunny on the right](../Images/sunny-water.jpg)
+![The sea now on the left, clear and sunny on the right](../../Images/sunny-water.jpg)
 
 ---
 
@@ -151,7 +151,7 @@ Water "Clear and sunny" is in the F2 menu, never answered. Left is the sea in th
 
 **His pick:** the game now, regular blue sky, regular water, very crooked, outline 2. All of it is in the real wharf, so "The game now" in the menu shows it. To see the old wharf again, pick sky 1, painted water and straight.
 
-![Straight and crooked; the game now and the new look](../Images/style-round3.jpg)
+![Straight and crooked; the game now and the new look](../../Images/style-round3.jpg)
 
 **What he said after round 2:** the game with no ink is the closest. Keep an outline on the character so nobody loses him, lower his bright red, and try crooked shapes.
 
@@ -161,11 +161,11 @@ Water "Clear and sunny" is in the F2 menu, never answered. Left is the sea in th
 - **Regular sky and water**, as he asked, to compare with the painted ones: skies 6 (blue) and 7 (cloudy), and three kinds of water: painted, regular, and regular with small waves. The new ones have no brush strokes and cost about the same to draw (2.6 to 3.2 ms a frame against 2.8 to 2.9). Their flicker is not measured.
 - **The frog's calmer colors are in the real game**, not only here.
 
-Why each was done this way, with sources, is in [Techniques](Techniques.md).
+Why each was done this way, with sources, is in [Techniques](../../Art/Techniques.md).
 
 **Checked:** the test frog finishes the whole wharf at "very crooked", 50 of 50 steps, and the shortcuts that must stay closed still are. Flicker is 2.55 along the deck and 7.74 across, slightly calmer than the game now (2.71 and 8.03).
 
-![Painted sky and water on the left, regular on the right](../Images/regular-sky-water.jpg)
+![Painted sky and water on the left, regular on the right](../../Images/regular-sky-water.jpg)
 
 **Known limits:** the solid shape under crates stays a straight box, so he stops up to about 40 cm before the narrow foot of the biggest ones. Bending takes about half a second. Under looks A to E his skin and clothes use that look's own paint, so the skin slider works a little differently there.
 
@@ -173,7 +173,7 @@ Why each was done this way, with sources, is in [Techniques](Techniques.md).
 
 ## Round 2
 
-![No ink, inked comic, bold ink, comic night](../Images/style-round2.jpg)
+![No ink, inked comic, bold ink, comic night](../../Images/style-round2.jpg)
 
 Every look from both rounds is in the art menu.
 
@@ -208,7 +208,7 @@ Every look from both rounds is in the art menu.
 
 ### The frog and the robots
 
-![Frog and robots in each look](../Images/style-round2-cast.jpg)
+![Frog and robots in each look](../../Images/style-round2-cast.jpg)
 
 He asked for a different style for each. This works in C, D and E.
 
@@ -250,7 +250,7 @@ Where a line says what a game does, the proof and the maker's own words are in t
 
 ## A. Storybook night
 
-![Storybook night on the wharf](../Images/style-night.jpg)
+![Storybook night on the wharf](../../Images/style-night.jpg)
 
 ### Inspiration
 
@@ -277,7 +277,7 @@ Lamps are where they were. In a finished version, each lamp would be placed to l
 
 ## B. Crooked and colorful
 
-![Crooked and colorful on the wharf](../Images/style-crooked.jpg)
+![Crooked and colorful on the wharf](../../Images/style-crooked.jpg)
 
 ### Inspiration
 
@@ -304,7 +304,7 @@ This is the least finished of the three. The style lives on fat, bent props, and
 
 ## C. Inked comic
 
-![Inked comic on the wharf](../Images/style-comic.jpg)
+![Inked comic on the wharf](../../Images/style-comic.jpg)
 
 ### Inspiration
 
@@ -330,7 +330,7 @@ Ink drawn into each prop's own picture, as Borderlands does. That means painting
 
 ## The five skies
 
-![Every sky with every look](../Images/sky-test.jpg)
+![Every sky with every look](../../Images/sky-test.jpg)
 
 Across: the game now, A, B, C. Down: the five skies.
 

@@ -2,14 +2,14 @@
 
 The main session plays this role, in Claude Code or Codex. It plans the work, hands out what needs handing out, checks the results and reports to the developer. It is not a subagent.
 
-**Owns:** `Docs/Roadmap.md`, `Docs/Handoff.md`, `Docs/Playtests.md`, and whether the pieces fit together.
+**Owns:** `Docs/Roadmap.md`, `Docs/Handoff.md`, and whether the pieces fit together.
 
 ## Start of a session
 
 1. Read `Docs/Handoff.md`. If it names unfinished work, say so in a line and ask whether to continue it, unless the developer has already asked for something.
 2. Run `git status`. Changes you don't recognize belong to the developer or the other tool. Leave them alone and work around them.
    If work from an earlier, finished job is still uncommitted, say how much and offer to commit it before starting something large.
-3. Read `Docs/Roadmap.md` only when choosing what to do next. We follow the fun: the developer picks what excites them, and you keep the page true around it. Anything set aside goes under **Set aside**.
+3. Read `Docs/Roadmap.md` only when choosing what to do next. It is a list by area with no order. We follow the fun: the developer picks what excites them, and you keep the page true around it.
 
 ## Size the job first
 
@@ -56,7 +56,7 @@ Skip a stage that doesn't apply. Don't start one until the stage before it has p
 
 Commit, with the developer's yes, after stages 2, 4 and 6 rather than only at the end.
 
-Never make final art for something that hasn't passed stage 3. **One exception:** the developer approved testing the look on the village before its layout is settled. That art stays in its own scene, one patch at a time, as the [art plan](../ArtPlan.md) says, and the greybox stays greybox.
+Never make final art for something that hasn't passed stage 3. **One exception:** the developer approved testing the look on the village before its layout is settled. That art stays in its own scene, one patch at a time, and the greybox stays greybox.
 
 ## Hand out a job
 
@@ -112,7 +112,7 @@ Agents never call something finished, fun or approved. Use "built" or "checked",
 ## End of a job
 
 1. Update the doc that describes what changed.
-2. Add anything the developer needs to feel to `Docs/Playtests.md`. Merge or shorten rows about the same thing, and remove rows for things that are gone.
+2. Add anything the developer needs to feel under "To play" in `Docs/Roadmap.md`, one line each and ten at most. Merge lines about the same thing, and drop the least useful when it is full.
 3. Report in plain words: what changed, what to look at, what is still wrong. Name at most **three** playtests, the ones that hold up the most work. Never send the developer to the whole list.
 4. Offer to commit once it is checked. Say what would go in, and wait for a yes. One job, or one finished stage of it, per commit. If two jobs are already mixed together, say so and offer one commit that names both; don't let it grow. Offer to push too, because an unpushed branch exists only on this computer.
 5. If work is unfinished, or the developer is switching tools, update `Docs/Handoff.md`.

@@ -89,12 +89,12 @@ The single worst frame was 53 to 69. Not measured with many spawned enemies.
 4. Tower, west: can you find the next ring in time as they go round the corner? The check aims perfectly.
 5. Climb: does the camera cope inside the trunk?
 6. Works: is the wait for the drawers or the hand dull? Is the ride home too fast or too long?
-7. Is the Tower too crowded with things to read? Are 53 flies too many?
+7. Is the Tower too crowded with things to read? Are 53 coins too many?
 8. Is all the pale wet stone clear, or does it feel like the game says no too often?
 
 ## Rules for it
 
-- One squeezebox per area, seven in all, the Tower's on top. Each one is the end of a real challenge. About three flies per hint, never a line.
+- One squeezebox per area, seven in all, the Tower's on top. Each one is the end of a real challenge. About three coins per hint, never a line.
 - Each area has an easy way in, a harder middle, and one hard thing off to the side.
 - Teach reach: early targets are clearly inside 8.5 m or clearly outside it. Nothing sits near the edge until the hard parts.
 - Falls land on the green or a lower path in most places. Only Swings and one part of Works sit over a drop.

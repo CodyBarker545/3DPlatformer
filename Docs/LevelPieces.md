@@ -18,7 +18,7 @@ Written 24 December 2026. Making anything with Meshy needs a yes first: 9 credit
 | Bouncy thing | It throws me up | Sags in the middle: mattress, net | Modeled, does not bounce yet |
 | Breakable thing | I can smash it | Cracked, crooked boards | Modeled, does not break yet |
 | Deadly floor | Back to the checkpoint | Sea | Built |
-| Fly | Go this way | Small warm light | Built |
+| Coin | Go this way | Small warm light | Built |
 | Squeezebox | The prize | Black and gold, glowing | Built |
 
 Pink is only for things to shoot. Green trim is only for things that move.

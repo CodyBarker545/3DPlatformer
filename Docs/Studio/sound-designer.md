@@ -1,6 +1,6 @@
 # Sound designer
 
-**Owns:** `Docs/SoundDirection.md`, audio assets, audio buses, sound rows in `Docs/AssetCredits.md`.
+**Owns:** `Docs/SoundPlan.md`, audio assets, audio buses, sound rows in `Docs/AssetCredits.md`.
 
 ## How to work
 

@@ -1,8 +1,8 @@
 # What is missing in our game
 
-Part of the [art direction](../ArtDirection.md). Researched 23 December 2026 from fresh pictures of the wharf, taken with the game's own camera. **Nothing here is decided.**
+Part of the [art direction](../../ArtDirection.md). Researched 23 December 2026 from fresh pictures of the wharf, taken with the game's own camera. **Nothing here is decided.**
 
-**Since then (25 December):** dust, splats and hit stars were built in `StyleTest.tscn` only ([Effects](../Effects.md)). The robots' paint and light for the frog in shade were tried in test looks, not in the game. The orca girl now stands near the squeezebox. The rest is still missing. What comes next is in the [art plan](../ArtPlan.md).
+**Since then (25 December):** dust, splats and hit stars were built in `StyleTest.tscn` only ([Effects](../../Effects.md)). The robots' paint and light for the frog in shade were tried in test looks, not in the game. The orca girl now stands near the squeezebox. The rest is still missing. What comes next is in the [art plan](../../Art/FrogStandard.md).
 
 ## The verdict
 
@@ -14,10 +14,10 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ### 1. His moves leave no mark
 
-![Landing with no dust, and a robot bursting into grey balls](../Images/missing-impact.jpg)
+![Landing with no dust, and a robot bursting into grey balls](../../Images/missing-impact.jpg)
 
 - **What we saw:** no dust on running, jumping or a 9 m landing. A beaten robot becomes plain grey balls and cubes. In the code, only a robot bursting, the Stamper's ring, a splash in the water and his blink when hurt show anything. No camera shake or change of view was found.
-- **We already knew:** [Effects](../Effects.md) lists landing dust, tongue splat and hit flash as "priority 1". They were never built.
+- **We already knew:** [Effects](../../Effects.md) lists landing dust, tongue splat and hit flash as "priority 1". They were never built.
 - **Why it matters:** you do these things hundreds of times. This is where "fun and bouncy" is felt.
 - **Who solved it:** *Super Mario Odyssey*. Its effects artist says effects are the glue between things that touch: a small white puff as Mario runs, stars when his cap hits. The closer to Mario, the more cartoon the effect; the farther away, the more real [1][2].
 - **What we would do:** flat, ink-edged puffs in cream and violet-grey. A small one per jump, a ring for a hard landing, dust for a skid, a splat where the tongue sticks, and a star shape on a hit. Robots burst into springs, cogs and punch cards. Use `CPUParticles3D` scenes started by signals from the player (he already sends one for a jump and one for a bounce), plus a squash of the frog's picture, never of his solid shape. Shake only on the biggest hits, with an off switch.
@@ -26,7 +26,7 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ### 2. The robots do not stand out
 
-![Small grey robots on the deck and boat](../Images/missing-robots.jpg)
+![Small grey robots on the deck and boat](../../Images/missing-robots.jpg)
 
 - **What we saw:** blur the picture and the frog stays, but the robots vanish. On the main deck the Clocker and his shadow cover about 0.2% of the screen; the frog covers 1.3%. On the boat a robot's brightness is 0.24 and the shade behind him 0.34, both grey. Only a small yellow eye helps, and yellow is also the flies and the windows.
 - **Why it matters:** they are the joke and the danger. You liked the Clocker up close, but at playing distance nobody sees him.
@@ -37,7 +37,7 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ### 3. The wharf stands still, and nobody lives there
 
-![Orange marks everything that changed in one second](../Images/missing-life.jpg)
+![Orange marks everything that changed in one second](../../Images/missing-life.jpg)
 
 - **What we saw:** standing still for one second, only 2 to 5% of the picture changed in these three views, and part of that was the frog himself. Flags, nets, gulls and spray do move, but they are small or far away. The boat, lamps and two of the three buoys are frozen. There is no person, animal or sign of work half done.
 - **Why it matters:** a fun place feels busy before you touch it.
@@ -48,7 +48,7 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ### 4. Greybox leftovers are the loudest things
 
-![Yellow squares, floating words, and ropes tied to nothing](../Images/missing-placeholders.jpg)
+![Yellow squares, floating words, and ropes tied to nothing](../../Images/missing-placeholders.jpg)
 
 - **What we saw:** in the blur test the flat yellow checkpoint square beats the frog. Signs are words floating in the air, and they slide past his face as he jumps. The counter is plain white text that is lost against clouds and the pale tubs. The buoys hang on ropes that end in empty sky, and the flume floats with no posts.
 - **Why it matters:** they say "unfinished" in every picture, however good the paint is.
@@ -59,7 +59,7 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ### 5. The frog loses his color in shade
 
-![The hat in sun, on the boat, and between the pots](../Images/missing-shade.jpg)
+![The hat in sun, on the boat, and between the pots](../../Images/missing-shade.jpg)
 
 - **What we saw:** in sun his hat is bright yellow (255, 229, 54). In shade it is olive (116, 108, 37), less than half as bright. His sweater turns brown. Much of the route is in shade: the boat, between the pots, the flume.
 - **Our old note was too kind:** it said he is always found in a second. That was true in sun.
@@ -70,7 +70,7 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ### 6. The best view is hidden, and the middle of the deck is empty
 
-![The main deck, the start, and the start with the camera tilted up](../Images/missing-stage.jpg)
+![The main deck, the start, and the start with the camera tilted up](../../Images/missing-stage.jpg)
 
 - **What we saw:** the start has a wonderful picture: the giant cod on the tall red shed. The camera's usual tilt cuts the cod off, and a sign has to tell you about it. On the main deck, half the screen is bare boards. From the shed's porch, the view beyond the wharf is empty sea.
 - **Who solved it:** *Ghost of Tsushima* used tall landmarks, with smoke or birds to draw the eye, and cleared trees that blocked them. Players should see something that calls them at least every 30 seconds [8].
@@ -80,19 +80,19 @@ Sizes are guesses: small is an evening or two, medium one to two weeks, large mo
 
 ### 7. Winning feels like nothing
 
-![He touches the squeezebox and stands there](../Images/missing-reward.jpg)
+![He touches the squeezebox and stands there](../../Images/missing-reward.jpg)
 
 - **What we saw:** the squeezebox wakes nicely. The frog stands with his back to us in an empty room. No dance, no burst, no camera move.
 - **Who solved it:** *Astro Bot Rescue Mission* ends its levels with the bots celebrating, both cute and cheeky [4].
-- **What we would do:** the camera swings round to his face and he plays the ugly stick he already has. The flies burst out and the loft windows light up. Three seconds, and you can skip it. The [roadmap](../Roadmap.md) already asks for this clip. Dress the loft so it looks like somewhere a party could happen.
+- **What we would do:** the camera swings round to his face and he plays the ugly stick he already has. The flies burst out and the loft windows light up. Three seconds, and you can skip it. The [roadmap](../../Roadmap.md) already asks for this clip. Dress the loft so it looks like somewhere a party could happen.
 - **Size:** medium.
 - **You would see:** a reason to do it again.
 
 ## Almost free: smooth the jagged ink
 
-![Jagged ink now, and with smoothing on](../Images/missing-jagged.jpg)
+![Jagged ink now, and with smoothing on](../../Images/missing-jagged.jpg)
 
-(Fixed 25 December: smoothing is on.) Edge smoothing (MSAA) was off, so every ink line has stair steps. The picture on the right is our game with 4x smoothing on, and nothing else changed. It cost 0.5 ms a frame at 1080p on this PC (2.0 to 2.5 ms; 60 frames a second allows 16.7). [Rendering](Rendering.md) listed it and it was never done. It may also calm the shimmer that bothers your eyes, but we have not measured that. It does not smooth cut-out pictures such as the nets [9].
+(Fixed 25 December: smoothing is on.) Edge smoothing (MSAA) was off, so every ink line has stair steps. The picture on the right is our game with 4x smoothing on, and nothing else changed. It cost 0.5 ms a frame at 1080p on this PC (2.0 to 2.5 ms; 60 frames a second allows 16.7). [Rendering](../../Art/Rendering.md) listed it and it was never done. It may also calm the shimmer that bothers your eyes, but we have not measured that. It does not smooth cut-out pictures such as the nets [9].
 
 **It is not a fix for eye strain.** Measured with `Tools/measure_flicker.gd`, smoothing lowered flicker by only 1% along the deck (2.82 to 2.79) and 4% across it (8.50 to 8.14). It makes lines cleaner. The clean cel shaded look lowers flicker far more.
 

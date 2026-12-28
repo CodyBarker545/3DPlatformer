@@ -8,7 +8,7 @@ Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their w
 
 | Part | What it is | Not |
 | --- | --- | --- |
-| Shape | Chunky and very crooked, with rounded, worn edges. Tops he lands on stay flat | Sharp boxes, thin parts, fine clutter |
+| Shape | Chunky and very crooked, with rounded, worn edges, and **pushed past real life**. Tops he lands on stay flat | Sharp boxes, thin parts, fine clutter, a real village with a cartoon finish |
 | Surface | Carved: a few big, deep grooves and real gaps that light can catch | Grooves and brush strokes painted on a flat box |
 | Paint | Worn paint in a few places, as a layer with thickness and bare wood under it | Brush marks over everything |
 | Light | Soft and round. It rolls around a shape, with soft dark corners where things touch | Two hard steps of light and shade |
@@ -17,6 +17,47 @@ Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their w
 | Characters | A soft rim of light makes the frog and robots stand out | A dark outline |
 
 **The first five seconds should say "I want to jump on it":** bouncy, playful and clear. When depth or detail makes a landing harder to read, the landing wins.
+
+## A handcrafted Newfoundland adventure
+
+Make the outport feel like the frog's home. Someone built these fishing stages, repaired the boats and hung the washing in the Atlantic wind. Show that history in a bowed hull, a replacement plank or a band of damp wood at the tide line. Keep the humour in the proportions and the day bright.
+
+- **Keep the frog as the most detailed character.** Use the [lobster pot](Images/lobster-pot-frog-standard.jpg) for small working gear and the [boat](Images/boat-in-game.jpg) for large shapes. Thick parts, open gaps and one strong curve carry farther than scratches.
+- **Group objects around an activity.** A pot being repaired, a coil of rope and a borrowed plank tell one story. Leave open space beside them so the next jump reads. Give scenery quieter contrast than the route.
+- **Carve the coast at three scales.** Start with a headland, break it into sandstone slabs and recesses, then add a few cracks and tufts. Let wind shape the spruce and grass in groups. Keep the turf lip and landing clear. How far to push it is [below](#push-the-land-further).
+- **Make surfaces meet.** Flatten plants by a path, shade the ground under timber, break the foam against a hull. Give ropes, laundry and boats different rhythms. A landing or a tongue hit gets a short, distinct response.
+
+The [plan](Art/FrogStandard.md#the-plan) describes where to try this first. The palette choice remains open.
+
+## Push the land further
+
+Agreed 27 December 2026. The frog and the props have personality; the land around them still looks like a real place. It gets the same exaggeration.
+
+| Part | Today | Aim for |
+| --- | --- | --- |
+| Cliffs | One long wall with a rock surface | Big, separate rocks that lock together, lean, jut out and leave gaps |
+| Turf | A thin cover | A thick, rounded cap that hangs over the rock |
+| Spruce | Five wind-shaped MegaKit profiles fit the direction fairly well | Distinct silhouettes, leaning trunks, broad clumps, roots gripping rock, grouped with open sky between |
+| Shrubs | Revised low, layered crowns received positive feedback | Sculpted green masses, dark interiors, lighter tips, irregular heights, occasional flowers and clear path edges |
+| Hills | Long, even ridges | Each with its own peak and outline |
+| Paths | Flat dirt | Sweeping curves with raised, rounded sides |
+| Sea | Smooth and shiny | Broad turquoise and deep blue, with chunky broken foam |
+
+- **Know it by its outline.** Filled in black, every tree, rock and landmark is still recognizable, also from far off.
+- **It looks good with its detail turned off.** Big, planned color changes carry it: warm and cool faces, dark undersides, pale worn upper edges, moss where it is sheltered.
+- **Everything he jumps on keeps its size.** Push the scenery only. How much is a side-by-side test; 25 to 40 percent is the first guess.
+- **Houses wait** until the developer says what they want.
+
+### Landscape reference
+
+The [revised village planting](Images/outport-house.jpg) is our working foliage reference. The developer said the trees "kinda match" and asked for better bushes. After the bushes were lowered, shaded more deeply and grouped less uniformly, they said "looking better". This is positive feedback on the direction; full play approval is still pending.
+
+- Use the adapted Stylized Nature MegaKit for trees, shrubs and ferns. Match the existing palette and shader treatment when adding varieties.
+- Use SimpleGrassTextured in selected beds and sheltered pockets. Keep the walkable turf calm, with broad painted green, olive and straw transitions.
+- Shape the coast and hills first, then compose rock shelves, turf caps, trees and planting around landmarks and routes. Use separate rock meshes for deep recesses and overhangs.
+- Build depth with foreground framing, recognizable mid-distance landmarks and quiet distant headlands. Add subtle coastal life and haze after the shapes read well.
+
+**Look at, never copy:** *Super Mario Sunshine* for the coast, *Spyro Reignited* for rocks and plants, *Banjo-Kazooie* for ordinary things with personality.
 
 ## Where to read more
 
@@ -30,11 +71,10 @@ Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their w
 | A zone's theme, colors and weather | [Zones](Art/Zones.md) |
 | Hero color, crooked shapes, with sources | [Techniques](Art/Techniques.md) |
 | What causes what, and techniques we don't use yet | [Look breakdown](Art/LookBreakdown.md) |
-| What art work comes next | [Art plan](ArtPlan.md) |
 | The frog himself | [Frog hero](FrogHero.md) |
 | Dust, flashes, shake | [Effects](Effects.md) |
 
-Research, for ideas only: [what is missing](Art/WhatsMissing.md), [how other games do it](Art/LookReport.md), [the cartoon links](Art/CartoonLook.md).
+Older research, for ideas only, is in the archive: [how other games do it](Archive/Look/LookReport.md), [what was missing](Archive/Look/WhatsMissing.md), [the cartoon links](Archive/Look/CartoonLook.md).
 
 ## Decided
 
@@ -43,7 +83,7 @@ From the developer. Change these only with their say, recorded in [Decisions](De
 1. **The look above.** No more rounds of styles: build it, compare, improve it.
 2. **Fun, not dark.** Not stormy, moody or scary. Only the robots and the lobster boss are a little eerie.
 3. **Newfoundland, exaggerated with affection.** Laugh with the place, never at it.
-4. **Very crooked,** but walls that lean too far are too much.
+4. **Very crooked,** but walls that lean too far are too much. That is about buildings; rocks and trees may lean more.
 5. **Weather and light change by zone.** Every zone fills in the same [mood sheet](Art/Zones.md#mood-sheet).
 6. **Pink means "shoot this".** Gold is for checkpoints and rewards. No straw or gold rim on landing spots (greybox courses still use gold stripes).
 7. **Shiny, pale company metal refuses the tongue.** Old Newfoundland wood, brick and stone hold it. Other things may shine now, so company metal must stay the only pale, polished sheet metal.

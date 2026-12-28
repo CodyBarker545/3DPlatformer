@@ -86,10 +86,10 @@ What we learned:
 | Outlines, slopes, lanes, houses | `village_ground.py` listens while `build_village.py` lays out the level. Nothing is typed in twice |
 | Turf, lanes, beach, flat rock | One nearly flat mesh and one shader. `Village_Mask` is the whole land from above, 12 pixels to a metre |
 | Lip | Two round shoulders of turf over a dark seam, with short folded blades. By the sea the bare ground rolls over instead |
-| Red rock | Tilted beds with broken shelves, in one long piece per wall. By Codex. The hills use the same rock 2.4 times as big, with coarse triangles |
+| Red rock (**old method**) | Tilted beds with broken shelves, in one long piece per wall. By Codex. Do not improve it further: [the rock kit](PropRecipe.md#the-rock-kit) replaces it in the bay. The hills use the same rock 2.4 times as big, with coarse triangles |
 | Shadow of the rock | `VillageShade`, a plain unseen wall just behind it. The rock itself casts none, which saves about a million triangles |
 | Boulders, sunkers, island | The same lip and rock, from the greybox outlines |
-| Stones, spruces | Chips at the walls' feet, pebbles by the lanes. Simple spruces on the hills |
+| Stones, spruces | Chips at the walls' feet, pebbles by the lanes. Simple spruces on the hills, to be replaced by [five or six bent ones](FrogStandard.md#the-plan) |
 | Clumps, flowers | `village_plants.py`. `VillageGrowth.cs` scatters them from `Village_Grow` and draws fewer and simpler ones with distance |
 
 **After the greybox land, a lane or a house moved,** run this (about a minute), then let Godot import:

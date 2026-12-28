@@ -55,38 +55,69 @@ After a kick, steering along or away from the wall is normal and he can brake, b
 
 ## Tongue swing
 
-Shoot a `SwingHook` and the tongue sticks; nothing is held. He swings under it by himself, and Space lets go. Rules are in `TongueSwing.cs`, the connection in `PlayerController.Swing.cs`. All values are under **Tongue Swing** in F1.
+Shoot a `SwingHook` and the tongue sticks. Rules are in `TongueSwing.cs`, the connection in `PlayerController.Swing.cs`. All values are under **Tongue Swing** in F1.
+
+| Control | Does |
+| --- | --- |
+| Run keys, relative to the camera | Along his motion he swings higher. Against it he slows, stops and comes back. Sideways turns the whole swing round the hook |
+| Left mouse, held | Pulls him up. The click that caught the hook does not count: let go and press again |
+| Right mouse, held | Lets him down |
+| Space | Lets go, the way he is really moving |
+
+Left and right mouse are for now (developer, 27 December 2026). They are the input actions `swing_reel_in` and `swing_reel_out`. A click during a swing never shoots.
+
+**The catch** keeps his flight. Inside the tongue's length he flies on as if nothing held him, and only speed away from the hook is bent into the arc. Falling straight down at the end of it, there is no way on and that speed is lost. A leap that would pass over the next hook is bent to go under it. **With no steering** nothing pushes him: a swing keeps its size, and from a standstill he just hangs. The old help up to 55° was removed because it shoved a hanging frog off by itself and would have fought the brake.
 
 | Parameter | Value | Purpose |
 | --- | --- | --- |
 | AirShots (tongue) | 1 | Shots each time he is in the air. Given back by landing, a ledge, a wall kick, a hook or an enemy; a pull to a wall uses it. 0 takes the limit off |
-| SwingLength | 6.5 m | A shot from closer lets out to this, once per swing, and the drop turns into speed. Not when a floor is just below or after a wall. 2 leaves the tongue as it was shot |
-| SwingLetOutSpeed | 12 m/s | How fast it lets out |
+| SwingLength | 6.5 m | A shot from closer lets out to this by itself, as he swings out. Reeling or a wall ends that. 2 leaves the tongue as it was shot |
+| SwingLetOutSpeed | 12 m/s | Fastest it lets out |
+| SwingReelInSpeed, SwingReelOutSpeed | 5, 6 m/s | How fast the mouse buttons change the length |
+| SwingShortestLength, SwingLongestLength | 2.5, 8.5 m | Their limits. The tongue's Range and the floor clearance also hold |
+| SwingReelWeight | 0.35 | Share of the climb his speed pays for, and gets back going down. 1 is a real weight |
 | SwingGravity | 28 m/s² | Higher crosses faster |
-| SwingRestAngle | 55° | Size a slow swing builds up to and keeps while he waits |
-| SwingAssist | 30 m/s² | How hard a slow swing is helped, only in the lower half |
-| SwingMaximumAngle | 80° | Even the fastest swing turns back here |
-| SwingMaximumSpeed | 19 m/s | Gravity never takes him past this |
-| SwingCatchTime | 0.07 s | How fast his flight bends into the arc. All his speed is kept |
-| SwingStraighten | 2 | How fast a sideways wobble settles |
+| SwingPump | 14 m/s² | How hard steering along his motion speeds him up |
+| SwingBrake | 10 m/s² | How hard steering against it slows him. Keep it below the pump, or holding one way never builds up a swing |
+| SwingTurnSpeed | 60°/s | How fast steering sideways turns the swing |
+| SwingMaximumAngle | 80° | Even the fastest swing turns back about here |
+| SwingMaximumSpeed | 19 m/s | Gravity and steering never take him past this |
+| SwingCatchTime | 0.12 s | How fast speed away from the hook bends into the arc |
+| SwingCatchTurn | 360°/s | How fast a leap at the next hook is bent to go under it |
+| SwingStraighten | 4 | How fast a sideways wobble settles |
 | SwingFloorClearance | 0.5 m | The tongue shortens by itself so his feet clear the floor under the hook |
 | SwingReleaseLift | 3 m/s | Upward help when he lets go |
-| SwingReleaseMinimumRise | 6 m/s | He always leaves going up at least this fast |
+| SwingReleaseMinimumRise | 6 m/s | He always leaves going up at least this fast, even on the way down |
 | SwingFlightDrag | 3 m/s² | How slowly speed above his run fades until he lands or dashes |
 
-Measured with a hook 7 m over the deck and 5 m past its edge. `SwingBench.gd` prints the whole table.
+Measured with a hook 7 m over the deck and 5 m past its edge, with nothing held while he swings. `SwingBench.gd` prints the whole table.
 
 | Entry | Speed at the catch, at the bottom | Let go at | After | Flies | Lands past the edge |
 | --- | --- | --- | --- | --- | --- |
-| Standing jump | 5.2, 12.7 | 0° / 41° / 57° | 0.62 / 1.02 / 1.43 s | 5.2 / 7.7 / 6.1 m | 10.6 / 17.1 / 16.4 m |
-| Running jump | 11.8, 16.4 | 2° / 42° / 75° | 0.28 / 0.57 / 1.02 s | 6.8 / 10.3 / 7.4 m | 12.6 / 19.9 / 18.7 m |
-| Long jump | 17.7, 18.9 | 2° / 41° / 76° | 0.18 / 0.40 / 0.70 s | 9.3 / 12.8 / 8.7 m | 15.1 / 22.0 / 19.2 m |
+| Standing jump | 4.7, 12.9 | 1° / 41° / 55° | 0.97 / 1.40 / 1.80 s | 3.2 / 7.4 / 5.8 m | 8.7 / 17.2 / 16.5 m |
+| Running jump | 11.3, 13.0 | 1° / 41° / 67° | 0.33 / 0.70 / 1.22 s | 6.3 / 8.7 / 6.8 m | 11.7 / 18.1 / 17.8 m |
+| Long jump | 17.5, 17.7 | 2° / 42° / 75° | 0.20 / 0.45 / 0.78 s | 9.1 / 12.1 / 8.9 m | 14.8 / 21.8 / 20.3 m |
+
+Holding forward all the way and letting go at 40°, they land 24.7, 23.6 and 25.1 m past the edge.
+
+Five level hooks in a row, let go of at 30, 40, 50 and 60°:
+
+| Apart | Nothing held in the swing | Forward held |
+| --- | --- | --- |
+| 14 m | All | All |
+| 16 m | From 40° | All |
+| 18 m | None | All |
+| 20 m | None | All |
+| 22 m | None | From 40° |
+| 24 m | Not measured | Only at 60° |
+
+The dash does not help here: it is no faster than he already flies.
 
 - **Ways it ends:** Space, landing, a hit, a respawn, or the hook disappearing. A wall throws him back a little and the swing goes on.
 - **A moving hook** carries him, and he leaves with its speed.
-- Aim help is the same 5° as for enemies.
+- Aim help is the same 5° as for enemies. A hook between the camera and him is ignored, so the ring he just left does not take the aim.
 - The dash does nothing while he swings. It is ready again when he lets go.
-- Checks: `TongueSwingTests.cs`, `SwingRuntimeCheck.gd`, `SwingYardCheck.gd`.
+- Checks: `TongueSwingTests.cs`, `SwingRuntimeCheck.gd`, `SwingYardCheck.gd`. Still to play: how the pump, brake, turning and reeling feel, and the mouse buttons in a real window.
 
 ## Slopes
 
@@ -112,6 +143,15 @@ The mouse turns the arm at once. Only the distance is eased (`CameraBoom`):
 - **A wall right behind him:** it rises a little to look over his hat. If it is still too close, only his shadow is drawn. The tongue stays visible. In a tight corner that is accepted.
 - **Things without collision** (flags, nets, the anchor's flukes, the squeezebox): `SeeThrough` clears only the part between camera and frog, with a smooth fade. It lists them once as the level loads.
 - **After a fall, R or a defeat** it faces the way on: the checkpoint's `WayOn` marker if it has one, else the next checkpoint. Touching a checkpoint never turns it.
+
+## Ground shadow
+
+A soft round shadow on the surface straight below him shows where he will land. It is drawn by the `GroundShadow` child of the player (`Game/Scripts/Player/PlayerGroundShadow.cs`) and changes nothing about how he moves.
+
+- After each physics move, one ray looks up to 25 m down for the nearest world surface. It ignores his own body, areas and enemies. With no ground below, the shadow hides.
+- It is a Godot decal, so it follows slopes and moving platforms and is cut off at edges. It grows a little and softens with height. The Compatibility renderer does not draw decals; our Mobile renderer does.
+- Settings on `Player/GroundShadow`: radius 0.5 m, opacity 0.65, `ProjectionDistance` 25 m, `GroundMask` layer 1, `ReceiverMask` visual layer 1.
+- Check: `PlayerGroundShadowRuntimeCheck`.
 
 ## Tuning menu
 

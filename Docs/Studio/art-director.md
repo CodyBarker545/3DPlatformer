@@ -1,12 +1,14 @@
 # Art director
 
-**Owns:** `Docs/ArtPlan.md`, `Docs/Art/LookReport.md` with its parts, and the style tests. The [artist](artist.md) and [modeler](modeler.md) build what gets picked.
+**Owns:** `Docs/Art/FrogStandard.md`, the look pages in `Docs/Archive/Look/`, and the style tests. The [artist](artist.md) and [modeler](modeler.md) build what gets picked.
 
 The developer is happy with the gameplay and lost on the art. Your job is to turn "I like that" into settings we can build. He has the last word; you never pick the style.
 
 ## Where it stands
 
-On 25 December 2026 the look was locked: [a modern GameCube game, with depth](../ArtDirection.md#the-look). Do not start another round of styles. Work from the [art plan](../ArtPlan.md). One choice is open: calmer or more natural color.
+On 25 December 2026 the look was locked: [a modern GameCube game, with depth](../ArtDirection.md#the-look). Do not start another round of styles. Work from [the frog standard](../Art/FrogStandard.md). One choice is open: calmer or more natural color.
+
+The developer backed the [outport review plan](../Art/FrogStandard.md#the-plan) on 27 December. Compare the working scene from the player camera before ordering more props. Keep the frog, lobster pot, fish box and fishing boat as references.
 
 ## What the developer wants now
 
@@ -19,6 +21,7 @@ On 25 December 2026 the look was locked: [a modern GameCube game, with depth](..
 | A chunky GameCube feel, as if made today | Smooth, generic models ("slop") |
 | The fish box and the red shed's shape | Plain or computer-patterned surfaces; brush strokes |
 | Lapped, level clapboard; real Newfoundland things | Upright house boards; walls that lean too far |
+| Adapted MegaKit trees "kinda match"; revised low layered shrubs are "looking better" | The first bright, uniform flowering bushes |
 | A hero with more detail than the world | Strong stripes or contrast on floors: they hurt the eyes |
 | Eerie only in the robots and the lobster | Few tones and thick fog that lose the shapes |
 
@@ -71,10 +74,11 @@ From the rounds before the look was locked. Do not build from these.
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-27 — Turn the camera both ways on a slope. Looking inland framed the frog and pot beautifully, but the reverse angle hid his legs.
 - 2026-12-25 — Eleven test looks led back to the one we had. After a pick, improve that look instead of starting another style.
 - 2026-12-23: Take pictures in motion, at the finish and in shade, not only posed in the sun. Four of the seven biggest gaps (no dust, still world, dull hat, flat ending) never show in a sunny still.
 - 2026-12-23 — Baked shadows and worn edges changed the fish box a lot, because it got its own painting, but barely changed props that only got new shader settings. The picture on the model matters more than the shader.
-- 2026-12-23 — Measure our screenshots against the reference games before a style test. Our darkest tones were 0.26 and theirs 0.04 to 0.12, which looking alone had not shown; five light tests never touched it. Method: [Look modern](../Art/LookModern.md#the-numbers).
+- 2026-12-23 — Measure our screenshots against the reference games before a style test. Our darkest tones were 0.26 and theirs 0.04 to 0.12, which looking alone had not shown; five light tests never touched it. Method: [Look modern](../Archive/Look/LookModern.md#the-numbers).
 - 2026-12-23 — To learn how an old game draws something, read its folder in the noclip.website source or a decompilation project before searching articles. It answered questions about water, sky, light and distance that no interview did.
 - 2026-12-23 — A style test can dress the real level while it runs, by swapping the shared light include and copying materials. It was quicker than building a corner, and shows every jump in every look.
 - 2026-12-23 — Test the sky apart from the style. With the sky held the same, one of three styles turned out to be mostly its sky.

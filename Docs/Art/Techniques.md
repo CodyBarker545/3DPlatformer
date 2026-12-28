@@ -6,7 +6,7 @@ Part of the [art direction](../ArtDirection.md). Researched 23 December 2026, be
 - **Measured:** we counted it in official screenshots.
 - **Our guess:** no source gave an answer, so only playing can settle it.
 
-Whole-game breakdowns are in [classics](LookClassics.md), [modern games](LookModern.md) and [inked games](LookInked.md).
+Whole-game breakdowns are in [classics](../Archive/Look/LookClassics.md), [modern games](../Archive/Look/LookModern.md) and [inked games](../Archive/Look/LookInked.md).
 
 ![Straight and crooked shed; the game now and the new look](../Images/style-round3.jpg)
 
@@ -86,7 +86,7 @@ The sources disagree, so ours follows both sides: **bend what he looks at, keep 
 
 ## What to do next
 
-The order of work is in the [art plan](../ArtPlan.md#next-in-this-order). Ideas from this page:
+What art there is to do is on the [roadmap](../Roadmap.md#art). Ideas from this page:
 
 1. Bend the models for good in Blender at "very crooked", his pick. They are bent as the level loads now, so the editor still shows them straight.
 2. Line width stored in the frog's model, as in section 2.

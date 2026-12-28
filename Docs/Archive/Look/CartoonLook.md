@@ -1,8 +1,8 @@
 # The cartoon look
 
-Part of the [art plan](../ArtPlan.md). Written 24 December 2026 from links the developer sent with "Stylised 3D Art is where I think we are headed... I am still trying to understand where I want to go with the art". **The lean to stylised 3D is the developer's. Everything else here is a proposal.**
+Part of the [art plan](../../Art/FrogStandard.md). Written 24 December 2026 from links the developer sent with "Stylised 3D Art is where I think we are headed... I am still trying to understand where I want to go with the art". **The lean to stylised 3D is the developer's. Everything else here is a proposal.**
 
-**Status: not picked.** On 25 December the developer chose [the game now](../ArtDirection.md) over every other look. Kept for the links, the favorite games and what they teach; the rules and test below are history.
+**Status: not picked.** On 25 December the developer chose [the game now](../../ArtDirection.md) over every other look. Kept for the links, the favorite games and what they teach; the rules and test below are history.
 
 **In one line:** a 1990s Saturday-morning cartoon you can play, set in a crooked, painted Newfoundland.
 

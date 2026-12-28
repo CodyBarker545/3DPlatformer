@@ -1,6 +1,6 @@
 # How other games get their look: the report
 
-23 December 2026. Step 1 of the [art plan](../ArtPlan.md). **Research, kept for its lessons.** The developer has since locked [a direction](../ArtDirection.md), so the three styles and the like-or-no list below are closed.
+23 December 2026. Step 1 of the [art plan](../../Art/FrogStandard.md). **Research, kept for its lessons.** The developer has since locked [a direction](../../ArtDirection.md), so the three styles and the like-or-no list below are closed.
 
 | Part | Covers |
 | --- | --- |
@@ -40,7 +40,7 @@ The goal is a dark, inked look. Measured the same way from screenshots, 0 is bla
 | No fog only | 0.19 | 0.31 |
 | A little less fog, deeper fill light, more contrast and color together | **0.15** | **0.39** |
 
-**The developer chose the last row for the wharf.** Fog is the biggest single cause. The last row reaches the depth of our own painting with only scene settings: [now and darker, side by side](../Images/darks-test.jpg). It is still well short of the games above, which also paint darks into the props. Store screenshots are picked to look good, so trust the big gap and not small differences.
+**The developer chose the last row for the wharf.** Fog is the biggest single cause. The last row reaches the depth of our own painting with only scene settings: [now and darker, side by side](../../Images/darks-test.jpg). It is still well short of the games above, which also paint darks into the props. Store screenshots are picked to look good, so trust the big gap and not small differences.
 
 ## What each game is best at teaching us
 

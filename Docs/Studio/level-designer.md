@@ -2,7 +2,7 @@
 
 **Read first:** `Docs/LevelDesign.md` for the level recipe and tongue rules, and `Docs/LevelCheatSheet.md` for reach in metres. Then only the page of the level you are changing. `Docs/LevelPieces.md` lists pieces that exist already.
 
-**Owns:** `Docs/LevelDesign.md`, `Game/Scenes/Levels/`, `Tools/build_*.py`, `Docs/Playground.md`, `Docs/TongueGauntlet.md`, `Docs/TutorialLevel.md`, `Docs/ChallengeCourses.md`, `Docs/RetroChallenges.md`, `Docs/BigPlayground.md`, `Docs/WharfLevel.md`, `Docs/VillageLevel.md`, `Docs/LevelPieces.md`, `Docs/LevelCheatSheet.md`.
+**Owns:** `Docs/LevelDesign.md`, `Game/Scenes/Levels/`, `Tools/build_*.py`, `Docs/Playground.md`, `Docs/TutorialLevel.md`, `Docs/ChallengeCourses.md`, `Docs/RetroChallenges.md`, `Docs/BigPlayground.md`, `Docs/WharfLevel.md`, `Docs/VillageLevel.md`, `Docs/LevelPieces.md`, `Docs/LevelCheatSheet.md`.
 
 ## How to work
 
@@ -22,7 +22,7 @@ Use a Python builder for measured courses and the CSG tools for loose spaces. Wr
 **Closing skips**
 
 - The tongue sticks to everything and a kick gives the shot back, so any tall plain wall, or two, can be climbed. Put walls beside a route in the group `tongue_slick`, but never make a dry-looking wall slick: players read that as a bug.
-- To make a jump the only answer, hang a fly with nothing solid near. To stop a skip, use about 23 m of empty space.
+- To make a jump the only answer, hang a coin with nothing solid near. To stop a skip, use about 23 m of empty space.
 - A tower with a walkable foot must look slick, or start its first dry piece over 12 m up. A dry balcony over a wall is a way up: he shoots its underside and kicks the wall beside it.
 - Swapping greybox for a model moves edges. Rerun the skip checks after every swap.
 
@@ -39,7 +39,7 @@ Use a Python builder for measured courses and the CSG tools for loose spaces. Wr
 **Leading the player**
 
 - A player takes the line he already flies along and does not look back. Put the next target straight ahead of the last bounce and in reach, with its pink side facing his travel. A check that aims for him cannot find this.
-- Flies are hints, not a line: about three pointing at the next platform, one at a turn or look up, none where the way is plain.
+- Coins are hints, not a line: about three pointing at the next platform, one at a turn or look up, none where the way is plain.
 
 **Building**
 
@@ -61,3 +61,5 @@ Add one dated line when something would have changed how you worked. One lesson 
 - 2026-12-22: Test a long drop by steering a real leap all the way down.
 - 2026-12-23: In a check, set him down beside a pointed cap, not on its tip.
 - 2026-12-25: In a check, a respawn can pass as a landing: test his health too.
+- 2026-12-27: Keep a level's places in one file read by both the map and the builder, and measure gaps edge to edge along the way he jumps: a boat is much narrower sideways.
+- 2026-12-27: Houses in an even row look placed by a machine. Give each group a reason to stand there, then vary turn, height and distance.

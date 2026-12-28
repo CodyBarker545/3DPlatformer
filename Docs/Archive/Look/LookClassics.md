@@ -2,7 +2,7 @@
 
 **Read with care:** written when the game was meant to look dark and stormy. That was dropped on 24 December 2026; the techniques still hold, the comparisons with "our dark look" do not.
 
-Research, 23 December 2026. Part of the [report](LookReport.md) for step 1 of the [art plan](../ArtPlan.md). Nothing here is a decision; the developer picks. Newer games are in [LookModern](LookModern.md). How players move through levels is in [LevelResearch](../LevelResearch.md).
+Research, 23 December 2026. Part of the [report](LookReport.md) for step 1 of the [art plan](../../Art/FrogStandard.md). Nothing here is a decision; the developer picks. Newer games are in [LookModern](LookModern.md). How players move through levels is in [LevelResearch](../../LevelResearch.md).
 
 **Short on time?** Read [the five lessons](#five-lessons-for-our-wharf) and [the table](#all-games-side-by-side), then Spyro and Sly Cooper.
 
@@ -141,7 +141,7 @@ This is the best source in the report: two of the artists wrote down their rules
 | --- | --- | --- |
 | Dark, colored bases | In our shared painted shader, tint toward violet near the waterline, using world height. No model changes | Small |
 | Light painted by area | Vertex colors, as for Banjo | Medium |
-| Three colors per zone, sky first | Fill in the [mood sheet](Zones.md#mood-sheet) and try three skies on the same corner | Small |
+| Three colors per zone, sky first | Fill in the [mood sheet](../../Art/Zones.md#mood-sheet) and try three skies on the same corner | Small |
 | Color-only distance | Drop brush detail with distance in the shader, or swap to simple models with [visibility ranges][3] | Small in the shader, medium for models |
 
 ### Look at this
@@ -444,7 +444,7 @@ Rare, Nintendo 64, 2001.
 
 **Works:** the face and tail carry the character. **Dated:** dark, muddy rooms. **Clash:** its adult, gross humour is not ours.
 
-**In Godot:** put effort into expressions and loose parts such as the hat brim, sweater hem and tongue. Medium, and it belongs to the [animator](../Studio/animator.md). Four months on lights is the warning: do not chase technology.
+**In Godot:** put effort into expressions and loose parts such as the hat brim, sweater hem and tongue. Medium, and it belongs to the [animator](../../Studio/animator.md). Four months on lights is the warning: do not chase technology.
 
 **Look at this**
 
@@ -616,7 +616,7 @@ Details and references are in each section. "Fit" is my guess at how close it si
 
 ## Five lessons for our wharf
 
-These are ideas to test in the [style corner](../ArtPlan.md), not changes to make now.
+These are ideas to test in the [style corner](../../Art/FrogStandard.md), not changes to make now.
 
 1. **Tint the world, not just the props.** Banjo, Spyro and Jak put colored light into large areas: dark at the bottom, warm near lamps, cool in shade. Ours comes from one sun and one shade color, so it looks even. Deep violet toward the waterline and under decks also answers our "deeper darks" gap. **First try:** a height tint in the shared painted shader. Small.
 2. **Make the frog by different rules from the wharf.** Sly, Spyro and Crash are flatter, cleaner and stronger in color than what is behind them. **First try:** calmer skin and sweater, crisp light steps, ink on him, and none on scenery. This speaks against the thin scenery ink now being tried, so compare the two side by side.
