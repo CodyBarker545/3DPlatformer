@@ -7,12 +7,16 @@ const Grass = preload("res://addons/simplegrasstextured/grass.gd")
 @export_range(0.0, 1.0) var density := 0.83
 @export_range(0.2, 1.5) var height_scale := 1.0
 @export_range(0.0, 1.0) var stiffness := 0.69
-@export var near_distance := 16.0
-@export var far_distance := 38.0
 
 # Keep the submitted roots as VillageGrowth does. The headless renderer
 # returns an identity transform for every MultiMesh readback.
 var roots := PackedVector3Array()
+
+# Visibility ranges use the batch centre. Keep the nearest edge alive through
+# the per-plant shader fade, including beds that span multiple terrace heights.
+static func finish_bed(bed: MultiMeshInstance3D, bounds: AABB, fade_end: float) -> void:
+	bed.visibility_range_end = fade_end + bounds.size.length() * .5 + 1.
+	bed.extra_cull_margin = .4
 
 func _ready() -> void:
 	var growth = get_node("../Growth")
@@ -65,11 +69,13 @@ func _plant(kind: int, stands: Array, growth: Node) -> void:
 	batch.transform_format = MultiMesh.TRANSFORM_3D
 	batch.use_custom_data = kind == 2
 	batch.instance_count = stands.size()
+	var bounds := AABB(stands[0].origin, Vector3.ZERO)
 	for i in stands.size():
+		bounds = bounds.expand(stands[i].origin)
 		batch.set_instance_transform(i, stands[i])
 		roots.append(stands[i].origin)
 		if kind == 2:
-			batch.set_instance_custom_data(i, Color(0.04, 0.65, near_distance, far_distance))
+			batch.set_instance_custom_data(i, Color(0.04, 0.65, growth.ThinFrom, growth.ThinTo))
 	var bed: MultiMeshInstance3D
 	if kind == 2:
 		var plant: Node = growth.Flowers[0].instantiate()
@@ -85,17 +91,18 @@ func _plant(kind: int, stands: Array, growth: Node) -> void:
 		grass.normal_scale = 0.0
 		grass.specular = 0.12
 		grass.grass_strength = maxf(stiffness, 0.86) if kind == 3 else stiffness
-		grass.optimization_by_distance = true
-		grass.optimization_level = far_distance
-		grass.optimization_dist_min = near_distance
-		grass.optimization_dist_max = far_distance
+		# The addon's optimisation scales the whole plant. These small beds
+		# stay at full height and rely on ordinary frustum culling.
+		grass.optimization_by_distance = false
 		batch.mesh = grass.mesh
 		bed = grass
 	bed.name = ["BentGrass", "SeedHeads", "Lupins", "SeaDock"][kind]
 	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bed.multimesh = batch
-	bed.visibility_range_end = far_distance + 1.0
-	bed.extra_cull_margin = 0.4
+	if kind == 2:
+		finish_bed(bed, bounds, growth.ThinTo)
+	else:
+		bed.extra_cull_margin = .4
 	add_child(bed)
 
 func _colours(kind: int) -> GradientTexture1D:

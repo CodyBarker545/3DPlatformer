@@ -9,9 +9,19 @@ public partial class CoinView : Node3D
     /// <summary>Nearer to the camera than this it shrinks away, so a missed one never covers the view.</summary>
     [Export(PropertyHint.Range, "0,8,0.1")] public float ClearOfCamera { get; set; } = 3.2f;
 
+    /// <summary>Another color for the whole coin, for a kind that has no model of its own yet.</summary>
+    [Export] public Material Paint { get; set; }
+
     private Node3D _body;
 
-    public override void _Ready() => _body = GetNode<Node3D>("Body");
+    public override void _Ready()
+    {
+        _body = GetNode<Node3D>("Body");
+        if (Paint == null)
+            return;
+        foreach (Node part in _body.FindChildren("*", "MeshInstance3D", owned: false))
+            ((MeshInstance3D)part).MaterialOverride = Paint;
+    }
 
     public override void _Process(double delta)
     {

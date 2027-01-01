@@ -49,8 +49,7 @@ void fragment(){
     rock *= mix(vec3(.62,.66,.70), vec3(1.), smoothstep(wet.x,wet.y,place.y)); // Wet by the sea.
     rock = mix(rock, vec3(.17,.20,.10), weed * (1. - smoothstep(wet.x,wet.y,place.y + (soft_noise(place * vec3(1.3,.5,1.3)) - .5) * 1.6)) * .8);
     if (ridge_study) {
-        vec2 local = abs(place.xz - vec2(72.,-2.5));
-        float area = 1. - smoothstep(-1.25,0.,max(local.x-10.,local.y-7.5));
+        float area = smoothstep(-1.3,.5,place.y);
         float level = place.y + .32*place.x - .19*place.z + up*.45 + grain.g*.13;
         float layer = fract(level*.82);
         float seam = smoothstep(.0,.08,layer) * (1.-smoothstep(.91,1.,layer));

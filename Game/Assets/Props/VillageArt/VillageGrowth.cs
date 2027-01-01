@@ -4,7 +4,7 @@ using Godot;
 /// <summary>
 /// Grass clumps and flowers on the village's land, always the same ones for the same seed. Where they grow and how high the ground is there
 /// comes from Village_Grow, made by Tools/art/village_ground.py: red is grass, green is flowers, blue and alpha are the height.
-/// The land is split into squares. A square far from the camera draws only the plants that VillagePlant.gdshader has not shrunk away yet.
+/// The land is split into squares. Distant squares draw only the plants still visible after VillagePlant.gdshader fades them.
 /// </summary>
 public partial class VillageGrowth : Node3D
 {
@@ -20,8 +20,8 @@ public partial class VillageGrowth : Node3D
     [Export(PropertyHint.Range, "1,20,1")] public int FlowersInGroup { get; set; } = 7;
     [Export] public float GroupSize { get; set; } = 0.75f;
     /// <summary>From this far from the camera on, there are fewer and fewer.</summary>
-    [Export] public float ThinFrom { get; set; } = 14f;
-    [Export] public float ThinTo { get; set; } = 42f;
+    [Export] public float ThinFrom { get; set; } = 32f;
+    [Export] public float ThinTo { get; set; } = 56f;
     [Export] public float Square { get; set; } = 12f;
     [Export] public PackedScene[] Clumps { get; set; } = [];
     /// <summary>The same clumps with fewer triangles, in the same order. Used beyond FarFrom metres.</summary>
@@ -132,6 +132,42 @@ public partial class VillageGrowth : Node3D
         Count += list.Count;
     }
 
+    // Changing the terrain must also move the original near and distant plants.
+    // Recompute from the unmodified growth map so repeated O toggles never drift.
+    public void FitBanks(float[] heights)
+    {
+        int width = Grow.GetWidth(), depth = Grow.GetHeight();
+        int index = 0;
+        for (int batch = 0; batch < _squares.Count; batch++)
+        {
+            var (thing, _, last, near, far) = _squares[batch];
+            MultiMesh mesh = thing.Multimesh;
+            Aabb room = default;
+            for (int i = 0; i < last.Length; i++, index++)
+            {
+                Vector3 p = _places[index];
+                Vector2 at = new(p.X, p.Z);
+                Vector2 pixel = (at - MapCorner) / MapSize * new Vector2(width, depth);
+                p.Y = Height(Look(at));
+                if (heights.Length > 0)
+                {
+                    pixel -= new Vector2(.5f, .5f);
+                    int x = Mathf.Clamp((int)pixel.X, 0, width - 2);
+                    int z = Mathf.Clamp((int)pixel.Y, 0, depth - 2);
+                    int k = z * width + x;
+                    p.Y += Mathf.Lerp(Mathf.Lerp(heights[k], heights[k + 1], pixel.X - x),
+                        Mathf.Lerp(heights[k + width], heights[k + width + 1], pixel.X - x), pixel.Y - z);
+                }
+                var transform = mesh.GetInstanceTransform(i);
+                transform.Origin = p;
+                mesh.SetInstanceTransform(i, transform);
+                room = i == 0 ? new Aabb(p, Vector3.Zero) : room.Expand(p);
+                _places[index] = p;
+            }
+            _squares[batch] = (thing, room, last, near, far);
+        }
+    }
+
     public override void _Process(double delta)
     {
         if (GetViewport().GetCamera3D() is not Camera3D camera)
@@ -141,7 +177,7 @@ public partial class VillageGrowth : Node3D
         {
             float away = eye.DistanceTo(eye.Clamp(room.Position, room.End));
             // The same sum as in the shader: a plant is gone once this falls under its number.
-            float left = (1f - Mathf.SmoothStep(ThinFrom, ThinTo, away)) * 1.18f;
+            float left = (1f - Mathf.SmoothStep(ThinFrom, ThinTo, away)) * 1.30f;
             bool any = left > 0f && last[0] < left;
             thing.Visible = any;
             if (!any)

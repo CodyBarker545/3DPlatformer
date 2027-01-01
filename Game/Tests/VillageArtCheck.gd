@@ -4,7 +4,7 @@ extends "res://Tests/VillageLevelCheck.gd"
 # The finished look of the village: he runs over it, climbs its step from the slope and grabs it from the shore,
 # the new ground lies on the greybox he really stands on and covers all of it, no plant hides an edge or stands in the lane, C swaps the colours,
 # and nothing shared with other levels is changed.
-const EXPECTED := 44 # A script error skips checks without failing them.
+const EXPECTED := 50 # A script error skips checks without failing them.
 const SHARED := ["res://Assets/Characters/Frog/EdgeLight.tres", "res://Assets/Materials/Corner/CornerRim.tres", "res://Scenes/Levels/WharfClear.tres",
 	"res://Assets/Materials/RegularWater.tres", "res://Assets/Materials/Ink.tres"]
 var art: Node3D
@@ -105,6 +105,8 @@ func cover_checks(land: Node3D) -> void:
  var space := player.get_world_3d().direct_space_state
  var asked := 0
  var holes := 0
+ var banks := 0
+ var fitted := art.get_node("OpenHall/CoveBanks")
  for x in range(-71, 95):
   for y in range(-66, 69):
    var at := on(x + 0.37, y + 0.21, 60)
@@ -113,18 +115,21 @@ func cover_checks(land: Node3D) -> void:
     var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at, at + Vector3.DOWN * 62, 1, past))
     if hit.is_empty(): break
     var thing: Node = hit.collider
-    if not ["Land", "Lanes", "Rocks"].has(String(thing.get_parent().name)) and not ["Island/Shore", "Island/Top"].has(String(thing.get_parent().name) + "/" + String(thing.name)):
+    if thing != fitted and not ["Land", "Lanes", "Rocks"].has(String(thing.get_parent().name)) and not ["Island/Shore", "Island/Top"].has(String(thing.get_parent().name) + "/" + String(thing.name)):
      past.append(hit.rid)
      continue
-    if thing is CSGShape3D and hit.normal.y > 0.8 and ground_all_round(hit.position):
+    # The fitted surface is the walkable land above the original terrace.
+    # Test it at its physical height, including the shoulders and sloped edges.
+    if thing == fitted or (thing is CSGShape3D and hit.normal.y > 0.8 and ground_all_round(hit.position)):
+     if thing == fitted: banks += 1
      asked += 1
      if space.intersect_ray(PhysicsRayQueryParameters3D.create(hit.position + Vector3.UP * 0.1, hit.position + Vector3.DOWN * 0.1, 1 << 19)).is_empty():
       holes += 1
       if holes < 12: print("HOLE x %.1f y %.1f height %.1f" % [hit.position.x, -hit.position.z, hit.position.y])
     break
  body.free()
- print("COVER asked %d, holes %d" % [asked, holes])
- check(asked > 8000 and holes == 0, "finished ground is drawn everywhere he can stand on the land")
+ print("COVER asked %d, holes %d, fitted banks %d" % [asked, holes, banks])
+ check(asked > 8000 and banks > 1000 and holes == 0, "finished ground is drawn everywhere he can stand on the land")
  var left := []
  for path in art.Covered:
   var place := level.get_node(NodePath(path))
@@ -168,6 +173,28 @@ func plant_checks(growth: Node) -> void:
  check(at_edge == 0, "none hides an edge")
  check(in_lane == 0, "none stands in the lane")
 
+ # The new foreground trees and shrub groups use separate meshes from VillageGrowth.
+ var landscape := art.get_node("OpenHall/VillageLandscape")
+ # Headless MultiMesh readback loses transforms. Exercise a full terrace cell explicitly.
+ var sample := MultiMeshInstance3D.new()
+ var bounds := AABB(Vector3.ZERO, Vector3(12, 9, 12))
+ preload("res://Assets/Props/VillageArt/BankGrass.gd").finish_bed(sample, bounds, growth.ThinTo)
+ var meadow := landscape.find_children("*","MultiMeshInstance3D",true,false)
+ var covered: bool = not meadow.is_empty() and sample.visibility_range_end >= growth.ThinTo + bounds.size.length() * .5
+ for bed in meadow:
+  if bed.visibility_range_end < growth.ThinTo: covered = false
+ check(covered, "meadow patches remain visible until their nearest blades fade")
+ sample.free()
+ var anchors: PackedVector3Array = landscape.trunks + landscape.scrub
+ check(landscape.stands > 0 and landscape.trunks.size() > 0 and landscape.scrub.size() > 0, "cliffs, spruce and scrub load by default")
+ var problems := PackedVector3Array()
+ for root_at in anchors:
+  var hit := floor_under(root_at)
+  var pixel := Vector2i((Vector2(root_at.x,root_at.z) - growth.MapCorner) / growth.MapSize * Vector2(worn.get_size()))
+  if hit.is_empty() or absf(hit.position.y-root_at.y) > 0.08 or worn.get_pixelv(pixel).r > 0.6:
+   problems.append(root_at)
+ check(problems.is_empty(), "all %d spruce and shrub anchors stand on ground outside the lane, misplaced %s" % [anchors.size(), problems])
+
  # The coastal beds only reuse points inspected above, including their exact heights.
  var sites := {}
  for at in places: sites[at] = true
@@ -190,6 +217,7 @@ func plant_checks(growth: Node) -> void:
  for p in banks.roots:
   if not sites.has(banks.transform * p): misplaced += 1
  check(present, "the wharf banks have windblown grass, seed heads, lupins and dock leaves")
+ check(growth.ThinFrom >= 30. and growth.ThinTo >= 50. and not banks.get_node("BentGrass").optimization_by_distance, "grass holds its size through the foreground and middle distance")
  check(instances == banks.roots.size() and misplaced == 0, "all %d extra bank plants use checked ground sites (%d misplaced)" % [instances, misplaced])
 
 func run() -> void:
@@ -270,6 +298,13 @@ func run() -> void:
  check(art.IsNatural and ground.get_active_material(0) != calmer[0] and grass.material_override != calmer[1], "C puts on the natural colours")
  await press_c()
  check(not art.IsNatural and [ground.get_active_material(0), grass.material_override] == calmer, "C puts the calmer ones back")
+ var wall := level.get_node("Lighthouse/Wall") as CSGPolygon3D
+ var bank := land.get_node("Trees/StageBank").find_children("Rock_*","MeshInstance3D",false,false)
+ var paint := wall.material_override as ShaderMaterial
+ check(paint and paint.shader.resource_path.ends_with("Lightstation.gdshader") and not bank.is_empty() and bank.all(func(rock): return not rock.visible), "the lighthouse is painted and the old wharf rocks stay behind the new wall")
+ var preview := art.get_node("RidgePreview")
+ preview._toggle()
+ check(wall.material_override != paint and bank.all(func(rock): return rock.visible), "O restores the original tower and wharf bank")
  for i in SHARED.size(): check(look_of(SHARED[i]) == before[i] and kept[i], "unchanged: " + SHARED[i].get_file())
  release_all()
  if checks != EXPECTED: failures.append("%d checks ran, not %d" % [checks, EXPECTED])

@@ -5,6 +5,7 @@
 [ext_resource type="Material" path="res://Assets/Materials/VillageArt/VillageFar.tres" id="farlook"]
 [ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/VillageFar.glb" id="far"]
 [ext_resource type="Script" path="res://Scripts/Levels/Gulls.cs" id="gulls"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageArt/SeaSpray.tscn" id="spray"]
 
 [node name="Life" type="Node3D"]
 script = ExtResource("life")
@@ -14,6 +15,8 @@ Chimneys = PackedVector3Array(-33.05, 17.65, -1.406, 15.37, 10.3, -14.41, -22.27
 Boats = [NodePath("../Dressing/Skiff1"), NodePath("../Dressing/Skiff2"), NodePath("../Dressing/Longliner")]
 
 [node name="Far" parent="." instance=ExtResource("far")]
+
+[node name="SeaSpray" parent="." instance=ExtResource("spray")]
 
 [node name="GullsAtTower" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 34, 53)

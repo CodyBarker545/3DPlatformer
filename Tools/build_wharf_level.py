@@ -5,7 +5,7 @@
 This script owns the scene and overwrites it, so make layout changes here. It stops if the scene was saved
 by anything else since the last build. Compare first (Tools/compare_scenes.gd), carry real edits into this
 file, then run it with --replace, which keeps a copy in Temp/. The route and the reason
-behind each number are in Docs/WharfLevel.md; Game/Tests/WharfLevelCheck.gd drives the real frog
+behind each number are in Docs/WharfLevel.md in Git history (deleted 31 December 2026); Game/Tests/WharfLevelCheck.gd drives the real frog
 along it. +x is east, +z is south, y is up. Heights are above the wharf deck; the water is at -4.
 Everything is about 10 times life size, because the frog is frog-sized.
 

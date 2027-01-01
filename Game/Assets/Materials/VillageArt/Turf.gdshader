@@ -100,7 +100,7 @@ void fragment() {
 	float ridge = 0.;
 	if (ridge_study) {
 		vec2 local = metre + map_corner - vec2(72.,-2.5);
-		ridge = 1. - smoothstep(-1.25,0.,max(abs(local.x)-10.,abs(local.y)-7.5));
+		ridge = (1. - smoothstep(.12,.39,m.a)) * (1. - smoothstep(.84,.98,m.b));
 		vec2 wind = vec2(local.x + local.y * .45, local.y - local.x * .45);
 		float bed = soft_noise(wind * vec2(.46,1.24) + wide * 4.);
 		float blades = texture(surface,wind * vec2(.23,.48)).g;
@@ -119,9 +119,22 @@ void fragment() {
 		dirt = mix(dirt,clay,ridge*.83);
 		float crust = smoothstep(.58,.73,.62*bed + rock.a*.38 + .16*(1.-m.g));
 		turf = mix(turf,vec3(.067,.138,.046)*(.65+.63*rock.b),crust*ridge*.64);
+		// Wind-combed meadow, reddish peat and loose stones along the worn margins.
+		float folds = soft_noise(wind*vec2(.81,1.93)+vec2(1.72*bed,wide));
+		float meadow = smoothstep(.21,.79,folds*.46+bed*.34+wide*.20);
+		vec3 growth = mix(vec3(.029,.096,.041),vec3(.229,.354,.069),meadow);
+		growth *= .69+.52*s.r+.20*blades;
+		turf = mix(turf,growth,ridge*.58*(1.-COLOR.b));
+		float dry_field = smoothstep(.86,.97,m.b)*(1.-COLOR.b);
+		turf = mix(turf,mix(growth,vec3(.375,.367,.077),.31+.40*folds)*(.57+.75*s.r),dry_field*.89);
+		float shoulder = smoothstep(.12,.49,m.r)*(1.-smoothstep(.55,.94,m.r));
+		float gravel_edge = smoothstep(.38,.67,gravel.a*.64+rock.a*.36+folds*.17);
+		dirt = mix(dirt,vec3(.365,.206,.144)*(.72+.51*plate.b),ridge*shoulder*.76);
+		dirt *= 1.+ridge*(.26*(gravel.b-.52)+.18*(folds-.5));
+		earth = mix(earth,smoothstep(.30,.68,m.r+.36*(folds-.5)+.19*(gravel_edge-.5)),ridge*shoulder);
 		plate = mix(plate,rock,ridge);
 		rocky = max(rocky,ridge * (.18 + .48*grit));
-		earth = mix(earth,smoothstep(.27,.73,m.r + (blades-.5)*.42)*(1.-COLOR.b),ridge);
+		earth = mix(earth,smoothstep(.27,.73,m.r + (blades-.5)*.42 + (folds-.5)*.25)*(1.-COLOR.b),ridge*(1.-.73*shoulder));
 	}
 	float bare_open = mix(mix(s.b, plate.b, rocky), beach.b, sandy);
 	float open = mix(mix(s.r, 0.86, far), mix(bare_open, 0.92, far), earth) * m.g * COLOR.r;

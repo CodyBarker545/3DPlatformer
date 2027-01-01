@@ -1,7 +1,7 @@
 using Godot;
 
 /// <summary>
-/// A runner who races him along fixed points. He starts it by standing beside the rival. Any way to the finish counts.
+/// A runner who races him along fixed points: the ant, in every level. He starts it by standing beside the rival. Any way to the finish counts.
 /// This node stands at the start; its child "Body" is what runs.
 /// </summary>
 public partial class RaceRival : Challenge
@@ -15,6 +15,14 @@ public partial class RaceRival : Challenge
     [Export(PropertyHint.Range, "1,10,0.5")] public float FinishRadius { get; set; } = 4f;
     [Export(PropertyHint.Range, "0,5,0.5")] public float CountDown { get; set; } = 3f;
     [Export(PropertyHint.Range, "0,2,0.05")] public float HopHeight { get; set; } = 0.35f;
+
+    [Export] public string Rival { get; set; } = "ant";
+    [Export] public string Goal { get; set; } = "lighthouse";
+
+    /// <summary>Goes up the pole at the finish when the player gets there first.</summary>
+    [Export] public Node3D Flag;
+    [Export(PropertyHint.Range, "1,20,0.1")] public float FlagTop { get; set; } = 7.9f;
+    [Export(PropertyHint.Range, "0.1,5,0.1")] public float FlagSeconds { get; set; } = 1.2f;
 
     public Phase Now { get; private set; }
     public double Elapsed { get; private set; }
@@ -43,17 +51,16 @@ public partial class RaceRival : Challenge
                 break;
             case Phase.Ready:
                 Elapsed += delta;
-                Say($"Race to the lighthouse!   {Mathf.CeilToInt(CountDown - Elapsed)}", 1);
+                Say($"Race to the {Goal}!   {Mathf.CeilToInt(CountDown - Elapsed)}", 1);
                 if (player.Length() > StartRadius + 1.5f)
                 {
-                    Say("Too soon! Wait beside the puffin", 3);
+                    Say($"Too soon! Wait beside the {Rival}", 3);
                     Now = Phase.Waiting;
                 }
                 else if (Elapsed >= CountDown)
                 {
                     Now = Phase.Racing;
                     Elapsed = 0;
-                    Say("Go! Any way you like", 2);
                 }
                 break;
             case Phase.Racing:
@@ -61,13 +68,17 @@ public partial class RaceRival : Challenge
                 if (player.DistanceTo(Route[^1]) < FinishRadius)
                 {
                     Finish($"You win! {Elapsed:0.0} s");
+                    if (Flag != null)
+                        CreateTween().SetTrans(Tween.TransitionType.Sine).TweenProperty(Flag, "position:y", FlagTop, FlagSeconds);
                     Rest();
                 }
                 else if (Run((float)delta))
                 {
-                    Say("The puffin wins. Meet it on the beach to try again", 5);
+                    Say($"The {Rival} wins: {Elapsed:0.0} s. Is there a shorter way? Meet him at the start to try again", 5);
                     Rest();
                 }
+                else
+                    Say(Elapsed < 1.5 ? $"Go!   {Elapsed:0.0} s" : $"{Elapsed:0.0} s", 1);
                 break;
             case Phase.Over:
                 Elapsed += delta;

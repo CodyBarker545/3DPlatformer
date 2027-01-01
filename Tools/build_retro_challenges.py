@@ -4,7 +4,7 @@
     python Tools/build_retro_challenges.py 3 5        only these courses
 
 Same rules, pieces and overwrite guard as build_challenges.py, whose helpers it uses. What each course is for is in
-Docs/RetroChallenges.md. Game/Tests/RetroChallenges.gd drives the real frog along them, reading places and sizes
+Docs/RetroChallenges.md in Git history (deleted 31 December 2026). Game/Tests/RetroChallenges.gd drives the real frog along them, reading places and sizes
 from the scenes. After moving something: rebuild, run
     python Tools/record_challenge_trails.py retro 3
 and rebuild again for the flies.

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Collectibles/Coin.tscn" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Purple"]
+albedo_color = Color(0.56, 0.16, 0.95, 1)
+metallic = 0.3
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.42, 0.08, 0.8, 1)
+emission_energy_multiplier = 0.7
+
+[node name="ChallengeCoin" instance=ExtResource("1")]
+Paint = SubResource("Purple")

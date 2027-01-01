@@ -41,6 +41,8 @@ public partial class PlaygroundMenu : CanvasLayer
 
     [Export] public Key MenuKey { get; set; } = Key.F4;
     [Export] public Key AgainKey { get; set; } = Key.G;
+    /// <summary>The line at the bottom left that names the two keys. The keys work without it.</summary>
+    [Export] public bool ShowHint { get; set; } = true;
     /// <summary>Seconds until a destroyed robot is back, when that is ticked.</summary>
     [Export(PropertyHint.Range, "0.5,20,0.5")] public float ReturnDelay { get; set; } = 3f;
     [ExportGroup("Healing At The Start")]
@@ -393,6 +395,8 @@ public partial class PlaygroundMenu : CanvasLayer
 
     private void AddHint()
     {
+        if (!ShowHint)
+            return;
         var hint = new CanvasLayer { Name = "Hint", Layer = 5 };
         var label = new Label { Text = $"{MenuKey} playground menu   {AgainKey} spawn again", AnchorTop = 1f, AnchorBottom = 1f, OffsetLeft = 18f, OffsetTop = -42f };
         label.AddThemeFontSizeOverride("font_size", 18);

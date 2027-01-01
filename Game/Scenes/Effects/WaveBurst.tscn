@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Effects/EffectBurst.cs" id="burst"]
+[ext_resource type="Shader" path="res://Assets/Effects/Pieces.gdshader" id="pieces"]
+[ext_resource type="Shader" path="res://Assets/Effects/Shapes.gdshader" id="shapes"]
+
+[sub_resource type="ShaderMaterial" id="Layout"]
+shader = ExtResource("pieces")
+shader_parameter/count = 14.0
+shader_parameter/flat_ring = true
+shader_parameter/arc_degrees = 150.0
+shader_parameter/start_out = 0.2
+shader_parameter/travel = 1.7
+shader_parameter/lift = 0.3
+shader_parameter/rise = 0.7
+shader_parameter/drop = 1.5
+shader_parameter/smallest = 0.2
+shader_parameter/largest = 0.46
+shader_parameter/uneven = 1.0
+
+[sub_resource type="ShaderMaterial" id="Look"]
+render_priority = 1
+shader = ExtResource("shapes")
+shader_parameter/shape = 0
+shader_parameter/body = Color(0.93, 0.97, 0.98, 1)
+shader_parameter/shade = Color(0.6, 0.76, 0.87, 1)
+shader_parameter/own_light = 0.2
+shader_parameter/fade_from = 0.4
+
+[sub_resource type="QuadMesh" id="Card"]
+size = Vector2(2, 2)
+material = SubResource("Look")
+
+[node name="WaveBurst" type="GPUParticles3D"]
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 1.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+interpolate = false
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+process_material = SubResource("Layout")
+draw_pass_1 = SubResource("Card")
+script = ExtResource("burst")

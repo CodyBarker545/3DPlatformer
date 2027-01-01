@@ -1,5 +1,5 @@
 extends "res://Assets/Props/VillageArt/BankGrass.gd"
-## Optional upper and lower shelves only. Reuse the shore's SimpleGrassTextured batches.
+## Starting ridge and lower shelf. Reuse the shore's SimpleGrassTextured batches.
 const KIT := "res://Assets/Props/Outport/"
 const ORIGIN := Vector2(62,-10)
 const SIZE := Vector2(20,15)
@@ -12,7 +12,7 @@ var ground: Image
 var corner: Vector2
 var pixels: Vector2
 var mineral: ShaderMaterial
-var screened_tree: MeshInstance3D
+var screened_trees: Array[MeshInstance3D] = []
 
 func _ready():
 	pass # Build after the parent supplies the Village growth map.
@@ -43,10 +43,11 @@ func build(growth: Node, fixed_seed: int):
 	_banks()
 	_scrub()
 	# The new stand frames the view from the lower shelf. Restore the old tree on O.
-	var tree := get_node_or_null("../../Land/Trees/Pine_3_50") as MeshInstance3D
-	if tree and tree.visible:
-		screened_tree = tree
-		tree.hide()
+	for id in ["Pine_3_50", "Pine_1_49"]:
+		var tree := get_node_or_null("../../Land/Trees/" + id) as MeshInstance3D
+		if tree and tree.visible:
+			screened_trees.append(tree)
+			tree.hide()
 	var drifts := FastNoiseLite.new()
 	drifts.seed = fixed_seed
 	drifts.frequency = .41
@@ -142,8 +143,28 @@ func _banks():
 	st.set_material(load("res://Assets/Materials/VillageArt/VillageLand.tres"))
 	_display(st.commit()).set_instance_shader_parameter("ridge_study",true)
 
+var spruce_material: ShaderMaterial
+var cliff_material: ShaderMaterial
+
 func _scrub():
-	for site in [[79.75,2.45,.76,"Pine_2"],[80.85,.2,.49,"Pine_5"],[79.05,3.78,.31,"Pine_3"],
+	var salt := preload("res://Assets/Props/OpenHall/SaltSpruce.res")
+	var glen := preload("res://Assets/Props/OpenHall/GlenSpruce.res")
+	var needles := ShaderMaterial.new()
+	spruce_material = needles
+	needles.shader = preload("res://Assets/Props/OpenHall/Spruce.gdshader")
+	# Positive X is downwind. Keep the gap above the lower path.
+	for site in [[71.,4.,1.03,salt,.08,.12],[70.55,3.12,.42,glen,-.29,.6],
+			[79.75,2.45,.89,glen,.18,-.46],[80.85,.2,.66,salt,-.32,.35],
+			[79.05,3.78,.39,salt,.45,.82]]:
+		var spruce := _display(site[3])
+		spruce.material_override = needles
+		spruce.position = Vector3(site[0],13.97,site[1])
+		spruce.rotate_y(site[4])
+		spruce.scale = Vector3.ONE * site[2]
+		spruce.set_instance_shader_parameter("freshness",site[5])
+	# Keep the seeded scrub and rock placements from the previous study.
+	for i in 3: rng.randf()
+	for site in [
 			[74.6,-8.65,.62,"Pine_1"],[73.3,-8.8,.39,"Pine_4"]]:
 		var item := _display(load(KIT + site[3] + ".res"))
 		item.position = Vector3(site[0],13.91,site[1])
@@ -184,16 +205,19 @@ func _rim(growth: Node):
 			var size := rng.randf_range(.39,.86) * (.84 + depth*.38)
 			var turn := Basis(Vector3.UP,rng.randf_range(-.67,.67))
 			grass.append(Transform3D(turn.scaled(Vector3.ONE*size),Vector3(p.x,17.99,p.y)))
-		# Flattened shoulders interrupt the straight wall without creating jump targets.
-		if column in [8,12,16,32,36,57,60,64]:
-			var slab := _display(load(KIT+"Rock_Medium_"+str(rng.randi_range(1,3))+".res"))
-			slab.material_override = mineral
-			slab.position = Vector3(x,13.84,z-.19)
-			slab.basis = Basis(Vector3.UP,.27) * Basis(Vector3.FORWARD,.28).scaled_local(
-				Vector3(rng.randf_range(.45,.86),rng.randf_range(.83,1.78),.36))
+	var cliff := _display(preload("res://Assets/Props/OpenHall/CoveTerrain.res").get_meta("Bed1"))
+	cliff.name = "RoseLedge"
+	cliff.position = Vector3(74.9,14.,-.23)
+	cliff.rotation.y = .283
+	var rock := ShaderMaterial.new()
+	rock.shader = preload("res://Assets/Props/OpenHall/RoseLedge.gdshader")
+	rock.set_shader_parameter("minerals",load("res://Assets/Props/VillageArt/Minerals.png"))
+	rock.set_shader_parameter("bedding",load("res://Assets/Props/VillageArt/Bedding_Normal.png"))
+	cliff_material = rock
+	cliff.material_override = rock
 	if not grass.is_empty(): _plant(0,grass,growth)
 
 
 func _exit_tree():
-	if is_instance_valid(screened_tree):
-		screened_tree.show()
+	for tree in screened_trees:
+		if is_instance_valid(tree): tree.show()

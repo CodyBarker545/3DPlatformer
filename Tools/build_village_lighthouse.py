@@ -5,7 +5,7 @@
 
 tower() is the whole climb. This script puts it on its island with the wharf beside it; build_village.py puts the same
 tower in the village, so run that too after a change here. Game/Tests/VillageLighthouseCheck.gd drives the real frog
-up it and down again. What it is for is in Docs/VillageLevel.md.
+up it and down again. What it is for is in Docs/VillageLevel.md in Git history (deleted 31 December 2026).
 
 Places on the tower are (angle, distance from its middle, height over the grass). The angle is as on the map: 0 east,
 90 north, growing to the left seen from above. The grass is 1 m over the shore.

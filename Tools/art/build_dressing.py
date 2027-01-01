@@ -156,7 +156,7 @@ put("Coil1", W + "RopeCoil.glb", *spot(21.4, 5.7), 0.07, 0, (1.35, 0.5, 1.6), co
 own = lambda name, thing, x, y, up, turn, size=1, wear=timber: put(name, f"{HOUSES}{thing}.glb", x, y, up, turn, size, wear)  # From village_props.py.
 carved("Barrel1", "CarvedBarrel", *spot(18.7, 6.2), 0.07, 0)  # Only this one wears the rope.
 carved("Barrel2", "CarvedBarrelHoops", *spot(4.8, 0.9), 0.07, 50, look="CarvedBarrel")
-carved("Crate1", "CarvedCrate", *spot(9.0, 6.0), 0.07, -26)
+carved("Crate1", "CarvedCrate", *spot(24.4, 1.45), 0.07, -26)  # Across from the coil, clear of the raft and both running lines.
 put("Buoy1", W + "Buoy.glb", *spot(13, 0.95), 1.0, 40, (0.42, 0.62, 0.42), buoy)  # A float hangs on the mooring post.
 put("Anchor", W + "Anchor.glb", *spot(29.3, 3.0), 0.07, 60, (1.9, 2.4, 0.65), anchor, True, tip=-14)
 put("Skiff1", MADE + "Boat.glb", -24, -23.5, -1.75, -37, 0.14, MADE + "Boat.tres")

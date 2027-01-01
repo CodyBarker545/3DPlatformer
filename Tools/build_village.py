@@ -4,7 +4,7 @@
     python Tools/build_village.py --replace   also when Godot saved it since; keeps a copy in Temp/
 
 This script owns the scene and overwrites it, so make layout changes here. What it is for and what is built is in
-Docs/VillageLevel.md. Game/Tests/VillageLevelCheck.gd drives the real frog through it and reads places from the scene.
+Docs/VillageLevel.md in Git history (deleted 31 December 2026). Game/Tests/VillageLevelCheck.gd drives the real frog through it and reads places from the scene.
 It uses the pieces of build_big_playground.py and build_challenges.py.
 
 Places are written as on the map (Tools/draw_village_map.py): x east, y north, then the height. at() turns them into
@@ -543,8 +543,8 @@ def dress(text):
             '[ext_resource type="PackedScene" path="res://Scenes/Effects/FrogEffects.tscn" id="frog_effects"]\n')
     start = text.index('[node name="Sun"')
     end = text.index("\n\n", start)
-    text = text[:start] + ('[node name="Sun" type="DirectionalLight3D" parent="."]\nrotation_degrees = Vector3(-27, 62, 0)\nlight_color = Color(1, 0.95, 0.86, 1)\n'
-                           "light_energy = 1.6\nshadow_enabled = true\ndirectional_shadow_max_distance = 120.0") + text[end:]
+    text = text[:start] + ('[node name="Sun" type="DirectionalLight3D" parent="."]\nrotation_degrees = Vector3(-27, 62, 0)\nlight_color = Color(1, 0.87, 0.68, 1)\n'
+                           "light_energy = 1.95\nlight_angular_distance = 0.6\nshadow_enabled = true\ndirectional_shadow_max_distance = 120.0") + text[end:]
     for old, new in (('\n[sub_resource type="Environment"', more + '\n[sub_resource type="Environment"'), ('environment = SubResource("Environment")', 'environment = ExtResource("sky")'),
                      ('[node name="HUD" type', '[node name="Ground" parent="." instance=ExtResource("ground")]\n\n[node name="Dressing" parent="." instance=ExtResource("dressing")]\n\n[node name="Life" parent="." instance=ExtResource("life")]\n\n[node name="FrogEffects" parent="." instance=ExtResource("frog_effects")]\n\n[node name="HUD" type')):
         assert text.count(old) == 1, old

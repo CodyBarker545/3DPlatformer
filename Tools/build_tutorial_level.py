@@ -3,7 +3,7 @@
     python Tools/build_tutorial_level.py
 
 This script owns the scene, so make layout changes here. It stops if Godot saved the scene since; --replace goes ahead. Design notes and the
-reason behind each number are in Docs/TutorialLevel.md; Game/Tests/TutorialLevel*Check.gd drives
+reason behind each number are in Docs/TutorialLevel.md in Git history (deleted 31 December 2026); Game/Tests/TutorialLevel*Check.gd drives
 the real frog along it. +x is east, +z is south, y is up. The course runs north up the west side,
 east, south, west, then turns in to the goal tower.
 

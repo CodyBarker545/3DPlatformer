@@ -5,4 +5,4 @@ func parts() -> Array:
 	return ["Water"]
 
 func routes() -> Array:
-	return [2, 3]
+	return [2, 3, 6, 7]

@@ -2,8 +2,8 @@ extends SceneTree
 
 # Godot .NET --headless --path Game --script res://Tests/TutorialLevelCheck.gd
 # Drives the real player through every beat of the tutorial level: the easy route, most hard
-# routes, and the shortcuts that must stay closed. TutorialLevelShortTongueCheck.gd repeats it
-# with a 6.5 m tongue, to prove there is some slack. Add "-- 7 8" to run only some beats.
+# routes, and the shortcuts that must stay closed. Every shot must also leave half
+# a metre of tongue to spare, so none sits at the limit. Add "-- 7 8" to run only some beats.
 const LEVEL = preload("res://Scenes/Levels/TutorialLevel.tscn")
 const HANG := 5 # LedgeHang
 
@@ -15,6 +15,7 @@ var reticle: Control
 var mouth: Node3D
 var failures: Array[String] = []
 var checks := 0
+var spare := 0.0 # Metres of tongue each shot must leave over. Set in run(), so the checks built on this one keep 0.
 
 func tongue_range() -> float:
  return 8.5
@@ -164,7 +165,10 @@ func shoot(target: Vector3, label: String) -> bool:
  if clear:
   tongue.FireAtReticle(aim, camera)
  camera.transform = rest
- var ok := check(clear, "%s: clear shot (%.1f m from the mouth)" % [label, mouth.global_position.distance_to(target)])
+ var reach := mouth.global_position.distance_to(target)
+ var ok := check(clear, "%s: clear shot (%.1f m from the mouth)" % [label, reach])
+ if spare > 0.0:
+  check(reach <= tongue.Range - spare, "%s: %.1f m of tongue to spare" % [label, spare])
  return ok and check(await attached(), label + ": tongue sticks")
 
 func attached(limit := 14) -> bool:
@@ -722,7 +726,7 @@ func beat10_hard() -> void:
  # Leave early: pull to the pink sail while ferry 2 is still approaching.
  if await on_ferry():
   await walk_to(on_ride("B10_Finale/Ferry1", Vector3(-1.6, 0, -1.7)), 40)
-  await wait_until(func(): return mouth.global_position.distance_to(on_ride("B10_Finale/Ferry2", Vector3(-1.7, 1.3, 1.4))) < tongue_range() - 0.3, "10 hard ferry 2")
+  await wait_until(func(): return mouth.global_position.distance_to(on_ride("B10_Finale/Ferry2", Vector3(-1.7, 1.3, 1.4))) < tongue_range() - spare - 0.3, "10 hard ferry 2")
   if await shoot(on_ride("B10_Finale/Ferry2", Vector3(-1.7, 1.3, 1.4)), "10 hard sail while it approaches"):
    check(node("B10_Finale/Ferry2").position.z < 17.95, "10 hard pull starts before the ferries pause")
    await land(func(): return on_ride("B10_Finale/Ferry2"), NAN, "10 hard pulled onto ferry 2")
@@ -743,6 +747,7 @@ func run() -> void:
  player = level.get_node("Player")
  tongue = player.get_node("TongueGrapple")
  tongue.Range = tongue_range()
+ spare = 0.5
  camera = player.get_node("CameraPivot/SpringArm3D/Camera3D")
  reticle = player.get_node("TongueAimHUD/Center/Reticle")
  mouth = player.get_node("VisualRoot/MouthAttachment/TongueOrigin")

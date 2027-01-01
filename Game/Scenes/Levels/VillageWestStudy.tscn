@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Village.tscn" id="1"]
+[ext_resource type="Script" path="res://Assets/Props/OpenHall/WestStudy.gd" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Props/OpenHall/WestCut.glb" id="3"]
+
+[node name="Village" instance=ExtResource("1")]
+
+[node name="WestStudy" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Ironstone" parent="WestStudy" instance=ExtResource("3")]
+
+[node name="Review" type="Camera3D" parent="WestStudy"]
+fov = 57.0

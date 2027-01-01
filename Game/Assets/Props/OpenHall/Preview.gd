@@ -1,10 +1,10 @@
 extends Node
-## Opt-in comparison in Village. The regular level never loads the terrain data.
+## Village starts dressed. O compares it with the old terrain.
 const SAMPLE = "res://Scenes/Levels/OpenHall.tscn"
 var preview: Node3D
 
 func _ready():
-	if "--open-hall" in OS.get_cmdline_user_args():
+	if "--old-village" not in OS.get_cmdline_user_args():
 		_toggle.call_deferred()
 
 func _unhandled_key_input(event: InputEvent):
@@ -13,6 +13,7 @@ func _unhandled_key_input(event: InputEvent):
 
 func _toggle():
 	if is_instance_valid(preview):
+		preview.get_parent().remove_child(preview)
 		preview.queue_free()
 		preview = null
 	else:

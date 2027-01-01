@@ -979,24 +979,6 @@ public partial class PlayerController : CharacterBody3D
         _animationTree.Set(LocomotionBlendParameter, _locomotionBlend);
         _animationTree.Set(RunningPaceParameter, Mathf.Lerp(0.65f, 1.15f, _locomotionBlend));
     }
-    public static Vector3 CalculateMovement(
-        Vector2 input,
-        float speed)
-    {
-        Vector3 direction = new Vector3(
-            input.X,
-            0,
-            input.Y
-        ).Normalized();
-        return direction * speed;
-    }
-    public static float CalculateGravity(
-        float verticalVelocity,
-        float gravity,
-        float delta)
-    {
-        return verticalVelocity - gravity * delta;
-    }
     public static Vector3 CalculateCameraRelativeMovement(
         Vector2 input,
         Vector3 cameraRight,
@@ -1015,17 +997,5 @@ public partial class PlayerController : CharacterBody3D
 // Prevent faster diagonal movement.
         direction = direction.Normalized();
         return direction * speed;
-    }
-    public static float CalculateVelocityAxis(
-        float current,
-        float target,
-        float rate,
-        float delta)
-    {
-        return Mathf.MoveToward(
-            current,
-            target,
-            rate * delta
-        );
     }
 }

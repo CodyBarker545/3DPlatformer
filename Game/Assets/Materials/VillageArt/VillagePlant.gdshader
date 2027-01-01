@@ -24,7 +24,10 @@ uniform vec2 wind_way = vec2(1.0, 0.45);
 uniform float wind_strength : hint_range(0.0, 0.5) = 0.11; // Metres a tip moves in a gust.
 uniform float wind_speed : hint_range(0.0, 4.0) = 0.8;
 uniform float gust_size = 5.0; // Metres from gust to gust.
+uniform bool painted_bloom = false;
+varying float stem_height;
 varying float dark;
+varying flat float coverage;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -39,15 +42,18 @@ float soft_noise(vec2 p) {
 
 void vertex() {
 	vec3 at = MODEL_MATRIX[3].xyz;
-	// Fewer far away: each one shrinks into the ground at its own distance.
+	// Keep the entire silhouette. Thin the pixels of distant plants before
+	// VillageGrowth drops them from the sorted MultiMesh.
 	float away = distance(at, CAMERA_POSITION_WORLD);
 	float left = 1.0 - smoothstep(INSTANCE_CUSTOM.z, INSTANCE_CUSTOM.w, away);
-	VERTEX *= smoothstep(0.0, 0.18, left * 1.18 - INSTANCE_CUSTOM.x);
+	coverage = smoothstep(0., .30, left * 1.30 - INSTANCE_CUSTOM.x);
 	vec2 way = normalize(wind_way);
 	float t = TIME * wind_speed;
 	float gust = smoothstep(0.35, 0.85, soft_noise(at.xz / gust_size - way * t * 0.55));
 	float sway = sin(t * 2.3 + INSTANCE_CUSTOM.x * 6.28 + at.x) * 0.25;
-	float bend = (0.25 + gust + sway * (0.4 + gust)) * wind_strength * COLOR.r * COLOR.r;
+	float stem = painted_bloom ? clamp(VERTEX.y,0.,1.) : COLOR.r;
+	stem_height = stem;
+	float bend = (0.25 + gust + sway * (0.4 + gust)) * wind_strength * stem * stem;
 	vec3 push = vec3(way.x * bend, -bend * bend * 2.0, way.y * bend);
 	VERTEX += inverse(mat3(MODEL_MATRIX)) * push;
 	dark = mix(mix(0.66, 0.92, smoothstep(6.0, 24.0, away)), 1.0, smoothstep(0.0, 0.55, COLOR.r)); // Softer far away, or a field of clumps flickers as he runs.
@@ -55,9 +61,19 @@ void vertex() {
 }
 
 void fragment() {
+	// Ordered screen-door fade keeps the depth buffer and avoids transparent sorting.
+	if (coverage < 1.) {
+		uvec2 pixel = uvec2(FRAGCOORD.xy);
+		float threshold = (float((pixel.x * 17u + pixel.y * 29u) & 63u) + .5) / 64.;
+		if (coverage < threshold) discard;
+	}
 	vec3 leaf = mix(root, tip, COLOR.r * (0.7 + 0.3 * COLOR.b)) * (0.90 + 0.20 * COLOR.a);
 	vec3 petal = mix(petal_low, petal_high, COLOR.b);
 	vec3 color = COLOR.g < 0.25 ? leaf * dark : (COLOR.g < 0.75 ? petal : heart);
+	if (painted_bloom) {
+		float bloom = smoothstep(.23,.56,stem_height);
+		color = mix(mix(root,tip,stem_height*.72),COLOR.rgb*.78,bloom);
+	}
 	ALBEDO = color;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.2;

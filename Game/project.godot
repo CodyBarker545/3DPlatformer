@@ -134,8 +134,10 @@ swing_reel_out={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="mobile"
-anti_aliasing/quality/msaa_3d=2
+environment/ssao/quality=1
+environment/ssil/quality=1
+anti_aliasing/quality/msaa_3d=1
+mesh_lod/lod_change/threshold_pixels=3.0
 
 [shader_globals]
 
