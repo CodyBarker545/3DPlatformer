@@ -1,5 +1,5 @@
 name = "level-designer"
-description = "Designs and builds greybox levels, courses and star routes. Use for layouts, checkpoints, traversal problems and level builders."
+description = "Designs and builds greybox levels, courses and squeezebox routes. Use for layouts, checkpoints, traversal problems and level builders."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """

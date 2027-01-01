@@ -7,7 +7,7 @@
 | Engine | Godot 4.7.2 .NET | Stay on this version through the greybox milestones |
 | Game code | C#, .NET 8 | `Game/PlayerScene.csproj` |
 | Physics | Jolt, 60 steps a second | |
-| Renderer | Mobile on Direct3D 12 | See the limits below |
+| Renderer | Forward+ on Direct3D 12 | Since 29 December 2026, with [savings to hold 60 fps](Art/AtmosphereBayLevel.md#forward-first) |
 | Unit tests | xUnit, .NET 10 | `Tests/` |
 | In-engine checks | GDScript | `Game/Tests/*Check.gd` |
 | Scripts | Python 3 | `Tools/` |
@@ -18,14 +18,13 @@
 
 New dependencies need a reason and an entry in [Decisions](Decisions.md).
 
-### Renderer limits
+### Renderer
 
-The Mobile renderer suits the simple look and low-end PCs, but it has no SSAO, SSR, volumetric fog or SDFGI, and shaders cannot read the normal/roughness buffer. For the art style this means:
+Forward+ gives contact shade (SSAO), bounced light (SSIL), screen reflections and volumetric fog, but on the GTX 1660 Ti not all at once at full quality.
 
-- Draw ink outlines with an inverted-hull material or paint them into textures. A screen-space outline that reads normals will not work.
-- Paint contact shade, and use simple depth fog.
-
-Change renderer only if the style test shows it is needed.
+- **Project-wide savings:** SSAO and SSIL at half size and low quality, 2x edge smoothing, simpler models sooner (LOD threshold 3). Measure before raising one.
+- **Each level's environment switches the effects on.** Only `VillageAir.tres` does.
+- Shaders can now read the normal and roughness picture. No ink outlines: the look has none.
 
 ## Where things go
 
@@ -42,12 +41,12 @@ Change renderer only if the style test shows it is needed.
 
 ## Code structure
 
-- **Keep rules apart from nodes.** `PlayerMovement` calculates movement without touching the scene, so unit tests can cover it. Do the same for star counts, doors, saves, damage and swinging.
+- **Keep rules apart from nodes.** `PlayerMovement` calculates movement without touching the scene, so unit tests can cover it. Do the same for squeezebox counts, doors, saves, damage and swinging.
 - **Nodes connect, they don't decide.** `PlayerController` reads input, calls the rules, moves the body and drives animation. It is already large (over 1,800 lines across its partial files), so new mechanics get their own class, as `TongueGrapple` has.
 - **Announce events.** Gameplay raises a signal such as `Landed` or `TongueHit`; effects, sound and UI listen. Gameplay code never starts particles or sounds itself.
 - **Move in `_PhysicsProcess`.** Use `_Process` for visuals only.
 - **Tune with `[Export]`.** Group settings and give them ranges, as `PlayerController` does.
-- **No global managers until two scenes need the same thing.** The save and star service is the likely first one.
+- **No global managers until two scenes need the same thing.** The save and squeezebox service is the likely first one.
 
 ### Tongue targets
 

@@ -1,46 +1,8 @@
 # Making the world look good
 
-> **Out of date since 25 December 2026 where it disagrees with the [art direction](../ArtDirection.md#the-look):** soft light, carved surfaces, different shines and rim light replace stepped light, brush strokes, an all-matte finish and outlines. This page describes how the levels look today.
+How the old wharf was painted is in the [archive](../Archive/Look/WharfArt.md).
 
-Part of the [art direction](../ArtDirection.md). What we use from the long list of rendering techniques, chosen for our Mobile renderer. This page covers how the wharf is drawn today; lists of what to add are proposed.
-
-## In the wharf level now
-
-| Technique | Why |
-| --- | --- |
-| Low warm sun and cool violet-blue fill | Shapes read, and shade has color |
-| Regular blue sky (`RegularSky.gdshader`, in `WharfClear.tres`) | Picked 23 December. The painted storm sky (`StormSky.gdshader`) stays for the art menu |
-| Depth fog | Lilac, so the far shore fades back instead of going grey. A small contrast and color boost sits on top |
-| Cliff shader (`Cliff.gdshader`) | Painted lilac strokes on steep faces, grass wherever the ground is flat, dark and wet near the water |
-| Filmic tone mapping (setting 2) and light glow | The low sun and lamp feel bright without washing out |
-| Regular water (`RegularWater.gdshader`) | Picked 23 December |
-| Window panes (`WindowGlow.gdshader`) and lantern glass (`LanternGlow.gdshader`) | Painted lamplight, with short-reach lamps so it falls on the walls too |
-| Edge light on the frog (`EdgeLight.gdshader`) | A thin pale edge over skin, sweater and hat, strongest on top, in every level. Set by `EdgeLight` on the player; `strength` and `width` are on the material |
-| Smoother, shinier wet surfaces | Tells slick from ordinary at a glance |
-
-## Painted look
-
-Built on the whole wharf, These shaders make the wharf as it looks today. The frog's skin has its own (`FrogSkin.gdshader`); his clothes and the robots use Godot's standard material. The outline is `Ink.gdshader`, on characters only: `InkScenery.tres` has `pixels` at 0 and `InkLid.tres` has `shown` at 0, so scenery gets no line. Raise those two to bring it back.
-
-| Piece | Job |
-| --- | --- |
-| `PaintedStep.gdshaderinc` | The stepped light. Every painted material includes it |
-| `PaintedPicture.gdshader` | A prop with its own full painting, shadows and all. The fish box, painted by `bake_fishbox.py` then `paint_fishbox.py` |
-| `PaintedModel.gdshader` | Any other Meshy prop: snaps its picture to six paints, adds sharp strokes, baked shade and worn edges (`<name>_Shade.png` from `bake_shade.py`). `keep` lets the model's own detail through. `roof_above` draws overlapping tin sheets on every slope above that height (the big shed). `clapboard` draws level lapped boards on small far houses |
-| `PaintedPlank.gdshader` | The wharf floor: real boards wearing the hand-painted sheet `WharfBoards.png`. Laid by `Tools/build_wharf_boards.gd` over a flat unseen floor |
-| `PaintedLid.gdshader` | Lids, planks, shelves, the porch, the loft floor and the hoist: broad tan boards with flaked teal and rubbed edges, matched to the fish boxes, from the same painted sheet as the deck ([before and after](../Images/wharf-lids.jpg)) |
-| `PaintedDeck.gdshader` | Posts and other plain blocks: separate boards with gaps, joints and nails, or metal sheets with rivets |
-| `PaintedBoards.gdshader`, `RedShedSkin.glb` | Real clapboard on the big and red sheds, and roof sheets on the red one. The big shed's boards carry baked shade in their vertex color (`build_bigshed_skin.py`) |
-| `HandMask.png`, `WoodMask.png`, `TinMask.png`, `WetMask.png` | The brushwork: tone, flaking and ink. `HandMask`, cut from the painted boards, is used for wood on the wharf. No color, so one picture paints anything |
-
-- **To change a color,** edit `Tools/paint_wharf_props.py`, run it, then import. It writes the materials, so edits made in Godot to `*Painted.tres` and `Painted*.tres` are lost.
-- **Close Godot before running it,** or reload the project after. On 23 December an open editor saved old copies over the new files and dropped the baked shade from eleven props without a word. `PaintedMaterialsCheck` now catches that.
-- **The boat has no baked shade** on purpose: the developer likes it as it is.
-- **A new prop** needs one line there: six colors found in its picture and the paint each becomes.
-- **Slippery things** use `WetMask` with `shine`: pale, smooth, hard white shines. Nothing else gets `shine`.
-- **Moving things** need `in_world = false`, or the paint slides across them.
-- **The black line on a lid** is the lid's Material Overlay, `InkLid.tres`, so it follows when you resize the lid. Use it on any plain block. Its thickness is `across` and `drop` (0.03 and 0.02 m).
-- Rebuild scripts: `paint_masks.py`, `paint_hand_mask.py`, `bake_shade.py` and `build_shed_skin.py` in `SourceAssets/Props/Wharf/scripts/`.
+Part of the [art direction](../ArtDirection.md). The game runs on [Forward+](AtmosphereBayLevel.md#forward-first) since 29 December 2026. Lists of what to add are proposed.
 
 ## Add next
 
@@ -49,18 +11,31 @@ What art there is to do is on the [roadmap](../Roadmap.md#art). Notes for when w
 1. **Sharp painted textures** on one shared sheet, with shade baked in under lips and at the base. Baked shade is on every wharf prop but the boat already; sharpness is what is missing.
 2. **Baked light (LightmapGI)** for soft bounced light in still places. The hoist, buoys and robots stay on live light with light probes.
 3. **One or two reflection probes** near the wet deck and water.
-4. **Decals** for grime, boot scuffs and fish scales. At most 8 on one mesh.
-5. **Simpler distant models.** Edge smoothing (4x MSAA) is on since 25 December.
+4. **Decals** for grime, boot scuffs and fish scales.
+5. **Simpler distant models.** Edge smoothing is 2x MSAA since the move to Forward+.
 6. **Color grading** last, one table per zone.
 
-Already built: puddles, nets and flags in the wind, the ink outline.
+Already built: puddles, nets and flags in the wind.
 
 Feel matters as much: coyote time, jump buffering, squash and stretch, camera smoothing, hit pause. Some are built; see [Effects](../Effects.md).
 
+## Polish a level for speed
+
+Do this whenever a level gets its art, and again before calling it done. **Keep the detail near the camera and save far away.** Aim: 60 fps while moving, so slow frames under 16.7 ms.
+
+1. **Measure first,** with the game and editor closed. The tool lists the heaviest meshes and times a glide through the level:
+   `Godot --path Game --script ../Tools/measure_level.gd -- SCENE START END LOOK` (example at the top of `Tools/measure_level.gd`). A still camera hides the slow frames.
+2. **Anything placed many times needs simpler versions for far away.** Look for "NO" beside a mesh of several hundred triangles or more. Import settings make them ("Generate LODs"); script-built meshes need them baked.
+3. **Lower `lod_bias` on repeated scenery,** not on the frog, hooks, landings or enemies. In the village: rock faces 0.2, spruce 0.3. Compare the same view at 4, 8, 14, 22 and 40 m: no difference at 4 m, and no visible jump when walking up to it.
+4. **Small plants cast no shadow** and stop at a distance: ferns 26 m, bushes 48 m, grass and flowers about 56 m.
+5. **Plants must never seem to grow.** Keep their full height and fade pixels in (32 to 56 m in the village). Never scale them with distance. Keep a patch alive until its nearest plant has faded (`finish_bed` in `BankGrass.gd`), and match the ground color to the grass. Check by running across open ground both ways.
+6. **Then look at light and effects.** In the village these cost more than any group of models: contact shade and bounced light take about 3 ms, all props and houses at most 0.7. Settings are in [Light and atmosphere](AtmosphereBayLevel.md#forward-first).
+7. **Measure again,** check shimmer, run the level's checks, and write the new times on the level's page.
+
 ## Leave out
 
-- **Not in our renderer:** SSAO, screen-space reflections, volumetric fog and real-time global illumination (SDFGI). They need Forward+, and the look does not need them.
-- **Too costly or wrong for the look:** ray tracing, path tracing, Nanite-style geometry, FFT oceans, strand hair, film grain, motion blur, chromatic aberration, lens dirt.
+- **Changed 29 December 2026:** ambient occlusion, indirect light, screen reflections and volumetric fog are back in play. The game now runs on Forward+; the village uses the first two ([details](AtmosphereBayLevel.md#forward-first)). SDFGI stays out.
+- **Too costly or wrong for the look:** SDFGI, ray tracing, path tracing, Nanite-style geometry, FFT oceans, strand hair, film grain, motion blur, chromatic aberration, lens dirt.
 
 ## Water
 
@@ -83,7 +58,7 @@ Feel matters as much: coyote time, jump buffering, squash and stretch, camera sm
 
 ## Free shaders worth borrowing
 
-Checked 25 December 2026 from their own pages; none is installed or tested here. We use the Mobile renderer, so ones that read the screen or depth picture need care.
+Checked 25 December 2026 from their own pages; none is installed or tested here. We used the Mobile renderer then, so ones that read the screen or depth picture need care.
 
 | Shader | Licence | Use here | Watch out |
 | --- | --- | --- | --- |

@@ -46,7 +46,7 @@ The game now is 2.88 / 7.92.
 **So, is the hand painting the problem?** Not by itself.
 
 - **Marks change little from the play camera.** Swapping all of them changes the deck view by 4 to 6 steps of 255. Colored shadows alone changed it by 8, and going from Inked comic to our own colors and light by 22. Close up, at 2 to 3 m, marks matter much more: 16 to 18 on the fish box.
-- **Blur is a problem, and it is in the model pictures.** The big shed has 9 texture pixels per metre, the frog's skin 885 ([the breakdown](../../Art/LookBreakdown.md)). Even in Flat, the borders between colors on the boat and shed trim are ragged for that reason.
+- **Blur is a problem, and it is in the model pictures.** The big shed has 9 texture pixels per metre, the frog's skin 885 ([the breakdown](LookBreakdown.md)). Even in Flat, the borders between colors on the boat and shed trim are ragged for that reason.
 - **Some pictures have light painted in.** We compared brightness in each picture with where the model faces up and where it is open. 0 means no link, 1 a full one. Rope coil 0.54 and lobster pot 0.46 follow the open parts; boat 0.60 follows up-facing parts, though part of that is simply its cream deck over a red hull. Sheds and tubs are near 0. So it is real on a few props, not on all.
 - **The models are the limit on some props.** The lobster pot looks almost the same in all four. It needs a new model or cleaner parts, not new paint.
 
@@ -161,7 +161,7 @@ Water "Clear and sunny" is in the F2 menu, never answered. Left is the sea in th
 - **Regular sky and water**, as he asked, to compare with the painted ones: skies 6 (blue) and 7 (cloudy), and three kinds of water: painted, regular, and regular with small waves. The new ones have no brush strokes and cost about the same to draw (2.6 to 3.2 ms a frame against 2.8 to 2.9). Their flicker is not measured.
 - **The frog's calmer colors are in the real game**, not only here.
 
-Why each was done this way, with sources, is in [Techniques](../../Art/Techniques.md).
+Why each was done this way, with sources, is in [Techniques](Techniques.md).
 
 **Checked:** the test frog finishes the whole wharf at "very crooked", 50 of 50 steps, and the shortcuts that must stay closed still are. Flicker is 2.55 along the deck and 7.74 across, slightly calmer than the game now (2.71 and 8.03).
 

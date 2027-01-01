@@ -1,6 +1,6 @@
 # Sound designer
 
-**Owns:** `Docs/SoundPlan.md`, audio assets, audio buses, sound rows in `Docs/AssetCredits.md`.
+**Owns:** `Docs/SoundPlan.md`, audio assets, audio buses.
 
 ## How to work
 
@@ -13,7 +13,7 @@
 ## Done when
 
 - The sound plays on the right event and bus, with variation if it repeats.
-- Its source and license are logged.
+- Your report has its source and license as a row for `AssetCredits.md`.
 - The developer has listened to it in the game.
 
 ## Lessons

@@ -1,6 +1,6 @@
 # The big playground
 
-One big greybox place to run around in with every move he has, where we work things out. Asked for by the developer on 23 and 24 December 2026. **Built and checked by a driven frog. The developer has played it, likes it and how it all connects, and asked for two changes that are made** (one tongue shot in the air, longer close swings).
+One big greybox place to run around in with every move he has, where we work things out. Asked for by the developer on 23 and 24 December 2026. **Built and checked by a driven frog. The developer has played it, likes it and how it all connects.**
 
 - **Play:** open `Game/Scenes/Levels/BigPlayground.tscn` and press F6. F4 opens the playground menu.
 - **Change:** edit `Tools/build_big_playground.py`, then run it. It stops if Godot saved the scene since the last build.
@@ -15,31 +15,31 @@ Pink = shoot. Green = moves. Pale and shiny = the tongue slips. Gold = land, gra
 
 An open green in the middle with a tall **Tower** on it, seen from everywhere. Six areas stand around the green like slices, each with its own height and outline so he knows where he is. Each area runs outward and up, then brings him back toward the Tower by a different way (a bridge, a swing, a slide), so areas join into chains without touching the ground.
 
-| Area | Mechanics | Concept it grows from | Expanded how |
-| --- | --- | --- | --- |
-| **Yard** (start) | Run, jump, crouch, slide, long jump, side somersault, dash, ledge, wall kick, tongue | Tutorial level | A free practice yard. Has the **range row**: pink targets at 4, 6 and 8 m and one clearly too far, to teach his reach |
-| **Stones** | Jump, long jump, slopes, dash | Stepping Stones, Skipping Stone | Two lines over the same ground, small hops or fast skips, that cross and rejoin |
-| **Swings** | Swing hooks, tongue in flight | Swing Yard | A canyon with two heights of hooks: a row, a turn, a swing to a tongue shot, a swing onto a moving platform |
-| **Works** | Rides, lifts that throw, turning wheels, pushing blocks | All Change, Pinna Park, Tick Tock Clock, Whomp's Fortress | Parts that feed each other, so one ride hands him to the next |
-| **Robots** | Stomp, high and low bounce, zip chains, rings | Robot Run | A chain in the air above an open pen. The pen is also the empty **arena** for spawned enemies |
-| **Climb** | Tongue, wall kick, slick walls, ledges | Corkscrew, Click Clock Wood | Round the outside and the inside of one big trunk, crossing through it |
-| **Tower** (goal) | Everything | The Whole Kettle | Three ways up, each mixing two or more areas' moves. The top looks over everything, with a long slide or dive home |
+| Area                   | Mechanics                                                                            | Concept it grows from                                     | Expanded how                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Yard** (start) | Run, jump, crouch, slide, long jump, side somersault, dash, ledge, wall kick, tongue | Tutorial level                                            | A free practice yard. Has the **range row**: pink targets at 4, 6 and 8 m and one clearly too far, to teach his reach |
+| **Stones**       | Jump, long jump, slopes, dash                                                        | Stepping Stones, Skipping Stone                           | Two lines over the same ground, small hops or fast skips, that cross and rejoin                                             |
+| **Swings**       | Swing hooks, tongue in flight                                                        | Swing Yard                                                | A canyon with two heights of hooks: a row, a turn, a swing to a tongue shot, a swing onto a moving platform                 |
+| **Works**        | Rides, lifts that throw, turning wheels, pushing blocks                              | All Change, Pinna Park, Tick Tock Clock, Whomp's Fortress | Parts that feed each other, so one ride hands him to the next                                                               |
+| **Robots**       | Stomp, high and low bounce, zip chains, rings                                        | Robot Run                                                 | A chain in the air above an open pen. The pen is also the empty **arena** for spawned enemies                         |
+| **Climb**        | Tongue, wall kick, slick walls, ledges                                               | Corkscrew, Click Clock Wood                               | Round the outside and the inside of one big trunk, crossing through it                                                      |
+| **Tower** (goal) | Everything                                                                           | The Whole Kettle                                          | Three ways up, each mixing two or more areas' moves. The top looks over everything, with a long slide or dive home          |
 
 ## Beats
 
 The green is 60 m across, the whole place about 140 m, the Tower 37 m high. "Driven" is the scripted frog with no mistakes, first pad to squeezebox and home; expect a person to take longer. Not driven: the Yard hill, and shooting wheel cars.
 
-| Area | Main route | Hard or fast way | Home | Driven |
-| --- | --- | --- | --- | --- |
-| **Yard** (south) | Step, high ledge, kick between two walls, jump and dash 8.5 m to the arch | Hill to leap from. Range row at 4, 6, 8 and 13 m, jump marks on the floor | One big swing to the Tower's foot | 16 s, range included |
-| **Stones** (southwest) | Seven small hops in an S over a pool, then two slope launches along the back | A slope and one long leap do the first half in three moves, over the same ground | Broken road down, off a kicker onto the Tower's foot | 24 s |
-| **Swings** (northwest) | One ring; three round a bend; up to a ledge; across onto a moving lift; pink edge | A ring on a trolley goes straight to the third island | Four rings in a row, 40 m, to the first ledge of the Tower's west way | 30 s |
-| **Works** (north) | Lift throws him, wheel carries him over, drawers become stairs, clock hand, lift throws him to the squeezebox | Shoot a wheel car from the ground | A platform flies him to the Tower's east balcony | 46 s |
-| **Climb** (northeast) | Shelves round the trunk, in at the back, two pinks inside, out of a window, two trees, the crown | Wet chimney to the door, kicks only | Long slide to the Tower's east balcony | 28 s |
-| **Robots** (southeast) | Spring off a Clocker, four Lookouts over the pen, a Stamper's ring and a bounce off him, four zips | Two far-apart Lookouts straight to the squeezebox | Dive to the Tower's foot | 23 s |
-| **Tower, west** | Pink and kick, ring, pink edge; then three rings round the Tower onto a lift that throws him to the roof | | Dive off the roof to the white mark | 16 s |
-| **Tower, east** | Lift throws him, a swaying stone; then a big wheel | Shoot the cars instead of riding | | 19 s |
-| **Tower, south** | Bounce off a Stamper, four Lookouts; then three straight up and the pink edge | | | 18 s |
+| Area                         | Main route                                                                                                    | Hard or fast way                                                                 | Home                                                                  | Driven               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------- |
+| **Yard** (south)       | Step, high ledge, kick between two walls, jump and dash 8.5 m to the arch                                     | Hill to leap from. Range row at 4, 6, 8 and 13 m, jump marks on the floor        | One big swing to the Tower's foot                                     | 16 s, range included |
+| **Stones** (southwest) | Seven small hops in an S over a pool, then two slope launches along the back                                  | A slope and one long leap do the first half in three moves, over the same ground | Broken road down, off a kicker onto the Tower's foot                  | 24 s                 |
+| **Swings** (northwest) | One ring; three round a bend; up to a ledge; across onto a moving lift; pink edge                             | A ring on a trolley goes straight to the third island                            | Four rings in a row, 40 m, to the first ledge of the Tower's west way | 30 s                 |
+| **Works** (north)      | Lift throws him, wheel carries him over, drawers become stairs, clock hand, lift throws him to the squeezebox | Shoot a wheel car from the ground                                                | A platform flies him to the Tower's east balcony                      | 46 s                 |
+| **Climb** (northeast)  | Shelves round the trunk, in at the back, two pinks inside, out of a window, two trees, the crown              | Wet chimney to the door, kicks only                                              | Long slide to the Tower's east balcony                                | 28 s                 |
+| **Robots** (southeast) | Spring off a Clocker, four Lookouts over the pen, a Stamper's ring and a bounce off him, four zips            | Two far-apart Lookouts straight to the squeezebox                                | Dive to the Tower's foot                                              | 23 s                 |
+| **Tower, west**        | Pink and kick, ring, pink edge; then three rings round the Tower onto a lift that throws him to the roof      |                                                                                  | Dive off the roof to the white mark                                   | 16 s                 |
+| **Tower, east**        | Lift throws him, a swaying stone; then a big wheel                                                            | Shoot the cars instead of riding                                                 |                                                                       | 19 s                 |
+| **Tower, south**       | Bounce off a Stamper, four Lookouts; then three straight up and the pink edge                                 |                                                                                  |                                                                       | 18 s                 |
 
 Each Tower way has a balcony with a checkpoint half way, so a miss higher up costs only half. Finishing Works or Climb puts him on the east balcony, and Swings on the first west ledge: a finished area is a head start.
 
@@ -73,11 +73,11 @@ Left open:
 
 24 December, real window at 1920 x 1080, no frame limit, camera turned once right round, GTX 1660 Ti:
 
-| Place | Average | Slowest 1% |
-| --- | --- | --- |
-| Green | 254 | 123 |
-| Tower roof | 269 | 143 |
-| Start | 267 | 135 |
+| Place      | Average | Slowest 1% |
+| ---------- | ------- | ---------- |
+| Green      | 254     | 123        |
+| Tower roof | 269     | 143        |
+| Start      | 267     | 135        |
 
 The single worst frame was 53 to 69. Not measured with many spawned enemies.
 

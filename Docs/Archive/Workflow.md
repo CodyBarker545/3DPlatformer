@@ -28,7 +28,7 @@ Each role has one playbook in [Docs/Studio](../Studio), used by both tools. The 
 | [gameplay-programmer](../Studio/gameplay-programmer.md) | Build and tune mechanics | Claude |
 | [level-designer](../Studio/level-designer.md) | Greybox courses and star routes | Claude |
 | [modeler](../Studio/modeler.md) | Character models, textures, clothing, jaw | Claude |
-| [art-director](../Studio/art-director.md) | Find and test the overall look | Claude |
+| [art-director](Look/ArtDirector.md) | Find and test the overall look | Claude |
 | [artist](../Studio/artist.md) | Concepts, scenery, shaders, effects | Claude; Codex for concept images |
 | [animator](../Studio/animator.md) | Character clips, blends and timing | Claude |
 | [sound-designer](../Studio/sound-designer.md) | Sound list, buses, integration | Claude; music later |

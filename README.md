@@ -2,7 +2,7 @@
 
 A 3D platformer about a frog whose tongue is both how he moves and how he fights. Built with Godot 4.7.2 .NET and C#.
 
-**Current goal:** every core mechanic working and fun in greybox levels, before final art or story. See the [roadmap](Docs/Roadmap.md).
+**Current goal:** every core mechanic working and fun in greybox levels, before final art or story. The one exception is the village, where the finished look is tested. See the [roadmap](Docs/Roadmap.md).
 
 ## Run it
 
@@ -28,7 +28,8 @@ If Godot is somewhere else on your machine, set the `GODOT` environment variable
 | How is it built? | [Technology](Docs/Technology.md) |
 | How do we design levels? | [LevelDesign](Docs/LevelDesign.md) |
 | How does he move? | [Movement](Docs/Movement.md), [FrogHero](Docs/FrogHero.md) |
-| What levels exist? | [Big playground](Docs/BigPlayground.md), [Wharf](Docs/WharfLevel.md), [Outport village (greybox)](Docs/VillageLevel.md), [Tutorial](Docs/TutorialLevel.md), [Playground](Docs/Playground.md), [Challenges](Docs/ChallengeCourses.md), [Retro challenges](Docs/RetroChallenges.md) |
+| What are the challenges in the bay, and how are they beaten? | [BayChallenges](Docs/BayChallenges.md), [playtest sheet](Docs/BayPlaytest.md) |
+| What levels exist? | [Big playground](Docs/BigPlayground.md), [Bay](Docs/BayChallenges.md), [Playground](Docs/Playground.md), [Challenges](Docs/ChallengeCourses.md). [Harbour study](Docs/Art/Harbour.md), where land and cliffs are tried: `HarbourStudy.tscn`, `HarbourStudyCliff.tscn`. Without a page of their own: `Village.tscn`, `WharfLevel.tscn`, `TutorialLevel.tscn` and the retro challenges |
 | Enemies and the boss? | [Enemies](Docs/Enemies.md), [BossLobster](Docs/BossLobster.md) |
 | Level pieces and reach in metres? | [LevelPieces](Docs/LevelPieces.md), [LevelCheatSheet](Docs/LevelCheatSheet.md) |
 | Other characters and feel problems? | [OrcaGirl](Docs/OrcaGirl.md), [FeelIssues](Docs/FeelIssues.md) |

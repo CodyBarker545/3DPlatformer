@@ -8,7 +8,7 @@
 2. Look for problems in this order:
    - Wrong behavior: missed ways out of a state, reset not clearing something, moving targets, frame-rate dependence, null nodes, wrong node paths.
    - Rules in `Docs/GameDesign.md` that the change breaks.
-   - Lost progress: stars counted twice, unsafe saves.
+   - Lost progress: squeezeboxes counted twice, unsafe saves.
    - Missing tests for new rules, or checks loosened to pass.
    - Structure rules in `Docs/Technology.md`.
 3. For each problem, describe the exact situation that triggers it. Drop it if you can't.

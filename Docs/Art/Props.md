@@ -1,6 +1,5 @@
 # Props and surfaces
 
-> **Out of date since 25 December 2026 where it disagrees with the [art direction](../ArtDirection.md#the-look):** soft light, carved surfaces, different shines and rim light replace stepped light, brush strokes, an all-matte finish and outlines. This page describes how the levels look today.
 
 **To make or improve a prop, use [the prop recipe](PropRecipe.md): its numbers win over the ones here.**
 
@@ -37,23 +36,6 @@ Lean the sides, not the top. A tilted landing is a gameplay choice, so it goes t
 
 Mesh colors need **Vertex Color â†’ Use as Albedo** on the Godot material.
 
-## First wharf kit
-
-**Built,** all but the oar. More pieces are in [Level pieces](../LevelPieces.md). Make each prop once and reuse it turned, stacked or repainted.
-
-| Order | Prop | Job |
-| --- | --- | --- |
-| 1 | Wharf planks and edge beam | Ground |
-| 2 | Fish box | Main platform |
-| 3 | Lobster pot | Climbing stack |
-| 4 | Rubber boot | Shows his size |
-| 5 | Coil of rope | First step up |
-| 6 | Small boat | Landmark and rocking area |
-| 7 | Buoy | Pink when it is a tongue target; otherwise faded red and white |
-| 8 | Oar | Bridge |
-
-More ideas are in the [asset checklist](../LevelConcepts/NewfoundlandAssets.md).
-
 ## The new look, first corner
 
 **Built, not approved.** `Game/Scenes/Levels/CornerTest.tscn` (F6): today's wharf on the left, the [new look](../ArtDirection.md#the-look) on the right, **C** swaps the new side between Calmer and Natural colors ([pictures](../Images/corner-test.jpg)).
@@ -72,8 +54,8 @@ To add a wooden prop: in `build_corner.py` add its pieces with `add(name, length
 What we learned:
 
 - **Gouges must be big:** 6 to 13 cm wide and 2 to 5 cm deep to read from 10 m. Round, even knots look like rubber stamps.
-- **Our Mobile renderer has no automatic dark corners (SSAO) or screen reflections.** Dark corners come from the bake, from vertex color on the sides of boards, and from the shade planes. Reflection probes and light maps do work.
-- **Don't use `blend_mul` on Mobile:** it darkens the whole plane, even where it is white.
+- **The village has automatic dark corners (SSAO) since 29 December 2026, at low quality.** Everywhere else they come from the bake, from vertex color on the sides of boards, and from the shade planes. Reflection probes and light maps do work.
+- **`blend_mul` failed on the Mobile renderer** we used until 29 December 2026, and is not retested on Forward+: it darkened the whole plane, even where it was white.
 - **The first reflection probe takes about 236 MB,** because Godot makes room for 64. Setting *Rendering > Reflections > Reflection Atlas > Reflection Count* to 4 brings that to almost nothing. Not changed yet.
 - **Detail melts with distance** (`melt_from`, `melt_to`), or the floor shimmers.
 
@@ -86,10 +68,10 @@ What we learned:
 | Outlines, slopes, lanes, houses | `village_ground.py` listens while `build_village.py` lays out the level. Nothing is typed in twice |
 | Turf, lanes, beach, flat rock | One nearly flat mesh and one shader. `Village_Mask` is the whole land from above, 12 pixels to a metre |
 | Lip | Two round shoulders of turf over a dark seam, with short folded blades. By the sea the bare ground rolls over instead |
-| Red rock (**old method**) | Tilted beds with broken shelves, in one long piece per wall. By Codex. Do not improve it further: [the rock kit](PropRecipe.md#the-rock-kit) replaces it in the bay. The hills use the same rock 2.4 times as big, with coarse triangles |
+| Red rock (**old method**) | Tilted beds with broken shelves, in one long piece per wall. By Codex. Do not improve it further: [the cliff method](CliffMethod.md) replaces it in the bay. The hills use the same rock 2.4 times as big, with coarse triangles |
 | Shadow of the rock | `VillageShade`, a plain unseen wall just behind it. The rock itself casts none, which saves about a million triangles |
 | Boulders, sunkers, island | The same lip and rock, from the greybox outlines |
-| Stones, spruces | Chips at the walls' feet, pebbles by the lanes. Simple spruces on the hills, to be replaced by [five or six bent ones](FrogStandard.md#the-plan) |
+| Stones, spruces | Chips at the walls' feet, pebbles by the lanes. Simple spruces on the hills, replaced by the [bent spruces](VillageArt.md#the-landscape) where the new landscape shows |
 | Clumps, flowers | `village_plants.py`. `VillageGrowth.cs` scatters them from `Village_Grow` and draws fewer and simpler ones with distance |
 
 **After the greybox land, a lane or a house moved,** run this (about a minute), then let Godot import:
@@ -114,25 +96,6 @@ What we learned:
 | Graphics time at 1080p, middle / 99th percent | 2.68 / 3.50 ms | 1.70 / 3.78 ms |
 | Most triangles, shadows included | 2.37 million | 1.64 million |
 
-## The shared sheet: a test
-
-**Not decided.** One picture for every wharf building, tried on the red shed first. Open `Game/Scenes/Levels/ShedTest.tscn` ([pictures](../Images/red-shed-shape.jpg)). The wharf still uses the old shed.
-
-- **Layout:** [the labelled sheet](../Images/wharf-sheet-layout.png), 2048 x 2048. Its one source is `wharf_sheet.py`; the shed is built by `build_redshed_new.py`, both in `SourceAssets/Props/Wharf/scripts/`.
-- **Strips** run the full width and repeat sideways, with the grain. **Blocks** along the bottom, such as board ends and glass, do not repeat.
-- **Sharpness rule:** 130 pixels to a metre, so the sheet is 15.75 m wide. Stay between 100 and 150, and stretch nothing over 10 percent. The builder prints both.
-- **Edges:** a wall board's lower edge always sits on its strip's lower edge, 4 pixels in. Wear painted there lands on the real edge. Tin ribs are 36 pixels apart and match the modeled ribs.
-- **To paint it,** replace `Game/Assets/Materials/WharfSheet.png`. Running `wharf_sheet.py` with a second file name overwrites that file with the plain stand-in.
-
-| Vertex color | Holds |
-| --- | --- |
-| Red | Open to the sky: 1 open, 0 hidden |
-| Green | One random tone per board |
-| Blue | Worn edge: 0 none, 1 worn |
-| Alpha | 0 on window glass, which glows; 1 elsewhere |
-
-The second UV is empty, kept for baked light. `WharfSheet.gdshader` reads the channels and uses the wharf's stepped light.
-
 ## Collision
 
 - Use simple boxes and ramps, separate from the visible mesh.
@@ -143,7 +106,7 @@ The second UV is empty, kept for baked light. `WharfSheet.gdshader` reads the ch
 
 1. Greybox at the right size, tested in play.
 2. Say which tool makes it. Meshy costs credits, so **ask the developer before every Meshy job.** Simple props such as boxes, planks and oars can be made in Blender for free.
-3. Clean up in Blender, export GLB to `Game/Assets/`, and add a row to [AssetCredits](../AssetCredits.md).
+3. Clean up in Blender, export GLB to `Game/Assets/`, and add a row to [AssetCredits](../AssetCredits.md). Agents report the row instead.
 4. Look at it in Godot from the gameplay camera, beside the frog. Blender shows both sides of a surface and Godot does not, so holes only appear in Godot.
 
 ## Houses and props in the village
@@ -151,8 +114,8 @@ The second UV is empty, kept for baked light. `WharfSheet.gdshader` reads the ch
 **Village house trial, built for review.** Compare the wharf [before](../Images/houses-before.jpg) and [after](../Images/houses-after.jpg), then check the [lower lane](../Images/houses-lane.jpg). The developer rejected the small lofts perched on flat roofs. Judge the new [red house](../Images/rooflines-wharf.jpg) and [store](../Images/rooflines-store.jpg) by how the roof meets the walls and how the route plays.
 
 - Keep the layered eaves, projecting sills, painted drip edges and shutter braces. Blue, Orange and TealLong use their earlier roof profiles again.
-- Red’s clapboards run up to a full-width gable with a shuttered attic window. The rear deck gives the frog room to land and launch. The store has a long pitched roof above its loading doors with an open run behind it. See the [approach to Red](../Images/rooflines-route.jpg).
-- `House.gable` cuts the horizontal courses to the slopes. `shape_roof` applies the Blender study’s ridge bends to the model and solid additions. Check the profile from the front, side and above, then run the roof chain both ways. Keep the store below the 12.4 m shortcut threshold.
+- Redâ€™s clapboards run up to a full-width gable with a shuttered attic window. The rear deck gives the frog room to land and launch. The store has a long pitched roof above its loading doors with an open run behind it. See the [approach to Red](../Images/rooflines-route.jpg).
+- `House.gable` cuts the horizontal courses to the slopes. `shape_roof` applies the Blender studyâ€™s ridge bends to the model and solid additions. Check the profile from the front, side and above, then run the roof chain both ways. Keep the store below the 12.4 m shortcut threshold.
 
 - `VillageHouse.gdshader` softens the trim, varies paint with exposure and shades warm and cool glass under the lintels. The eight imported buildings and two edited copies have quieter materials from `build_dressing.py`. A fresh texture bake for the imported buildings remains outstanding.
 - Review the apparent reach of the new trim on the rooftop chain before carrying this treatment into the bay.

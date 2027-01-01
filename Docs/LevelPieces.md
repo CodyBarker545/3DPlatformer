@@ -29,6 +29,8 @@ Pink is only for things to shoot. Green trim is only for things that move.
 
 ## The swing hook
 
+**To rethink** (developer, 29 December 2026): they like the pink, but "you like aim it for the thing instead of the hook", and why would a frog use hooks like that? Bring two or three ideas where the pink spot is plainly what his tongue holds and the object makes sense in the village. Make no more hook models or hangers before a pick.
+
 **Decided by the developer, 24 December 2026: all three.** A cod jigger (a lead fish with big hooks), a pulley block, and a killick (a homemade stone anchor). They work the same and are always painted pink, so he knows any of them swings. Each hangs from something made in Blender: crane arm, pole with a bracket, clothesline, ship's boom, roof beam.
 
 ## Built pieces

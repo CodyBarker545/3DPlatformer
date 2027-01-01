@@ -1,8 +1,8 @@
 # 3D modeler
 
-**Meshy props, houses and robot looks** now go to the [asset maker](asset-maker.md).
+**Characters only.** Meshy props, houses and robot looks go to the [asset maker](asset-maker.md); props built by script, terrain and cliffs to the [artist](artist.md).
 
-**Owns:** character and prop models: their Blender files in `SourceAssets/`, exported GLBs in `Game/Assets/`, topology, UVs, textures, skin weights, and mouth and jaw rigs. The animator owns the clips.
+**Owns:** character models: their Blender files in `SourceAssets/`, exported GLBs in `Game/Assets/`, topology, UVs, textures, skin weights, and mouth and jaw rigs. The animator owns the clips.
 
 ## GameCube target
 
@@ -61,27 +61,40 @@
 - It was viewed beside the concept art and the previous model, and from the gameplay camera.
 - Every clip plays without tearing, and clothes don't clip badly in idle, run, jump, crouch, tongue pull, wall slide and ledge hang.
 - The body looks complete with all clothes hidden.
-- `Docs/AssetCredits.md` and `Docs/FrogHero.md` are updated.
+- `Docs/FrogHero.md` is updated, and your report has the row for `AssetCredits.md`.
 
 ## Lessons
 
-- 2026-12-28 — Check new roof peaks against shortcut heights and run both approaches. The first east-facing loft on TealLong blocked the run and the robot shot even though the roof surface check passed.
+- When a cliff cut folds a triangle, taper the displacement through neighbouring faces. Moving only the three corners back can move the fold to the next edge.
+
+- For layered grass cards, check a low Cycles camera. Black patches can mean the ray hit its transparent bounce limit before it reached the ground. Check the same view after raising that limit.
+
+- Check a shingle beach from water level as well as overhead. A tidal ridge can hide most of the beach. When widening it, shift each cobble as one piece and check its base against the bank.
+
+- When simplifying coastal cliffs, keep the top and underside of a ledge separate. A broad bend through several rock beds can soften the silhouette even when the mineral texture stays sharp.
+
+- For village flowers, decode the part and tone channels with the village palette. Inspect daisy petals under light in Blender because their winding opposes the supplied normals.
+
+- Check grass roots against turf, slope and nearby stone before bending the blades. Long downward bends can leave a fringe hanging from bare rock.
+
+- Check hillside joins from the front and along the ledges. Vary where each bed disappears into the slope and use the surface normal to keep turf off steep faces.
+
+- Inspect tilted rock beds in clay before painting. Strong repeated displacement across broad faces can look like ripples even when the fracture lines read well.
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-28: Check new roof peaks against shortcut heights and run both approaches. The first east-facing loft on TealLong blocked the run and the robot shot even though the roof surface check passed.
 - 2026-12-27: Twisted rope from one skin: split each quad along the twist. The other diagonal dents it and the rope looks crumpled.
 - 2026-12-26: Before remaking a prop, photograph it in its level and read its groups. The salt tub was a 17 m slick wall, not a small wooden tub.
 - 2026-12-26: For worn rubber, use paint A with `worn=.8` and a paler rubber as `wood` and `grey_wood`. The kit's `RUBBER` looks like shiny plastic.
 - 2026-12-26: To lift a green robot off teal walls, warm its paint and rim light. A stronger blue rim only looked foggy.
-- 2026-12-26: Shoot a prop longer than 2 m from the front and above too: the bench's close shot shows one end only.
 - 2026-12-26: Never paint a bright ring round a paint chip: it reads as a sticker. Put bright metal only inside the cut, in broken patches.
 - 2026-12-26: For something to shoot at, compare old and new at 10 m first. Straps and ropes that look good close up cut the color patch in pieces.
 - 2026-12-26: Start a prop from photos of the real thing. The first lobster pot met every number and was turned down, because it no longer looked like a pot.
-- 2026-12-26: Judge a prop on `prop_bench.gd` straight from disk, without importing: a round takes ten seconds. Then look in the level too, against the sun: paint that was calm on the bench glared there.
+- 2026-12-26: Judge a prop on `prop_bench.gd` straight from disk, without importing: a round takes ten seconds. Its close shot shows one end only, so shoot anything over 2 m from the front and above too. Then look in the level too, against the sun: paint that was calm on the bench glared there.
 - 2026-12-25: Before judging a new ground by eye, drop a ray from its points to the solid greybox: it found a 13 cm step in the grass that no picture showed.
 - 2026-12-25: For carved wood, let one function give both the light and the dense mesh (`carve.py`), so they always fit and a new bake takes 20 seconds.
-- 2026-12-25: A check that skips a crashed step still says "passed", so make it count its steps.
-- 2026-12-24: Look at glow masks as a flat picture.
 - 2026-12-24: Something soft that touches skin, such as a strap, needs no clips: tie each point to the nearest skin's bone weights in code, then shake head and jaw at random in a check.
-- 2026-12-22: A glossy surface looks dull with nothing to mirror: paint a small sky in the shader. Bake fine detail from 3D patterns, so it crosses UV islands without seams.
+- 2026-12-22: A glossy surface looks dull with nothing to mirror: paint a small sky in the shader. Bake fine detail from 3D patterns, so it crosses UV islands without seams. Look at glow masks as a flat picture.
 - 2026-12-21: Both frog bodies have many open edges, probably split along texture seams. Merge by distance before cutting, or the lips will tear.
+- For a Blender to Godot scale check, inspect the GLTFState source vertices before render mesh compression. A 93.5 m witness showed a millimetre of quantization after import.

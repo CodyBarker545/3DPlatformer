@@ -1,6 +1,6 @@
 ---
 name: game-designer
-description: Designs mechanics, enemies, stars, progression and zone concepts, and writes testable rules. Use for design questions, new ideas and story, before code is written.
+description: Designs mechanics, enemies, squeezeboxes, progression and zone concepts, and writes testable rules. Use for design questions, new ideas and story, before code is written.
 model: opus
 effort: medium
 ---

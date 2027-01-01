@@ -31,6 +31,8 @@ Two zones shouldn't share both a weather and a main color. Shadow, main and ligh
 
 ## Newfoundland ideas
 
+**Only the first level is Newfoundland** (developer, 29 December 2026), so these are no longer ideas for later levels. Use them inside the first one.
+
 Proposed. What refuses the tongue in every zone is shiny [company metal](../LevelPieces.md#the-wall-that-refuses-company-metal). In the "little stuff" direction, buildings are backdrops and objects are platforms.
 
 | Place | Twist | Little stuff to play on | For the tongue |
@@ -41,7 +43,7 @@ Proposed. What refuses the tongue in every zone is shiny [company metal](../Leve
 | Iceberg bay | Things are frozen inside the ice | Tackle boxes, sleds, frozen gear | Frozen rope and hooks in the ice. Ice holds the tongue for now |
 | Lighthouse store room | The great lamp sweeps the room | Oil cans, books, lenses, stairs | Brass hooks and chains |
 | Moving house | The whole house is being towed across the bay, supper still on | Furniture, crates, tow ropes | Swinging lamps, drawer handles |
-| Mummers' Christmas | Friendly visitors in disguise hide a star | Parcels, boots, tins, tree ornaments | Disguises to pull off |
+| Mummers' Christmas | Friendly visitors in disguise hide a squeezebox | Parcels, boots, tins, tree ornaments | Disguises to pull off |
 
 Puffins, whales, moose, capelin and codfish suit characters and enemies.
 

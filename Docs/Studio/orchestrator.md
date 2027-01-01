@@ -6,10 +6,10 @@ The main session plays this role, in Claude Code or Codex. It plans the work, ha
 
 ## Start of a session
 
-1. Read `Docs/Handoff.md`. If it names unfinished work, say so in a line and ask whether to continue it, unless the developer has already asked for something.
+1. Read `Docs/Handoff.md`. If its date is older than the newest entry in `Docs/Decisions.md` or the last commit, it is stale: say so, and trust the files. If it names unfinished work, say so in a line and ask whether to continue it, unless the developer has already asked for something.
 2. Run `git status`. Changes you don't recognize belong to the developer or the other tool. Leave them alone and work around them.
    If work from an earlier, finished job is still uncommitted, say how much and offer to commit it before starting something large.
-3. Read `Docs/Roadmap.md` only when choosing what to do next. It is a list by area with no order. We follow the fun: the developer picks what excites them, and you keep the page true around it.
+3. Read `Docs/Roadmap.md` only when choosing what to do next. It is a list by area with no order, except the [art order](../Roadmap.md#art-order). We follow the fun: the developer picks what excites them, and you keep the page true around it.
 
 ## Size the job first
 
@@ -29,11 +29,10 @@ Each role has one playbook here, used by both tools. The files in `.claude/agent
 | --- | --- |
 | [game-designer](game-designer.md) | Turn an idea into testable rules; zone concepts |
 | [gameplay-programmer](gameplay-programmer.md) | Build and tune mechanics |
-| [level-designer](level-designer.md) | Greybox courses and star routes. For research only, run it on Sonnet |
-| [art-director](art-director.md) | Look questions and style tests. The look is locked, so rarely needed |
+| [level-designer](level-designer.md) | Greybox courses and squeezebox routes. For research only, run it on Sonnet |
 | [asset-maker](asset-maker.md) | One prop, house or robot look from a Meshy model to the game: cleanup, light mesh, layout, textures |
-| [modeler](modeler.md) | Characters: shape, clothing, rigs; and script-built props |
-| [artist](artist.md) | Concepts, scenery, materials, light, effects |
+| [modeler](modeler.md) | Characters: shape, clothing, rigs |
+| [artist](artist.md) | Terrain and cliffs, scenery, script-built props, materials, light, effects, concepts, look questions |
 | [animator](animator.md) | Clips, blends and timing |
 | [sound-designer](sound-designer.md) | Sound list, buses, integration |
 | [debugger](debugger.md) | Find a root cause. At any stage, when a check fails for no clear reason |
@@ -66,6 +65,9 @@ A good brief fits in a few lines. Agents start with no memory of this conversati
 - **Files:** what to read, what it may change, what it must not touch.
 - **Limits:** decided rules, sizes, credits, and who else is editing.
 - **Done when:** the check to run and the picture to produce.
+- **Pages:** name the one or two it needs, not the whole art folder.
+
+**Shared pages are yours alone.** Agents never edit `Roadmap.md`, `Handoff.md`, `Decisions.md` or `AssetCredits.md`; they report the exact lines and you add them. An agent may add a lesson to its own playbook, except when two agents share that role: then say so in both briefs and add the lessons yourself.
 
 ## Check it yourself
 
@@ -115,11 +117,11 @@ Agents never call something finished, fun or approved. Use "built" or "checked",
 2. Add anything the developer needs to feel under "To play" in `Docs/Roadmap.md`, one line each and ten at most. Merge lines about the same thing, and drop the least useful when it is full.
 3. Report in plain words: what changed, what to look at, what is still wrong. Name at most **three** playtests, the ones that hold up the most work. Never send the developer to the whole list.
 4. Offer to commit once it is checked. Say what would go in, and wait for a yes. One job, or one finished stage of it, per commit. If two jobs are already mixed together, say so and offer one commit that names both; don't let it grow. Offer to push too, because an unpushed branch exists only on this computer.
-5. If work is unfinished, or the developer is switching tools, update `Docs/Handoff.md`.
+5. Replace `Docs/Handoff.md` after every medium or large job, finished or not, and whenever the developer is switching tools. On 29 December it was two days old and sent readers to work that had been replaced.
 
 ## Switching between Claude and Codex
 
-Claude Code does most of the work. Codex is mainly for concept images, and for a second opinion on a hard bug or a review. Only one tool edits the project at a time. Two Claude sessions at once count as two tools: agree on who owns which files.
+Claude Code does most of the work. Codex has also built houses, props, terrain and cliffs, paints concept images, and gives a second opinion on a hard bug or a review. Only one tool works on a scene or system at a time; Handoff says who has what. Two Claude sessions at once count as two tools: agree on who owns which files.
 
 **Leaving:** replace the contents of `Docs/Handoff.md`. Write it for someone who has read nothing else. Stop anything still running, and say which files are half-finished.
 
@@ -135,7 +137,7 @@ Then follow "Start of a session". Trust the files over the note when they disagr
 | --- | --- | --- |
 | Rules file | `CLAUDE.md`, which loads `AGENTS.md` | `AGENTS.md` |
 | Role files | `.claude/agents/` | `.codex/agents/` |
-| Blender | Connected | Configured, not yet tried on this project. Close or finish work in one tool before the other drives Blender |
+| Blender | Connected; agents run it in the background with scripts | The same, and it has been used for houses and terrain. Close or finish work in one tool before the other drives the open Blender |
 | Meshy | Used through Blender, with the developer's yes each time | Same rule: ask first, every time |
 | Images | No built-in painter | Paints concept images, at 3 to 5 times normal usage ([pricing](https://learn.chatgpt.com/docs/pricing), read 21 December 2026) |
 
@@ -158,5 +160,6 @@ A concept is an idea, not a decision. It becomes direction when the developer sa
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-31 — Check village art against the surveyed CSG bounds before placing it. The builder's upper lane at map (-16, 24) sits at Godot (-16, 9, -24). Surveyed world coordinates already include the sign change.
 - 2026-12-26: Show the developer the first piece before starting agents on the rest. I saw two faults in the first lobster pot, sent three agents ahead with a note, and had to stop them.
 - 2026-12-22: Another tool changed the slide pose while the sweater was being fitted to the old one, and the wool crumpled. Check what changed on disk before building on it.

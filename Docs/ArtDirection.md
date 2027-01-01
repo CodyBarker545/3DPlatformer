@@ -1,10 +1,10 @@
 # Art direction
 
-**A chunky, carved, crooked Newfoundland you want to jump on. Simple shapes with real depth, as if a GameCube platformer were made today.**
+**A chunky, carved, crooked world you want to jump on, starting in Newfoundland. Simple shapes with real depth, as if a GameCube platformer were made today.**
 
 ## The look
 
-Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their words: "gamecube were modern. Not AAA graphics", with the depth of Mario Galaxy or Odyssey but not their style. **Only the village and the wharf corner look like this so far,** and the developer has not approved them. The other levels still have the older painted look.
+Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their words: "gamecube were modern. Not AAA graphics", with the depth of Mario Galaxy or Odyssey but not their style. **Only the village and the wharf corner look like this so far,** and the developer has not approved them. The other levels still have the older painted look. On 1 January 2027 the developer named [the target](#the-target) for how detailed it should be.
 
 | Part | What it is | Not |
 | --- | --- | --- |
@@ -18,6 +18,51 @@ Locked with the developer on 25 December 2026 ([answers](Decisions.md)). Their w
 
 **The first five seconds should say "I want to jump on it":** bouncy, playful and clear. When depth or detail makes a landing harder to read, the landing wins.
 
+## The target
+
+The developer, 1 January 2027: "i want detail 3d stylized Ocarina of time remake is a good example of where i want to g. It is not real life but it is detailed and beautiful." This is the 2026 Switch 2 remake. Its art director [says](https://nintendoeverything.com/nintendo-talks-zelda-ocarina-of-time-remake-graphics-shares-sketches-and-more/) they wanted a dense world that could truly exist, without making everything look real, and worked from the words "puppet show" and "practical effects films". Think of a handmade film set. Seen in the developer's pictures and [92 screenshots by area](https://z64central.com/switch-2/screenshots/):
+
+| Part | What the pictures show |
+| --- | --- |
+| Land | Broad, smooth, rolling ground with long quiet slopes. Steep rock stands out of it in few places. Turf rolls over the cliff top and down into the cracks |
+| Cliffs | Tall, uneven columns and big flat faces, dark cracks, pale worn edges. Loose boulders are large and round, with a skirt of plants |
+| Dirt path | One warm brown, almost smooth in the middle. Small stones thinly scattered, more toward the edge. The edge is ragged: low grass creeps in, then thick grass |
+| Path stones | Large, flat, worn slabs sunk in earth, with moss and soil between |
+| Grass | Three steps: broad, bright blades close by, a soft even carpet farther off, then plain color on the hill. Few flowers, in small groups |
+| Plants | Big, clear leaves low in the foreground frame the path. Bushes sit against rocks, rarely alone |
+| Water | Turquoise and clear over green and stone; deeper blue beyond. Ripples are long and soft. The shore is broken by pebbles, mud and plants |
+| Color | One family per place: green and brown under a turquoise sky, or all gold at sunset. Characters are the bright things |
+| Air | Low mist lies in hollows and at cliff feet, and each layer behind it turns paler and bluer |
+| Distance | Detailed near, simple far, with enlarged landmarks on the skyline |
+
+**The detail is in the edges, not everywhere.** Where he runs is calm; where two things meet is rich. Materials look real, shapes stay simple and large.
+
+**Ours, not theirs:** Newfoundland rock, houses and sea; chunky, crooked shapes; always bright. Their forests and dungeons are too dark for us.
+
+The developer's own pictures are in `SourceAssets/Levels/Village/References/Target look/`. `rock-pass-trail.png` is the closest to our road under the cliff.
+
+Use it for the amount of detail and the balance. Never copy its places, designs or textures.
+
+## What the developer likes
+
+| Likes | Dislikes |
+| --- | --- |
+| Chunky, carved, very crooked shapes with rounded, worn edges | "The flatness of everything": boards with no depth or texture |
+| Soft, round light and materials that clearly differ | A dark, stormy or moody world |
+| A soft rim of light on the frog and robots | Outlines, and ink on scenery: "too intense" |
+| Rich but calmer color, tried first; a more natural version second. **The choice is open** | Bright gold landing edges |
+| A chunky GameCube feel, as if made today | Smooth, generic models ("slop") |
+| The fish box and the red shed's shape | Plain or computer-patterned surfaces; brush strokes |
+| Lapped, level clapboard; real Newfoundland things | Upright house boards; walls that lean too far |
+| Adapted MegaKit trees "kinda match"; revised low layered shrubs are "looking better" | The first bright, uniform flowering bushes |
+| Judge roof and walls together from the street and the roof route | The first lofts looked like random shapes added to the houses |
+| A hero with more detail than the world | Strong stripes or contrast on floors: they hurt the eyes |
+| The west cliff's own composition, with Newfoundland photos as the source for rock and the games for style | A cliff generated from stacked blocks: "looks worse" (31 December) |
+| The harbour's [baked ground patch](Images/harbour-patch.jpg): "i jumped out of my chair when i seen it" (1 January 2027) | Land with no formation: detail laid over square terraces |
+| Eerie only in the robots and the lobster | Few tones and thick fog that lose the shapes |
+
+Add to this table when the developer reacts to something, in their own words. Older, replaced reactions are in the [archive](Archive/Look/ArtDirector.md#history-replaced-reactions).
+
 ## A handcrafted Newfoundland adventure
 
 Make the outport feel like the frog's home. Someone built these fishing stages, repaired the boats and hung the washing in the Atlantic wind. Show that history in a bowed hull, a replacement plank or a band of damp wood at the tide line. Keep the humour in the proportions and the day bright.
@@ -27,7 +72,7 @@ Make the outport feel like the frog's home. Someone built these fishing stages, 
 - **Carve the coast at three scales.** Start with a headland, break it into sandstone slabs and recesses, then add a few cracks and tufts. Let wind shape the spruce and grass in groups. Keep the turf lip and landing clear. How far to push it is [below](#push-the-land-further).
 - **Make surfaces meet.** Flatten plants by a path, shade the ground under timber, break the foam against a hull. Give ropes, laundry and boats different rhythms. A landing or a tongue hit gets a short, distinct response.
 
-The [plan](Art/FrogStandard.md#the-plan) describes where to try this first. The palette choice remains open.
+The [art order](Roadmap.md#art-order) says what comes next. The palette choice remains open.
 
 ## Push the land further
 
@@ -37,11 +82,12 @@ Agreed 27 December 2026. The frog and the props have personality; the land aroun
 | --- | --- | --- |
 | Cliffs | One long wall with a rock surface | Big, separate rocks that lock together, lean, jut out and leave gaps |
 | Turf | A thin cover | A thick, rounded cap that hangs over the rock |
-| Spruce | Five wind-shaped MegaKit profiles fit the direction fairly well | Distinct silhouettes, leaning trunks, broad clumps, roots gripping rock, grouped with open sky between |
+| Spruce | SaltSpruce and GlenSpruce frame the village and show the prevailing wind | Distinct silhouettes, leaning trunks, broad clumps, roots gripping rock, grouped with open sky between |
 | Shrubs | Revised low, layered crowns received positive feedback | Sculpted green masses, dark interiors, lighter tips, irregular heights, occasional flowers and clear path edges |
 | Hills | Long, even ridges | Each with its own peak and outline |
 | Paths | Flat dirt | Sweeping curves with raised, rounded sides |
-| Sea | Smooth and shiny | Broad turquoise and deep blue, with chunky broken foam |
+| Sea | Smooth and shiny | Broad turquoise and deep blue, with chunky broken foam. One of the game's signatures |
+| Light and air | Even light, pale distance | [A summer afternoon](Art/AtmosphereBayLevel.md): warm sun, blue-violet shade, everything planted on the ground |
 
 - **Know it by its outline.** Filled in black, every tree, rock and landmark is still recognizable, also from far off.
 - **It looks good with its detail turned off.** Big, planned color changes carry it: warm and cool faces, dark undersides, pale worn upper edges, moss where it is sheltered.
@@ -51,32 +97,36 @@ Agreed 27 December 2026. The frog and the props have personality; the land aroun
 
 ### Landscape reference
 
-The [revised village planting](Images/outport-house.jpg) is our working foliage reference. The developer said the trees "kinda match" and asked for better bushes. After the bushes were lowered, shaded more deeply and grouped less uniformly, they said "looking better". This is positive feedback on the direction; full play approval is still pending.
+The [new spruce](Images/spruce-play.jpg), [rose ledge](Images/rose-front.jpg) and [meadow](Images/village-meadow.jpg) are our Village references. Keep short grass continuous, flowers in sheltered groups and shrubs low around the bases of trees and stone. This is positive feedback on the direction; full play approval is still pending.
 
 - Use the adapted Stylized Nature MegaKit for trees, shrubs and ferns. Match the existing palette and shader treatment when adding varieties.
 - Use SimpleGrassTextured in selected beds and sheltered pockets. Keep the walkable turf calm, with broad painted green, olive and straw transitions.
+- Village grass and flowers keep their size as the camera moves. From 32 to 56 metres, the shader draws fewer pixels on distant plants. Small bank grass beds stay full height in view. Keep a patch active until its nearest blades have faded. Run east from (67, 12, 51.83) to check for sudden changes in density.
 - Shape the coast and hills first, then compose rock shelves, turf caps, trees and planting around landmarks and routes. Use separate rock meshes for deep recesses and overhangs.
 - Build depth with foreground framing, recognizable mid-distance landmarks and quiet distant headlands. Add subtle coastal life and haze after the shapes read well.
 
-**Look at, never copy:** *Super Mario Sunshine* for the coast, *Spyro Reignited* for rocks and plants, *Banjo-Kazooie* for ordinary things with personality.
+**Look at, never copy:** the *Ocarina of Time* remake for modeled cliffs (the way up to Death Mountain) and for grass (Hyrule Field and the forest village), picked by the developer on 29 December; *Super Mario Sunshine* for the coast, *Spyro Reignited* for rocks and plants, *Banjo-Kazooie* for ordinary things with personality.
 
 ## Where to read more
 
 | Working on | Read |
 | --- | --- |
-| **The standard every asset must meet, and the plan for it** | [Bring the world up to the frog](Art/FrogStandard.md) |
+| **What to do next, in order** | [Art order](Roadmap.md#art-order) |
+| How the village art was made and how to rebuild it | [Village art](Art/VillageArt.md) |
+| **The standard every asset must meet** | [Bring the world up to the frog](Art/FrogStandard.md) |
 | **Making or improving a prop,** step by step | [Prop recipe](Art/PropRecipe.md) |
 | Scenery, village ground and houses, collision | [Props](Art/Props.md) |
-| **The land:** surfaces, rolling ground, cliffs, plants, far light | [Terrain](Art/Terrain.md) |
+| **Cliffs,** step by step | [How we make cliffs](Art/CliffMethod.md) |
+| **The land:** surfaces, rolling ground, plants, far light | [Terrain](Art/Terrain.md) |
 | Sky, water, shaders, which effects to use | [Rendering](Art/Rendering.md) |
-| Lighting, fog, making jumps readable | [Light and readability](Art/Light.md) |
+| **Polishing a level:** speed without losing detail | [Polish a level for speed](Art/Rendering.md#polish-a-level-for-speed) |
+| **Light and air plan:** sun, shade, haze, sea, wind, living details, the renderer | [Light and atmosphere](Art/AtmosphereBayLevel.md) |
+| Making jumps readable, color code | [Light and readability](Art/Light.md) |
 | A zone's theme, colors and weather | [Zones](Art/Zones.md) |
-| Hero color, crooked shapes, with sources | [Techniques](Art/Techniques.md) |
-| What causes what, and techniques we don't use yet | [Look breakdown](Art/LookBreakdown.md) |
 | The frog himself | [Frog hero](FrogHero.md) |
 | Dust, flashes, shake | [Effects](Effects.md) |
 
-Older research, for ideas only, is in the archive: [how other games do it](Archive/Look/LookReport.md), [what was missing](Archive/Look/WhatsMissing.md), [the cartoon links](Archive/Look/CartoonLook.md).
+Older research, for ideas only, is in the archive: [techniques with sources](Archive/Look/Techniques.md), [what causes what](Archive/Look/LookBreakdown.md), [how other games do it](Archive/Look/LookReport.md), [what was missing](Archive/Look/WhatsMissing.md), [the cartoon links](Archive/Look/CartoonLook.md).
 
 ## Decided
 
@@ -84,15 +134,13 @@ From the developer. Change these only with their say, recorded in [Decisions](De
 
 1. **The look above.** No more rounds of styles: build it, compare, improve it.
 2. **Fun, not dark.** Not stormy, moody or scary. Only the robots and the lobster boss are a little eerie.
-3. **Newfoundland, exaggerated with affection.** Laugh with the place, never at it.
+3. **Newfoundland, exaggerated with affection,** for the first level only (29 December 2026). Laugh with the place, never at it. Other levels get their own theme in the same style.
 4. **Very crooked,** but walls that lean too far are too much. That is about buildings; rocks and trees may lean more.
 5. **Weather and light change by zone.** Every zone fills in the same [mood sheet](Art/Zones.md#mood-sheet).
 6. **Pink means "shoot this".** Gold is for checkpoints and rewards. No straw or gold rim on landing spots (greybox courses still use gold stripes).
 7. **Shiny, pale company metal refuses the tongue.** Old Newfoundland wood, brick and stone hold it. Other things may shine now, so company metal must stay the only pale, polished sheet metal.
 8. **House boards run level and lap** over the one below, like old Newfoundland clapboard. Never upright.
 9. **Kind to the eyes.** Keep the floor calm: soft gaps, neighbouring boards close in brightness, no strong stripes across his path.
-
-**Being tried:** [the little stuff is the level](#the-little-stuff-is-the-level). Keep or drop it after a greybox test.
 
 ## Why the older levels look flat
 
@@ -104,6 +152,8 @@ The wharf level and the test courses, not the village.
 - The sheds and boat have blurry pictures: 9 to 22 texture pixels per metre, where the 10 m camera needs about 77.
 
 ## The little stuff is the level
+
+**No longer a rule or a test** (developer, 29 December 2026). Kept as ideas for placing objects.
 
 The frog is frog-sized. The level is the ordinary clutter around him: fish boxes, lobster pots, boats, tools and rope on a wharf, not a wharf built as a giant obstacle course.
 

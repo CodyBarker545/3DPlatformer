@@ -1,5 +1,5 @@
 name = "artist"
-description = "Handles concept prompts, scenery, materials, shaders, lighting and small visual effects. Use for how the game looks and for particles, squash, shake and hit feedback."
+description = "Makes terrain, cliffs, scenery, script-built props, materials, shaders, lighting, concept prompts and small visual effects, and answers questions about the overall look. Use for how the game looks and for particles, squash, shake and hit feedback. Not for characters or Meshy assets."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """

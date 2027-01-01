@@ -1,6 +1,6 @@
 # Light and readability
 
-> **Out of date since 25 December 2026 where it disagrees with the [art direction](../ArtDirection.md#the-look):** soft light, carved surfaces, different shines and rim light replace stepped light, brush strokes, an all-matte finish and outlines. This page describes how the levels look today.
+**What the light should become** is in [Light and atmosphere](AtmosphereBayLevel.md). The rules here for readable jumps still hold.
 
 Part of the [art direction](../ArtDirection.md). **Decided:** no ink lines, and light and weather change by zone. The village is the model for new work.
 

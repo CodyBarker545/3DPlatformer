@@ -4,7 +4,7 @@
 
 ## What is built
 
-Checked by `Game/Tests/AudioRuntimeCheck.gd` and `SwingSoundCheck.gd` (swinging); nobody has judged it by ear yet. Gameplay only raises signals; these listeners play the sounds.
+Checked by `Game/Tests/AudioRuntimeCheck.gd` and `SwingSoundCheck.gd` (swinging); the developer listened on 29 December: "pretty cool", nothing tiring, but "very basic", so all of them "100% need to be updated". Gameplay only raises signals; these listeners play the sounds.
 
 | Listener (`Game/Scripts/Audio/`) | Lives in | Plays, and when |
 | --- | --- | --- |
@@ -16,11 +16,11 @@ Checked by `Game/Tests/AudioRuntimeCheck.gd` and `SwingSoundCheck.gd` (swinging)
 
 - **Files:** `Game/Assets/Audio/Sfx/`, `<name>_<take>.wav` or `<name>_loop.wav`. `python Tools/make_sfx.py` rewrites all of them. To use a recording instead, replace the file and remove that sound from the script.
 - **Mix:** `Game/default_bus_layout.tres` has `Sfx` and `Ambience` under `Master`. Volumes and pitch ranges are exports on each listener; loudness between sounds is set by the peaks in the script. Each one-shot has at most two voices. `Master` ends in a hard limiter at -0.5 dB.
-- **Not yet:** music, surfaces (everything is wood), release from a pull (the swing has its own release), ledge drop, crouch squeak, moving-platform creak, respawn, gulls, star, ducking, volume settings.
+- **Not yet:** music, surfaces (everything is wood), release from a pull (the swing has its own release), ledge drop, crouch squeak, moving-platform creak, respawn, gulls, squeezebox, ducking, volume settings.
 
 ### Swinging
 
-Built 24 December 2026; nobody has listened yet. Levels and pitches are under **Swing** on `FrogSounds`. A recorded run (a hang, then four rings in a chain, then a landing) is `SourceAssets/Audio/swing_demo.wav`.
+Built 24 December 2026. Levels and pitches are under **Swing** on `FrogSounds`. A recorded run (a hang, then four rings in a chain, then a landing) is `SourceAssets/Audio/swing_demo.wav`.
 
 | Sound | When | Level and pitch |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ A Newfoundland kitchen party that the frog is the life of: button accordion out 
 
 ### Rules
 
-1. Gameplay sounds come first in the mix: tongue, landing, enemy warning, star.
+1. Gameplay sounds come first in the mix: tongue, landing, enemy warning, squeezebox.
 2. Each tongue result (attach, bounce, hit, swing) must be recognizable with eyes closed.
 3. Repeated sounds need three or more variations, or small random pitch changes.
 4. Leave space. A short drop in the music makes the next big moment hit harder.
@@ -197,7 +197,7 @@ A reset (R or a fall) clears the tongue silently.
 - One [`AudioStreamRandomizer`](https://docs.godotengine.org/en/4.7/classes/class_audiostreamrandomizer.html) resource per sound. It avoids immediate repeats and varies pitch and volume. Its `random_pitch` is a multiplier, so keep it near 1.05.
 - Frog one-shots: one non-positional player with [`AudioStreamPolyphonic`](https://docs.godotengine.org/en/4.7/classes/class_audiostreampolyphonic.html) so sounds overlap. A plain player has [`max_polyphony`](https://docs.godotengine.org/en/4.7/classes/class_audiostreamplayer.html) 1 by default, so each sound cuts the last.
 - World things (platforms, enemies, the stick point): [`AudioStreamPlayer3D`](https://docs.godotengine.org/en/4.7/tutorials/audio/audio_streams.html). Test distances, since the camera is the listener.
-- Ducking: a [compressor on `Music` with sidechain](https://docs.godotengine.org/en/4.7/classes/class_audioeffectcompressor.html) set to a bus for big moments (give stars their own child bus of `SFX`). Don't duck on every footstep.
+- Ducking: a [compressor on `Music` with sidechain](https://docs.godotengine.org/en/4.7/classes/class_audioeffectcompressor.html) set to a bus for big moments (give squeezeboxes their own child bus of `SFX`). Don't duck on every footstep.
 
 ### How to trigger
 
@@ -228,7 +228,7 @@ Open on Godot's tracker today, not tested here:
 - Interactive: [clips don't loop as expected](https://github.com/godotengine/godot/issues/110216), [pops and mistiming in seamless changes](https://github.com/godotengine/godot/issues/94538), [no-fade changes leave the old clip running](https://github.com/godotengine/godot/issues/117855), [modifying while playing breaks it](https://github.com/godotengine/godot/issues/99384).
 - [`pitch_scale` does nothing on Interactive and Playlist](https://github.com/godotengine/godot/issues/105810).
 
-**Web and mobile.** The target is Windows. Godot 4 [C# projects cannot export to web](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_web.html). The project's "Mobile" renderer does not make it a phone game; a phone release would need its own audio testing.
+**Web and mobile.** The target is Windows. Godot 4 [C# projects cannot export to web](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_web.html). Phones [are not a goal](Decisions.md).
 
 ## Free ways to make it
 

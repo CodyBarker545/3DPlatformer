@@ -153,7 +153,7 @@ The mouse turns the arm at once. On a slippery slide it also swings round behind
 A soft round shadow on the surface straight below him shows where he will land. It is drawn by the `GroundShadow` child of the player (`Game/Scripts/Player/PlayerGroundShadow.cs`) and changes nothing about how he moves.
 
 - After each physics move, one ray looks up to 25 m down for the nearest world surface. It ignores his own body, areas and enemies. With no ground below, the shadow hides.
-- It is a Godot decal, so it follows slopes and moving platforms and is cut off at edges. It grows a little and softens with height. The Compatibility renderer does not draw decals; our Mobile renderer does.
+- It is a Godot decal, so it follows slopes and moving platforms and is cut off at edges. It grows a little and softens with height. The Compatibility renderer does not draw decals; our Forward+ renderer does.
 - Settings on `Player/GroundShadow`: radius 0.5 m, opacity 0.65, `ProjectionDistance` 25 m, `GroundMask` layer 1, `ReceiverMask` visual layer 1.
 - Check: `PlayerGroundShadowRuntimeCheck`.
 

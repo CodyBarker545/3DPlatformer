@@ -44,7 +44,7 @@ The hat and sweater use `FrogHatMaterial.tres` and `FrogSweaterMaterial.tres` (c
 | Roughness map | Crests shine, creases stay duller, wetness varies in patches |
 | Clearcoat | A smooth film of water over the bumps, with its own sharp highlight |
 | Mirrored sky | Two bright streaks and a faint sky, painted by the shader. Our levels have no reflections, and gloss needs something to mirror |
-| Backlight | A cheap stand-in for light passing through thin skin. Real subsurface scattering needs the Forward+ renderer; we use Mobile |
+| Backlight | A cheap stand-in for light passing through thin skin. Real subsurface scattering needs the Forward+ renderer, which we have since 29 December 2026; not tried yet |
 
 - **Tune it** in the material: `film`, `film_roughness`, `sky_strength`, `bump_depth`. The mirrored sky does not dim in the dark, so lower `sky_strength` in a dark zone.
 - **Rebuild:** `scripts/skin_detail.py` bakes the detail, then `scripts/skin_maps.py` mixes it with the painted colour. Add `fast` for a quick half-size try.

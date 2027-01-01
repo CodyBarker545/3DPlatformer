@@ -17,6 +17,96 @@ Newest first. Add an entry when a choice would be expensive to reverse or someon
 
 Add a line here when the goal itself changes.
 
+## 1 January 2027: Land is shaped in Blender by code, cliffs are separate rocks
+
+- **Cliffs are cut from a sculpt, with the detail baked** ([method](Art/CliffMethod.md)). This replaces the earlier rock kit for cliffs; the kit stays for lone rocks.
+- **Docs and studio tidied** after an audit, with the developer's yes: old pages went to the archive, and the art director's job went to the artist, who now has terrain and cliffs too.
+- **The village's land is rejected again:** "slightly better but still looks like shit, no formation". Detail was laid over square terraces. Claude takes over Codex's harbour study from here.
+- **The harbour is a look test for the bay,** not a new level. The bay's challenges stay where they are.
+- **Codex's layout stays** (harbour, winding road, six houses, two big rock masses with a low saddle). **Its cliffs are redone** as separate modeled rocks, because one stretched sheet looked like cloth.
+- **Cliffs look like layered Newfoundland ledges,** tilted shelves of red stone, 20 to 30 m high. He runs on all the ground, and clear ledges lead up the cliffs; other rock is plainly wall.
+- **The ground is built with code** (Python or Geometry Nodes): blended noise, terraces, erosion-style masks, distance versions, chunks that can be repeated, and headless Blender renders in a loop to look and adjust.
+- **Rocks are made in Blender first,** with one or two from Meshy to compare, 100 credits at most.
+- **The first review is grey land everywhere with one corner finished:** one cliff and a bit of path, painted and planted.
+- **First look at the harbour cliffs: better, but not there.** They still don't look like the Blender scene or the reference photos. The target is the Iron Cove study ([picture](Images/fracture-ledge.png)) and the cliff photos in the reference library. The developer confirmed Iron Cove is the scene they meant.
+- **The harbour's houses stay as they are.** They are only there to show how a level will look. The work goes into the terrain.
+- **Cliff shapes: "they all look good"** ([three shapes](Images/harbour-cliff-shapes.jpg)). The developer named none, so Claude goes on with B, the headland, with its gap turned toward the road.
+- **The harbour gets fully finished as the model level** for all later ones: every cliff in the liked rock, then water, light and reflections ([stages](Art/Harbour.md#the-full-scene)).
+- **The harbour's ground patch is the right look** ([picture](Images/harbour-patch.jpg)): "Yes, keep going". The strip from beach to cliff gets finished in it.
+- **The ground gets the same level of detail as the cliff:** dirt roads, grass, beaches and water, starting with one strip of the harbour from the beach to the cliff.
+- **The look to aim for is the Ocarina of Time remake:** "not real life but it is detailed and beautiful". Believable, detailed surfaces on stylized shapes ([the target](ArtDirection.md#the-target)). The chunky, crooked shapes and the bright mood stay.
+- **Two kinds of rock.** Red layered rock like Iron Cove on the sea cliffs; rounder grey-brown rock on the hills and the low shore. Change from one to the other at a gully, beach or meadow, never in the middle of a face ([research](Art/TerrainResearch.md)).
+
+## 31 December 2026: Purple challenge coins, the sawmill in the woods, a grid on the map
+
+- **Challenge coins, the ones of Coin dash, get their own color for now,** and later their own model, "so you know what they are and separate from regular coins". Regular coins stay gold. Purple was Claude's pick.
+- **The sawmill goes into the forest at the bottom right,** as tough platforming to save an animal from the saw. This replaces the fishing boat. The animal is a beaver.
+- **A new challenge, Caplin roll,** on the beach by the farm: waves roll fish up on the sand, he runs back and forth tonguing them, some are worth points and some cost points, and a buddy explains it and starts it. The numbers come with the balancing.
+- **The challenges are renumbered 1 to 15,** easy to hard as far as Claude can guess, with the boss last. Old numbers in older entries: 1 street = 1, 4 bell = 2, 9 race = 4, 27 Coin dash = 5, 24 thief = 6, 25 big one = 7, 14 iceberg = 8, 15 lighthouse = 9, 22 sawmill = 10, 17 secret = 11, 18 lost things = 12, 19 all coins = 13, 26 lights out = 14, B boss = 15.
+- **Next is playtesting to balance them,** and to settle what each one really is ([sheet](BayPlaytest.md)). The bay as it was "plays okay".
+- **The Village, Wharf, Tutorial and Retro challenges pages are deleted** by the developer. The levels themselves stay; older versions of the pages are in Git history.
+- **No text on the screen in the bay but the frame rate.** The checkpoint, the counts and the key hint are hidden there; the keys still work. A challenge's own timer and score still show.
+- **Light the street goes right across town,** from the white house in C5 to J5, after playing the first one: "fun but plain, straight line, but I like the house mix up". The lamps no longer stand in a line, and each is a swing or a house wall kick from the last. Claude's own additions, to judge by playing: a fall only loses the lamps since the last tall house (set `Sections` to just 1 for all or nothing), and the squeezebox is on the teal roof at the end instead of in the square.
+- **The lamps of Light the street stand where the developer put them:** "I like the way it is now". The yellow kick house is now on the other side of the street, and the shop on the harbour side of it, by the blue house. The positions are in `LIGHTS`, `POST_LEFT` and `HOUSES`; do not even them out.
+- **The race goes round the beach, not through the town, and only the straight line over the water beats the ant.** The finish is a flagpole in front of the lighthouse: the flag goes up and the time stops. This settles the open question about winning by land with long jumps. **No barriers on the beach:** "he should just be fast and the way to beat him is not follow him but cut your own path. The barriers fuck with the level". Claude's own choice, to judge by playing: the start is at the end of the wharf, which makes following longer and the shortcut shorter.
+- **Gameplay videos the developer hands over are kept** in `Videos/` in the project folder, outside Git because of their size.
+- **The bay map has a grid,** so places can be named by square ([map](BayChallenges.md)).
+
+## 30 December 2026: All the bay's challenges in greybox
+
+"go greybox the rest". Built in `Bay.tscn` by scripts ([what each does](BayChallenges.md)). Four choices were Claude's, to judge by playing:
+
+- **The lobster stands in as the bay's boss.** Which boss it is stays open.
+- **The cod drags him on a lid he cannot run off.** Left and right steer. The player's own movement is untouched.
+- **The secret way in is a star under the arch** that pulls him in by the tongue, like a launch star.
+- **The sawmill is a first try,** because the developer is still thinking about it.
+
+## 29 December 2026: Playtest answers, and where the bay goes next
+
+The developer played and answered the playtest list. **All of it is planning:** "None of this is to add right now." The bay part was built in greybox on the 30th ([challenges](BayChallenges.md)).
+
+- **The start moves to a corner of the bay.** "the starting zone, being in the middle of the map, is wrong". Like Bob-omb Battlefield, or the first Sunshine level with its hill and slide at the start of every star.
+- **Not a slide** (second round, same day): "i do not actual mean a slide but entrance point". He walks in from an opening near town.
+- **The challenges,** "not in any order for now just my ideas": all coins and five lost things in every level, a school bell that starts waves of enemies, the light poles with two house kicks, a race from the farm that only the water route wins, the boss twice (shabby early, hard last), something in the sawmill, a massive iceberg with a slide under the sea, and a huge broken lighthouse that goes in and out. [All of them](BayChallenges.md).
+- **The boss room goes in the opposite corner, not on a wharf:** "a construction-y zone where ... the actual environment's kind of like broken".
+- **The town is still too small:** "I feel like there's more to do". The house groups "feel kind of grouped a little weird" and get rethought.
+- **Salt water hurts him.** "we can act like it's lava for the frog because it's salt water versus a freshwater frog". He jumps back out and loses a third, which "is fine". He goes back to a checkpoint only when all three are gone.
+- **Harder platforming, in a curve:** early challenges very easy, later ones harder. "I still want it to be kind of hard game", because the tongue can grab almost anything.
+- **The village is the level that counts.** "The wharf level, we don't need to worry about that anymore because the village is really like our big seller."
+- **Cliffs are modeled, not textured:** the detail of the way to Death Mountain in the Ocarina of Time remake, with grass like Hyrule Field and the elf village.
+- **The tongue length stays 8.5 m.** The two old courses that need 12 m are not worth worrying about.
+- **"The little stuff is the level" is dropped** as an idea to test: "Get rid of that."
+- **Liked:** crossing the water, coins out over the water, the swing ("Everything feels good now"), the new light and sea, the camera, health lost for falling in.
+- **Not good enough yet:** frame rate, sounds ("very basic"), the hooks, number of robots, the lobster fight (harder, more moves).
+
+## 29 December 2026: Only the first level is Newfoundland, and an ant races him in every level
+
+- **"Only this first level is newfie inspired."** Later levels get their own themes in the same style. The frog himself stays as he is.
+- **The race rival is an ant** who works for the company, "that we race in each level". Not a Newfoundland character. This is a new role for him, not a return of the old ant hero.
+- **In for the bay:** hook the big one, Stop, thief! over the rooftops, and Lights out. The first visit to the construction zone is sneaking past; for the last challenge "the company sends the boss because you broke in".
+- **The secret level** is reached with the tongue up under the sea arch: "a cool galaxy sunshine themed simple platforming but challenging".
+- **Liked, not settled:** the sawmill. **Turned down:** waking a band, too close to the five lost things.
+- **No early boss** (later the same day). The boss comes once, at the end. This replaces "shabby early, hard last" below.
+- **Coin dash is in:** a timed trail of coins on "a route through the level that way the player gets to see the whole level". **Moving day is out:** "too hard to animate all that". Prefer challenges that need little new animation.
+- **The squeezebox is a placeholder:** "that was place holder and will be for now". The big collectible gets a new design later; keep using the squeezebox until then, and make no more finished art or music for it.
+- What each one is: [Bay challenges](BayChallenges.md).
+
+## 29 December 2026: One art order, tested in the village
+
+From a review of the docs. The developer was shown the two choices and said "Fix the docs".
+
+- **The village is where the finished look is tested** until the bay has been played. This settles "no art before the bay" against the light and sea work in the village.
+- **"Squeezebox" is the word for the big collectible,** in place of "star".
+- **One ordered art list,** in the [roadmap](Roadmap.md#art-order). The lists in other pages are gone.
+
+## 29 December 2026: Light and atmosphere come next, and phones do not matter
+
+From an art review the developer passed on: "update need art md files for this". The aim: "a beautiful summer afternoon in Newfoundland".
+
+- **Light before more assets.** Order: light, sea, movement and weather, matching cliffs, plant color, signs of life between the houses. [The plan](Art/AtmosphereBayLevel.md).
+- **Mobile gaming is not a goal:** "I do not care about mobile gaming for this one". A computer with a graphics card like the developer's GTX 1660 Ti is what we build for.
+- **The game moves to Forward+** from Godot's lighter "Mobile" renderer. After seeing the pictures the developer asked to combine Forward+ with the new sun and haze. With savings it runs in about 11 ms, and the developer said to put it in. It waits for a playtest.
+
 ## 28 December 2026: The terrain becomes part of the artwork
 
 From an art review the developer passed on: "update the art so we know what we have to do".
@@ -59,7 +149,7 @@ From Codex's second review, confirmed by the developer: "Yes, all eight" (docume
 
 ## 27 December 2026 — Coastal grass trial
 
-The developer enabled SimpleGrassTextured. Use its wind and custom meshes for the [village banks](Art/FrogStandard.md#what-was-built). Keep the existing ground survey, flower materials and distance meshes elsewhere. The trial is waiting for a playtest.
+The developer enabled SimpleGrassTextured. Use its wind and custom meshes for the [village banks](Art/VillageArt.md). Keep the existing ground survey, flower materials and distance meshes elsewhere. The trial is waiting for a playtest.
 
 ## 27 December 2026 — Polish one stretch of the outport
 
@@ -76,12 +166,12 @@ The developer liked the [art review and plan](Art/FrogStandard.md#the-plan) and 
 
 ## 27 December 2026: The village becomes a U-shaped bay, with 9 squeezeboxes
 
-- **The shape:** beach round a U, houses above it, the wharf on one side, the lighthouse on the other, an iceberg out in the water, and the water full of things to jump on ([map](VillageLevel.md#new-layout-the-bay-shape-agreed-27-december-2026)). "Yes, that's it". It replaces the layout built in greybox.
+- **The shape:** beach round a U, houses above it, the wharf on one side, the lighthouse on the other, an iceberg out in the water, and the water full of things to jump on ([map](BayChallenges.md)). "Yes, that's it". It replaces the layout built in greybox.
 - **At least 8 squeezeboxes a level, plus one for all the flies.** This replaces five for the village. Every level has a set to collect across it, a secret door to a hard challenge room with simple platforms in space, a race against a character, and classics such as fights and getting to a place.
 - **The tongue comes first:** "The whole point of the game is the tongue". Challenges are fun, hard, feel good and are rewarding.
 - **Levels were too small** for how fast he moves. After the first greybox the bay and beach were right, but the town needed more ground: it is now 284 m wide.
 - **A coin replaces the small fly.** The firefly drawings were turned down. The coin belongs to the company and stays the same in every level, as other levels are not Newfoundland. On it is the company's own money sign, "4" of four: soft curves on top, hard corners below. Turned down: a company face, a cog, a necktie, a frog print, a lily pad, a fly, a brass nut, a pay ticket, a half heart, a barred person and a power switch.
-- **More than 9 squeezeboxes:** "9 is small for modern game". About 15 plus the flies; [the ideas](VillageLevel.md#squeezebox-ideas-to-pick-from) are listed. The developer took the five suggested first: light the street, the hill slide, the race, the secret door to space and five lost things. After they were built: "remove slide and challege, that will be iceberg you get to top and go inside and do slide course". The hill slide is gone; the slide is now in an ice cave inside the iceberg.
+- **More than 9 squeezeboxes:** "9 is small for modern game". About 15 plus the flies; the ideas were listed. The developer took the five suggested first: light the street, the hill slide, the race, the secret door to space and five lost things. After they were built: "remove slide and challege, that will be iceberg you get to top and go inside and do slide course". The hill slide is gone; the slide is now in an ice cave inside the iceberg.
 - **Houses stand in groups with a reason,** not in a row. **Swings are fewer and farther apart,** on the light poles. Lighting them all without touching the ground is a challenge.
 - **Effects are in the wharf and village, without outlines:** "Remove the edge" ([with and without](Images/effects-in-levels.jpg)). It matches the locked look.
 
@@ -137,7 +227,7 @@ The developer compared both: "i like codex dirt add that and the way you are set
 
 ## 25 December 2026: The next level is an outport village
 
-The developer chose it over growing the wharf, an iceberg bay or a fish plant. Open from the start, five squeezeboxes, the lighthouse as the landmark (first striped, then "Keep it white" after the greybox, so its shiny metal clearly refuses his tongue), on its own rocky island with a rope bridge and challenges outside and inside the tower, a beach and a wharf, the whole place modeled on Open Hall, Bonavista Bay, with colorful houses, a rooftop tongue chain as the big moment, and the company hardly there yet. On choosing goals: "i like the approach of mario 64... the level select is more of a hint of where the goal is". Goals should mix "sliding, flying, jumping, dodgeing, arcade or other mini games", and may change the level where one needs it. Plan: [Outport village](VillageLevel.md).
+The developer chose it over growing the wharf, an iceberg bay or a fish plant. Open from the start, five squeezeboxes, the lighthouse as the landmark (first striped, then "Keep it white" after the greybox, so its shiny metal clearly refuses his tongue), on its own rocky island with a rope bridge and challenges outside and inside the tower, a beach and a wharf, the whole place modeled on Open Hall, Bonavista Bay, with colorful houses, a rooftop tongue chain as the big moment, and the company hardly there yet. On choosing goals: "i like the approach of mario 64... the level select is more of a hint of where the goal is". Goals should mix "sliding, flying, jumping, dodgeing, arcade or other mini games", and may change the level where one needs it.
 
 ## 25 December 2026: The look is modern GameCube, with depth
 

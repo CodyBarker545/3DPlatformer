@@ -1,6 +1,6 @@
 ---
 name: level-designer
-description: Designs and builds greybox levels, courses and star routes. Use for layouts, checkpoints, traversal problems and level builders.
+description: Designs and builds greybox levels, courses and squeezebox routes. Use for layouts, checkpoints, traversal problems and level builders.
 model: opus
 effort: medium
 ---

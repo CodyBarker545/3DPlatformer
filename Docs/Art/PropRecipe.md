@@ -47,7 +47,7 @@ The developer turned down the first pot: "before was way better". It was calm an
 | Meshy models with messy or thin shapes | Kit, using the old one only for its size | As the pot |
 | Houses | They have their own kit, `house_kit.py` | See [Props](Props.md#houses-and-props-in-the-village) |
 | Bare wood left outdoors | Kit with `weathered=1.0`. Upright boards need the third grain mark, see `upright()` in `CarvedBarrel.py`; rusty hoops need `rusty` | Pot, barrel, crate, wheelbarrow |
-| Rock, cliffs | [The rock kit](#the-rock-kit). Not the old script-made walls | The sea stack is built, `make_searock.py` |
+| Lone rocks, sea stacks | [The rock kit](#the-rock-kit). Cliffs are made [another way](CliffMethod.md) | The sea stack is built, `make_searock.py` |
 | Robots | Not the kit. Repaint on the old layout, with worn edges read from the Meshy original and separate roughness and metal; `SourceAssets/Enemies/Clocker/scripts/worn/`. Judge it on `Tools/art/robot_bench.gd`, which keeps the eye's own material | Built on the Clocker |
 | Worn iron | `rough_iron=1.0` in `look()`, and edges broken up in the model: `band()` and `bolt()` in `CarvedPost.py`. Compare it with the old anchor. Not tried on anything as big as an anchor: its rust sits in blotches that may repeat | Mooring post |
 | Things that move | `fixed_wear=True` in `look()`, or the wear crawls over them. What he rides needs bright boards, a dead-level top and rays to prove it | Cargo platform, `CarvedCargo.py` |
@@ -57,7 +57,9 @@ The developer turned down the first pot: "before was way better". It was calm an
 
 ## The rock kit
 
-Agreed 27 December 2026. The [Outport trial](FrogStandard.md#what-was-built) tests three borrowed boulders on one bank and a sea arch. The full custom kit below remains to build. Separate rocks, put together by hand into cliffs, in place of one long wall with a rock surface.
+**For lone rocks only since 1 January 2027.** Cliffs put together from such blocks looked puffy and stacked; they now come from [a sculpt](CliffMethod.md).
+
+Agreed 27 December 2026. The [Outport trial](VillageArt.md) tests three borrowed boulders on one bank and a sea arch. The full custom kit below remains to build. Separate rocks, put together by hand into cliffs, in place of one long wall with a rock surface.
 
 | Piece | For |
 | --- | --- |

@@ -113,24 +113,20 @@ Say "built". Never "approved", "finished" or "professional".
 
 ## Lessons
 
-Add one dated line when something would have changed how you worked. One lesson per line, the 15 most useful.
+Add one dated line when something would have changed how you worked. One lesson per line, the 15 most useful. An agent may add its lesson here, unless its brief says another agent shares this role.
 
 - 2026-12-27: A model's `.import` file can point to an old material and quietly bring its ink back. New models go in `Game/Assets/Props/Made/` with an import of their own.
-- 2026-12-27: When every surface comes from a formula, compute bumps and paint straight from it: no heavy bake. See `SourceAssets/Props/Pieces/scripts/make_cellar.py`.
 - 2026-12-27: Before placing a rock he can stand on, measure from it to everything he can reach: it may be a shortcut.
 - 2026-12-27: On a flat board laid out as a fan, weld points that almost touch at the corners, or the bake leaves a dotted line across it.
 - 2026-12-27: Leave pictures out of the game GLB: the mattress went from 12 MB to 0.2. The material holds them. Set mipmaps and VRAM compression by hand, and the normal map as one.
-- 2026-12-27: For bricks, shingles and cobbles, let one height formula feed the detailed model, the light model and the paint. Then they always fit: see `SourceAssets/Props/Platforms/scripts/make_chimney.py`.
+- 2026-12-27: For bricks, shingles and cobbles, let one height formula feed the detailed model, the light model and the paint. Then they always fit and need no heavy bake: see `make_chimney.py` in `SourceAssets/Props/Platforms/scripts/` and `make_cellar.py` in `SourceAssets/Props/Pieces/scripts/`.
 - 2026-12-27: Zoom into every close picture. A hairline step and a dark hole passed the checker and showed only there.
-- 2026-12-27: Paint darker than looks right flat: colors that looked fine came out brighter than the frog in the sun.
+- 2026-12-27: Paint darker than looks right flat: colors that looked fine came out brighter than the frog in the sun. Check wood in shade too: weathered brown turns grey there, and grey wood gets sent back.
 - 2026-12-27: `prop_bench.gd` cuts off tall things and has no solid shapes to stand on. Copy `chimney_bench.gd` from the same folder for those.
 - 2026-12-27: Rock breaks two rules above. Once its planes are truly flat, one reduction over everything follows the edges well, and automatic seams along hard edges work.
 - 2026-12-27: Moss or cloth that hangs past an edge needs a solid under it, or he falls through the lip. Compare drawn and solid surface with rays where he lands.
-- 2026-12-27: In narrow joints keep the bake cage near 5 cm; at 8 cm it left dark specks.
 - 2026-12-27: Worn paint: let it wear where boards rub, along edges, ends and grain. Big round bare patches with an even pale outline look like a map.
-- 2026-12-27: For the bump bake, move all parts far apart, so rays cannot hit the neighboring board.
+- 2026-12-27: For the bump bake, move all parts far apart, so rays cannot hit the neighboring board. In narrow joints keep the cage near 5 cm; at 8 cm it left dark specks.
 - 2026-12-27: Loose things such as logs, stones or crates: let a short physics test stack them, then freeze the places in the script.
-- 2026-12-27: Check wood in shade too. Weathered brown turns grey there, and grey wood gets sent back.
-- 2026-12-27: Before writing a brief, check whether the thing's color means something in play. Hooks are always pink, over a big patch, also in shade; two briefs got this wrong.
-- 2026-12-27: Pink for tongue targets needs a `_Glow` picture at about 0.35, or it turns plum in shade.
+- 2026-12-27: Before writing a brief, check whether the thing's color means something in play. Hooks are always pink, over a big patch, also in shade; two briefs got this wrong. That pink needs a `_Glow` picture at about 0.35, or it turns plum in shade.
 - 2026-12-27: A script that edits its GLB after writing must also be run without a folder, as the coordinator will.

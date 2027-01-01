@@ -73,6 +73,25 @@ Agreed 27 December 2026, **nothing built yet.** Small answers from the things ar
 - **Give each its own timing.** Things that move together look fake.
 - Bigger answers, such as a mattress that bounces him, are game rules and belong in [GameDesign](GameDesign.md).
 
+## The coast is alive
+
+From the [light and atmosphere plan](Art/AtmosphereBayLevel.md#5-a-living-place), 29 December 2026. Few, and only where they make sense.
+
+| Effect | Where | Today |
+| --- | --- | --- |
+| Butterflies and bees | Flower patches | None |
+| Drifting pollen, cream and never gold | Sheltered sunny meadow | None |
+| Circling gulls | Harbour and lighthouse | Built, seven |
+| Chimney smoke | Houses where someone lives | Built, three chimneys |
+| Washing in the wind | Between houses | Built |
+| Flags | Wharf and lighthouse | Built on the wharf |
+| Sea mist | Open rocks | None |
+| Drops from wet rock | Wet cliff faces | None |
+| Dust as he runs | Dirt paths; grass should give bits of grass instead | Built, the same everywhere |
+| Small splashes | Shore, posts and docks | None |
+
+Pollen, mist and butterflies stay off landings, hooks and coins. They stop when he is far away.
+
 ## How to build one
 
 - Make one scene per effect in `Game/Scenes/Effects/`, started by a gameplay signal.

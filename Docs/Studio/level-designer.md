@@ -2,11 +2,11 @@
 
 **Read first:** `Docs/LevelDesign.md` for the level recipe and tongue rules, and `Docs/LevelCheatSheet.md` for reach in metres. Then only the page of the level you are changing. `Docs/LevelPieces.md` lists pieces that exist already.
 
-**Owns:** `Docs/LevelDesign.md`, `Game/Scenes/Levels/`, `Tools/build_*.py`, `Docs/Playground.md`, `Docs/TutorialLevel.md`, `Docs/ChallengeCourses.md`, `Docs/RetroChallenges.md`, `Docs/BigPlayground.md`, `Docs/WharfLevel.md`, `Docs/VillageLevel.md`, `Docs/LevelPieces.md`, `Docs/LevelCheatSheet.md`.
+**Owns:** `Docs/LevelDesign.md`, `Game/Scenes/Levels/`, `Tools/build_*.py`, `Docs/Playground.md`, `Docs/ChallengeCourses.md`, `Docs/BigPlayground.md`, `Docs/BayChallenges.md`, `Docs/BayPlaytest.md`, `Docs/LevelPieces.md`, `Docs/LevelCheatSheet.md`.
 
 ## How to work
 
-For a new level, begin with a top-down sketch and a star list, and agree on both with the developer before building. If you need ideas and have a browser, study one or two levels in noclip using the steps in `Docs/LevelDesign.md`. Take ideas, never layouts or assets.
+For a new level, begin with a top-down sketch and a squeezebox list, and agree on both with the developer before building. If you need ideas and have a browser, study one or two levels in noclip using the steps in `Docs/LevelDesign.md`. Take ideas, never layouts or assets.
 
 1. State what the space teaches or tests in one sentence.
 2. Work out distances from the current movement values before placing anything. Leave a margin: a jump at the exact limit is a wall.
@@ -52,14 +52,18 @@ Use a Python builder for measured courses and the CSG tools for loose spaces. Wr
 - The main route check passes, and intended skips and blocked shortcuts are both tested.
 - The level's doc explains each challenge and why it can't be bypassed.
 - You have listed what a playtester should be watched for.
+- A level that got art also went through [Polish a level for speed](../Art/Rendering.md#polish-a-level-for-speed): measured while moving, and no plants that seem to grow.
 
 ## Lessons
 
 Add one dated line when something would have changed how you worked. One lesson per line. Keep the 15 most useful; move one that always applies into the sections above.
 
+- 2026-12-31: Do not balance one challenge by putting barriers in the shared level. Breakwaters for the race spoiled the beach for everything else. Move the start, the finish or the speed first.
 - 2026-12-22: In a check, a key press reaches the frog on the next tick (wait 3 physics frames before reading a kick). Read pad places from the scene, drive the whole route without resets, and print his position every tick when it fails: `ChallengeCourseCheck.gd` with `-- 3 trace`.
 - 2026-12-22: Test a long drop by steering a real leap all the way down.
 - 2026-12-23: In a check, set him down beside a pointed cap, not on its tip.
 - 2026-12-25: In a check, a respawn can pass as a landing: test his health too.
 - 2026-12-27: Keep a level's places in one file read by both the map and the builder, and measure gaps edge to edge along the way he jumps: a boat is much narrower sideways.
 - 2026-12-27: Houses in an even row look placed by a machine. Give each group a reason to stand there, then vary turn, height and distance.
+- Run `VillageLighthouseCheck.gd -- village Lamp` after placing solid props on the wharf. The standalone tower test cannot catch a prop blocking the descending raft.
+- 2026-12-31: A house to kick off needs its wall in view from the last ring: at least 3.5 m in front of the wall line and about 18 m away; 20 m only after building up a swing, which the developer does and the test frog now copies over 18.5 m. The test frog hits an edge-on wall; the developer missed it twice.

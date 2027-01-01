@@ -21,6 +21,14 @@ Still to do: smoke, collision, and joining him to the fight. Joining him has not
 
 **First reaction to aim for:** "What is that, and why would they make it?" He is about 16 m tall, in the middle of the arena, claws raised before each slam. Fear comes from size, weight and a blank machine face, never gore. The joke is that something this terrible is only worried about paperwork. Decided 23 December 2026 ([Decisions](Decisions.md)). Every number here is a **starting guess** until the developer plays it.
 
+## What the developer said after playing
+
+29 December 2026, the harder version: "cool", and "I still wanted it to be more hard".
+
+- **Harder still, and more moves.** Think again about the timing.
+- **The real model goes in first:** "we kind of need that model rig to be able to understand how these fights can be". Then new moves, then balance. How many pots he drops is part of that balance.
+- The bay gets a boss room in a broken construction zone, not on a wharf. Whether this boss is the one in it is open; his arena is a dock today.
+
 ## The fight
 
 He never leaves the arena, and the frog runs and jumps around him. His shell refuses the tongue. Only the **pink joint** that opens when his claw is stuck takes a shot.

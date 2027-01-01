@@ -1,6 +1,6 @@
 ---
 name: gameplay-programmer
-description: Implements and changes gameplay in C# and Godot, including player movement, tongue, swinging, enemies, stars, saving. Use for building features and tuning.
+description: Implements and changes gameplay in C# and Godot, including player movement, tongue, swinging, enemies, squeezeboxes, saving. Use for building features and tuning.
 model: opus
 effort: medium
 ---

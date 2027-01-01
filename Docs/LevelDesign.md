@@ -2,7 +2,7 @@
 
 **What the frog can reach, on one page with pictures:** [LevelCheatSheet](LevelCheatSheet.md). Start there for any height, gap or room size. What each piece means to the player is in [LevelPieces](LevelPieces.md).
 
-**How players move through these levels,** with measured distances, patterns and a proposed wharf route: [LevelResearch](LevelResearch.md).
+**How players move through these levels,** with measured distances and patterns: [LevelResearch](LevelResearch.md).
 
 How to turn our mechanics into 3D levels. **Studied** sections come from the levels and articles listed at the end. **Ours** sections are proposals to test in greybox.
 
@@ -43,17 +43,19 @@ From articles about the newer six:
 
 ## Our level recipe (ours)
 
-1. **One landmark** in the far corner or the center, visible from the start and most of the level. Reaching it is the first star.
+1. **One landmark** in the far corner or the center, visible from the start and most of the level. Reaching it is the first squeezebox.
 2. **A loose loop, not a line.** The main path climbs to the landmark, and a quick way down returns to the start.
 3. **Three to five areas**, each with its own shape, job and challenge.
 4. **Three layers:**
    - **Ground:** safe, wide, easy to walk. Beginners and lost players live here.
    - **Middle:** the main path, with jumps, enemies and simple tongue shots.
    - **High:** small targets, long chains and shortcuts for skilled players.
-5. **Falls usually land on a lower layer,** not in a void. Falling out costs a hit, so save the void for star challenges with a checkpoint just before them.
+5. **Falls usually land on a lower layer,** not in a void. Falling out costs a hit, so save the void for squeezebox challenges with a checkpoint just before them.
 6. **At least 8 squeezeboxes, plus one for all the coins,** in a full level ([decided 27 December 2026](Decisions.md)); four to six suit a small one. Use at least one fight, one secret and one platforming challenge. Each uses the space differently.
 
 **Starting size:** a small level is about 80 × 80 m and 30–40 m tall. A full one is being tried at 200 × 200 m. The current playground's 64 × 68 m is a close comparison. At 10 m/s the frog crosses 80 m in about 8 seconds, so keep something to do every few seconds. Grow it only if playtests feel cramped.
+
+**Once it has art:** [polish it for speed](Art/Rendering.md#polish-a-level-for-speed).
 
 ## Designing for the tongue (ours)
 
@@ -93,7 +95,7 @@ These are level shots. A target higher or lower than the mouth is a little close
 | Teach | One big target above solid ground |
 | Develop | Two walls facing the same way, with a ledge below |
 | Twist | A moving target, a slick wall or an enemy to bounce from |
-| Master | A star: four or five small targets over a drop, checkpoint first |
+| Master | A squeezebox: four or five small targets over a drop, checkpoint first |
 
 ## Building from everyday objects (ours)
 
@@ -118,34 +120,6 @@ What follows from that scale:
 - **Wet or icy things can refuse the tongue:** fish tubs, ice blocks, a tarred hull.
 
 Test the scale first, with plain boxes: one stack of pots, one boat and one oar bridge at 10 to 1 and at 6 to 1.
-
-## Example: The Pit Show
-
-A sketch to test the recipe, not a final level. Its punk theme (the mosh pit) was dropped with the [Newfoundland direction](Decisions.md#21-december-2026-newfoundland-replaces-punkmetal); read it for the layout only.
-
-![Top-down sketch of The Pit Show](Images/pit-show-layout.svg)
-
-- **Landmark:** the coaster's lift hill, in the far corner.
-- **Center:** the mosh pit. Every area connects to it, so players always know where they are.
-- **Loop:** gate, tents, mosh pit, supports, lift hill, then slide the coaster track back to the gate.
-
-| # | Star | Type | What it teaches or tests |
-| --- | --- | --- | --- |
-| 1 | Top of the Lift Hill | Platforming | The main path and the whole layout |
-| 2 | King of the Pit | Fight | Moving while fighting; chained air hits |
-| 3 | The Locked Booth | Secret | Looking up: the way in is through the roof. The candlelight and an open hatch, visible from the tents, are the clues |
-| 4 | Broken Track | Platforming, hard | The full chain: shoot, kick, turn, find, shoot |
-| 5 | Loose Bolts | Fight and platforming | Knocking enemies off the supports on the way up |
-| 6 | Carousel | Platforming | Timing shots at moving targets |
-
-| Area | Layer | Job |
-| --- | --- | --- |
-| Gate and booth | Ground | Safe start, view of the lift hill, first secret in plain sight |
-| Tents | Ground to middle | First tongue shots, onto big canvas poles |
-| Mosh pit | Ground | Arena and crossroads |
-| Carousel | Middle | Moving targets |
-| Coaster supports | Middle to high | Vertical climb with enemies |
-| Lift hill and broken track | High | Main goal, hardest chain, fast ride down |
 
 ## Challenge patterns (ours)
 
@@ -197,7 +171,7 @@ Rules for all of them: every cycle is steady and returns, the player can watch a
 
 ## Tutorial level brief (ours)
 
-**Built.** [TutorialLevel](TutorialLevel.md) describes the real level: its beats, sizes and playtest questions. The original brief is in Git history.
+**Built.** The real level is `TutorialLevel.tscn`, made by `Tools/build_tutorial_level.py`. The original brief is in Git history.
 
 ## Hub and level entrances (options, not decided)
 
@@ -228,6 +202,6 @@ To jump straight to a level, add its ID to the address, such as `#sm64ds/27` or 
 
 **For an AI tool in a browser:** an overhead view shows structure fastest. Changing `location.hash` switches level and keeps scripts' stored text. Hide menus with `window.main.ui.elem.style.display='none'`. Move or aim by setting `window.main.viewer.camera.worldMatrix` (position is elements 12-14). Indoor levels show a cutaway from far outside. To measure, draw a grid on a canvas over the page, projected with the camera matrix and `fovY`, and read distances off a screenshot. Mario 64 DS is drawn about 1.5 times the original's coordinates.
 
-Good next levels to study: Rainbow Ride (moving carriers, for rides; only its overhead view has been seen), Noki Bay, Banjo-Tooie's Witchyworld (a fairground with distinct zones, for The Pit Show) and Galaxy 2's Clockwork Ruins (timing).
+Good next levels to study: Rainbow Ride (moving carriers, for rides; only its overhead view has been seen), Noki Bay, Banjo-Tooie's Witchyworld (a fairground with distinct zones) and Galaxy 2's Clockwork Ruins (timing).
 
 Study layouts for ideas only. Don't copy a level's layout, and never extract or trace its models, textures or music.

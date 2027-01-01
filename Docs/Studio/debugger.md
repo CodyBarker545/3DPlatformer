@@ -34,3 +34,4 @@ Add one dated line when something would have changed how you worked. One lesson 
 - 2026-12-21: Fixed-step runs gave the same results as real time on every check, so use the fast default when chasing a failure.
 - 2026-12-21: Routes in the playground check run back to back, so one obstacle fails every route after it. Fix the first failure, then rerun.
 - 2026-12-25: "Not declared in the current scope" for an addon class, in one check only, is probably an open Godot editor rewriting `.godot/global_script_class_cache.cfg` mid-run. Compare that file's time with the log, and rerun the check before looking for a bug.
+- 2026-12-29 — To test plant pop-in, move an orthographic camera at fixed zoom. Compare silhouette height and pixel count separately so a fade cannot hide a change in plant size.

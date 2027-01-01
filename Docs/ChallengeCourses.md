@@ -1,6 +1,6 @@
 # Challenge courses
 
-Six separate greybox gauntlets, easy to hard. Each has one idea of what makes a section hard, so they can be compared and the good ones reused in real levels. **Built, checked by a driven frog, and played by the developer,** who likes them: "nice quick", "some really cool platforming". Six more are in [RetroChallenges](RetroChallenges.md).
+Six separate greybox gauntlets, easy to hard. Each has one idea of what makes a section hard, so they can be compared and the good ones reused in real levels. **Built, checked by a driven frog, and played by the developer,** who likes them: "nice quick", "some really cool platforming". Six more, the retro challenges, are built by `Tools/build_retro_challenges.py`.
 
 - **Play:** open a scene in `Game/Scenes/Levels/Challenges/` and press F6. The white light marks the squeezebox. The white pad beside it goes back to the start.
 - **Coins:** small hints, not a line. Three point at the first jump of each section, one marks a turn or a high step, and there are none where the way is plain. After moving anything, run `python Tools/record_challenge_trails.py 3`, then rebuild that course.

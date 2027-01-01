@@ -28,3 +28,5 @@ __pycache__/
 # Godot 4+ specific ignores
 .godot/
 /android/
+# Gameplay recordings, too large for Git.
+/Videos/
