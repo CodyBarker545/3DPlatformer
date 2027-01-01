@@ -17,7 +17,7 @@ What the next session needs to know. Replace the whole note each time; history l
 - **Houses:** all 15 of ours are rebuilt and liked. The red house and the store (Codex) still glow by day and have small roof holes.
 - **Waiting for answers:** the [questions](Roadmap.md#questions-for-the-developer).
 
-**Mostly not committed.** The robots are in `3f81f74` on `frog-and-studio`, not pushed. `git status` lists about 390 other entries from several jobs: village landscape, light and sea, the bay and its challenges, the harbour study, smaller test changes, and the docs. Offer to commit before starting anything large.
+**Committed, not pushed.** Everything up to the evening of 1 January is on `frog-and-studio`: robots, bay and village, harbour, docs. Only the harbour work now in progress is outside Git. `SourceAssets/` (sculpts, reference pictures) is never in Git and has no other copy we know of.
 
 **Checks.** The robot session's full run on 1 January: 73 of 75 passed. The two failures, `PlaygroundTraversalCheck` and `RetroChallengesACheck`, are [known](Roadmap.md#known-check-failures). `VillageLevelCheck`, which failed on 29 December, passes again. `HarbourStudyCliff.tscn` has no check of its own yet.
 
