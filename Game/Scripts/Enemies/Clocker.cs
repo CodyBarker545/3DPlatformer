@@ -4,7 +4,7 @@ using Godot;
 /// The first robot: mopes about, is startled to find the frog there, then rushes at him slowly.
 /// One stomp destroys him, and the tongue zips the frog in for one.
 /// </summary>
-public partial class Clocker : CharacterBody3D, ITongueTarget
+public partial class Clocker : CharacterBody3D, ITongueTarget, IBlastTarget
 {
     [Signal] public delegate void StartledEventHandler();
     [Signal] public delegate void BumpedPlayerEventHandler();
@@ -234,6 +234,12 @@ public partial class Clocker : CharacterBody3D, ITongueTarget
         if (_player.HasZippedTo(this))
             BeStomped();
         return _caught = !IsDying && _player.IsZippingTo(this);
+    }
+
+    public void TakeBlast()
+    {
+        if (!IsDying)
+            StartDying(StompDeathDelay);
     }
 
     private void StartDying(float delay)

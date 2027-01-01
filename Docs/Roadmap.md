@@ -15,7 +15,7 @@ Rewritten 27 December 2026. **Picked** marks what the developer chose that day; 
 ## Enemies and bosses
 
 - **Built:** Clocker, Lookout, Stamper ([enemies](Enemies.md)).
-- **Modeled only:** stapler, desk fan, coffee machine. They need behavior.
+- **Built to try, in no level yet:** Swivel (plain shapes), Stapler, Coffee Machine and Desk Fan.
 - **To design or build:** Shutter (drawn, no pick yet), Sorter, Hauler, Rat clerk (the first animal, needs a skeleton).
 - **Picked: the lobster model in the fight** ([page](BossLobster.md)). The fight and the 16 m model both exist, but the fight still uses plain shapes.
 - **The villain** who runs the company needs designing.

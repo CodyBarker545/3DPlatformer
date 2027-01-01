@@ -292,6 +292,7 @@ public partial class PlayerController : CharacterBody3D
         _wallSlideRemaining = Mathf.Max(0f, _wallSlideRemaining - step);
         _hitSafeRemaining = Mathf.Max(0f, _hitSafeRemaining - step);
         AdvanceBounceTaps(jumpPressed && !IsSwinging, step);
+        AdvanceWind(step);
         bool bounced = _bounced;
         _bounced = false;
         UpdateLedgeRegrab(step);

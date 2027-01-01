@@ -4,7 +4,7 @@ using Godot;
 /// Stands his ground and slams his stamp so hard that he is flung up flat behind it. Each slam sends out a shock wave to jump.
 /// His stamp covers him until it lands. After that one stomp destroys him, and the tongue zips the frog in for one.
 /// </summary>
-public partial class Stamper : CharacterBody3D, ITongueTarget
+public partial class Stamper : CharacterBody3D, ITongueTarget, IBlastTarget
 {
     [Signal] public delegate void SlammedEventHandler();
     /// <summary>A hit that his stamp stopped.</summary>
@@ -231,6 +231,12 @@ public partial class Stamper : CharacterBody3D, ITongueTarget
         if (_player.HasZippedTo(this))
             BeStomped();
         return _caught = !IsDying && _player.IsZippingTo(this);
+    }
+
+    public void TakeBlast()
+    {
+        if (!IsDying)
+            StartDying(StompDeathDelay);
     }
 
     private void StartDying(float delay)

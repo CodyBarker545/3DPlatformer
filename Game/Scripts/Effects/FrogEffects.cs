@@ -200,7 +200,7 @@ public partial class FrogEffects : Node
     private void Bounced()
     {
         Vector3 feet = _player.GlobalPosition;
-        // A raised stamp only throws him off, so it gets dust. A star would say it hurt.
+        // A raised stamp a spinning chair or a hot lid only throws him off, so it gets dust. A star would say it hurt.
         if (OffRaisedStamp(feet))
             Show("landing", feet, Basis.Identity, SmallLandingSize, SoftLandingPieces);
         else
@@ -219,7 +219,7 @@ public partial class FrogEffects : Node
             if (found["collider"].AsGodotObject() is ITongueTarget and Node3D robot
                 && (nearest == null || robot.GlobalPosition.DistanceTo(feet) < nearest.GlobalPosition.DistanceTo(feet)))
                 nearest = robot;
-        return nearest is Stamper { CanBeHurt: false };
+        return nearest is Stamper { CanBeHurt: false } or Swivel { CanBeHurt: false } or CoffeeMachine { IsHot: true };
     }
 
     private void Knocked()

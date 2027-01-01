@@ -6,10 +6,11 @@
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Clocker.tscn" id="clocker"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Lookout.tscn" id="lookout"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/Stamper.tscn" id="stamper"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Swivel.tscn" id="swivel"]
 
-[ext_resource type="PackedScene" path="res://Assets/Enemies/Stapler/Stapler.glb" id="Stapler"]
-[ext_resource type="PackedScene" path="res://Assets/Enemies/DeskFan/DeskFan.glb" id="DeskFan"]
-[ext_resource type="PackedScene" path="res://Assets/Enemies/CoffeeMachine/CoffeeMachine.glb" id="CoffeeMachine"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Stapler.tscn" id="stapler"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/DeskFan.tscn" id="fan"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/CoffeeMachine.tscn" id="coffee"]
 
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
@@ -309,24 +310,152 @@ position = Vector3(3.5, 0.05, -30)
 rotation = Vector3(0, 3.1415927, 0)
 StartDelay = 1.5
 
-[node name="ModelsOnly" type="Node3D" parent="."]
+[node name="SwivelPatch" type="Node3D" parent="."]
+position = Vector3(0, 0, 32)
 
-[node name="Sign" type="Label3D" parent="ModelsOnly"]
-position = Vector3(-9.5, 3, -5)
+[node name="Floor" type="CSGBox3D" parent="SwivelPatch"]
+position = Vector3(0, -0.5, 0)
+use_collision = true
+size = Vector3(40, 1, 34)
+material = SubResource("Floor")
+
+[node name="Sign" type="Label3D" parent="SwivelPatch"]
+position = Vector3(0, 3.4, 3)
 billboard = 1
 pixel_size = 0.0055
-text = "NEW MODELS, NO GAMEPLAY YET"
-font_size = 48
+text = "LET IT GET DIZZY, THEN LAND ON THE SEAT"
+font_size = 60
 outline_size = 14
 
-[node name="Stapler" parent="ModelsOnly" instance=ExtResource("Stapler")]
-position = Vector3(-6.5, 0, -5)
+[node name="HighBlock" type="CSGBox3D" parent="SwivelPatch"]
+position = Vector3(12, 2.25, 4)
+use_collision = true
+size = Vector3(5, 4.5, 5)
+material = SubResource("Block")
 
-[node name="DeskFan" parent="ModelsOnly" instance=ExtResource("DeskFan")]
-position = Vector3(-9.5, 0, -5)
+[node name="Swivels" type="Node3D" parent="SwivelPatch"]
+script = ExtResource("respawn")
+Robot = ExtResource("swivel")
 
-[node name="CoffeeMachine" parent="ModelsOnly" instance=ExtResource("CoffeeMachine")]
-position = Vector3(-12.5, 0, -5)
+[node name="Swivel1" parent="SwivelPatch/Swivels" instance=ExtResource("swivel")]
+position = Vector3(0, 0.05, 0)
+
+[node name="StaplerPatch" type="Node3D" parent="."]
+position = Vector3(42, 0, 32)
+
+[node name="Floor" type="CSGBox3D" parent="StaplerPatch"]
+position = Vector3(0, -0.5, 0)
+use_collision = true
+size = Vector3(36, 1, 34)
+material = SubResource("Floor")
+
+[node name="OneSign" type="Label3D" parent="StaplerPatch"]
+position = Vector3(0, 4.5, -5)
+billboard = 1
+pixel_size = 0.0055
+text = "RUN UNDER THE HOP"
+font_size = 60
+outline_size = 14
+
+[node name="PairSign" type="Label3D" parent="StaplerPatch"]
+position = Vector3(0, 4.5, 12)
+billboard = 1
+pixel_size = 0.0055
+text = "TWO STAPLERS"
+font_size = 60
+outline_size = 14
+
+[node name="Staplers" type="Node3D" parent="StaplerPatch"]
+script = ExtResource("respawn")
+Robot = ExtResource("stapler")
+
+[node name="Stapler1" parent="StaplerPatch/Staplers" instance=ExtResource("stapler")]
+position = Vector3(0, 0.05, -5)
+
+[node name="Stapler2" parent="StaplerPatch/Staplers" instance=ExtResource("stapler")]
+position = Vector3(-4, 0.05, 12)
+
+[node name="Stapler3" parent="StaplerPatch/Staplers" instance=ExtResource("stapler")]
+position = Vector3(5, 0.05, 14)
+
+[node name="CoffeePatch" type="Node3D" parent="."]
+position = Vector3(-42, 0, 32)
+
+[node name="Floor" type="CSGBox3D" parent="CoffeePatch"]
+position = Vector3(0, -0.5, 0)
+use_collision = true
+size = Vector3(36, 1, 34)
+material = SubResource("Floor")
+
+[node name="OneSign" type="Label3D" parent="CoffeePatch"]
+position = Vector3(0, 4.5, -5)
+billboard = 1
+pixel_size = 0.0055
+text = "HIT IT BEFORE IT RUNS, OR RUN"
+font_size = 60
+outline_size = 14
+
+[node name="LeadSign" type="Label3D" parent="CoffeePatch"]
+position = Vector3(0, 4.5, 13)
+billboard = 1
+pixel_size = 0.0055
+text = "LEAD IT INTO THE CLOCKERS"
+font_size = 60
+outline_size = 14
+
+[node name="Machines" type="Node3D" parent="CoffeePatch"]
+script = ExtResource("respawn")
+Robot = ExtResource("coffee")
+
+[node name="Machine1" parent="CoffeePatch/Machines" instance=ExtResource("coffee")]
+position = Vector3(0, 0.05, -5)
+
+[node name="Machine2" parent="CoffeePatch/Machines" instance=ExtResource("coffee")]
+position = Vector3(-9, 0.05, 8)
+
+[node name="Clockers" type="Node3D" parent="CoffeePatch"]
+script = ExtResource("respawn")
+Robot = ExtResource("clocker")
+
+[node name="Clocker1" parent="CoffeePatch/Clockers" instance=ExtResource("clocker")]
+position = Vector3(6, 0.05, 12)
+
+[node name="Clocker2" parent="CoffeePatch/Clockers" instance=ExtResource("clocker")]
+position = Vector3(8, 0.05, 10.5)
+
+[node name="Clocker3" parent="CoffeePatch/Clockers" instance=ExtResource("clocker")]
+position = Vector3(8, 0.05, 13.5)
+
+[node name="FanPatch" type="Node3D" parent="."]
+position = Vector3(30, 0, 4)
+
+[node name="Plank" type="CSGBox3D" parent="FanPatch"]
+position = Vector3(8, -0.5, 0)
+use_collision = true
+size = Vector3(16, 1, 7)
+material = SubResource("Block")
+
+[node name="Deck" type="CSGBox3D" parent="FanPatch"]
+position = Vector3(21, -0.5, 0)
+use_collision = true
+size = Vector3(10, 1, 14)
+material = SubResource("Floor")
+
+[node name="Sign" type="Label3D" parent="FanPatch"]
+position = Vector3(19, 4.5, 0)
+billboard = 1
+pixel_size = 0.0055
+text = "HIT IT WHILE IT LOOKS AWAY"
+font_size = 60
+outline_size = 14
+
+[node name="Fans" type="Node3D" parent="FanPatch"]
+script = ExtResource("respawn")
+Robot = ExtResource("fan")
+
+[node name="Fan1" parent="FanPatch/Fans" instance=ExtResource("fan")]
+position = Vector3(19, 0.05, 0)
+rotation = Vector3(0, 1.5707964, 0)
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector3(0, 0.05, 0)

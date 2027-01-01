@@ -59,6 +59,10 @@ Change renderer only if the style test shows it is needed.
 
 **Built:** `TongueGrapple` attaches to anything it hits, unless the collider has `ITongueTarget`. Then it calls `TakeTongueHit(direction)`: true means it holds and the frog zips to `TonguePerch`, false means it slips off. A solid shape in the group `tongue_slick` also makes it slip off. Enemies use this. They sit on physics layer 2, so the frog never stands on, grabs or kicks off them; the enemy decides what a touch means and calls `BounceUp` or `KnockBack` on the player.
 
+**Built:** `IBlastTarget`, for anything a Coffee Machine's burst takes along. Every robot has it; a new one needs it too.
+
+**Built:** `PlayerController.Blow(wind)` shoves him for one tick on top of his own movement; call it every tick. Ledges and the tongue hold him.
+
 **Built:** `SwingHook` (`Scenes/Interactables/SwingHook.tscn`, layer 2) holds the tongue and he swings under it. Move it or its parent and he comes along. See [Movement](Movement.md#tongue-swing).
 
 ## Testing

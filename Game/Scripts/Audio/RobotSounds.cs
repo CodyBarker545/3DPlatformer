@@ -25,6 +25,7 @@ public partial class RobotSounds : Node3D
     private Clocker _clocker;
     private Lookout _lookout;
     private Stamper _stamper;
+    private DeskFan _fan;
     private AudioStreamPlayer3D _hum;
     private Node3D _leftLeg, _rightLeg;
     private float _leftRest, _rightRest;
@@ -50,13 +51,7 @@ public partial class RobotSounds : Node3D
             case Lookout lookout:
                 _lookout = lookout;
                 Add("lamp_startle", VolumeDb);
-                _hum = new AudioStreamPlayer3D
-                {
-                    Name = "Hum", Stream = SoundBank.Loop("lamp_hum"), Bus = SoundBank.Sfx,
-                    VolumeDb = HumDb, UnitSize = UnitSize * 0.5f, MaxDistance = MaxDistance * 0.5f
-                };
-                AddChild(_hum);
-                _hum.Play();
+                StartHum();
                 lookout.Startled += () => Play("lamp_startle");
                 lookout.Destroyed += Burst;
                 break;
@@ -72,7 +67,54 @@ public partial class RobotSounds : Node3D
                 stamper.Blocked += () => Play("stamp_block");
                 stamper.Destroyed += Burst;
                 break;
+            case DeskFan fan:
+                // Borrowed from the Lookout and Stamper until it has its own.
+                _fan = fan;
+                Add("stamp_heave", VolumeDb);
+                Add("stamp_block", VolumeDb);
+                StartHum();
+                fan.WoundUp += () => Play("stamp_heave");
+                fan.Blocked += () => Play("stamp_block");
+                fan.Destroyed += Burst;
+                break;
+            case CoffeeMachine machine:
+                // Borrowed from the Lookout and Stamper until it has its own.
+                Add("lamp_startle", VolumeDb);
+                Add("stamp_block", VolumeDb);
+                machine.Boiled += () => Play("lamp_startle");
+                machine.Blocked += () => Play("stamp_block");
+                machine.Destroyed += Burst;
+                break;
+            case Stapler stapler:
+                // Borrowed from the Stamper until it has its own.
+                Add("stamp_heave", VolumeDb);
+                Add("stamp_block", VolumeDb);
+                stapler.Crouched += () => Play("stamp_heave");
+                stapler.Snapped += () => Play("stamp_block");
+                stapler.Blocked += () => Play("stamp_block");
+                stapler.Destroyed += Burst;
+                break;
+            case Swivel swivel:
+                // Borrowed from the others until it has its own.
+                Add("clock_notice", VolumeDb);
+                Add("stamp_block", VolumeDb);
+                swivel.WoundUp += () => Play("clock_notice");
+                swivel.Bonked += () => Play("stamp_block");
+                swivel.Blocked += () => Play("stamp_block");
+                swivel.Destroyed += Burst;
+                break;
         }
+    }
+
+    private void StartHum()
+    {
+        _hum = new AudioStreamPlayer3D
+        {
+            Name = "Hum", Stream = SoundBank.Loop("lamp_hum"), Bus = SoundBank.Sfx,
+            VolumeDb = HumDb, UnitSize = UnitSize * 0.5f, MaxDistance = MaxDistance * 0.5f
+        };
+        AddChild(_hum);
+        _hum.Play();
     }
 
     private AudioStreamPlayer3D Make(string name, float volumeDb) => new()
@@ -127,6 +169,13 @@ public partial class RobotSounds : Node3D
             };
             _hum.PitchScale = Mathf.MoveToward(_hum.PitchScale, pitch, (float)delta * 3f);
             if (_lookout.IsDying)
+                _hum.Stop();
+        }
+        else if (_fan != null)
+        {
+            bool blowing = _fan.Mood is DeskFanBrain.Mood.WindUp or DeskFanBrain.Mood.Blow;
+            _hum.PitchScale = Mathf.MoveToward(_hum.PitchScale, blowing ? 1.7f : 0.6f, (float)delta * 1.5f);
+            if (_fan.IsDying)
                 _hum.Stop();
         }
         else if (_stamper != null && _stamper.Mood != _mood)

@@ -85,15 +85,57 @@ The tongue pulls the frog onto him and he bounces off, with the shot back in the
 
 In the Enemy Yard, to the left of the start: three Lookouts 2.5 m apart over a 6.5 m gap, for three shots in one jump; then three 5 m apart over a 19 m gap, crossed by bouncing.
 
-### Stapler, Desk Fan and Coffee Machine: models only
+### Swivel: greybox built
 
-**No gameplay yet; the developer comes up with it.** They stand to the left of the start in the Enemy Yard. Meshy's models, cut and trimmed by `SourceAssets/Enemies/build_office_robot.py`. No skeletons; these parts can already turn:
+**Picked to try, not approved.** `Scenes/Enemies/Swivel.tscn`, plain shapes. Rules in `SwivelBrain.cs`, movement of the parts in `SwivelView.cs`. Try it in the Enemy Yard: **turn round at the start,** it has its own floor behind him. Checked by `SwivelRuntimeCheck.gd`.
 
-| Robot | Parts | Triangles |
-| --- | --- | --- |
-| Stapler | Body, jaw (hinged at the back) | 7,596 |
-| Desk Fan | Body, hub with the eye, cage, blades, two legs | 9,008 |
-| Coffee Machine | Body, two arms, two legs | 8,500 |
+![Wind up, spin, dizzy, fling](Images/swivel-greybox.jpg)
+
+1. **Winds up** when the frog is within 10 m (0.7 s): turns backward and sinks on its post. This is the warning.
+2. **Spins** at him for 3 s at 8 m/s, slower at the end. It bends toward him by only 70 degrees a second, so he can sidestep. It bounces off walls and turns back at edges. Tongue and stomps are thrown off. A hit costs a third of his health and ends the spin.
+3. **Dizzy** for 2 s, harmless. Landing on the seat, by foot or by tongue, destroys it and flings him up: his feet reach about 6 m, against about 4.5 m for a held stomp on a Clocker. No need to press jump.
+
+All numbers are in the Inspector. Its sounds are borrowed from the Clocker and Stamper. **To judge by playing:** is it too easy to dodge, and is the fling fun or too high? It is in no level yet, because the fling could open shortcuts.
+
+### Stapler: built to try
+
+**Not approved yet.** `Scenes/Enemies/Stapler.tscn`, with Meshy's model (7,596 triangles, body and hinged jaw). Rules in `StaplerBrain.cs`, movement of the parts in `StaplerView.cs`. In the Enemy Yard, **behind the start and to the left as you turn round**: one alone, then two together. Checked by `StaplerRuntimeCheck.gd`.
+
+![Crouch, hop, bite, rest](Images/stapler-hops.jpg)
+
+1. **Crouches** when the frog is within 10 m (0.5 s). This is the warning.
+2. **Hops** at him, 3 m high and up to 7 m far, one second in the air. It aims ahead of a running frog (`Lead`, halfway), so running straight on is not always enough. He can run under it. It never hops off an edge.
+3. **Bites** as it lands, which costs a third of his health, stops 0.35 s and crouches again. After three hops, or after hitting him, it **rests** 1.5 s with its mouth hanging open.
+
+A stomp always destroys it, even in the air. The tongue only holds while it is down: crouching or hopping, it bites the tongue away. Its sounds are borrowed from the Stamper. **To judge by playing:** can you tell where it will land, and are two at once fun or too much? It is in no level yet.
+
+### Coffee Machine: built to try
+
+**Not approved yet.** `Scenes/Enemies/CoffeeMachine.tscn`, with Meshy's model (8,500 triangles; body, arms and legs). Rules in `CoffeeMachineBrain.cs`, movement of the parts in `CoffeeMachineView.cs`. In the Enemy Yard, **behind the start and to the right as you turn round**: one alone, then one near three Clockers. Checked by `CoffeeMachineRuntimeCheck.gd`.
+
+![Boil, run, blink, burst](Images/coffee-machine.jpg)
+
+1. **Comes to the boil** when the frog is within 10 m (1 s): shakes, steams, throws its arms up. Until it runs, one tongue hit or stomp destroys it and nothing bursts.
+2. **Runs** at him for 3 s at 8.5 m/s, blinking red faster and faster. Now it is too hot: the tongue slips off and a stomp only bounces him. It stops at edges.
+3. **Bursts** when the time is up, or at once when it catches him. Within 3 m it costs a third of his health, and walls shelter him. The orange ball is as big as the burst really is.
+
+**The burst takes other robots along,** every kind, and sets off other Coffee Machines. A new robot needs `IBlastTarget` for that; the lobster boss does not have it. Hot is orange-red, never pink, because pink means "shoot this".
+
+**Proposed:** one that bursts by itself is not counted in `RobotTally`, as the frog did not destroy it, and it leaves no healing. Those it takes along count. Its sounds are borrowed from the Lookout and Stamper. **To judge by playing:** is 1 s enough to stop it, and is leading it into others fun? It is in no level yet.
+
+### Desk Fan: built to try
+
+**Not approved yet.** `Scenes/Enemies/DeskFan.tscn`, with Meshy's model (9,008 triangles; body, hub, cage, blades and legs). Rules in `DeskFanBrain.cs`, movement of the parts in `DeskFanView.cs`. In the Enemy Yard, **to the right of the start,** across a plank over the drop. Checked by `DeskFanRuntimeCheck.gd`.
+
+![Wind up, blow, look away, droop](Images/desk-fan.jpg)
+
+1. **Winds up** when the frog is within 11 m (0.8 s): turns to him, leans back, blades speed up.
+2. **Blows** for 4.5 s, sweeping 50 degrees to either side every 3 s. The wind shoves him at up to 7 m/s, less farther away, and ends at 11 m. He runs at 10, so he can push through. Walls shelter him. It never hurts him; what he is blown off or into does.
+3. **Droops** 1.5 s, open from every side.
+
+From the front its blades throw the tongue back while they spin. From the side, behind, or while it droops, one tongue hit destroys it. A stomp always works. **With the wind at his back he jumps about 10 m instead of 7,** so a fan could also help him across a gap.
+
+The wind is `PlayerController.Blow()`. It moves him without touching his own speed, and his tongue or a ledge holds him against it. Its sounds are borrowed from the Lookout and Stamper. **To judge by playing:** is being pushed fun or annoying, and is 7 m/s right? It is in no level yet.
 
 ### Zipping to an enemy
 
@@ -124,6 +166,29 @@ Keep explosions cartoony: springs, bolts and smoke. No blood or bodies at any st
 | 6 | Walrus manager | Suit, tusks, gold pen | Mini-boss: belly slides and sends in robots | Uses everything the level taught | End-of-zone test |
 
 The first boss is separate from this list: [the lobster mech](BossLobster.md).
+
+## Ideas waiting for a pick (1 January 2027)
+
+**Nothing here is decided.** Classic enemy patterns our robots do not cover yet, each with one bot. Names and numbers are working guesses, and no 3D models exist for the first six. Pictures and prompts are in `SourceAssets/Enemies/NAME/`.
+
+![Six new robot ideas](Images/enemy-ideas.jpg)
+
+None needs a wall, pit or ramp built for it. All are stiff parts that turn or slide, like the robots we have: no skeletons. Every attack costs a third of his health unless it says otherwise.
+
+| # | Bot and its old job | Pattern | Tell, then attack | How the frog beats it | Where in the bay | Clue |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Swivel,** office chair. Always sat on | Chaser that stuns itself | Winds up backward 0.7 s, then spins at him, arms out, for about 3 s. Bounces off walls | Jump or sidestep until it is dizzy (2 s). Then a tongue hit, or land on the seat: it flings him high, then falls apart | The square (G7), school yard | Turns round three times before it settles, like a dog |
+| 2 | **Ringer,** desk phone. On hold for eleven years | Lunger on a leash | Rings and shakes, then the handset shoots out 5 m, hangs slack 1 s and reels back in | Stay outside its reach, or dodge and tongue the phone while the handset is out. The handset blocks the tongue when it is home | Boarded-up row (J4), beside doors and on the wharf | Curls its cord round itself to sleep |
+| 3 | **Filer,** filing cabinet. Remembers everything, nobody asks | Moves only when you look away | Tiptoes closer while off screen, stands still when seen. Close up, its drawers rattle 0.6 s and shoot out | Look at it to stop it. Jump the drawers, then tongue the eye in the open top one. Standing still, it is a step to jump from | Lights out (L2), gardens (J5) | Freezes with one foot up, like a deer |
+| 4 | **Stacker,** a tower of in-trays. The work piles up | Tower that splits | Sways, then leans over and topples at him. The trays get up and scurry about | Each tongue hit knocks out one tray. Or get above it and stomp the lid: the whole tower goes at once | Party green (K7), upper town | The small trays follow the big one in a line, like ducklings |
+| 5 | **Snapper,** pedal bin. Fed rubbish all day | Pop-up | Looks like a bin. The lid trembles 0.6 s, then it springs up and snaps, and sinks back | Tongue the head while it is up. Shut, the lid is a safe springy step, and nothing hurts it | Wharf (E3), between houses in the huddle | Sniffs the air before it ducks, like a mole |
+| 6 | **Spiker,** receipt spike. Very proud of it | Do not stomp | Plods about like a Clocker. No rush; the spike is the danger | One tongue hit. A stomp hurts him instead | Mixed into the school bell waves (E7), so he has to look before he lands | Tucks its feet in when startled, like a hedgehog |
+
+**Left out, already covered:** patroller and slow rusher (Clocker), ground slam (Stamper), one to bounce off in the air (Lookout), blocked front (Shutter), thrower (Sorter), swooping flyer (gull), charger that hits a wall (moose), one that calls help (rat clerk).
+
+**Picked to greybox first: Swivel** (developer, 1 January 2027). [Built](#swivel-greybox-built). The [Stapler](#stapler-built-to-try) came next. Then the [Coffee Machine](#coffee-machine-built-to-try) and the [Desk Fan](#desk-fan-built-to-try). The rest still wait for a pick.
+
+**To decide when one is picked:** the Spiker does the same job as the Clocker with a spiked top under "Harder versions", so keep one of the two. Filer must stay a silly sneak, never a scare.
 
 ## Harder versions for later levels
 

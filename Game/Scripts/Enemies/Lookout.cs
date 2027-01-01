@@ -4,7 +4,7 @@ using Godot;
 /// A security lamp on a propeller. Hovers in place, is startled by the frog, then stares at him.
 /// One stomp destroys him, and the tongue zips the frog in for one. Touching him any other way does no harm.
 /// </summary>
-public partial class Lookout : CharacterBody3D, ITongueTarget
+public partial class Lookout : CharacterBody3D, ITongueTarget, IBlastTarget
 {
     [Signal] public delegate void StartledEventHandler();
     [Signal] public delegate void DestroyedEventHandler();
@@ -140,6 +140,12 @@ public partial class Lookout : CharacterBody3D, ITongueTarget
         if (_player.HasZippedTo(this))
             BeStomped();
         return _caught = !IsDying && _player.IsZippingTo(this);
+    }
+
+    public void TakeBlast()
+    {
+        if (!IsDying)
+            StartDying(StompDeathDelay);
     }
 
     private void StartDying(float delay)

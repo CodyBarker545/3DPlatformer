@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Swivel.cs" id="swivel"]
+[ext_resource type="Script" path="res://Scripts/Enemies/SwivelView.cs" id="view"]
+[ext_resource type="Script" path="res://Scripts/Effects/RobotBurst.cs" id="burst"]
+[ext_resource type="Script" path="res://Scripts/Audio/RobotSounds.cs" id="sounds"]
+
+[sub_resource type="CylinderShape3D" id="Body"]
+radius = 0.55
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.36, 0.45, 0.39, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.24, 0.26, 0.26, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Bolt"]
+material = SubResource("Enamel")
+size = Vector3(0.13, 0.13, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="Smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.75, 0.75, 0.72, 0.7)
+
+[sub_resource type="SphereMesh" id="Puff"]
+material = SubResource("Smoke")
+radius = 0.28
+height = 0.56
+radial_segments = 12
+rings = 6
+
+[sub_resource type="Curve" id="Shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="Cushion"]
+albedo_color = Color(0.72, 0.5, 0.16, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Glow"]
+albedo_color = Color(1, 0.66, 0.12, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.6, 0.1, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Black"]
+albedo_color = Color(0.05, 0.04, 0.03, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="Seat"]
+material = SubResource("Cushion")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.26
+
+[sub_resource type="CylinderMesh" id="Plate"]
+material = SubResource("Enamel")
+top_radius = 0.56
+bottom_radius = 0.56
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="Post"]
+material = SubResource("Metal")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.4
+
+[sub_resource type="BoxMesh" id="Back"]
+material = SubResource("Enamel")
+size = Vector3(0.95, 0.8, 0.2)
+
+[sub_resource type="BoxMesh" id="Neck"]
+material = SubResource("Metal")
+size = Vector3(0.18, 0.4, 0.1)
+
+[sub_resource type="BoxMesh" id="Arm"]
+material = SubResource("Enamel")
+size = Vector3(0.2, 0.12, 0.6)
+
+[sub_resource type="BoxMesh" id="ArmPost"]
+material = SubResource("Metal")
+size = Vector3(0.1, 0.3, 0.1)
+
+[sub_resource type="BoxMesh" id="Leg"]
+material = SubResource("Metal")
+size = Vector3(0.12, 0.1, 0.6)
+
+[sub_resource type="SphereMesh" id="Wheel"]
+material = SubResource("Metal")
+radius = 0.11
+height = 0.22
+
+[sub_resource type="SphereMesh" id="Ball"]
+material = SubResource("Glow")
+radius = 0.23
+height = 0.46
+
+[sub_resource type="SphereMesh" id="Dot"]
+material = SubResource("Black")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxMesh" id="Lid"]
+material = SubResource("Enamel")
+size = Vector3(0.56, 0.2, 0.3)
+
+[node name="Swivel" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("swivel")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.77, 0)
+shape = SubResource("Body")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("view")
+
+[node name="Post" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.42, 0)
+mesh = SubResource("Post")
+
+[node name="Leg1" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.0000, 0.24, 0.3000)
+rotation = Vector3(0, 0.00000, 0)
+mesh = SubResource("Leg")
+
+[node name="Wheel1" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.0000, 0.11, 0.5800)
+mesh = SubResource("Wheel")
+
+[node name="Leg2" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.2853, 0.24, 0.0927)
+rotation = Vector3(0, 1.25664, 0)
+mesh = SubResource("Leg")
+
+[node name="Wheel2" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.5516, 0.11, 0.1792)
+mesh = SubResource("Wheel")
+
+[node name="Leg3" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.1763, 0.24, -0.2427)
+rotation = Vector3(0, 2.51327, 0)
+mesh = SubResource("Leg")
+
+[node name="Wheel3" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.3409, 0.11, -0.4692)
+mesh = SubResource("Wheel")
+
+[node name="Leg4" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.1763, 0.24, -0.2427)
+rotation = Vector3(0, 3.76991, 0)
+mesh = SubResource("Leg")
+
+[node name="Wheel4" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.3409, 0.11, -0.4692)
+mesh = SubResource("Wheel")
+
+[node name="Leg5" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.2853, 0.24, 0.0927)
+rotation = Vector3(0, 5.02655, 0)
+mesh = SubResource("Leg")
+
+[node name="Wheel5" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.5516, 0.11, 0.1792)
+mesh = SubResource("Wheel")
+
+[node name="Top" type="Node3D" parent="Visual"]
+position = Vector3(0, 0.6, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Plate")
+
+[node name="Seat" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Seat")
+
+[node name="Neck" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(0, 0.4, 0.58)
+mesh = SubResource("Neck")
+
+[node name="Back" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(0, 0.95, 0.6)
+rotation = Vector3(0.15, 0, 0)
+mesh = SubResource("Back")
+
+[node name="LeftPost" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(-0.651, 0.28, 0.05)
+mesh = SubResource("ArmPost")
+
+[node name="LeftArm" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(-0.7, 0.46, -0.05)
+mesh = SubResource("Arm")
+
+[node name="RightPost" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(0.651, 0.28, 0.05)
+mesh = SubResource("ArmPost")
+
+[node name="RightArm" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(0.7, 0.46, -0.05)
+mesh = SubResource("Arm")
+
+[node name="Eye" type="MeshInstance3D" parent="Visual/Top"]
+position = Vector3(0, 0.97, 0.47)
+mesh = SubResource("Ball")
+
+[node name="Pupil" type="MeshInstance3D" parent="Visual/Top/Eye"]
+position = Vector3(0, 0, -0.16)
+mesh = SubResource("Dot")
+
+[node name="Lid" type="MeshInstance3D" parent="Visual/Top/Eye"]
+position = Vector3(0, 0.17, -0.02)
+rotation = Vector3(0.25, 0, 0)
+mesh = SubResource("Lid")
+
+[node name="Burst" type="Node3D" parent="."]
+position = Vector3(0, 0.6, 0)
+script = ExtResource("burst")
+
+[node name="Bolts" type="CPUParticles3D" parent="Burst"]
+emitting = false
+amount = 18
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("Bolt")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 85.0
+gravity = Vector3(0, -20, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+particle_flag_rotate_y = true
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+scale_amount_min = 0.5
+scale_amount_max = 1.4
+scale_amount_curve = SubResource("Shrink")
+
+[node name="Smoke" type="CPUParticles3D" parent="Burst"]
+emitting = false
+amount = 12
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("Puff")
+emission_shape = 1
+emission_sphere_radius = 0.35
+spread = 180.0
+gravity = Vector3(0, 2, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.5
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Shrink")
+
+[node name="Sounds" type="Node3D" parent="."]
+script = ExtResource("sounds")
