@@ -1,0 +1,43 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Props/Harbour/HarbourGround.gdshader" id="1_pt7gn"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Harbour/CornerMap.res" id="2_x1tlb"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundDirt_Normal.png" id="3_n7yxw"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Harbour/GroundMap.res" id="4_6qlld"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundSand.png" id="5_vfkdl"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundSlab.png" id="6_jptb3"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Ground_Surface.png" id="7_swsaj"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Harbour/SlopeMap.res" id="7_x1tlb"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundTurf_Normal.png" id="8_smgvj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pt7gn")
+shader_parameter/corner_map = ExtResource("2_x1tlb")
+shader_parameter/map_corner = null
+shader_parameter/map_size = null
+shader_parameter/harbour_finished = null
+shader_parameter/turf_normal = ExtResource("8_smgvj")
+shader_parameter/surface = ExtResource("7_swsaj")
+shader_parameter/turf_low = null
+shader_parameter/turf_high = null
+shader_parameter/turf_cool = null
+shader_parameter/turf_olive = null
+shader_parameter/turf_straw = null
+shader_parameter/corner_shade = null
+shader_parameter/grey = null
+shader_parameter/ground_map = ExtResource("4_6qlld")
+shader_parameter/dirt_normal = ExtResource("3_n7yxw")
+shader_parameter/slab = ExtResource("6_jptb3")
+shader_parameter/sand = ExtResource("5_vfkdl")
+shader_parameter/slope_map = ExtResource("7_x1tlb")
+shader_parameter/dirt_a = null
+shader_parameter/dirt_b = null
+shader_parameter/pressed_stone = null
+shader_parameter/rock_a = null
+shader_parameter/rock_b = null
+shader_parameter/sand_a = null
+shader_parameter/pebble = null
+shader_parameter/tile = null
+shader_parameter/melt_from = null
+shader_parameter/melt_to = null

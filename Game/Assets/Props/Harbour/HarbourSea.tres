@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Materials/VillageArt/VillageSea.gdshader" id="1_u3ud3"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Harbour/ShoreMap.res" id="2_dhck5"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/WaterWeb.png" id="3_o8mhw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_u3ud3")
+shader_parameter/deep = null
+shader_parameter/middle = null
+shader_parameter/shallow = null
+shader_parameter/foam = null
+shader_parameter/sky_low = null
+shader_parameter/sky_high = null
+shader_parameter/height_scale = 0.55
+shader_parameter/wave_a = null
+shader_parameter/wave_b = null
+shader_parameter/wave_c = null
+shader_parameter/wave_d = null
+shader_parameter/shore_map = ExtResource("2_dhck5")
+shader_parameter/web = ExtResource("3_o8mhw")
+shader_parameter/shallows = null
+shader_parameter/foam_reach = null
+shader_parameter/lap_speed = null
+shader_parameter/light_lines = null
+shader_parameter/to_sun = null
+shader_parameter/sun_color = null
+shader_parameter/glint = null
+shader_parameter/mirror_houses = null

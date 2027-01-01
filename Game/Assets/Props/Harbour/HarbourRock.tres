@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Props/Harbour/HarbourRock.gdshader" id="1_uuwni"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Bedding_Normal.png" id="2_8y0kg"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Harbour/CornerMap.res" id="3_wa52v"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Minerals.png" id="4_yswjn"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Ground_Surface.png" id="5_awpvd"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/GroundTurf_Normal.png" id="6_nha5h"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_uuwni")
+shader_parameter/corner_map = ExtResource("3_wa52v")
+shader_parameter/map_corner = null
+shader_parameter/map_size = null
+shader_parameter/harbour_finished = null
+shader_parameter/turf_normal = ExtResource("6_nha5h")
+shader_parameter/surface = ExtResource("5_awpvd")
+shader_parameter/turf_low = null
+shader_parameter/turf_high = null
+shader_parameter/turf_cool = null
+shader_parameter/turf_olive = null
+shader_parameter/turf_straw = null
+shader_parameter/corner_shade = null
+shader_parameter/grey = null
+shader_parameter/bedding_normal = ExtResource("2_8y0kg")
+shader_parameter/minerals = ExtResource("4_yswjn")
+shader_parameter/rose = null
+shader_parameter/rust = null
+shader_parameter/plum = null
+shader_parameter/sandy = null
+shader_parameter/worn = null
+shader_parameter/lichen = null
+shader_parameter/moss = null
+shader_parameter/dip = null

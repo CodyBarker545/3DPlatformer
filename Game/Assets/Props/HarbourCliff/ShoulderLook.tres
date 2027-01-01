@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Props/HarbourCliff/HarbourCliff.gdshader" id="1_r2jin"]
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourCliff/Shoulder_color.res" id="2_lwqgv"]
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourCliff/Shoulder_normal.res" id="3_3fkra"]
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourCliff/Shoulder_shade.res" id="4_ndk7s"]
+[ext_resource type="Texture2D" path="res://Assets/Props/OpenHall/WestMineral.png" id="5_lwqgv"]
+[ext_resource type="Texture2D" path="res://Assets/Props/VillageArt/Ground_Surface.png" id="5_s7qqe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_r2jin")
+shader_parameter/map_corner = null
+shader_parameter/map_size = null
+shader_parameter/harbour_finished = null
+shader_parameter/surface = ExtResource("5_s7qqe")
+shader_parameter/turf_low = null
+shader_parameter/turf_high = null
+shader_parameter/turf_cool = null
+shader_parameter/turf_olive = null
+shader_parameter/turf_straw = null
+shader_parameter/corner_shade = null
+shader_parameter/grey = null
+shader_parameter/baked_normal = ExtResource("3_3fkra")
+shader_parameter/baked_color = ExtResource("2_lwqgv")
+shader_parameter/baked_shade = ExtResource("4_ndk7s")
+shader_parameter/cracks = ExtResource("5_lwqgv")
+shader_parameter/crack_tile = null
+shader_parameter/crack_depth = null
+shader_parameter/crack_dark = null
+shader_parameter/turf_match = null
+shader_parameter/sun_balance = null
+shader_parameter/painted = null

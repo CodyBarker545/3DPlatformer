@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Props/HarbourSurfaces/HarbourMist.gdshader" id="1_74apd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_74apd")
+shader_parameter/color = Color(0.8, 0.87, 0.93, 1)
+shader_parameter/thick = 0.3
+shader_parameter/clear_near = 12.0
+shader_parameter/clear_far = 26.0

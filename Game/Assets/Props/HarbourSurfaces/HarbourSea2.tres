@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Props/HarbourSurfaces/HarbourSea2.gdshader" id="1_qlc0x"]
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourSurfaces/ShoreFine.res" id="2_4qk1j"]
+[ext_resource type="Texture2D" path="res://Assets/Materials/WaterWeb.png" id="3_g7nfa"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qlc0x")
+shader_parameter/deep = Color(0.012, 0.17, 0.29, 1)
+shader_parameter/middle = Color(0.03, 0.31, 0.43, 1)
+shader_parameter/shallow = Color(0.1, 0.6, 0.6, 1)
+shader_parameter/foam = Color(0.94, 0.98, 0.98, 1)
+shader_parameter/sky_low = Color(0.62, 0.74, 0.9, 1)
+shader_parameter/sky_high = Color(0.26, 0.48, 0.78, 1)
+shader_parameter/height_scale = 0.55
+shader_parameter/wave_a = Vector4(1, 0.3, 0.34, 21)
+shader_parameter/wave_b = Vector4(0.4, 1, 0.2, 12)
+shader_parameter/wave_c = Vector4(-0.7, 0.6, 0.08, 7)
+shader_parameter/wave_d = Vector4(0.9, -0.5, 0.05, 4.6)
+shader_parameter/shore_map = ExtResource("2_4qk1j")
+shader_parameter/web = ExtResource("3_g7nfa")
+shader_parameter/shallows = 13.0
+shader_parameter/foam_reach = 1.05
+shader_parameter/lap_speed = 0.45
+shader_parameter/light_lines = 0.2
+shader_parameter/swallowed = Vector3(0.95, 0.24, 0.2)
+shader_parameter/murk = 0.42
+shader_parameter/bend = 0.05
+shader_parameter/to_sun = Vector3(0.787, 0.454, 0.418)
+shader_parameter/sun_color = Color(1, 0.95, 0.84, 1)
+shader_parameter/glint = 0.55
+shader_parameter/mirror_houses = 0.75

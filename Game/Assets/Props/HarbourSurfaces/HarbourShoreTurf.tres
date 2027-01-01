@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Props/HarbourSurfaces/HarbourCarved.gdshader" id="1_w2rt5"]
+[ext_resource type="Texture2D" path="res://Assets/Props/OpenHall/WestMineral.png" id="2_pdh8l"]
+[ext_resource type="Texture2DArray" path="res://Assets/Props/HarbourSurfaces/Patches_a.res" id="3_cjsix"]
+[ext_resource type="Texture2DArray" path="res://Assets/Props/HarbourSurfaces/Patches_b.res" id="4_w7oag"]
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourSurfaces/ShoreTurfColor.res" id="5_l4drj"]
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourSurfaces/ShoreTurfNormal.res" id="6_hqard"]
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourSurfaces/ShoreTurfShade.res" id="7_rxs0w"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_w2rt5")
+shader_parameter/patch_color = ExtResource("3_cjsix")
+shader_parameter/patch_form = ExtResource("4_w7oag")
+shader_parameter/corner_shade = Color(0.3, 0.28, 0.42, 1)
+shader_parameter/damp_grass = Vector3(0.86, 0.96, 1.1)
+shader_parameter/olive_grass = Vector3(1, 0.99, 1.12)
+shader_parameter/straw_grass = Vector3(1.04, 0.99, 1.75)
+shader_parameter/grass_light = Vector3(1.25, 1.27, 2)
+shader_parameter/wet_line = 0.3
+shader_parameter/wet_rough = 0.52
+shader_parameter/wet_gloss = 0.32
+shader_parameter/small_detail = 1.0
+shader_parameter/color_calm = 0.6
+shader_parameter/stone_color = ExtResource("5_l4drj")
+shader_parameter/stone_normal = ExtResource("6_hqard")
+shader_parameter/stone_shade = ExtResource("7_rxs0w")
+shader_parameter/cracks = ExtResource("2_pdh8l")
+shader_parameter/turf = true
+shader_parameter/balance = Vector3(0.6, 0.59, 0.56)

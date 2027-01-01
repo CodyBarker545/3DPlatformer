@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Levels/HarbourStudy.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Props/HarbourCliff/HarbourCliff.scn" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Props/HarbourSurfaces/HarbourSurfaces.scn" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Props/HarbourGround3/HarbourGround3.scn" id="4"]
+
+[node name="HarbourStudyCliff" instance=ExtResource("1")]
+
+[node name="WestCliff" parent="." node_paths=PackedStringArray("land") instance=ExtResource("2")]
+land = NodePath("../Land")
+bare = false
+
+[node name="Land3" parent="." node_paths=PackedStringArray("land", "cliff") instance=ExtResource("4")]
+land = NodePath("../Land")
+cliff = NodePath("../WestCliff")
+
+[node name="Surfaces" parent="." node_paths=PackedStringArray("land", "cliff", "own_ground") instance=ExtResource("3")]
+own_ground = NodePath("../Land3/Ground")
+land = NodePath("../Land")
+cliff = NodePath("../WestCliff")
+sea_parts = Array[NodePath]([NodePath("../NearSea"), NodePath("../FarSeaN"), NodePath("../FarSeaS"), NodePath("../FarSeaW"), NodePath("../FarSeaE")])

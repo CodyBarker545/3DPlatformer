@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Props/HarbourSurfaces/KelpColor.res" id="1_hqlmy"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_hqlmy")
+roughness = 0.45

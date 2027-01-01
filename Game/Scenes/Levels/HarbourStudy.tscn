@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/Playground.cs" id="e1"]
+[ext_resource type="Environment" path="res://Assets/Props/Harbour/HarbourAir.tres" id="e2"]
+[ext_resource type="PackedScene" path="res://Assets/Props/Harbour/HarbourLand.scn" id="e3"]
+[ext_resource type="Material" path="res://Assets/Props/Harbour/HarbourSea.tres" id="e4"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/RedLong.glb" id="e5"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/RedLong.tres" id="e6"]
+[ext_resource type="Shape3D" path="res://Assets/Props/Harbour/WallsRedLong.res" id="e7"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Red.glb" id="e8"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/Red.tres" id="e9"]
+[ext_resource type="Shape3D" path="res://Assets/Props/Harbour/WallsRed.res" id="e10"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Blue.glb" id="e11"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/Blue.tres" id="e12"]
+[ext_resource type="Shape3D" path="res://Assets/Props/Harbour/WallsBlue.res" id="e13"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/Orange.glb" id="e14"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/Orange.tres" id="e15"]
+[ext_resource type="Shape3D" path="res://Assets/Props/Harbour/WallsOrange.res" id="e16"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/TealLong.glb" id="e17"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/TealLong.tres" id="e18"]
+[ext_resource type="Shape3D" path="res://Assets/Props/Harbour/WallsTealLong.res" id="e19"]
+[ext_resource type="PackedScene" path="res://Assets/Props/VillageHouses/YellowSmall.glb" id="e20"]
+[ext_resource type="Material" path="res://Assets/Materials/VillageHouses/YellowSmall.tres" id="e21"]
+[ext_resource type="Shape3D" path="res://Assets/Props/Harbour/WallsYellowSmall.res" id="e22"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerController.tscn" id="e23"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/FrogEffects.tscn" id="e24"]
+[ext_resource type="Script" path="res://Scripts/Effects/FrogFill.cs" id="e25"]
+
+[sub_resource type="PlaneMesh" id="NearSea"]
+size = Vector2(300, 300)
+subdivide_width = 120
+subdivide_depth = 120
+
+[sub_resource type="PlaneMesh" id="FarSeaLong"]
+size = Vector2(1600, 670)
+subdivide_width = 40
+subdivide_depth = 16
+
+[sub_resource type="PlaneMesh" id="FarSeaSide"]
+size = Vector2(670, 260)
+subdivide_width = 16
+subdivide_depth = 8
+
+[sub_resource type="BoxShape3D" id="Trigger"]
+size = Vector3(2.6, 1.4, 2.6)
+
+[node name="HarbourStudy" type="Node3D"]
+script = ExtResource("e1")
+FallHeight = -0.5
+SplashTime = 0.45
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("e2")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.4694716, -0.4008498, 0.78671205, 0, 0.8910065, 0.4539905, -0.88294756, -0.21313564, 0.41830227, 0, 0, 0)
+light_color = Color(1, 0.87, 0.68, 1)
+light_energy = 1.95
+light_angular_distance = 0.25
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 80.0
+
+[node name="Land" parent="." instance=ExtResource("e3")]
+
+[node name="NearSea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+material_override = ExtResource("e4")
+cast_shadow = 0
+mesh = SubResource("NearSea")
+
+[node name="FarSeaN" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.85, -465)
+material_override = ExtResource("e4")
+cast_shadow = 0
+mesh = SubResource("FarSeaLong")
+
+[node name="FarSeaS" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.85, 465)
+material_override = ExtResource("e4")
+cast_shadow = 0
+mesh = SubResource("FarSeaLong")
+
+[node name="FarSeaW" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -465, -0.85, 0)
+material_override = ExtResource("e4")
+cast_shadow = 0
+mesh = SubResource("FarSeaSide")
+
+[node name="FarSeaE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 465, -0.85, 0)
+material_override = ExtResource("e4")
+cast_shadow = 0
+mesh = SubResource("FarSeaSide")
+
+[node name="Houses" type="Node3D" parent="."]
+
+[node name="RedLong" parent="Houses" instance=ExtResource("e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1829, 10.2829, -42.2902)
+
+[node name="RedLong" parent="Houses/RedLong" index="0"]
+surface_material_override/0 = ExtResource("e6")
+
+[node name="RedLongWalls" type="StaticBody3D" parent="Houses"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1829, 10.2829, -42.2902)
+
+[node name="Shape" type="CollisionShape3D" parent="Houses/RedLongWalls"]
+shape = ExtResource("e7")
+
+[node name="Red" parent="Houses" instance=ExtResource("e8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.0, 0.0267, -5.0455)
+
+[node name="Red" parent="Houses/Red" index="0"]
+surface_material_override/0 = ExtResource("e9")
+
+[node name="RedWalls" type="StaticBody3D" parent="Houses"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.0, 0.0267, -5.0455)
+
+[node name="Shape" type="CollisionShape3D" parent="Houses/RedWalls"]
+shape = ExtResource("e10")
+
+[node name="Blue" parent="Houses" instance=ExtResource("e11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035, -0.0032, -13.3926)
+
+[node name="Blue" parent="Houses/Blue" index="0"]
+surface_material_override/0 = ExtResource("e12")
+
+[node name="BlueWalls" type="StaticBody3D" parent="Houses"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035, -0.0032, -13.3926)
+
+[node name="Shape" type="CollisionShape3D" parent="Houses/BlueWalls"]
+shape = ExtResource("e13")
+
+[node name="Orange" parent="Houses" instance=ExtResource("e14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6155, 1.3449, -16.0414)
+
+[node name="Orange" parent="Houses/Orange" index="0"]
+surface_material_override/0 = ExtResource("e15")
+
+[node name="OrangeWalls" type="StaticBody3D" parent="Houses"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6155, 1.3449, -16.0414)
+
+[node name="Shape" type="CollisionShape3D" parent="Houses/OrangeWalls"]
+shape = ExtResource("e16")
+
+[node name="TealLong" parent="Houses" instance=ExtResource("e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.0704, -0.5785, -28.0257)
+
+[node name="TealLong" parent="Houses/TealLong" index="0"]
+surface_material_override/0 = ExtResource("e18")
+
+[node name="TealLongWalls" type="StaticBody3D" parent="Houses"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.0704, -0.5785, -28.0257)
+
+[node name="Shape" type="CollisionShape3D" parent="Houses/TealLongWalls"]
+shape = ExtResource("e19")
+
+[node name="YellowSmall" parent="Houses" instance=ExtResource("e20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.9573, 8.184, -30.9901)
+
+[node name="YellowSmall" parent="Houses/YellowSmall" index="0"]
+surface_material_override/0 = ExtResource("e21")
+
+[node name="YellowSmallWalls" type="StaticBody3D" parent="Houses"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.9573, 8.184, -30.9901)
+
+[node name="Shape" type="CollisionShape3D" parent="Houses/YellowSmallWalls"]
+shape = ExtResource("e22")
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Road" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15.09, 3.5061, -8)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Trigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.08, 0)
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.4301, 0, -0.9028)
+
+[node name="Climb" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -19.5, 11.1, -46.3)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Climb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Trigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Climb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.08, 0)
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Climb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.342, 0, -0.9397)
+
+[node name="Top" type="Area3D" parent="Checkpoints" groups=["playground_checkpoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.6, 28.3, -64.9)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Checkpoints/Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Trigger")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.08, 0)
+
+[node name="WayOn" type="Marker3D" parent="Checkpoints/Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.5, 0, 0.866)
+
+[node name="Player" parent="." instance=ExtResource("e23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15.09, 3.5561, -8)
+
+[node name="CameraPivot" parent="Player" index="2"]
+transform = Transform3D(0.90277, 0, -0.43012, 0, 1, 0, 0.43012, 0, 0.90277, 0, 1.26, 0)
+
+[node name="FrogEffects" parent="." instance=ExtResource("e24")]
+
+[node name="FrogFill" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.96, 0.9, 1)
+light_specular = 0.3
+omni_range = 7.0
+omni_attenuation = 0.6
+script = ExtResource("e25")
+Player = NodePath("../Player")
+Sun = NodePath("../Sun")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="HUD"]
+offset_top = 14.0
+offset_left = 18.0
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
+text = "Checkpoint: Road   |   R / falls return here"
+
+[node name="Hint" type="Label" parent="HUD"]
+offset_top = 44.0
+offset_left = 18.0
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
+text = "H: all land in plain grey"
+
+[editable path="Player"]
+
+[editable path="Houses/RedLong"]
+
+[editable path="Houses/Red"]
+
+[editable path="Houses/Blue"]
+
+[editable path="Houses/Orange"]
+
+[editable path="Houses/TealLong"]
+
+[editable path="Houses/YellowSmall"]
